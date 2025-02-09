@@ -22,7 +22,7 @@ spec:
         app: nextcloud
     spec:
       containers:
-        - image: nextcloud:stable-apache
+        - image: nextcloud:29-apache
           name: nextcloud
           ports:
             - containerPort: 80
