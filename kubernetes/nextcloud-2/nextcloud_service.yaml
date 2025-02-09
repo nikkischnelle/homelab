@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nextcloud
+  namespace: nextcloud2
+  labels:
+    app: nextcloud
+spec:
+  ports:
+    - port: 8123
+      targetPort: http-nextcloud
+      protocol: TCP
+      
+  selector:
+    app: nextcloud
+  type: LoadBalancer
