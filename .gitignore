@@ -1,1 +1,3 @@
 secrets.env
+ca.crt
+ca.key
