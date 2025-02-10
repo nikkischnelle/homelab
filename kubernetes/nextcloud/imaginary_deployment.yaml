@@ -1,0 +1,29 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imaginary
+  labels:
+    app: imaginary 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: imaginary
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: imaginary
+    spec:
+      containers:
+        - image: docker.io/nextcloud/aio-imaginary:latest
+          name: imaginary
+          ports:
+            - containerPort: 9000
+              name: http-imaginary
+          args: ["-concurrency", "50", "-enable-url-source", "-log-level", "debug"]
