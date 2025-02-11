@@ -7,10 +7,6 @@ metadata:
     app: nextcloud
 spec:
   ports:
-    - port: 8123
-      targetPort: http-nextcloud
-      protocol: TCP
-      
+    - port: 80
   selector:
     app: nextcloud
-  type: LoadBalancer
