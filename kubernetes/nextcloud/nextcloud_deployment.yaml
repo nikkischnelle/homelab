@@ -87,18 +87,18 @@ spec:
               value: Europe/Berlin
           volumeMounts:
             - mountPath: /var/www/html
-              name: nginx-storage
+              name: www-storage
               readOnly: false
             - mountPath: /mnt/data
-              name: nextcloud-storage
+              name: data-storage
               readOnly: false
       volumes:
-        - name: nextcloud-storage
+        - name: data-storage
           persistentVolumeClaim:
-            claimName: nextcloud-pvc
-        - name: nginx-storage
+            claimName: nextcloud-data
+        - name: www-storage
           persistentVolumeClaim:
-            claimName: nextcloud-nginx-pvc
+            claimName: nextcloud-www
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -185,15 +185,15 @@ spec:
               value: Europe/Berlin
           volumeMounts:
             - mountPath: /var/www/html
-              name: nginx-storage
+              name: www-storage
               readOnly: false
             - mountPath: /mnt/data
-              name: nextcloud-storage
+              name: data-storage
               readOnly: false
       volumes:
-        - name: nextcloud-storage
+        - name: data-storage
           persistentVolumeClaim:
-            claimName: nextcloud-pvc
-        - name: nginx-storage
+            claimName: nextcloud-data
+        - name: www-storage
           persistentVolumeClaim:
-            claimName: nextcloud-nginx-pvc
+            claimName: nextcloud-www
