@@ -6,7 +6,7 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: traefik
     traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
-    traefik.ingress.kubernetes.io/router.middlewares: nginx1-redirecttohttps@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: argocd-redirecttohttps@kubernetescrd
 spec:
   rules:
   - host: "argocd.kub.schnelle.dev"
