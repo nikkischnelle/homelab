@@ -5,7 +5,7 @@ metadata:
   name: nextcloud-www
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   storageClassName: longhorn-storageclass
   resources:
     requests:
@@ -17,7 +17,7 @@ metadata:
   name: nextcloud-data
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   storageClassName: longhorn-storageclass
   resources:
     requests:
