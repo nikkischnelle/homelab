@@ -1,0 +1,24 @@
+replicacount: 1
+resources:
+  limits:
+    cpu: 1Gi
+    memory: 512Mi
+  requests:
+    cpu: 1Gi
+    memory: 512Mi
+ingress:
+  enabled: true
+  hosts:
+    - host: wiki.schnelle.dev
+      paths:
+        - /
+  tls:
+    - secretName: wikijs-tls
+      hosts:
+        - wiki.schnelle.dev
+
+postgresql:
+  persistence:
+    enabled: true
+    size: 10Gi
+    storageClass: longhorn-storageclass
