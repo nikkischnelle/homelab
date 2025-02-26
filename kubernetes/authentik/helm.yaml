@@ -1,0 +1,59 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authentik
+  namespace: argocd 
+spec:
+  project: default
+  source:
+    chart: authentik
+    repoURL: https://charts.goauthentik.io
+    targetRevision: 2025.2.0
+    helm:
+      releaseName: authentik
+      values: |
+        authentik:
+          postgresql:
+            password: test
+          email:
+            from: file:///creds/email_from
+            host: file:///creds/email_host
+            port: file:///creds/email_port
+            username: file:///creds/email_username
+            password: file:///creds/email_password
+            use_tls: file:///creds/email_use_tls
+            use_ssl: file:///creds/email_use_ssl
+          error_reporting.enabled: false
+          secret_key: file:///creds/secret_key
+        server:
+          ingress:
+            enabled: true
+            hosts:
+            - authentik.kub.schnelle.dev
+
+          volumes:
+            - name: creds
+              secret:
+                secretName: authentik-credentials
+          volumeMounts:
+            - name: creds
+              mountPath: /creds
+              readOnly: true
+        worker:
+          volumes:
+            - name: creds
+              secret:
+                secretName: authentik-credentials
+          volumeMounts:
+            - name: creds
+              mountPath: /creds
+              readOnly: true
+        postgresql:
+          enabled: true
+          auth:
+            password: test
+        redis:
+          enabled: true
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: authentik
