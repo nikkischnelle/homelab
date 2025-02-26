@@ -21,7 +21,7 @@ spec:
         app: nextcloud
     spec:
       containers:
-        - image: nextcloud:30.0-apache
+        - image: nextcloud:31.0-apache
           name: nextcloud
           resources:
             requests:
@@ -143,7 +143,7 @@ spec:
         app: nextcloud-cron
     spec:
       containers:
-        - image: nextcloud:30.0-apache
+        - image: nextcloud:31.0-apache
           name: nextcloud-cron
           command: ["/cron.sh"]
           resources:
