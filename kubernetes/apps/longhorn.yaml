@@ -8,6 +8,8 @@ spec:
     syncOptions:
       - CreateNamespace=true
   project: default
+  syncPolicy:
+    automated: {}
   sources:
     - chart: longhorn
       repoURL: https://charts.longhorn.io/
@@ -16,6 +18,8 @@ spec:
         values: |
           preUpgradeChecker:
             jobEnabled: false
+          ingress:
+            enabled: false
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
