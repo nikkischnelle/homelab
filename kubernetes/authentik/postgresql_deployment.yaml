@@ -18,6 +18,17 @@ spec:
       containers:
         - name: postgresql
           image: postgres:17
+          securityContext:
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 999
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
           ports:
             - containerPort: 5432
           env:
@@ -40,8 +51,12 @@ spec:
           volumeMounts:
             - name: postgresql-data
               mountPath: /var/lib/postgresql/data
+            - name: lock-file
+              mountPath: /var/run/postgresql
       volumes:
         - name: postgresql-data
           persistentVolumeClaim:
             claimName: postgresql-pvc-authentik
+        - name: lock-file
+          emptyDir: {}
 
