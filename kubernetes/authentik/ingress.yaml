@@ -18,6 +18,27 @@ spec:
               name: authentik
               port:
                 number: 9000
+  - host: auth.queercrew.de
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: authentik
+              port:
+                number: 9000
+  - host: id.schnelle.dev
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: authentik
+              port:
+                number: 9000
+
   tls:
   - hosts:
     - authentik.kub.schnelle.dev
