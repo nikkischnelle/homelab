@@ -5,20 +5,29 @@ metadata:
   name: postgresql
   labels:
     app: postgresql
+    role: db
 spec:
   replicas: 1
   selector:
     matchLabels:
       app: postgresql
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
   template:
     metadata:
       labels:
         app: postgresql
+        role: db
     spec:
       serviceAccountName: noperm 
+      restartPolicy: Always
       containers:
         - name: postgresql
           image: postgres:17
+          imagePullPolicy: Always
           securityContext:
             readOnlyRootFilesystem: true
             runAsNonRoot: true
@@ -30,6 +39,24 @@ spec:
             requests:
               cpu: "500m"
               memory: "1Gi"
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - exec pg_isready -U $POSTGRES_USER | grep -q 'accepting connections'
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - exec pg_isready -U $POSTGRES_USER | grep -q 'accepting connections'
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
           ports:
             - containerPort: 5432
           env:
