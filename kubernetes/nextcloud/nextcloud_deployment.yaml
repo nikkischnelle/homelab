@@ -20,6 +20,7 @@ spec:
       labels:
         app: nextcloud
     spec:
+      serviceAccountName: noperm
       containers:
         - image: nextcloud:31.0.0-apache
           name: nextcloud

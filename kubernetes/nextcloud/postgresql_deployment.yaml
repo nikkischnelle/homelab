@@ -15,6 +15,7 @@ spec:
       labels:
         app: postgresql
     spec:
+      serviceAccountName: noperm 
       containers:
         - name: postgresql
           image: postgres:17
