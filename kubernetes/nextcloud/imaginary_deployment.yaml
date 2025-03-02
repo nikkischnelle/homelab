@@ -7,6 +7,11 @@ metadata:
     app: imaginary 
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: imaginary
@@ -15,9 +20,12 @@ spec:
       labels:
         app: imaginary
     spec:
+      serviceAccountName: noperm
+      restartPolicy: Always
       containers:
         - image: docker.io/nextcloud/aio-imaginary:20250204_102259
           name: imaginary
+          imagePullPolicy: Always
           ports:
             - containerPort: 9000
               name: http-imaginary

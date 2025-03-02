@@ -14,7 +14,29 @@ spec:
   - from:
     - podSelector:
         matchLabels:
-          role: frontend
+          app: nextcloud
+  - from:
+    - podSelector:
+        matchLabels:
+          app: nextcloud-cron
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: nextcloud
+  - to:
+    - podSelector:
+        matchLabels:
+          app: nextcloud-cron
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    - podSelector:
+        matchLabels:
+          k8s-app: kube-dns
     ports:
+    - protocol: UDP
+      port: 53
     - protocol: TCP
-      port: 5432
+      port: 53

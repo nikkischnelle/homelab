@@ -27,6 +27,7 @@ spec:
       containers:
         - image: redis:7.4.2-alpine
           name: redis
+          imagePullPolicy: Always
           securityContext:
             readOnlyRootFilesystem: true
             runAsNonRoot: true

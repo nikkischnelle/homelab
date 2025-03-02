@@ -11,4 +11,3 @@ spec:
       targetPort: http-imaginary
   selector:
     app: imaginary
-  type: LoadBalancer
