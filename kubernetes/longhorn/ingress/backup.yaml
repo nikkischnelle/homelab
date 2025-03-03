@@ -1,6 +1,36 @@
 apiVersion: longhorn.io/v1beta1
 kind: RecurringJob
 metadata:
+  name: snapshot-5-minutely
+  namespace: longhorn-system
+spec:
+  cron: "*/5 * * * *"
+  task: "snapshot"
+  groups:
+  - default
+  retain: 12
+  concurrency: 2
+  labels:
+    label/1: automatic
+---
+apiVersion: longhorn.io/v1beta1
+kind: RecurringJob
+metadata:
+  name: snapshot-20-minutely
+  namespace: longhorn-system
+spec:
+  cron: "*/20 * * * *"
+  task: "snapshot"
+  groups:
+  - default
+  retain: 24
+  concurrency: 2
+  labels:
+    label/1: automatic
+---
+apiVersion: longhorn.io/v1beta1
+kind: RecurringJob
+metadata:
   name: snapshot-hourly
   namespace: longhorn-system
 spec:
@@ -8,8 +38,7 @@ spec:
   task: "snapshot"
   groups:
   - default
-  - nextcloud
-  retain: 250
+  retain: 64
   concurrency: 2
   labels:
     label/1: automatic
@@ -24,7 +53,6 @@ spec:
   task: "backup"
   groups:
   - default
-  - nextcloud
   retain: 168
   concurrency: 2
   labels:
