@@ -1,0 +1,80 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gatus
+  namespace: argocd
+spec:
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+  project: default
+  syncPolicy:
+    automated: {}
+  sources:
+    - chart: gatus
+      repoURL: https://twin.github.io/helm-charts
+      targetRevision: v1.2.0
+      helm:
+        values: |
+          serviceAccount.create: true
+          serviceAccount.name: gatus
+          ingress:
+            enabled: true
+            ingressClassName: traefik
+            name: gatus
+            hosts:
+              - gatus.kub.schnelle.dev
+            tls:
+              - hosts:
+                - gatus.kub.schnelle.dev
+                secretName: gatus-tls-secret
+          persistence:
+            enabled: true
+            storageClass: longhorn-storageclass
+            accessMode: ReadWriteOnce
+            size: 1Gi
+          config:
+            storage:
+              type: sqlite
+              path: /data/data.db
+            endpoints:
+              - name: Corewar
+                url: https://main.corewar.shonk.software/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: Deployment API
+                url: https://corewar-deployment.schnelle.dev/status
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[BODY].status == OK'
+                  - '[RESPONSE_TIME] < 500'
+              - name: Authentik
+                url: https://auth.queercrew.de/-/health/ready/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: QueerCrew Nextcloud
+                url: https://cloud.queercrew.de/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 5000'
+              - name: QueerCrew Discord Bot
+                url: https://bot.discord.queercrew.de/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: QueerCrew TURN Server TCP Ping
+                url: tcp://cloud.queercrew.de:3478
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: QueerCrew Vaultwarden
+                url: https://vault.queercrew.de/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gatus
