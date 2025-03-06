@@ -22,6 +22,9 @@ spec:
             enabled: true
             ingressClassName: traefik
             name: gatus
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              cert-manager.io/cluster-issuer: selfsigned-issuer
             hosts:
               - gatus.kub.schnelle.dev
             tls:
