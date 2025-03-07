@@ -19,7 +19,18 @@ spec:
             name: argocd-server
             port:
               number: 80 
+  - host: "argocd.schnelle.dev"
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: argocd-applicationset-controller
+            port:
+              number: 7000
   tls:
   - hosts:
     - argocd.kub.schnelle.dev
+    - argocd.schnelle.dev
     secretName: argocd-tls-secret
