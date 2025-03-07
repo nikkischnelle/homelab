@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: corewar-main
+  namespace: argocd
+spec:
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+  project: default
+  syncPolicy:
+    automated: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: corewar
+  source:
+    chart: corewar
+    repoURL: https://raw.githubusercontent.com/shonk-software/corewar-helm-chart/main/
+    targetRevision: v0.1.8
+    helm:
+      values: |
+        ingress:
+          enabled: true
+          className: traefik
+          annotations:
+            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          prefix: "main."
+          hosts:
+            - host: corewar.shonk.software
+              paths:
+                - path: /
+                  pathType: Prefix
+          tls:
+            - secretName: corewar-main-tls
+              hosts:
+                - corewar.shonk.software
