@@ -48,7 +48,13 @@ spec:
       port: 53
     - protocol: TCP
       port: 53
-
+  - to:
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except:
+          - 10.0.0.0/8
+          - 192.168.0.0/16
+          - 172.17.0.0/20
   ingress:
   - from:
     - namespaceSelector:
