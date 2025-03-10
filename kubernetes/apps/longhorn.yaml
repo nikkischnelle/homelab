@@ -20,6 +20,9 @@ spec:
             jobEnabled: false
           ingress:
             enabled: false
+          metrics:
+            serviceMonitor:
+              enabled: true
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
