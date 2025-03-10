@@ -1,0 +1,11 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: no-cache
+  namespace: default
+spec:
+  headers:
+    customResponseHeaders:
+      cache-control: "no-cache, no-store, must-revalidate"
+      pragma: "no-cache"
+      expires: "0"
