@@ -44,6 +44,7 @@ spec:
               annotations:
                 traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
                 cert-manager.io/cluster-issuer: selfsigned-issuer
+                traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
               prefix: "{{.branch}}."
               hosts:
                 - host: corewar.shonk.software
