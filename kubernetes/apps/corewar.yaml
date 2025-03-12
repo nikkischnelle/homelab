@@ -16,22 +16,57 @@ spec:
   source:
     chart: corewar
     repoURL: https://raw.githubusercontent.com/shonk-software/corewar-helm-chart/main/
-    targetRevision: v0.1.8
+    targetRevision: v1.0.1
     helm:
       values: |
-        ingress:
+        backend:
           enabled: true
-          className: traefik
-          annotations:
-            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-            cert-manager.io/cluster-issuer: selfsigned-issuer
-          prefix: "main."
-          hosts:
-            - host: corewar.shonk.software
-              paths:
-                - path: /
-                  pathType: Prefix
-          tls:
-            - secretName: corewar-main-tls
-              hosts:
-                - corewar.shonk.software
+          image:
+            tag: "feature-container-build"
+          ingress:
+            enabled: true
+            prefix: "main"
+            className: "traefik"
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+              traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
+            hosts:
+              - host: corewar.shonk.software
+                paths:
+                  - path: "/api"
+                    pathType: Prefix
+                    backend:
+                      serviceName: "backend"
+                      servicePort: 8080
+            tls:
+              - secretName: "corewar-tls"
+                hosts:
+                  - corewar.shonk.software
+        frontend:
+          enabled: true
+          image:
+            tag: "feature-container-build"
+          api_url: "/api"
+          ingress:
+            enabled: true
+            prefix: "main"
+            className: "traefik"
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+              traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
+            hosts:
+              - host: corewar.shonk.software
+                paths:
+                  - path: "/"
+                    pathType: Prefix
+                    backend:
+                      serviceName: "frontend"
+                      servicePort: 80
+            tls:
+              - secretName: "corewar-tls"
+                hosts:
+                  - corewar.shonk.software
+
+

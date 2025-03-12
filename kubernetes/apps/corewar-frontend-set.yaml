@@ -1,0 +1,86 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: corewar-frontend-appset
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - pullRequest:
+      github:
+        owner: shonk-software 
+        repo: corewar-frontend-react
+        labels:
+        - preview
+        tokenRef:
+          secretName: github-token
+          key: token
+      requeueAfterSeconds: 300
+  template:
+    metadata:
+      name: 'corewar-frontend-{{.number}}'
+      namespace: argocd
+    spec:
+      project: default
+      syncPolicy:
+        automated: {}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: corewar
+      source:
+        chart: corewar
+        repoURL: https://raw.githubusercontent.com/shonk-software/corewar-helm-chart/main/
+        targetRevision: 1.0.1
+        helm:
+          values: |
+            backend:
+              enabled: true
+              image:
+                tag: "latest"
+              ingress:
+                enabled: true
+                prefix: "{{.branch_slug}}"
+                className: "traefik"
+                annotations:
+                  traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                  cert-manager.io/cluster-issuer: selfsigned-issuer
+                  traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
+                hosts:
+                  - host: corewar.shonk.software
+                    paths:
+                      - path: "/api"
+                        pathType: Prefix
+                        backend:
+                          serviceName: "backend"
+                          servicePort: 8080
+                tls:
+                  - secretName: "corewar-tls"
+                    hosts:
+                      - corewar.shonk.software
+            frontend:
+              enabled: true
+              image:
+                tag: "{{.head_sha}}"
+              api_url: "/api"
+              ingress:
+                enabled: true
+                prefix: "{{.branch_slug}}"
+                className: "traefik"
+                annotations:
+                  traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                  cert-manager.io/cluster-issuer: selfsigned-issuer
+                  traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
+                hosts:
+                  - host: corewar.shonk.software
+                    paths:
+                      - path: "/"
+                        pathType: Prefix
+                        backend:
+                          serviceName: "frontend"
+                          servicePort: 80
+                tls:
+                  - secretName: "corewar-tls"
+                    hosts:
+                      - corewar.shonk.software
