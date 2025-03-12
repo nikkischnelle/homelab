@@ -22,6 +22,14 @@ spec:
     metadata:
       name: 'corewar-backend-{{.number}}'
       namespace: argocd
+      annotations:
+        github.com.repo: "https://github.com/shonk-software/corewar-backend-kotlin"
+        github.com.sha: "{{.head_sha}}"
+        github.com.branch: "{{.branch_slug}}"
+        deployment.url: "https://{{.branch_slug}}.corewar.shonk.software"
+        notifications.argoproj.io/subscribe.on-sync-succeeded.github: ""
+        notifications.argoproj.io/subscribe.on-sync-failed.github: ""
+        notifications.argoproj.io/subscribe.on-sync-status-unknown.github: ""
     spec:
       project: default
       syncPolicy:
