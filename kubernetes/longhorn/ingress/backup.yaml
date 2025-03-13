@@ -51,6 +51,8 @@ metadata:
 spec:
   cron: "0 * * * *"
   task: "backup"
+  parameters:
+    full-backup-interval: "24"
   groups:
   - default
   retain: 168
