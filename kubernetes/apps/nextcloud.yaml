@@ -5,20 +5,126 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    repoURL: https://github.com/nikkischnelle/homelab.git
-    path: kubernetes/nextcloud
-    targetRevision: HEAD
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: nextcloud
   syncPolicy:
     automated: {}
     syncOptions:
       - CreateNamespace=true
-    retry:
-      limit: 2
-      backoff:
-        duration: 5s
-        factor: 2
-        maxDuration: 3m0s
+      - ServerSideApply=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nextcloud
+  source:
+    chart: nextcloud
+    repoURL: https://nextcloud.github.io/helm/
+    targetRevision: 6.6.8
+    helm:
+      valuesObject:
+        replicaCount: 3
+        cronjob:
+          enabled: true
+        internalDatabase: 
+          enabled: false
+        externalDatabase:
+          enabled: true
+          type: postgresql
+          host: postgresql
+          existingSecret:
+            enabled: true
+            secretName: nextcloud-secrets
+            usernameKey: postgresql-username
+            passwordKey: postgresql-password
+            databaseKey: postgresql-database
+        ingress:
+          enabled: true
+          className: traefik
+          annotations:
+            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+            traefik.ingress.kubernetes.io/router.middlewares: default-nextcloud-redirect@kubernetescrd,default-hsts-middleware@kubernetescrd,default-redirect-to-https@kubernetescrd
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          hosts:
+            - cloud.schnelle.dev
+          tls:
+            - secretName: nextcloud-tls
+              hosts:
+                - cloud.schnelle.dev
+        nextcloud:
+          extraEnv: 
+          - name: TRUSTED_PROXIES 
+            value: 10.42.0.0/16
+          host: cloud.schnelle.dev
+          existingSecret:
+            enabled: true
+            secretName: nextcloud-secrets
+            usernameKey: nextcloud-username
+            passwordKey: nextcloud-password
+            smtpUsernameKey: smtp-username
+            smtpPasswordKey: smtp-password
+            smtpHostKey: smtp-host
+          trustedDomains:
+            - cloud.schnelle.dev
+          mail:
+            enabled: true
+            fromAddress: admin@schnelle.dev
+          defaultConfigs:
+            imaginary.config.php: true
+        redis:
+          enabled: true
+          auth:
+            enabled: true
+            existingSecret: nextcloud-secrets
+            existingSecretPasswordKey: redis-password
+          global:
+            storageClass: longhorn-storageclass
+          master:
+            persistence:
+              enabled: true
+          replica:
+            persistence:
+              enabled: true
+        postgresql:
+          enabled: true
+          primary:
+            persistence:
+              enabled: true
+          global:
+            postgresql:
+              auth:
+                existingSecret: nextcloud-secrets
+                secretKeys:
+                  userPasswordKey: postgresql-password
+                  adminPasswordKey: postgresql-admin-password
+                  replicationPasswordKey: postgresql-replication-password
+              postgresqlDatabase: nextcloud
+              postgresqlUsername: nextcloud
+        persistence:
+          enabled: true
+          storageClass: longhorn-storageclass
+          size: 50Gi
+          accessMode: ReadWriteMany
+        collabora:
+          enabled: true
+          collabora:
+            existingSecret:
+              enabled: true
+              secretName: nextcloud-secrets
+              usernameKey: collabora-username
+              passwordKey: collabora-password
+          ingress:
+            enabled: true
+            className: traefik
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              traefik.ingress.kubernetes.io/router.middlewares: default-hsts-middleware@kubernetescrd,default-redirect-to-https@kubernetescrd
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - host: collabora.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+            tls:
+              - secretName: collabora-tls
+                hosts:
+                  - collabora.schnelle.dev
+        imaginary:
+          enabled: true
+          replicaCount: 1
