@@ -23,7 +23,7 @@ kubectl apply -k kubernetes/manual/argocd/installation
 DIR=kubernetes/manual/argocd_ingress
 export CA_CERT=$(cat ca.crt | base64 -w0)
 export CA_KEY=$(cat ca.key | base64 -w0)
-envsubst < $DIR/ca-secret.yml | kubectl apply -f -
+envsubst < ca-secret.yml | kubectl apply -f -
 kubectl apply -f $DIR/clusterissuer.yml
 kubectl apply -f $DIR/middleware.yml
 kubectl apply -f $DIR/argocd_certificate.yml
