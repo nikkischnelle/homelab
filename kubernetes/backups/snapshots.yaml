@@ -1,3 +1,4 @@
+---
 apiVersion: longhorn.io/v1beta1
 kind: RecurringJob
 metadata:
@@ -42,30 +43,3 @@ spec:
   concurrency: 2
   labels:
     label/1: automatic
----
-apiVersion: longhorn.io/v1beta1
-kind: RecurringJob
-metadata:
-  name: backup-hourly
-  namespace: longhorn-system
-spec:
-  cron: "0 * * * *"
-  task: "backup"
-  parameters:
-    full-backup-interval: "24"
-  groups:
-  - default
-  retain: 168
-  concurrency: 2
-  labels:
-    label/1: automatic
-    label/2: hourly
----
-apiVersion: longhorn.io/v1beta1
-kind: RecurringJob
-metadata:
-  name: snapshot-delete
-  namespace: longhorn-system
-spec:
-  cron: "0 0 * * *"
-  task: "snapshot-delete"

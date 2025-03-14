@@ -1,0 +1,9 @@
+---
+apiVersion: longhorn.io/v1beta1
+kind: RecurringJob
+metadata:
+  name: snapshot-delete
+  namespace: longhorn-system
+spec:
+  cron: "0 0 * * *"
+  task: "snapshot-delete"
