@@ -40,7 +40,7 @@ spec:
       source:
         chart: corewar
         repoURL: https://raw.githubusercontent.com/shonk-software/corewar-helm-chart/main/
-        targetRevision: 1.0.1
+        targetRevision: 1.1.0
         helm:
           values: |
             backend:
