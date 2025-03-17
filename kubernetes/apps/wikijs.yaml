@@ -1,0 +1,59 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wikijs 
+  namespace: argocd
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: wikijs
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  project: default
+  sources:
+    - chart: wiki
+      repoURL: https://charts.js.wiki
+      targetRevision: v2.2.22
+      helm:
+        valuesObject:
+          replicaCount: 3
+          image:
+            repository: ghcr.io/requarks/wiki
+            tag: 2.5
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          ingress:
+            enabled: true
+            hosts:
+              - host: wiki.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+              - host: wiki.kub.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+            annotations:
+              kubernetes.io/ingress.class: traefik
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            tls:
+              - secretName: wikijs-tls
+                hosts:
+                - wiki.schnelle.dev
+                - wiki.kub.schnelle.dev
+          postgresql:
+            enabled: true
+            existingSecret: wikijs-secrets
+            existingSecretKey: postgresql-password
+            persistence:
+              enabled: true
+              storageClass: longhorn-storageclass
+              size: 4Gi
