@@ -82,6 +82,11 @@ spec:
             persistence:
               enabled: true
         postgresql:
+          backup:
+            enabled: true
+            cronjob:
+              schedule: "0 * * * *"
+              timeZone: "Europe/Berlin"
           enabled: true
           primary:
             persistence:
