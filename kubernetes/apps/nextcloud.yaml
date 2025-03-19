@@ -82,6 +82,7 @@ spec:
             persistence:
               enabled: true
         postgresql:
+          resourcesPreset: "micro"
           backup:
             enabled: true
             cronjob:
