@@ -1,0 +1,36 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tickets-bot-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: tickets-bot.schnelle.dev
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: tickets-bot
+              port:
+                number: 8169
+  - host: tickets.discord.queercrew.de
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: tickets-bot
+              port:
+                number: 8169
+  tls:
+  - hosts:
+    - tickets-bot.schnelle.dev
+    - tickets.discord.queercrew.de
+    secretName: tickets-bot-tls-secret

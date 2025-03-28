@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tickets-bot
+  template:
+    metadata:
+      labels:
+        app: tickets-bot
+    spec:
+      restartPolicy: Always
+      serviceAccountName: tickets-bot
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: Always
+      containers:
+      - name: tickets-bot
+        image: eartharoid/discord-tickets:4.0.37
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          capabilities:
+            drop:
+              - ALL
+        ports:
+          - containerPort: 8169
+        livenessProbe:
+          httpGet:
+            path: /status
+            port: 8169
+          initialDelaySeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /status
+            port: 8169
+          initialDelaySeconds: 30
+        envFrom:
+          - secretRef:
+              name: tickets-bot-secrets
+        env:
+          - name: DB_PROVIDER
+            value: "postgresql"
+          - name: HTTP_EXTERNAL
+            value: "https://tickets.discord.queercrew.de/"
+          - name: HTTP_HOST
+            value: "0.0.0.0"
+          - name: HTTP_PORT
+            value: "8169"
+          - name: HTTP_TRUST_PROXY
+            value: "true"
+          - name: PUBLIC_BOT
+            value: "false"
+          - name: "PUBLISH_COMMANDS"
+            value: "true"
+        volumeMounts:
+          - name: home
+            mountPath: /home/container/user
+          - name: logs
+            mountPath: /home/container/logs
+      volumes:
+      - name: home
+        persistentVolumeClaim:
+          claimName: tickets-bot-data
+      - name: logs
+        emptyDir: {}
