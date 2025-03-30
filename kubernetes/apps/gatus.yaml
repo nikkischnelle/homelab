@@ -16,8 +16,12 @@ spec:
       targetRevision: v1.2.0
       helm:
         valuesObject:
-          serviceAccount.create: true
-          serviceAccount.name: gatus
+          envFrom:
+            - secretRef:
+                name: gatus-env
+          serviceAccount:
+            create: true
+            name: gatus
           ingress:
             enabled: true
             ingressClassName: traefik
@@ -37,6 +41,17 @@ spec:
             accessMode: ReadWriteOnce
             size: 1Gi
           config:
+            security:
+              basic:
+                username: $BASIC_AUTH_USERNAME
+                password-bcrypt-base64: $BASIC_AUTH_PASSWORD
+            alerting:
+              discord:
+                webhook-url: "$DEFAULT_DISCORD_WEBHOOK_URL"
+                default-alert:
+                  send-on-resolved: true
+                  failure-threshold: 3
+                  success-threshold: 2
             storage:
               type: sqlite
               path: /data/data.db
@@ -45,12 +60,6 @@ spec:
                 url: https://main.corewar.shonk.software/
                 conditions:
                   - '[STATUS] == 200'
-                  - '[RESPONSE_TIME] < 500'
-              - name: Deployment API
-                url: https://corewar-deployment.schnelle.dev/status
-                conditions:
-                  - '[STATUS] == 200'
-                  - '[BODY].status == OK'
                   - '[RESPONSE_TIME] < 500'
               - name: Authentik
                 url: https://auth.queercrew.de/-/health/ready/
@@ -77,7 +86,11 @@ spec:
                 conditions:
                   - '[STATUS] == 200'
                   - '[RESPONSE_TIME] < 500'
-
+              - name: YAGPDB Test
+                url: https://yagpdb.schnelle.dev/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
   destination:
     server: https://kubernetes.default.svc
     namespace: gatus
