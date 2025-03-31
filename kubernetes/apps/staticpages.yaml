@@ -5,10 +5,6 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    repoURL: https://github.com/nikkischnelle/homelab.git
-    path: kubernetes/staticpages
-    targetRevision: HEAD
   destination:
     server: https://kubernetes.default.svc
     namespace: staticpages
@@ -22,3 +18,58 @@ spec:
         duration: 5s
         factor: 2
         maxDuration: 3m0s
+  source:
+    chart: staticpages
+    repoURL: https://raw.githubusercontent.com/schnelle-dev/charts/charts/
+    targetRevision: v0.1.0
+    helm:
+      valuesObject:
+        ingress:
+          enabled: true
+          className: "traefik"
+          annotations: 
+            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          hosts:
+            - host: schnelle.dev
+              paths:
+                - path: /
+                  pathType: Prefix
+            - host: nikki.schnelle.dev
+              paths:
+                - path: /
+                  pathType: Prefix
+            - host: tschierske.com
+              paths:
+                - path: /
+                  pathType: Prefix
+            - host: nikki.tschierske.com
+              paths:
+                - path: /
+                  pathType: Prefix
+          tls:
+           - secretName: staticpages-tls
+             hosts:
+              - schnelle.dev
+              - nikki.schnelle.dev
+              - tschierske.com
+              - nikki.tschierske.com
+
+        networkPolicy:
+          enabled: true
+          ingress:
+            enabled: true
+            rules: 
+              - from:
+                - namespaceSelector:
+                    matchLabels:
+                      kubernetes.io/metadata.name: kube-system
+                  podSelector:
+                    matchLabels:
+                      app.kubernetes.io/name: traefik
+                ports:
+                  - port: 80
+                    protocol: TCP
+          egress:
+            enabled: true
+
