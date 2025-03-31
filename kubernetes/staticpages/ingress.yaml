@@ -1,0 +1,77 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: staticpages-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: nikki.schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: staticpages
+                port:
+                  number: 80
+    - host: nikki.tschierske.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: staticpages
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - nikki.schnelle.dev
+        - nikki.tschierske.com
+        - tschierske.com
+        - schnelle.dev
+      secretName: staticpages-tls-secret
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: staticpages-ingress-trans
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+    traefik.ingress.kubernetes.io/router.middlewares: staticpages-trans-redirect@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: tschierske.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: staticpages
+                port:
+                  number: 80
+    - host: schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: staticpages
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - nikki.schnelle.dev
+        - nikki.tschierske.com
+        - tschierske.com
+        - schnelle.dev
+      secretName: staticpages-tls-secret
