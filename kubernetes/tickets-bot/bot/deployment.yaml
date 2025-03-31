@@ -19,7 +19,7 @@ spec:
         fsGroupChangePolicy: Always
       containers:
       - name: tickets-bot
-        image: eartharoid/discord-tickets:4.0.37
+        image: eartharoid/discord-tickets:4.0.38
         imagePullPolicy: IfNotPresent
         resources:
           requests:
