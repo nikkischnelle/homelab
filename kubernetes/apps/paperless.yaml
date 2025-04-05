@@ -102,10 +102,9 @@ spec:
             existingSecret: "paperless-ngx-secret"
             existingSecretPasswordKey: "redis-password"
           global:
-            storageClass: longhorn-no-backup
           master:
             persistence:
-              enabled: true
+              enabled: false
           replica:
             persistence:
               enabled: false
