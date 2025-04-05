@@ -4,7 +4,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: postgresql-pvc-authentik
 spec:
-  storageClassName: longhorn-storageclass
   accessModes:
     - ReadWriteMany
   resources:

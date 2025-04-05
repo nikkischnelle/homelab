@@ -4,7 +4,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: authentik-media
 spec:
-  storageClassName: longhorn-storageclass
   accessModes:
     - ReadWriteMany
   resources:
@@ -16,7 +15,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: authentik-templates
 spec:
-  storageClassName: longhorn-storageclass
   accessModes:
     - ReadWriteMany
   resources:
@@ -28,7 +26,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: authentik-certs
 spec:
-  storageClassName: longhorn-storageclass
   accessModes:
     - ReadWriteMany
   resources:
