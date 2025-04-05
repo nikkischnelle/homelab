@@ -55,5 +55,4 @@ spec:
             existingSecretKey: postgresql-password
             persistence:
               enabled: true
-              storageClass: longhorn-storageclass
               size: 4Gi
