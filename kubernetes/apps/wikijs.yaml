@@ -15,7 +15,7 @@ spec:
   sources:
     - chart: wiki
       repoURL: https://charts.js.wiki
-      targetRevision: v2.2.22
+      targetRevision: 2.2.23
       helm:
         valuesObject:
           replicaCount: 3
