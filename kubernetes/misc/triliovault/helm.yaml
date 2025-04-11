@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: triliovault
+  namespace: argocd
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: trilio-system
+  source:
+    chart: k8s-triliovault-operator
+    repoURL: https://charts.k8strilio.net/trilio-stable/k8s-triliovault-operator
+    targetRevision: 5.0.3
