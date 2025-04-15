@@ -5,7 +5,7 @@ metadata:
   name: snapshot-5-minutely
   namespace: longhorn-system
 spec:
-  cron: "*/5 * * * *"
+  cron: "*/10 * * * *"
   task: "snapshot"
   groups:
   - default
@@ -39,7 +39,7 @@ spec:
   task: "snapshot"
   groups:
   - default
-  retain: 64
+  retain: 36
   concurrency: 2
   labels:
     label/1: automatic
