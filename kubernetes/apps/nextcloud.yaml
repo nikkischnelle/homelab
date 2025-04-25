@@ -19,6 +19,11 @@ spec:
     targetRevision: 6.6.10
     helm:
       valuesObject:
+        startupProbe: # Using this to avoid the upgrade issue described in https://github.com/nextcloud/helm/issues/333
+          enabled: true
+          periodSeconds: 5 
+          timeoutSeconds: 5 
+          failureThreshold: 100
         replicaCount: 3
         cronjob:
           enabled: true
