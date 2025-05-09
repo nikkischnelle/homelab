@@ -16,7 +16,6 @@
     ]
   },
   "extends": [
-    ":assignee(nikkischnelle)",
     ":reviewer(nikkischnelle)"
   ]
 }
