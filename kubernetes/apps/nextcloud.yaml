@@ -80,10 +80,10 @@ spec:
             existingSecretPasswordKey: redis-password
           master:
             persistence:
-              enabled: true
+              enabled: false
           replica:
             persistence:
-              enabled: true
+              enabled: false
         postgresql:
           resourcesPreset: "micro"
           backup:
