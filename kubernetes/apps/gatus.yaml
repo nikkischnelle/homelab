@@ -38,7 +38,8 @@ spec:
           persistence:
             enabled: true
             storageClass: longhorn-storageclass
-            accessMode: ReadWriteOnce
+            accessModes: 
+              - ReadWriteMany
             size: 1Gi
           config:
             security:
