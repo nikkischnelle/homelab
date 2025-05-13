@@ -15,7 +15,7 @@ spec:
   source:
     chart: postgresql
     repoURL: registry-1.docker.io/bitnamicharts
-    targetRevision: 16.7.2
+    targetRevision: 16.7.4
     helm:
       valuesObject:
         resourcesPreset: "micro"
