@@ -32,9 +32,7 @@ spec:
                 hosts:
                   - pihole.kub.schnelle.dev
 
-          # will create kubernetes services for web admin
           serviceWeb:
-            # loadBalancerIP: 192.168.10.80
             type: ClusterIP
             
           admin:
@@ -46,7 +44,7 @@ spec:
           # port 53 outside of cluster on the local network
           serviceDns:
             mixedService: true
-            loadBalancerIP: 192.168.10.141
+            loadBalancerIP: 10.20.10.21
             type: LoadBalancer
 
           persistentVolumeClaim:
