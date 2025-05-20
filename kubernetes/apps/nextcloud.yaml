@@ -24,7 +24,7 @@ spec:
           periodSeconds: 5 
           timeoutSeconds: 5 
           failureThreshold: 100
-        replicaCount: 3
+        replicaCount: 2
         cronjob:
           enabled: true
         internalDatabase: 
@@ -74,6 +74,7 @@ spec:
             imaginary.config.php: true
         redis:
           enabled: true
+          architecture: standalone
           auth:
             enabled: true
             existingSecret: nextcloud-secrets
@@ -109,30 +110,3 @@ spec:
           enabled: true
           size: 50Gi
           accessMode: ReadWriteMany
-        collabora:
-          enabled: true
-          collabora:
-            existingSecret:
-              enabled: true
-              secretName: nextcloud-secrets
-              usernameKey: collabora-username
-              passwordKey: collabora-password
-          ingress:
-            enabled: true
-            className: traefik
-            annotations:
-              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-              traefik.ingress.kubernetes.io/router.middlewares: default-hsts-middleware@kubernetescrd,default-redirect-to-https@kubernetescrd
-              cert-manager.io/cluster-issuer: selfsigned-issuer
-            hosts:
-              - host: collabora.schnelle.dev
-                paths:
-                  - path: /
-                    pathType: Prefix
-            tls:
-              - secretName: collabora-tls
-                hosts:
-                  - collabora.schnelle.dev
-        imaginary:
-          enabled: true
-          replicaCount: 1
