@@ -18,7 +18,7 @@ spec:
       targetRevision: 2.2.23
       helm:
         valuesObject:
-          replicaCount: 3
+          replicaCount: 2
           image:
             repository: ghcr.io/requarks/wiki
             tag: 2.5
