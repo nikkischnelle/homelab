@@ -90,17 +90,21 @@ spec:
                   replicationPasswordKey: "db-replication-password"
           resourcesPreset: "micro"
           backup:
-            enabled: false
+            enabled: true
+            cronjob:
+              schedule: "0 * * * *"
+              timeZone: "Europe/Berlin"
           primary:
             persistence:
               enabled: true
         valkey:
           enabled: true
-          resourcesPreset: "micro"
+          resourcesPreset: micro
+          architecture: standalone
           auth:
             enabled: true
-            existingSecret: "paperless-ngx-secret"
-            existingSecretPasswordKey: "redis-password"
+            existingSecret: paperless-ngx-secret
+            existingSecretPasswordKey: redis-password
           global:
           master:
             persistence:
