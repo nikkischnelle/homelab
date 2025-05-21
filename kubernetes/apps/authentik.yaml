@@ -6,21 +6,116 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    repoURL: https://github.com/nikkischnelle/homelab.git
-    path: kubernetes/authentik
-    targetRevision: HEAD
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: authentik
   syncPolicy:
     automated: {}
     syncOptions:
       - CreateNamespace=true
-      - DirectoryRecurse=true
-    retry:
-      limit: 2
-      backoff:
-        duration: 5s
-        factor: 2
-        maxDuration: 3m0s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: authentik
+  source:
+    chart: authentik
+    repoURL: https://charts.goauthentik.io
+    targetRevision: 2025.4.1
+    helm:
+      valuesObject:
+        global:
+          volumeMounts:
+            - name: authentik-media
+              mountPath: /media
+          volumes:
+            - name: authentik-media
+              persistentVolumeClaim:
+                claimName: authentik-media
+          env:
+            - name: AUTHENTIK_EMAIL__HOST
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_host
+            - name: AUTHENTIK_EMAIL__PORT
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_port
+            - name: AUTHENTIK_EMAIL__USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_username
+            - name: AUTHENTIK_EMAIL__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_password
+            - name: AUTHENTIK_EMAIL__FROM
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_from
+            - name: AUTHENTIK_EMAIL__USE_TLS
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_use_tls
+            - name: AUTHENTIK_EMAIL__USE_SSL
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_email_use_ssl
+            - name: AUTHENTIK_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: authentik_secret_key
+            - name: AUTHENTIK_POSTGRESQL__HOST
+              value: "authentik-postgresql"
+            - name: AUTHENTIK_POSTGRESQL__USER
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: db_authentik_user
+            - name: AUTHENTIK_POSTGRESQL__PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: authentik-secrets
+                  key: db_authentik_password
+            - name: AUTHENTIK_REDIS__HOST
+              value: "authentik-redis-master"
+        server:
+          ingress:
+            enabled: true
+            ingressClassName: traefik
+            hosts:
+              - auth.queercrew.de
+            tls:
+              - secretName: authentik-tls
+                hosts:
+                  - auth.queercrew.de
+        worker:
+          replicas: 2
+        postgresql:
+          enabled: true
+          postgresqlDatabase: authentik
+          postgresqlUsername: authentik
+          auth:
+            existingSecret: authentik-secrets
+            secretKeys:
+              userPasswordKey: db_authentik_password
+              adminPasswordKey: postgres_admin_password
+              replicationPasswordKey: postgresql_replication_password
+        redis:
+          enabled: true
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: authentik-media
+  namespace: authentik
+spec:
+  storageClassName: longhorn-storageclass
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 512Mi
