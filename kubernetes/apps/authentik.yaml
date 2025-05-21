@@ -106,6 +106,9 @@ spec:
               replicationPasswordKey: postgresql_replication_password
         redis:
           enabled: true
+          master:
+            persistence:
+              enabled: false
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
