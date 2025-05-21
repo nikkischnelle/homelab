@@ -1,0 +1,12 @@
+---
+repos:
+  - repo: local
+    hooks:
+      - id: yamlfmt
+        name: yamlfmt
+        entry: 'yamlfmt -lint'
+        language: system
+      - id: yamllint
+        name: yamllint
+        entry: 'yamllint -c .yamllint-config.yaml'
+        language: system
