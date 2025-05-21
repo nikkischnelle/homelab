@@ -8,9 +8,8 @@ spec:
   syncPolicy:
     syncOptions:
       - CreateNamespace=true
-  project: default
-  syncPolicy:
     automated: {}
+  project: default
   destination:
     server: https://kubernetes.default.svc
     namespace: corewar
