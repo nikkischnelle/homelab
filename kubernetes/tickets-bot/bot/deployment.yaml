@@ -6,7 +6,7 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLabels:
+    matchLabels: &labels
       app: tickets-bot
   strategy:
     type: RollingUpdate
@@ -15,8 +15,7 @@ spec:
       maxSurge: 1
   template:
     metadata:
-      labels:
-        app: tickets-bot
+      labels: *labels
     spec:
       restartPolicy: Always
       serviceAccountName: tickets-bot
