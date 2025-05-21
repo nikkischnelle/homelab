@@ -7,7 +7,7 @@ metadata:
     app: tickets-bot
 spec:
   ports:
-  - port: 8169
-    name: http
+    - port: 8169
+      name: http
   selector:
     app: tickets-bot

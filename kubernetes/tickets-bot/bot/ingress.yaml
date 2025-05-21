@@ -9,28 +9,28 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: tickets-bot.schnelle.dev
-    http:
-      paths:
-        - path: /
-          pathType: Prefix
-          backend:
-            service:
-              name: tickets-bot
-              port:
-                number: 8169
-  - host: tickets.discord.queercrew.de
-    http:
-      paths:
-        - path: /
-          pathType: Prefix
-          backend:
-            service:
-              name: tickets-bot
-              port:
-                number: 8169
+    - host: tickets-bot.schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tickets-bot
+                port:
+                  number: 8169
+    - host: tickets.discord.queercrew.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tickets-bot
+                port:
+                  number: 8169
   tls:
-  - hosts:
-    - tickets-bot.schnelle.dev
-    - tickets.discord.queercrew.de
-    secretName: tickets-bot-tls-secret
+    - hosts:
+        - tickets-bot.schnelle.dev
+        - tickets.discord.queercrew.de
+      secretName: tickets-bot-tls-secret

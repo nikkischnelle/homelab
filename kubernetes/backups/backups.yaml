@@ -5,12 +5,12 @@ metadata:
   name: backup-hourly
   namespace: longhorn-system
 spec:
-  cron: "0 * * * *"
-  task: "backup"
+  cron: 0 * * * *
+  task: backup
   parameters:
-    full-backup-interval: "24"
+    full-backup-interval: '24'
   groups:
-  - default
+    - default
   retain: 168
   concurrency: 2
   labels:

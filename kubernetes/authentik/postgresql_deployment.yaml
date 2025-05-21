@@ -24,16 +24,16 @@ spec:
             runAsUser: 999
           resources:
             limits:
-              cpu: "1000m"
-              memory: "2Gi"
+              cpu: 1000m
+              memory: 2Gi
             requests:
-              cpu: "500m"
-              memory: "1Gi"
+              cpu: 500m
+              memory: 1Gi
           ports:
             - containerPort: 5432
           env:
             - name: POSTGRES_DB
-              value: "authentik"
+              value: authentik
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
@@ -59,4 +59,3 @@ spec:
             claimName: postgresql-pvc-authentik
         - name: lock-file
           emptyDir: {}
-

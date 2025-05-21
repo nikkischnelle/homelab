@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -68,5 +69,3 @@ spec:
               - secretName: "corewar-tls"
                 hosts:
                   - corewar.shonk.software
-
-

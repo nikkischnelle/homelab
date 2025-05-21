@@ -8,7 +8,7 @@ spec:
   cron: "*/10 * * * *"
   task: "snapshot"
   groups:
-  - default
+    - default
   retain: 12
   concurrency: 2
   labels:
@@ -23,7 +23,7 @@ spec:
   cron: "*/20 * * * *"
   task: "snapshot"
   groups:
-  - default
+    - default
   retain: 24
   concurrency: 2
   labels:
@@ -38,7 +38,7 @@ spec:
   cron: "0 * * * *"
   task: "snapshot"
   groups:
-  - default
+    - default
   retain: 36
   concurrency: 2
   labels:

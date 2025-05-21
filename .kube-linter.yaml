@@ -1,11 +1,12 @@
+---
 checks:
   addAllBuiltIn: true
   exclude:
-  - "minimum-three-replicas"
-  - "required-annotation-email"
-  - "dnsconfig-options"
-  - "required-label-owner"
-  - "use-namespace"
-  - "read-secret-from-env-var"
-  - "no-node-affinity"
-  - "no-anti-affinity"
+    - minimum-three-replicas
+    - required-annotation-email
+    - dnsconfig-options
+    - required-label-owner
+    - use-namespace
+    - read-secret-from-env-var
+    - no-node-affinity
+    - no-anti-affinity

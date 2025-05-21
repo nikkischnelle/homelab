@@ -6,30 +6,30 @@ metadata:
   namespace: argocd
 spec:
   goTemplate: true
-  goTemplateOptions: ["missingkey=error"]
+  goTemplateOptions: [missingkey=error]
   generators:
-  - pullRequest:
-      github:
-        owner: shonk-software 
-        repo: corewar-frontend-react
-        labels:
-        - preview
-        tokenRef:
-          secretName: github-token
-          key: token
-      requeueAfterSeconds: 300
+    - pullRequest:
+        github:
+          owner: shonk-software
+          repo: corewar-frontend-react
+          labels:
+            - preview
+          tokenRef:
+            secretName: github-token
+            key: token
+        requeueAfterSeconds: 300
   template:
     metadata:
-      name: 'corewar-frontend-{{.number}}'
+      name: corewar-frontend-{{.number}}
       namespace: argocd
       annotations:
-        github.com.repo: "https://github.com/shonk-software/corewar-backend-kotlin"
-        github.com.sha: "{{.head_sha}}"
-        github.com.branch: "{{.branch_slug}}"
-        deployment.url: "https://{{.branch_slug}}.corewar.shonk.software"
-        notifications.argoproj.io/subscribe.on-sync-succeeded.github: ""
-        notifications.argoproj.io/subscribe.on-sync-failed.github: ""
-        notifications.argoproj.io/subscribe.on-sync-status-unknown.github: ""
+        github.com.repo: https://github.com/shonk-software/corewar-backend-kotlin
+        github.com.sha: '{{.head_sha}}'
+        github.com.branch: '{{.branch_slug}}'
+        deployment.url: https://{{.branch_slug}}.corewar.shonk.software
+        notifications.argoproj.io/subscribe.on-sync-succeeded.github: ''
+        notifications.argoproj.io/subscribe.on-sync-failed.github: ''
+        notifications.argoproj.io/subscribe.on-sync-status-unknown.github: ''
     spec:
       project: default
       syncPolicy:
@@ -46,11 +46,11 @@ spec:
             backend:
               enabled: true
               image:
-                tag: "latest"
+                tag: latest
               ingress:
                 enabled: true
-                prefix: "{{.branch_slug}}"
-                className: "traefik"
+                prefix: '{{.branch_slug}}'
+                className: traefik
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
                   cert-manager.io/cluster-issuer: selfsigned-issuer
@@ -58,24 +58,24 @@ spec:
                 hosts:
                   - host: corewar.shonk.software
                     paths:
-                      - path: "/api"
+                      - path: /api
                         pathType: Prefix
                         backend:
-                          serviceName: "backend"
+                          serviceName: backend
                           servicePort: 8080
                 tls:
-                  - secretName: "corewar-tls"
+                  - secretName: corewar-tls
                     hosts:
                       - corewar.shonk.software
             frontend:
               enabled: true
               image:
-                tag: "{{.head_sha}}"
-              api_url: "/api"
+                tag: '{{.head_sha}}'
+              api_url: /api
               ingress:
                 enabled: true
-                prefix: "{{.branch_slug}}"
-                className: "traefik"
+                prefix: '{{.branch_slug}}'
+                className: traefik
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
                   cert-manager.io/cluster-issuer: selfsigned-issuer
@@ -83,12 +83,12 @@ spec:
                 hosts:
                   - host: corewar.shonk.software
                     paths:
-                      - path: "/"
+                      - path: /
                         pathType: Prefix
                         backend:
-                          serviceName: "frontend"
+                          serviceName: frontend
                           servicePort: 80
                 tls:
-                  - secretName: "corewar-tls"
+                  - secretName: corewar-tls
                     hosts:
                       - corewar.shonk.software

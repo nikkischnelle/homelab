@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -33,12 +34,12 @@ spec:
               - gatus.kub.schnelle.dev
             tls:
               - hosts:
-                - gatus.kub.schnelle.dev
+                  - gatus.kub.schnelle.dev
                 secretName: gatus-tls-secret
           persistence:
             enabled: true
             storageClass: longhorn-storageclass
-            accessModes: 
+            accessModes:
               - ReadWriteMany
             size: 1Gi
           config:

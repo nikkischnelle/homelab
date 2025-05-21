@@ -1,7 +1,8 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: nextcloud 
+  name: nextcloud
   namespace: argocd
 spec:
   project: default
@@ -21,13 +22,13 @@ spec:
       valuesObject:
         startupProbe: # Using this to avoid the upgrade issue described in https://github.com/nextcloud/helm/issues/333
           enabled: true
-          periodSeconds: 5 
-          timeoutSeconds: 5 
+          periodSeconds: 5
+          timeoutSeconds: 5
           failureThreshold: 100
         replicaCount: 2
         cronjob:
           enabled: true
-        internalDatabase: 
+        internalDatabase:
           enabled: false
         externalDatabase:
           enabled: true
@@ -53,9 +54,9 @@ spec:
               hosts:
                 - cloud.schnelle.dev
         nextcloud:
-          extraEnv: 
-          - name: TRUSTED_PROXIES 
-            value: 10.42.0.0/16
+          extraEnv:
+            - name: TRUSTED_PROXIES
+              value: 10.42.0.0/16
           host: cloud.schnelle.dev
           existingSecret:
             enabled: true
@@ -86,12 +87,12 @@ spec:
             persistence:
               enabled: false
         postgresql:
-          resourcesPreset: "micro"
+          resourcesPreset: micro
           backup:
             enabled: true
             cronjob:
-              schedule: "0 * * * *"
-              timeZone: "Europe/Berlin"
+              schedule: 0 * * * *
+              timeZone: Europe/Berlin
           enabled: true
           primary:
             persistence:

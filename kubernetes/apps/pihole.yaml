@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -31,28 +32,23 @@ spec:
               - secretName: pihole-tls
                 hosts:
                   - pihole.kub.schnelle.dev
-
           serviceWeb:
             type: ClusterIP
-            
           admin:
             enabled: true
             existingSecret: pihole-secrets
             passwordKey: admin-password
-            
           # create a kubernetes service and expose
           # port 53 outside of cluster on the local network
           serviceDns:
             mixedService: true
             loadBalancerIP: 10.20.10.21
             type: LoadBalancer
-
           persistentVolumeClaim:
             enabled: true
             storageClass: longhorn-storageclass
             size: 1Gi
             accessModes:
               - ReadWriteMany
-
           DNS1: 9.9.9.9
           DNS2: 9.9.9.10

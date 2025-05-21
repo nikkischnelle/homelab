@@ -1,11 +1,11 @@
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: argocd-cmd-params-cm
 data:
-  server.insecure: "true"
-  statusbadge.enabled: "true"
-
+  server.insecure: 'true'
+  statusbadge.enabled: 'true'
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -40,11 +40,9 @@ data:
       #   content: |
       #     Application {{.app.metadata.name}} is now running in a development environment.
       #     URL: {{index .app.metadata.annotations "deployment.url"}}
-  
   trigger.on-sync-failed: |
     - when: app.status.operationState.phase in ['Failed']
       send: [app-failed]
-
   template.app-failed: |
     message: |
       Application {{.app.metadata.name}} failed to deploy new version of deployments manifests.
@@ -66,11 +64,9 @@ data:
         content: |
           Application {{.app.metadata.name}} failed to deploy new version of deployments manifests.
           @nikkischnelle please investigate the issue.
-
   trigger.on-sync-status-unknown: |
     - when: app.status.operationState.phase in ['Unknown']
       send: [app-status-unknown]
-
   template.app-status-unknown: |
     message: |
       Application {{.app.metadata.name}} has unknown status of deployment manifests.
@@ -92,7 +88,6 @@ data:
         content: |
           Application {{.app.metadata.name}} has unknown status of deployment manifests.
           @nikkischnelle please investigate the issue.
-
   template.on-deleted: |
     message: |
       Application {{.app.metadata.name}} has been deleted.

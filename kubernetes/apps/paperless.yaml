@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -26,8 +27,8 @@ spec:
       valuesObject:
         ingress:
           enabled: true
-          className: "traefik"
-          annotations: 
+          className: traefik
+          annotations:
             traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
             cert-manager.io/cluster-issuer: selfsigned-issuer
           hosts:
@@ -36,26 +37,26 @@ spec:
                 - path: /
                   pathType: Prefix
                   backend:
-                    service: 
+                    service:
                       name: paperless
                       port:
                         number: 8000
           tls:
-           - secretName: staticpages-tls
-             hosts:
-              - paperless.kub.schnelle.dev
+            - secretName: staticpages-tls
+              hosts:
+                - paperless.kub.schnelle.dev
         networkPolicy:
           enabled: true
           ingress:
             enabled: true
-            rules: 
+            rules:
               - from:
-                - namespaceSelector:
-                    matchLabels:
-                      kubernetes.io/metadata.name: kube-system
-                  podSelector:
-                    matchLabels:
-                      app.kubernetes.io/name: traefik
+                  - namespaceSelector:
+                      matchLabels:
+                        kubernetes.io/metadata.name: kube-system
+                    podSelector:
+                      matchLabels:
+                        app.kubernetes.io/name: traefik
                 ports:
                   - port: 8000
                     protocol: TCP
@@ -63,19 +64,19 @@ spec:
             enabled: false
         TZ: Europe/Amsterdam
         paperless:
-          url: "https://paperless.kub.schnelle.dev"
-          ocrLanguage: "deu"
-          dbHost: "paperless-postgresql"
+          url: https://paperless.kub.schnelle.dev
+          ocrLanguage: deu
+          dbHost: paperless-postgresql
           dbPort: 5432
           dbName: paperless
           dbUser: paperless
-          redisHost: "paperless-valkey-primary"
-          redisPort: "6379"
+          redisHost: paperless-valkey-primary
+          redisPort: '6379'
           existingSecret:
-            name: "paperless-ngx-secret"
-            secretKey: "secret-key"
-            dbPasswordKey: "db-password"
-            redisPasswordKey: "redis-password"
+            name: paperless-ngx-secret
+            secretKey: secret-key
+            dbPasswordKey: db-password
+            redisPasswordKey: redis-password
         postgresql:
           enabled: true
           global:
@@ -83,17 +84,17 @@ spec:
               auth:
                 username: paperless
                 database: paperless
-                existingSecret: "paperless-ngx-secret"
+                existingSecret: paperless-ngx-secret
                 secretKeys:
-                  adminPasswordKey: "db-admin-password"
-                  userPasswordKey: "db-password"
-                  replicationPasswordKey: "db-replication-password"
-          resourcesPreset: "micro"
+                  adminPasswordKey: db-admin-password
+                  userPasswordKey: db-password
+                  replicationPasswordKey: db-replication-password
+          resourcesPreset: micro
           backup:
             enabled: true
             cronjob:
-              schedule: "0 * * * *"
-              timeZone: "Europe/Berlin"
+              schedule: 0 * * * *
+              timeZone: Europe/Berlin
           primary:
             persistence:
               enabled: true

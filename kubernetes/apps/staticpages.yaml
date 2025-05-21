@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -26,8 +27,8 @@ spec:
       valuesObject:
         ingress:
           enabled: true
-          className: "traefik"
-          annotations: 
+          className: traefik
+          annotations:
             traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
             cert-manager.io/cluster-issuer: selfsigned-issuer
           hosts:
@@ -48,28 +49,26 @@ spec:
                 - path: /
                   pathType: Prefix
           tls:
-           - secretName: staticpages-tls
-             hosts:
-              - schnelle.dev
-              - nikki.schnelle.dev
-              - tschierske.com
-              - nikki.tschierske.com
-
+            - secretName: staticpages-tls
+              hosts:
+                - schnelle.dev
+                - nikki.schnelle.dev
+                - tschierske.com
+                - nikki.tschierske.com
         networkPolicy:
           enabled: true
           ingress:
             enabled: true
-            rules: 
+            rules:
               - from:
-                - namespaceSelector:
-                    matchLabels:
-                      kubernetes.io/metadata.name: kube-system
-                  podSelector:
-                    matchLabels:
-                      app.kubernetes.io/name: traefik
+                  - namespaceSelector:
+                      matchLabels:
+                        kubernetes.io/metadata.name: kube-system
+                    podSelector:
+                      matchLabels:
+                        app.kubernetes.io/name: traefik
                 ports:
                   - port: 80
                     protocol: TCP
           egress:
             enabled: true
-
