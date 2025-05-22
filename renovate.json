@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    ":reviewer(nikkischnelle)"
   ],
   "argocd": {
     "fileMatch": [
@@ -14,8 +15,5 @@
       "\\.yaml$",
       "\\.yml$"
     ]
-  },
-  "extends": [
-    ":reviewer(nikkischnelle)"
-  ]
+  }
 }
