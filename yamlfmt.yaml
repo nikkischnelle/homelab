@@ -1,3 +1,5 @@
 ---
+regex_exclude:
+  - '.*\.json'
 formatter:
   include_document_start: true
