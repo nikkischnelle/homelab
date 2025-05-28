@@ -11,7 +11,7 @@ spec:
     full-backup-interval: '24'
   groups:
     - default
-  retain: 168
+  retain: 100
   concurrency: 2
   labels:
     label/1: automatic
