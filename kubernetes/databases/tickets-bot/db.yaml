@@ -15,6 +15,7 @@ spec:
     enablePodMonitor: true
   storage:
     size: 2Gi
+    storageClass: longhorn-strict-local-no-backup
   bootstrap:
     recovery:
       source: backblaze
