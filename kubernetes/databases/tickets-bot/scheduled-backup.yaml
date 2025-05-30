@@ -3,6 +3,7 @@ apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
   name: tickets-bot-db-scheduled-backup
+  namespace: tickets-bot
 spec:
   cluster:
     name: tickets-bot-db
