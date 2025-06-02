@@ -22,6 +22,7 @@ spec:
               probeSelectorNilUsesHelmValues: false
               ruleSelectorNilUsesHelmValues: false
               serviceMonitorSelectorNilUsesHelmValues: false
+              retention: 31d
             service:
               type: NodePort
             ingress:
