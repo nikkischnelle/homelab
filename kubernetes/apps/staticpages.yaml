@@ -22,9 +22,10 @@ spec:
   source:
     chart: staticpages
     repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: v0.1.0
+    targetRevision: v0.1.1
     helm:
       valuesObject:
+        replicas: 2
         ingress:
           enabled: true
           className: traefik
