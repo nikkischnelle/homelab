@@ -17,6 +17,9 @@ spec:
       helm:
         valuesObject:
           prometheus:
+            prometheusSpec:
+              serviceMonitorSelectorNilUsesHelmValues: false
+              podMonitorSelectorNilUsesHelmValues: false
             service:
               type: NodePort
           grafana:
