@@ -18,8 +18,10 @@ spec:
         valuesObject:
           prometheus:
             prometheusSpec:
-              serviceMonitorSelectorNilUsesHelmValues: false
               podMonitorSelectorNilUsesHelmValues: false
+              probeSelectorNilUsesHelmValues: false
+              ruleSelectorNilUsesHelmValues: false
+              serviceMonitorSelectorNilUsesHelmValues: false
             service:
               type: NodePort
           grafana:
@@ -37,6 +39,12 @@ spec:
                     - grafana.kub.schnelle.dev
             service:
               type: NodePort
+            persistence:
+              enabled: true
+              size: 4Gi
+              type: pvc
+              accessModes:
+                - ReadWriteOnce
           alertmanager:
             ingress:
               enabled: true
