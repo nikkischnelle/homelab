@@ -1,0 +1,29 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: paperless-export
+  namespace: paperless
+spec:
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: paperless-export-sa
+          containers:
+            - name: paperless-export
+              image: docker.io/alpine/k8s:1.30.13
+              command: ["/bin/sh", "-c", "kubectl exec -n paperless $(kubectl get pods -n paperless -l app.kubernetes.io/name=paperless -o jsonpath='{.items[0].metadata.name}') -- document_exporter /usr/src/paperless/export"]
+              securityContext:
+                runAsUser: 1000
+                runAsGroup: 1000
+                readOnlyRootFilesystem: true
+              resources:
+                requests:
+                  memory: "128Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "256Mi"
+                  cpu: "200m"
