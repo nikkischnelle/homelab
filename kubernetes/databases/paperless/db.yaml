@@ -33,9 +33,9 @@ spec:
         barmanObjectName: backblaze
   resources:
     requests:
-      memory: 256Mi # [B]
+      memory: 512Mi # [B]
     limits:
-      memory: 512Mi
+      memory: 1Gi
 
 # Restore instructions:
 # - comment plugins section [A]
