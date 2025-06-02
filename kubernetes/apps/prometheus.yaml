@@ -24,6 +24,19 @@ spec:
               serviceMonitorSelectorNilUsesHelmValues: false
             service:
               type: NodePort
+            ingress:
+              enabled: true
+              annotations:
+                kubernetes.io/ingress.class: traefik
+                traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                traefik.ingress.kubernetes.io/router.middlewares: default-basic-auth@kubernetescrd
+                cert-manager.io/cluster-issuer: selfsigned-issuer
+              hosts:
+                - prometheus.kub.schnelle.dev
+              tls:
+                - secretName: prometheus-tls
+                  hosts:
+                    - prometheus.kub.schnelle.dev
           grafana:
             ingress:
               enabled: true
