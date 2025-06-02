@@ -1,0 +1,43 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: tickets-bot-pgdump
+  namespace: tickets-bot
+spec:
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pgdump
+              image: postgres:17
+              command: ["pg_dump", "-h", "tickets-bot-db-rw", "-d", "tickets", "-U", "tickets", "-f", "/backup/tickets_backup.sql"]
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: tickets-bot-postgres-secrets
+                      key: password
+              volumeMounts:
+                - name: pgdump-volume
+                  mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: pgdump-volume
+              persistentVolumeClaim:
+                claimName: pgdump-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pgdump-pvc
+  namespace: tickets-bot
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: longhorn-storageclass
