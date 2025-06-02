@@ -1,0 +1,43 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nextcloud-pgdump
+  namespace: nextcloud
+spec:
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pgdump
+              image: postgres:17
+              command: ["pg_dump", "-h", "nextcloud-db-rw", "-d", "nextcloud", "-U", "nextcloud", "-f", "/backup/nextcloud_backup.sql"]
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: nextcloud-postgres-secrets
+                      key: password
+              volumeMounts:
+                - name: pgdump-volume
+                  mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: pgdump-volume
+              persistentVolumeClaim:
+                claimName: pgdump-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pgdump-pvc
+  namespace: nextcloud
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: longhorn-storageclass
