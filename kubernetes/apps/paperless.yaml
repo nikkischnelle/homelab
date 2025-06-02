@@ -21,8 +21,8 @@ spec:
         maxDuration: 3m0s
   source:
     chart: paperless
-    repoURL: https://raw.githubusercontent.com/schnelle-dev/charts/charts/
-    targetRevision: 0.1.11
+    repoURL: https://schnelle-dev.github.io/charts
+    targetRevision: 0.1.12
     helm:
       valuesObject:
         ingress:

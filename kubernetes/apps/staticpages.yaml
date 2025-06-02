@@ -21,7 +21,7 @@ spec:
         maxDuration: 3m0s
   source:
     chart: staticpages
-    repoURL: https://raw.githubusercontent.com/schnelle-dev/charts/charts/
+    repoURL: https://schnelle-dev.github.io/charts
     targetRevision: v0.1.0
     helm:
       valuesObject:
