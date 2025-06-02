@@ -3,6 +3,7 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Backup
 metadata:
   name: backup-example
+  namespace: tickets-bot
 spec:
   cluster:
     name: tickets-bot-db
