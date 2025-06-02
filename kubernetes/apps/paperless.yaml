@@ -66,7 +66,7 @@ spec:
         paperless:
           url: https://paperless.kub.schnelle.dev
           ocrLanguage: deu
-          dbHost: paperless-postgresql
+          dbHost: paperless-db-rw
           dbPort: 5432
           dbName: paperless
           dbUser: paperless
@@ -77,27 +77,6 @@ spec:
             secretKey: secret-key
             dbPasswordKey: db-password
             redisPasswordKey: redis-password
-        postgresql:
-          enabled: true
-          global:
-            postgresql:
-              auth:
-                username: paperless
-                database: paperless
-                existingSecret: paperless-ngx-secret
-                secretKeys:
-                  adminPasswordKey: db-admin-password
-                  userPasswordKey: db-password
-                  replicationPasswordKey: db-replication-password
-          resourcesPreset: micro
-          backup:
-            enabled: true
-            cronjob:
-              schedule: 0 * * * *
-              timeZone: Europe/Berlin
-          primary:
-            persistence:
-              enabled: true
         valkey:
           enabled: true
           resourcesPreset: micro

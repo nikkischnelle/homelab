@@ -1,0 +1,21 @@
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: backblaze
+  namespace: paperless
+spec:
+  configuration:
+    destinationPath: s3://schnelle-postgres-backups
+    endpointURL: https://s3.eu-central-003.backblazeb2.com
+    s3Credentials:
+      accessKeyId:
+        name: backblaze-b2-secrets
+        key: accessKeyId
+      secretAccessKey:
+        name: backblaze-b2-secrets
+        key: secretAccessKey
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
