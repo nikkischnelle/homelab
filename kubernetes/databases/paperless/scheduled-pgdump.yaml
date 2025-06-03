@@ -27,12 +27,12 @@ spec:
           volumes:
             - name: pgdump-volume
               persistentVolumeClaim:
-                claimName: pgdump-pvc
+                claimName: paperless-pgdump-pvc
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: pgdump-pvc
+  name: paperless-pgdump-pvc
   namespace: paperless
 spec:
   accessModes:

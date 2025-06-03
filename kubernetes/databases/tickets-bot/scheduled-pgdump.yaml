@@ -27,12 +27,12 @@ spec:
           volumes:
             - name: pgdump-volume
               persistentVolumeClaim:
-                claimName: pgdump-pvc
+                claimName: tickets-bot-pgdump-pvc
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: pgdump-pvc
+  name: tickets-bot-pgdump-pvc
   namespace: tickets-bot
 spec:
   accessModes:

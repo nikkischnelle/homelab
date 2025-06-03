@@ -27,12 +27,12 @@ spec:
           volumes:
             - name: pgdump-volume
               persistentVolumeClaim:
-                claimName: pgdump-pvc
+                claimName: nextcloud-pgdump-pvc
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: pgdump-pvc
+  name: nextcloud-pgdump-pvc
   namespace: nextcloud
 spec:
   accessModes:
