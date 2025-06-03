@@ -1,0 +1,48 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ceph-metrics
+  namespace: monitoring
+  labels:
+    app: ceph-metrics
+spec:
+  ports:
+    - name: metrics
+      port: 9283
+      protocol: TCP
+      targetPort: 9283
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: ceph-metrics
+  namespace: monitoring
+subsets:
+  - addresses:
+      - ip: 10.20.0.10
+      - ip: 10.20.0.11
+      - ip: 10.20.0.12
+    ports:
+      - name: metrics
+        port: 9283
+        protocol: TCP
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ceph-metrics
+  namespace: monitoring
+  labels:
+    app: ceph-metrics
+spec:
+  endpoints:
+    - port: metrics
+      interval: 30s
+      path: /metrics
+  selector:
+    matchLabels:
+      app: ceph-metrics
+  namespaceSelector:
+    matchNames:
+      - monitoring
