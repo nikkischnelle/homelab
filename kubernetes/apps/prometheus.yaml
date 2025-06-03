@@ -60,6 +60,9 @@ spec:
               accessModes:
                 - ReadWriteOnce
           alertmanager:
+            alertmanagerSpec:
+              useExistingSecret: true
+              configSecret: alertmanager-configuration
             ingress:
               enabled: true
               annotations:
