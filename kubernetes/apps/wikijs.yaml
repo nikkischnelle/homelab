@@ -51,10 +51,9 @@ spec:
                   - wiki.schnelle.dev
                   - wiki.kub.schnelle.dev
           postgresql:
-            enabled: true
+            enabled: false
+            postgresqlUser: wikijs
+            postgresqlDatabase: wikijs
+            postgresqlHost: wikijs-db-rw
             existingSecret: wikijs-secrets
-            existingSecretKey: postgresql-password
-            persistence:
-              enabled: true
-              storageClass: longhorn-storageclass
-              size: 4Gi
+            existingSecretKey: password
