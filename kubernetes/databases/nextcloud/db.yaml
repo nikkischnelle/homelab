@@ -17,19 +17,13 @@ spec:
     size: 2Gi
     storageClass: longhorn-strict-local-no-backup
   bootstrap:
-    # initdb:
-    #   database: nextcloud
-    #   owner: nextcloud
-    #   secret:
-    #     name: nextcloud-postgres-secrets
-    #   import:
-    #     type: microservice
-    #     databases:
-    #       - nextcloud
-    #     source:
-    #       externalCluster: old
-    recovery:
-      source: backblaze
+    initdb:
+      database: nextcloud
+      owner: nextcloud
+      secret:
+        name: nextcloud-postgres-secrets
+        # recovery:
+        #   source: backblaze
   externalClusters:
     - name: backblaze
       plugin:
@@ -37,14 +31,6 @@ spec:
         parameters:
           barmanObjectName: backblaze
           serverName: nextcloud-db
-          # - name: old
-          #   connectionParameters:
-          #     host: nextcloud-postgresql
-          #     port: "5432"
-          #     user: postgres
-          #   password:
-          #     name: nextcloud-secrets
-          #     key: postgresql-admin-password
   plugins: # [A]
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true

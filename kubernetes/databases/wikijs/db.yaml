@@ -17,13 +17,13 @@ spec:
     size: 2Gi
     storageClass: longhorn-strict-local-no-backup
   bootstrap:
-    # initdb:
-    #   database: wikijs
-    #   owner: wikijs
-    #   secret:
-    #     name: wikijs-secrets
-    recovery:
-      source: backblaze
+    initdb:
+      database: wikijs
+      owner: wikijs
+      secret:
+        name: wikijs-secrets
+        # recovery:
+        #   source: backblaze
   externalClusters:
     - name: backblaze
       plugin:

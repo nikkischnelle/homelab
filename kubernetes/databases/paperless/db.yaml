@@ -17,8 +17,13 @@ spec:
     size: 2Gi
     storageClass: longhorn-strict-local-no-backup
   bootstrap:
-    recovery:
-      source: backblaze
+    initdb:
+      database: paperless
+      owner: paperless
+      secret:
+        name: paperless-ngx-postgres-secret
+        # recovery:
+        #   source: backblaze
   externalClusters:
     - name: backblaze
       plugin:
