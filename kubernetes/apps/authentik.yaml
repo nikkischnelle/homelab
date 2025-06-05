@@ -69,7 +69,7 @@ spec:
                   name: authentik-secrets
                   key: authentik_secret_key
             - name: AUTHENTIK_POSTGRESQL__HOST
-              value: "authentik-postgresql"
+              value: "authentik-db-rw"
             - name: AUTHENTIK_POSTGRESQL__USER
               valueFrom:
                 secretKeyRef:
@@ -95,7 +95,7 @@ spec:
         worker:
           replicas: 2
         postgresql:
-          enabled: true
+          enabled: false
           postgresqlDatabase: authentik
           postgresqlUsername: authentik
           auth:
