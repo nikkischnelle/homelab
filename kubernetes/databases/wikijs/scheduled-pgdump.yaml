@@ -18,7 +18,7 @@ spec:
                 - name: PGPASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: wikijs-postgres-secrets
+                      name: wikijs-secrets
                       key: password
               volumeMounts:
                 - name: pgdump-volume
