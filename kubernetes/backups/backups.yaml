@@ -12,7 +12,7 @@ spec:
   groups:
     - default
   retain: 100
-  concurrency: 2
+  concurrency: 1
   labels:
     label/1: automatic
     label/2: hourly
