@@ -73,13 +73,13 @@ spec:
             - name: AUTHENTIK_POSTGRESQL__USER
               valueFrom:
                 secretKeyRef:
-                  name: authentik-secrets
-                  key: db_authentik_user
+                  name: authentik-postgres-secrets
+                  key: username
             - name: AUTHENTIK_POSTGRESQL__PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: authentik-secrets
-                  key: db_authentik_password
+                  name: authentik-postgres-secrets
+                  key: password
             - name: AUTHENTIK_REDIS__HOST
               value: "authentik-redis-master"
         server:
@@ -99,11 +99,9 @@ spec:
           postgresqlDatabase: authentik
           postgresqlUsername: authentik
           auth:
-            existingSecret: authentik-secrets
+            existingSecret: authentik-postgres-secrets
             secretKeys:
-              userPasswordKey: db_authentik_password
-              adminPasswordKey: postgres_admin_password
-              replicationPasswordKey: postgresql_replication_password
+              userPasswordKey: password
         redis:
           enabled: true
           master:

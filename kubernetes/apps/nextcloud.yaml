@@ -10,7 +10,6 @@ spec:
     automated: {}
     syncOptions:
       - CreateNamespace=true
-      - ServerSideApply=true
   destination:
     server: https://kubernetes.default.svc
     namespace: nextcloud
@@ -36,10 +35,10 @@ spec:
           host: nextcloud-db-rw
           existingSecret:
             enabled: true
-            secretName: nextcloud-secrets
-            usernameKey: postgresql-username
-            passwordKey: postgresql-password
-            databaseKey: postgresql-database
+            secretName: nextcloud-postgres-secrets
+            usernameKey: username
+            passwordKey: password
+            databaseKey: database
         ingress:
           enabled: true
           className: traefik

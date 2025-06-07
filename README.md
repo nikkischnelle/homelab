@@ -1,10 +1,5 @@
 # Homelab
 Most of this is delpoyed with ArgoCD.
-Secrets are deployed with kubectl beforehand, because I use envsubst to replace variables in the yaml files.
-```bash
-envsubst < secrets.yaml | kubectl apply -f -
-```
-
 
 ## Installation
 ### Installing Cert-Manager
@@ -20,12 +15,20 @@ kubectl apply -k kubernetes/manual/argocd/installation
 
 #### Traefik Setup for ArgoCD
 ```bash
-DIR=kubernetes/manual/argocd_ingress
 export CA_CERT=$(cat ca.crt | base64 -w0)
 export CA_KEY=$(cat ca.key | base64 -w0)
 envsubst < ca-secret.yml | kubectl apply -f -
-kubectl apply -f $DIR/clusterissuer.yml
-kubectl apply -f $DIR/middleware.yml
-kubectl apply -f $DIR/argocd_certificate.yml
-kubectl apply -f $DIR/argocd_ingress.yml
+
+kubectl apply -f kubernetes/misc/argocd/ingress.yml
+```
+
+### Installing Bitnami Sealed Secrets
+```bash
+kubectl apply -f kubernetes/misc/sealed-secrets/helm.yaml
+```
+
+#### Restoring previous keys
+```bash
+kubectl apply -f main.key
+kubectl delete pod -n kube-system -l name=sealed-secrets-controller
 ```
