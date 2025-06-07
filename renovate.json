@@ -16,7 +16,12 @@
       "/\\.yml$/"
     ]
   },
-  "docker": {
-    "pinDigests": true
-  }
+  "packageRules": [
+    {
+      "matchCategories": [
+        "docker"
+      ],
+      "pinDigests": true
+    }
+  ]
 }
