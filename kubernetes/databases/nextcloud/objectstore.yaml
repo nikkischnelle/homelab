@@ -2,18 +2,18 @@
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
-  name: backblaze
+  name: hetzner-objectstore
   namespace: nextcloud
 spec:
   configuration:
     destinationPath: s3://schnelle-postgres-backups
-    endpointURL: https://s3.eu-central-003.backblazeb2.com
+    endpointURL: https://nbg1.your-objectstorage.com
     s3Credentials:
       accessKeyId:
-        name: backblaze-b2-secrets
+        name: cnpg-s3-secret
         key: accessKeyId
       secretAccessKey:
-        name: backblaze-b2-secrets
+        name: cnpg-s3-secret
         key: secretAccessKey
     wal:
       compression: gzip
