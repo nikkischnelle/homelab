@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: databses
+  name: databases
   namespace: argocd
 spec:
   project: default
