@@ -23,19 +23,19 @@ spec:
       secret:
         name: wikijs-secrets
         # recovery:
-        #   source: backblaze
+        #   source: hetzner-objectstore
   externalClusters:
-    - name: backblaze
+    - name: hetzner-objectstore
       plugin:
         name: barman-cloud.cloudnative-pg.io
         parameters:
-          barmanObjectName: backblaze
+          barmanObjectName: hetzner-objectstore
           serverName: wikijs-db
   plugins: # [A]
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
-        barmanObjectName: backblaze
+        barmanObjectName: hetzner-objectstore
   resources:
     requests:
       memory: 512Mi # [B]
