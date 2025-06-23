@@ -16,6 +16,12 @@ spec:
       targetRevision: 75.4.0
       helm:
         valuesObject:
+          kubeControllerManager:
+            enabled: false
+          kubeProxy:
+            enabled: false
+          kubeScheduler:
+            enabled: false
           prometheus:
             prometheusSpec:
               podMonitorSelectorNilUsesHelmValues: false
