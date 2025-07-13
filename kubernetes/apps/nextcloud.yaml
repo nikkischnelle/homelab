@@ -16,7 +16,7 @@ spec:
   source:
     chart: nextcloud
     repoURL: https://nextcloud.github.io/helm/
-    targetRevision: 6.6.10
+    targetRevision: 7.0.0
     helm:
       valuesObject:
         startupProbe: # Using this to avoid the upgrade issue described in https://github.com/nextcloud/helm/issues/333
