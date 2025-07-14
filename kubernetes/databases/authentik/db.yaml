@@ -14,7 +14,7 @@ spec:
   monitoring:
     enablePodMonitor: true
   storage:
-    size: 4Gi
+    size: 8Gi
     storageClass: longhorn-strict-local-no-backup
   bootstrap:
     initdb:
