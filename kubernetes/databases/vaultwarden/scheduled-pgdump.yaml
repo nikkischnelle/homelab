@@ -1,0 +1,45 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vaultwarden-pgdump
+  namespace: vaultwarden
+spec:
+  schedule: "0 0 * * *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pgdump
+              image: postgres:17
+              command: ["pg_dump", "-h", "vaultwarden-db-rw", "-d", "vaultwarden", "-U", "vaultwarden", "-f", "/backup/vaultwarden_backup.sql"]
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: vaultwarden-postgres-secrets
+                      key: password
+              volumeMounts:
+                - name: pgdump-volume
+                  mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: pgdump-volume
+              persistentVolumeClaim:
+                claimName: vaultwarden-pgdump-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vaultwarden-pgdump-pvc
+  namespace: vaultwarden
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: longhorn-storageclass

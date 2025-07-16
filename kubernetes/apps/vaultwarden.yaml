@@ -1,0 +1,47 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vaultwarden
+  namespace: argocd
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vaultwarden
+  source:
+    chart: vaultwarden
+    repoURL: https://guerzon.github.io/vaultwarden
+    targetRevision: 0.32.1
+    helm:
+      valuesObject:
+        database:
+          type: postgresql
+          existingSecret: vaultwarden-postgres-secrets
+          existingSecretKey: uri
+        replicas: 3
+        service:
+          sessionAffinity: ClientIP
+          sessionAffinityConfig:
+            clientIP:
+              timeoutSeconds: 10800
+        adminToken:
+          existingSecret: vaultwarden-postgres-secrets
+          existingSecretKey: adminToken
+        storage:
+          data:
+            name: vaultwarden-data
+            size: 10Gi
+            keepPvc: true
+            accessMode: ReadWriteMany
+        domain: https://vault.queercrew.de
+        ingress:
+          enabled: true
+          class: traefik
+          tlsSecret: vaultwarden-tls
+          hostname: vault.queercrew.de
+          allowList: "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"

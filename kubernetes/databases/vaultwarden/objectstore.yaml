@@ -1,0 +1,21 @@
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: hetzner-objectstore
+  namespace: vaultwarden
+spec:
+  configuration:
+    destinationPath: s3://schnelle-postgres-backups
+    endpointURL: https://nbg1.your-objectstorage.com
+    s3Credentials:
+      accessKeyId:
+        name: cnpg-s3-secret
+        key: accessKeyId
+      secretAccessKey:
+        name: cnpg-s3-secret
+        key: secretAccessKey
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
