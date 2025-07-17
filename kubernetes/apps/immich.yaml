@@ -1,0 +1,69 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: immich
+  namespace: argocd
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: immich
+  source:
+    chart: immich
+    repoURL: ghcr.io/immich-app/immich-charts
+    targetRevision: 0.9.3
+    helm:
+      valuesObject:
+        image:
+          tag: v1.135.3
+        env:
+          DB_HOSTNAME: immich-db-rw
+          DB_USERNAME:
+            valueFrom:
+              secretKeyRef:
+                name: immich-postgres-secrets
+                key: username
+          DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: immich-postgres-secrets
+                key: password
+        immich:
+          metrics:
+            enabled: true
+          persistence:
+            library:
+              existingClaim: immich-library
+        redis:
+          enabled: true
+        server:
+          ingress:
+            main:
+              enabled: true
+              annotations:
+                traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                cert-manager.io/cluster-issuer: selfsigned-issuer
+              hosts:
+                - host: photos.schnelle.dev
+                  paths:
+                    - path: /
+                      pathType: Prefix
+              tls:
+                - secretName: immich-tls-secret
+                  hosts:
+                    - photos.schnelle.dev
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: immich-library
+  namespace: immich
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi

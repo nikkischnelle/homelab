@@ -1,0 +1,66 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich-db
+  namespace: immich
+spec:
+  instances: 3
+  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:14-0.4.3
+  postgresql:
+    shared_preload_libraries:
+      - "vchord.so"
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    size: 8Gi
+    storageClass: longhorn-strict-local-no-backup
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
+      secret:
+        name: immich-postgres-secrets
+      postInitSQL:
+        - CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
+        # import:
+        #   type: microservice
+        #   databases:
+        #     - immich
+        #   source:
+        #     externalCluster: old
+        # recovery:
+        #   source: hetzner-objectstore
+  externalClusters:
+    - name: hetzner-objectstore
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: hetzner-objectstore
+          serverName: immich-db
+  # - name: old
+  #   connectionParameters:
+  #     host: immich-postgresql
+  #     user: immich
+  #     dbname: immich
+  #   password:
+  #     name: immich-secrets
+  #     key: db_immich_password
+
+  plugins: # [A]
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner-objectstore
+  resources:
+    requests:
+      memory: 512Mi # [B]
+    limits:
+      memory: 1Gi
+
+# Restore instructions:
+# - comment plugins section [A]
+# - set memory request to 513Mi (or one off whatever it's set to) [B]
+# - apply, check that recovery is successful
+# - uncomment plugins section [A]
+# - set memory request to 512Mi (or whatever it was before) [B]
