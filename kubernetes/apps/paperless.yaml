@@ -22,7 +22,7 @@ spec:
   source:
     chart: paperless
     repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: 0.1.25
+    targetRevision: 0.1.26
     helm:
       valuesObject:
         ingress:
