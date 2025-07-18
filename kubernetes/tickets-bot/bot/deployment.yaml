@@ -71,6 +71,24 @@ spec:
               value: 'false'
             - name: PUBLISH_COMMANDS
               value: 'true'
+            - name: DB_HOST
+              value: 'tickets-bot-db-rw'
+            - name: DB_ENGINE
+              value: postgresql
+            - name: DB_NAME
+              value: tickets
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: tickets-bot-postgres-secrets
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tickets-bot-postgres-secrets
+                  key: password
+            - name: DB_CONNECTION_URL
+              value: "$(DB_ENGINE)://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST)/$(DB_NAME)"
           volumeMounts:
             - name: home
               mountPath: /home/container/user
