@@ -1,0 +1,45 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: forgejo-pgdump
+  namespace: forgejo
+spec:
+  schedule: "0 0 * * *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pgdump
+              image: postgres:17
+              command: ["pg_dump", "-h", "forgejo-db-rw", "-d", "forgejo", "-U", "forgejo", "-f", "/backup/forgejo_backup.sql"]
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: forgejo-postgres-secrets
+                      key: password
+              volumeMounts:
+                - name: pgdump-volume
+                  mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: pgdump-volume
+              persistentVolumeClaim:
+                claimName: forgejo-pgdump-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: forgejo-pgdump-pvc
+  namespace: forgejo
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: longhorn-storageclass

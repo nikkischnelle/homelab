@@ -1,0 +1,50 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: forgejo-db
+  namespace: forgejo
+spec:
+  instances: 3
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql
+    major: 17
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    size: 8Gi
+    storageClass: longhorn-strict-local-no-backup
+  bootstrap:
+    initdb:
+      database: forgejo
+      owner: forgejo
+      secret:
+        name: forgejo-postgres-secrets
+        # recovery:
+        #   source: hetzner-objectstore
+  externalClusters:
+    - name: hetzner-objectstore
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: hetzner-objectstore
+          serverName: forgejo-db
+  plugins: # [A]
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner-objectstore
+  resources:
+    requests:
+      memory: 512Mi # [B]
+    limits:
+      memory: 1Gi
+
+# Restore instructions:
+# - comment plugins section [A]
+# - set memory request to 513Mi (or one off whatever it's set to) [B]
+# - apply, check that recovery is successful
+# - uncomment plugins section [A]
+# - set memory request to 512Mi (or whatever it was before) [B]
