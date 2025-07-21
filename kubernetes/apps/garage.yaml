@@ -1,0 +1,65 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: garage
+  namespace: argocd
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: garage
+  source:
+    path: script/helm/garage
+    repoURL: https://git.deuxfleurs.fr/Deuxfleurs/garage.git
+    targetRevision: main-v1
+    helm:
+      valuesObject:
+        garage:
+          compressionLevel: "10"
+          s3:
+            api:
+              rootDomain: ".s3.schnelle.dev"
+            web:
+              rootDomain: ".s3.schnelle.dev"
+        persistence:
+          meta:
+            storageClass: local-path
+            size: 5Gi
+            hostPath: /var/lib/garage/meta
+          data:
+            storageClass: local-path
+            size: 50Gi
+            hostPath: /var/lib/garage/data
+        image:
+          repository: dxflrs/amd64_garage
+          tag: v1.2.0
+        ingress:
+          s3:
+            api:
+              enabled: true
+              hosts:
+                - host: s3.schnelle.dev
+                  paths:
+                    - path: /
+                      pathType: Prefix
+              tls:
+                - secretName: garage-tls
+                  hosts:
+                    - s3.schnelle.dev
+        resources:
+          requests:
+            cpu: 200m
+            memory: 2048Mi
+          limits:
+            cpu: 400m
+            memory: 4096Mi
+        monitoring:
+          metrics:
+            enabled: true
+            serviceMonitor:
+              enabled: true
