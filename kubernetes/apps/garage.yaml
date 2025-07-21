@@ -16,7 +16,7 @@ spec:
   source:
     path: script/helm/garage
     repoURL: https://git.deuxfleurs.fr/Deuxfleurs/garage.git
-    targetRevision: main-v1
+    targetRevision: v1.2.0
     helm:
       valuesObject:
         garage:
