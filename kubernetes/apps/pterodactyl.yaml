@@ -19,6 +19,7 @@ spec:
     targetRevision: 0.1.1
     helm:
       valuesObject:
+        replicas: 3
         panel:
           url: "https://panel.schnelle.dev"
           database:
