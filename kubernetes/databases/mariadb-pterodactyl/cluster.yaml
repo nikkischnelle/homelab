@@ -1,0 +1,16 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: MariaDB
+metadata:
+  name: mariadb
+  namespace: pterodactyl
+spec:
+  rootPasswordSecretKeyRef:
+    name: mariadb-secret
+    key: root-password
+  port: 3306
+  storage:
+    size: 5Gi
+  replicas: 3
+  galera:
+    enabled: true

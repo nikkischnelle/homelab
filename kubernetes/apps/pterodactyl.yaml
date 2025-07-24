@@ -1,0 +1,68 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pterodactyl-panel
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pterodactyl
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  source:
+    chart: pterodactyl-panel
+    repoURL: https://schnelle-dev.github.io/charts
+    targetRevision: 0.1.1
+    helm:
+      valuesObject:
+        panel:
+          url: "https://panel.schnelle.dev"
+          database:
+            host: mariadb-primary
+            port: 3306
+            name: panel
+            existingSecret:
+              secretName: panel-secret
+              usernameKey: DB_USERNAME
+              passwordKey: DB_PASSWORD
+          appKey:
+            existingSecret:
+              secretName: panel-secret
+              key: APP_KEY
+          redis:
+            host: pterodactyl-panel-valkey-primary
+            port: 6379
+            auth:
+              enabled: false
+              existingSecret:
+                secretName: panel-secret
+                passwordKey: REDIS_PASSWORD
+          cache_driver: redis
+          session_driver: redis
+          queue_driver: redis
+        persistence:
+          accessModes:
+            - ReadWriteMany
+          size: 4Gi
+        ingress:
+          enabled: true
+          className: "traefik"
+          annotations:
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          hosts:
+            - host: panel.schnelle.dev
+              paths:
+                - path: /
+                  pathType: ImplementationSpecific
+          tls:
+            - secretName: panel-tls
+              hosts:
+                - panel.schnelle.dev
+        valkey:
+          enabled: true
+          auth:
+            enabled: false
