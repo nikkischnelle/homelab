@@ -57,6 +57,66 @@ spec:
               type: sqlite
               path: /data/data.db
             endpoints:
+              - name: k3s LoadBalanced
+                url: tcp://10.20.10.200:6443
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: k3s00
+                url: tcp://10.20.10.100:6443
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: k3s01
+                url: tcp://10.20.10.101:6443
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: k3s02
+                url: tcp://10.20.10.102:6443
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: odin
+                url: icmp://10.0.2.10
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: vanaheim
+                url: icmp://192.168.6.2
+                conditions:
+                  - '[CONNECTED] == true'
+                  - '[RESPONSE_TIME] < 500'
+              - name: HomeAssistant
+                url: https://ha.schnelle.dev/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: Immich
+                url: https://photos.schnelle.dev/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: Jellyfin
+                url: https://jelly.schnelle.dev/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: Staticpage nikki.tschierske.com
+                url: https://nikki.tschierske.com/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: Wiki
+                url: https://wiki.schnelle.dev/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
+              - name: QueerCrew Discord Bot
+                url: https://bot.discord.queercrew.de/
+                conditions:
+                  - '[STATUS] == 200'
+                  - '[RESPONSE_TIME] < 500'
               - name: Corewar
                 url: https://main.corewar.shonk.software/
                 conditions:
@@ -72,11 +132,6 @@ spec:
                 conditions:
                   - '[STATUS] == 200'
                   - '[RESPONSE_TIME] < 5000'
-              - name: QueerCrew Discord Bot
-                url: https://bot.discord.queercrew.de/
-                conditions:
-                  - '[STATUS] == 200'
-                  - '[RESPONSE_TIME] < 500'
               - name: QueerCrew TURN Server TCP Ping
                 url: tcp://cloud.queercrew.de:3478
                 conditions:
@@ -84,11 +139,6 @@ spec:
                   - '[RESPONSE_TIME] < 500'
               - name: QueerCrew Vaultwarden
                 url: https://vault.queercrew.de/
-                conditions:
-                  - '[STATUS] == 200'
-                  - '[RESPONSE_TIME] < 500'
-              - name: YAGPDB Test
-                url: https://yagpdb.schnelle.dev/
                 conditions:
                   - '[STATUS] == 200'
                   - '[RESPONSE_TIME] < 500'
