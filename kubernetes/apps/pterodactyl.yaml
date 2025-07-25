@@ -16,7 +16,7 @@ spec:
   source:
     chart: pterodactyl-panel
     repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: 0.1.1
+    targetRevision: 0.1.2
     helm:
       valuesObject:
         replicas: 3
@@ -24,6 +24,7 @@ spec:
           limits:
             cpu: 500m
         panel:
+          telemetry: false
           url: "https://panel.schnelle.dev"
           database:
             host: mariadb-primary
