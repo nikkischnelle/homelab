@@ -20,6 +20,9 @@ spec:
     helm:
       valuesObject:
         replicas: 3
+        resources:
+          limits:
+            cpu: 500m
         panel:
           url: "https://panel.schnelle.dev"
           database:
