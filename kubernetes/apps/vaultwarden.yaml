@@ -16,7 +16,7 @@ spec:
   source:
     chart: vaultwarden
     repoURL: https://guerzon.github.io/vaultwarden
-    targetRevision: 0.32.1
+    targetRevision: 0.32.3
     helm:
       valuesObject:
         database:
