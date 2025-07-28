@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: misc
   namespace: argocd
+  labels:
+    dev.schnelle.kub/meta: "true"
 spec:
   project: default
   source:
