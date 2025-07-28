@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: operators
+  name: apps
   namespace: argocd
   labels:
     dev.schnelle.kub/meta: "true"
@@ -10,13 +10,13 @@ spec:
   project: default
   source:
     repoURL: https://github.com/nikkischnelle/homelab.git
-    path: kubernetes/operators/
+    path: kubernetes/apps/
     targetRevision: HEAD
     directory:
       recurse: true
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd
+    namespace: default
   syncPolicy:
     automated: {}
     syncOptions:
