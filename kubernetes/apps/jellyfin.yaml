@@ -58,6 +58,14 @@ spec:
             nfs:
               server: 10.20.0.20
               path: /media/shows
+          - name: arr-movies
+            nfs:
+              server: 10.20.0.20
+              path: /media/arr-movies
+          - name: arr-shows
+            nfs:
+              server: 10.20.0.20
+              path: /media/arr-shows
         volumeMounts:
           - name: dri
             mountPath: /dev/dri
@@ -67,6 +75,10 @@ spec:
             mountPath: /mnt/music
           - name: shows
             mountPath: /mnt/shows
+          - name: arr-movies
+            mountPath: /mnt/arr-movies
+          - name: arr-shows
+            mountPath: /mnt/arr-shows
         nodeSelector:
           gpu: intel-xe
         persistence:
