@@ -1,0 +1,104 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rook-ceph-cluster
+  namespace: argocd
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rook-ceph
+  source:
+    chart: rook-ceph-cluster
+    repoURL: https://charts.rook.io/release
+    targetRevision: v1.17.6
+    helm:
+      valuesObject:
+        monitoring:
+          enabled: true
+          createPrometheusRules: true
+        toolbox:
+          enabled: true
+        cephClusterSpec:
+          mgr:
+            modules:
+              - name: rook
+                enabled: true
+              - name: rgw
+                enabled: true
+          dashboard:
+            ssl: false # is done via ingress
+          network:
+            connections:
+              encryption:
+                enabled: true
+          storage:
+            useAllNodes: true
+            useAllDevices: true
+        ingress:
+          dashboard:
+            annotations:
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            ingressClassName: traefik
+            host:
+              name: ceph.kub.schnelle.dev
+              path: /
+              pathType: Prefix
+            tls:
+              - hosts:
+                  - ceph.kub.schnelle.dev
+                secretName: ceph-dashboard-tls
+        cephObjectStores:
+          - name: ceph-objectstore
+            spec:
+              metadataPool:
+                failureDomain: host
+                replicated:
+                  size: 3
+              dataPool:
+                failureDomain: host
+                erasureCoded:
+                  dataChunks: 2
+                  codingChunks: 1
+                parameters:
+                  bulk: "true"
+              preservePoolsOnDelete: true
+              gateway:
+                port: 80
+                resources:
+                  limits:
+                    memory: "2Gi"
+                  requests:
+                    cpu: "1000m"
+                    memory: "1Gi"
+                instances: 1
+                priorityClassName: system-cluster-critical
+            storageClass:
+              enabled: true
+              name: ceph-bucket
+              reclaimPolicy: Delete
+              volumeBindingMode: "Immediate"
+              annotations: {}
+              labels: {}
+              parameters:
+                region: eu-central-1
+            ingress:
+              enabled: true
+              annotations:
+                cert-manager.io/cluster-issuer: selfsigned-issuer
+              host:
+                name: objectstore.schnelle.dev
+                path: /
+                pathType: Prefix
+              tls:
+                - hosts:
+                    - objectstore.schnelle.dev
+                  secretName: ceph-objectstore-tls
+              ingressClassName: traefik
+            route:
+              enabled: false
