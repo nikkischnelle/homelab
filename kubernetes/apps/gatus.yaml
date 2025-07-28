@@ -17,7 +17,7 @@ spec:
       helm:
         valuesObject:
           serviceMonitor:
-            enabled: true
+            enabled: false
           envFrom:
             - secretRef:
                 name: gatus-env
