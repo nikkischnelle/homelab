@@ -85,7 +85,11 @@ spec:
                   - '[RESPONSE_TIME] < 500'
                 alerts: *default-alerts
               - name: odin
-                url: icmp://10.0.2.10
+                url: https://10.20.0.10:8006
+                client:
+                  insecure: true
+                  ignore-redirect: false
+                  timeout: 10s
                 conditions:
                   - '[CONNECTED] == true'
                   - '[RESPONSE_TIME] < 500'
