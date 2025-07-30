@@ -91,10 +91,14 @@ spec:
                   - '[RESPONSE_TIME] < 500'
                 alerts: *default-alerts
               - name: vanaheim
-                url: icmp://192.168.6.2
+                url: https://192.168.6.2:8007
+                client:
+                  insecure: true
+                  ignore-redirect: false
+                  timeout: 10s
                 conditions:
                   - '[CONNECTED] == true'
-                  - '[RESPONSE_TIME] < 500'
+                  - '[RESPONSE_TIME] < 2000'
                 alerts: *default-alerts
               - name: HomeAssistant
                 url: https://ha.schnelle.dev/
