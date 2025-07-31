@@ -42,7 +42,7 @@ spec:
             host: pterodactyl-panel-valkey-primary
             port: 6379
             auth:
-              enabled: false
+              enabled: true
               existingSecret:
                 secretName: panel-secret
                 passwordKey: REDIS_PASSWORD
@@ -69,5 +69,10 @@ spec:
                 - panel.schnelle.dev
         valkey:
           enabled: true
+          primary:
+            persistence:
+              enabled: false
           auth:
-            enabled: false
+            enabled: true
+            existingSecret: panel-secret
+            existingSecretPasswordKey: REDIS_PASSWORD
