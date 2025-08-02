@@ -28,18 +28,6 @@ spec:
           restartPolicy: OnFailure
           volumes:
             - name: pgdump-volume
-              persistentVolumeClaim:
-                claimName: vaultwarden-pgdump-pvc
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: vaultwarden-pgdump-pvc
-  namespace: vaultwarden
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: longhorn-storageclass
+              nfs:
+                server: 10.20.0.20
+                path: /backup/databases

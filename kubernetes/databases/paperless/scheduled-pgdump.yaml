@@ -28,18 +28,6 @@ spec:
           restartPolicy: OnFailure
           volumes:
             - name: pgdump-volume
-              persistentVolumeClaim:
-                claimName: paperless-pgdump-pvc
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: paperless-pgdump-pvc
-  namespace: paperless
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: longhorn-storageclass
+              nfs:
+                server: 10.20.0.20
+                path: /backup/databases

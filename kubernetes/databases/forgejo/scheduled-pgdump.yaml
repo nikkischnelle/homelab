@@ -28,18 +28,6 @@ spec:
           restartPolicy: OnFailure
           volumes:
             - name: pgdump-volume
-              persistentVolumeClaim:
-                claimName: forgejo-pgdump-pvc
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: forgejo-pgdump-pvc
-  namespace: forgejo
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: longhorn-storageclass
+              nfs:
+                server: 10.20.0.20
+                path: /backup/databases
