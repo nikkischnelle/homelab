@@ -5,7 +5,7 @@ metadata:
   name: immich-db
   namespace: immich
 spec:
-  instances: 3
+  instances: 2
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:14-0.4.3
   postgresql:
     shared_preload_libraries:
