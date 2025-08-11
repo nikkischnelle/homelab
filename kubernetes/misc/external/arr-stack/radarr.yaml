@@ -7,6 +7,7 @@ metadata:
   labels:
     app: arr-stack
     kubernetes.io/service-name: arr-stack
+    endpointslice.kubernetes.io/managed-by: cluster-admins
 addressType: IPv4
 ports:
   - name: radarr
