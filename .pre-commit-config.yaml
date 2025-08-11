@@ -14,7 +14,7 @@ repos:
         types: [yaml]
       - id: check-k8s-secrets
         name: Check for Kubernetes Secrets
-        entry: .hooks/k8s-secrets.py
+        entry: .hooks/k8s-kinds/lint.py
         language: python
         additional_dependencies: [pyyaml]
         types: [yaml]
