@@ -21,8 +21,13 @@ spec:
       valuesObject:
         database:
           type: postgresql
+          host: vaultwarden-db-rw
+          dbName: vaultwarden
+          port: 5432
           existingSecret: vaultwarden-postgres-secrets
-          existingSecretKey: uri
+          existingSecretKey: ""
+          existingSecretUserKey: username
+          existingSecretPasswordKey: password
         replicas: 3
         service:
           sessionAffinity: ClientIP
