@@ -11,7 +11,7 @@ data:
         enabled: true
         routes:
           - host: schnelle.dev
-            backend: 10.20.100.40:25565
+            backend: 10.20.100.60:25565
             fallback:
               motd: |
                 The server is offline.
@@ -23,7 +23,7 @@ data:
                 online: 0
                 max: 0
           - host: test.schnelle.dev
-            backend: 10.20.100.40:25566
+            backend: 10.20.100.60:25566
             fallback:
               motd: |
                 The server is offline.
@@ -35,7 +35,7 @@ data:
                 online: 0
                 max: 0
           - host: server1.schnelle.dev
-            backend: 10.20.100.40:7001
+            backend: 10.20.100.60:7001
             fallback:
               motd: |
                 The server is offline.
@@ -47,7 +47,7 @@ data:
                 online: 0
                 max: 0
           - host: server2.schnelle.dev
-            backend: 10.20.100.40:7002
+            backend: 10.20.100.60:7002
             fallback:
               motd: |
                 The server is offline.
@@ -59,7 +59,7 @@ data:
                 online: 0
                 max: 0
           - host: server3.schnelle.dev
-            backend: 10.20.100.40:7003
+            backend: 10.20.100.60:7003
             fallback:
               motd: |
                 The server is offline.
@@ -71,7 +71,7 @@ data:
                 online: 0
                 max: 0
           - host: aimsey.schnelle.dev
-            backend: 10.20.100.40:7100
+            backend: 10.20.100.60:7100
             fallback:
               motd: |
                 The server is offline.
