@@ -70,6 +70,18 @@ data:
               players:
                 online: 0
                 max: 0
+          - host: aimsey.schnelle.dev
+            backend: 10.20.100.40:7100
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 6
+                max: 9
       connectionTimeout: 5s
       readTimeout: 30s
       debug: false
