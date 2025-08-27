@@ -53,10 +53,12 @@ spec:
                 cert-manager.io/cluster-issuer: selfsigned-issuer
               hosts:
                 - grafana.kub.schnelle.dev
+                - metrics.schnelle.dev
               tls:
                 - secretName: grafana-tls
                   hosts:
                     - grafana.kub.schnelle.dev
+                    - metrics.schnelle.dev
             service:
               type: NodePort
             persistence:
