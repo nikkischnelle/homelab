@@ -16,7 +16,7 @@ spec:
   source:
     chart: pterodactyl-panel
     repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: 0.2.0
+    targetRevision: 0.2.1
     helm:
       valuesObject:
         replicas: 3
