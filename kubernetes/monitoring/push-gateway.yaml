@@ -1,0 +1,35 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prometheus-pushgateway
+  namespace: argocd
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  source:
+    chart: prometheus-pushgateway
+    repoURL: ghcr.io/prometheus-community/charts
+    targetRevision: 3.4.1
+    helm:
+      valuesObject:
+        serviceMonitor:
+          enabled: true
+        persistentVolume:
+          enabled: true
+        ingress:
+          enabled: true
+          className: traefik
+          annotations:
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+            traefik.ingress.kubernetes.io/router.middlewares: monitoring-basic-auth@kubernetescrd
+          tls:
+            - secretName: pushgateway-tls
+              hosts:
+                - metrics-push.schnelle.dev
+          hosts:
+            - metrics-push.schnelle.dev
