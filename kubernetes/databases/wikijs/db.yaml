@@ -5,7 +5,7 @@ metadata:
   name: wikijs-db
   namespace: wikijs
 spec:
-  instances: 1
+  instances: 3
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
@@ -38,9 +38,9 @@ spec:
         barmanObjectName: hetzner-objectstore
   resources:
     requests:
-      memory: 512Mi # [B]
+      memory: 1Gi # [B]
     limits:
-      memory: 1Gi
+      memory: 1536Mi
 
 # Restore instructions:
 # - comment plugins section [A]

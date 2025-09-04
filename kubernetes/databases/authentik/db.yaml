@@ -53,9 +53,9 @@ spec:
         barmanObjectName: hetzner-objectstore
   resources:
     requests:
-      memory: 512Mi # [B]
+      memory: 1536Mi # [B]
     limits:
-      memory: 1Gi
+      memory: 2Gi
 
 # Restore instructions:
 # - comment plugins section [A]
