@@ -16,9 +16,12 @@ spec:
   source:
     chart: pterodactyl-panel
     repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: 0.2.1
+    targetRevision: 0.2.4
     helm:
       valuesObject:
+        image:
+          repository: ghcr.io/blueprintframework/blueprint
+          tag: v1.11.11
         replicas: 3
         resources:
           limits:
@@ -76,3 +79,11 @@ spec:
             enabled: true
             existingSecret: panel-secret
             existingSecretPasswordKey: REDIS_PASSWORD
+        additionalVolumeMounts:
+          - name: blueprint-extensions
+            mountPath: /blueprint_extensions
+        additionalVolumes:
+          - name: blueprint-extensions
+            nfs:
+              server: 10.20.0.20
+              path: /blueprint-extensions
