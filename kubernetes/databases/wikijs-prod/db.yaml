@@ -2,8 +2,14 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: wikijs-db
-  namespace: wikijs
+  name: db-wikijs-prod
+  namespace: default
+  annotations:
+    categories: database
+  labels:
+    environment: production
+    workload: database
+    app: wikijs
 spec:
   instances: 3
   imageCatalogRef:
@@ -40,7 +46,7 @@ spec:
     requests:
       memory: 1Gi # [B]
     limits:
-      memory: 1536Mi
+      memory: 1537Mi
 
 # Restore instructions:
 # - comment plugins section [A]

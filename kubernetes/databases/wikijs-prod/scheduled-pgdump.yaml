@@ -2,8 +2,15 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: wikijs-pgdump
-  namespace: wikijs
+  name: db-wikijs-prod-pgdump
+  namespace: default
+  annotations:
+    categories: database
+  labels:
+    environment: production
+    workload: database-backup
+    app: wikijs
+    role: dumpjob
 spec:
   schedule: "0 0 * * *"
   successfulJobsHistoryLimit: 1
@@ -15,7 +22,7 @@ spec:
           containers:
             - name: pgdump
               image: postgres:17
-              command: ["pg_dump", "-h", "wikijs-db-rw", "-d", "wikijs", "-U", "wikijs", "-f", "/backup/wikijs_backup.sql"]
+              command: ["pg_dump", "-h", "db-wikijs-prod-rw", "-d", "wikijs", "-U", "wikijs", "-f", "/backup/wikijs_prod_backup.sql"]
               env:
                 - name: PGPASSWORD
                   valueFrom:

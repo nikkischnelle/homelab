@@ -2,12 +2,12 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: wikijs
+  name: wikijs-prod
   namespace: argocd
 spec:
   destination:
     server: https://kubernetes.default.svc
-    namespace: wikijs
+    namespace: default
   syncPolicy:
     automated: {}
     syncOptions:
@@ -54,6 +54,6 @@ spec:
             enabled: false
             postgresqlUser: wikijs
             postgresqlDatabase: wikijs
-            postgresqlHost: wikijs-db-rw
+            postgresqlHost: db-wikijs-prod-rw
             existingSecret: wikijs-secrets
             existingSecretKey: password

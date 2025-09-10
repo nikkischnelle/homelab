@@ -3,7 +3,13 @@ apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
   name: hetzner-objectstore
-  namespace: wikijs
+  namespace: default
+  annotations:
+    categories: database
+  labels:
+    environment: production
+    workload: database-backup
+    role: objectstore
 spec:
   configuration:
     destinationPath: s3://schnelle-postgres-backups
