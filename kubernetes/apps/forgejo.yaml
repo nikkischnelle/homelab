@@ -13,77 +13,119 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: forgejo
-  source:
-    chart: forgejo
-    repoURL: code.forgejo.org/forgejo-helm
-    targetRevision: 13.0.1
-    helm:
-      valuesObject:
-        valkey-cluster:
-          enabled: true
-          replicas: 3
-        valkey:
-          enabled: false
-        postgresql:
-          enabled: false
-        postgresql-ha:
-          enabled: false
-        persistence:
-          enabled: true
-        ingress:
-          enabled: true
-          className: traefik
-          annotations:
-            cert-manager.io/cluster-issuer: selfsigned-issuer
-          hosts:
-            - host: git.schnelle.dev
-              paths:
-                - path: /
-                  pathType: Prefix
-          tls:
-            - secretName: git-tls
-              hosts:
-                - git.schnelle.dev
-        gitea:
-          config:
-            database:
-              DB_TYPE: postgres
-              HOST: forgejo-db-rw
-              NAME: forgejo
-            indexer:
-              ISSUE_INDEXER_TYPE: bleve
-              REPO_INDEXER_ENABLED: true
-            server:
-              ENABLE_PPROF: true
-            service:
-              DISABLE_REGISTRATION: true
-            ui:
-              SHOW_USER_EMAIL: false
-            oauth:
-              ENABLE_AUTO_REGISTRATION: true
-          additionalConfigFromEnvs:
-            - name: FORGEJO__database__PASSWD
-              valueFrom:
-                secretKeyRef:
-                  name: forgejo-postgres-secrets
-                  key: password
-            - name: FORGEJO__database__USER
-              valueFrom:
-                secretKeyRef:
-                  name: forgejo-postgres-secrets
-                  key: username
-          oauth:
-            - name: "Authentik"
-              provider: "openidConnect"
-              existingSecret: forgejo-authentik-oauth
-              autoDiscoverUrl: "https://auth.queercrew.de/application/o/forgejo/.well-known/openid-configuration"
-              iconUrl: "https://auth.queercrew.de/static/dist/assets/icons/icon.png"
-              scopes: "email profile"
-          metrics:
+  sources:
+    # Main Application
+    - chart: forgejo
+      repoURL: code.forgejo.org/forgejo-helm
+      targetRevision: 13.0.1
+      helm:
+        valuesObject:
+          valkey-cluster:
+            enabled: false
+            replicas: 3
+          valkey:
+            enabled: false
+          postgresql:
+            enabled: false
+          postgresql-ha:
+            enabled: false
+          persistence:
             enabled: true
-            serviceMonitor:
+          ingress:
+            enabled: true
+            className: traefik
+            annotations:
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - host: git.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+            tls:
+              - secretName: git-tls
+                hosts:
+                  - git.schnelle.dev
+          gitea:
+            queue:
+              TYPE: redis
+              CONN_STR: redis://forgejo-redis-prod:6379/0
+            cache:
+              ADAPTER: redis
+              HOST: redis://forgejo-redis-prod:6379/1
+            session:
+              PROVIDER: redis
+              PROVIDER_CONFIG: redis://forgejo-redis-prod:6379/2
+            config:
+              database:
+                DB_TYPE: postgres
+                HOST: forgejo-db-rw
+                NAME: forgejo
+              indexer:
+                ISSUE_INDEXER_TYPE: bleve
+                REPO_INDEXER_ENABLED: true
+              server:
+                ENABLE_PPROF: true
+              service:
+                DISABLE_REGISTRATION: true
+              ui:
+                SHOW_USER_EMAIL: false
+              oauth:
+                ENABLE_AUTO_REGISTRATION: true
+            additionalConfigFromEnvs:
+              - name: FORGEJO__database__PASSWD
+                valueFrom:
+                  secretKeyRef:
+                    name: forgejo-postgres-secrets
+                    key: password
+              - name: FORGEJO__database__USER
+                valueFrom:
+                  secretKeyRef:
+                    name: forgejo-postgres-secrets
+                    key: username
+            oauth:
+              - name: "Authentik"
+                provider: "openidConnect"
+                existingSecret: forgejo-authentik-oauth
+                autoDiscoverUrl: "https://auth.queercrew.de/application/o/forgejo/.well-known/openid-configuration"
+                iconUrl: "https://auth.queercrew.de/static/dist/assets/icons/icon.png"
+                scopes: "email profile"
+            metrics:
               enabled: true
-        service:
-          ssh:
-            type: LoadBalancer
-            loadBalancerIP: 10.20.10.212
+              serviceMonitor:
+                enabled: true
+          service:
+            ssh:
+              type: LoadBalancer
+              loadBalancerIP: 10.20.10.212
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.5
+      helm:
+        valuesObject:
+          redisStandalone:
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 100m
+              limits:
+                memory: 512Mi
+                cpu: 200m
+          serviceMonitor:
+            enabled: true
+          redisExporter:
+            enabled: true
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 100m
+                memory: 128Mi
+          storageSpec:
+            volumeClaimTemplate:
+              spec:
+                accessModes: ["ReadWriteOnce"]
+                resources:
+                  requests:
+                    storage: 2Gi
