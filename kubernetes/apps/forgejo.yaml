@@ -17,7 +17,7 @@ spec:
     # Main Application
     - chart: forgejo
       repoURL: code.forgejo.org/forgejo-helm
-      targetRevision: 13.0.1
+      targetRevision: 14.0.2
       helm:
         valuesObject:
           valkey-cluster:
