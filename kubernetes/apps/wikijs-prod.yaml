@@ -22,6 +22,7 @@ spec:
           replicaCount: 2
           image:
             repository: ghcr.io/requarks/wiki
+            # renovate: depName=ghcr.io/requarks/wiki
             tag: 2.5
           resources:
             limits:

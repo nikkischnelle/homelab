@@ -21,6 +21,7 @@ spec:
       valuesObject:
         image:
           repository: ghcr.io/blueprintframework/blueprint
+          # renovate: depName=ghcr.io/blueprintframework/blueprint
           tag: v1.11.11
         replicas: 3
         resources:
