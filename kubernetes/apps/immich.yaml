@@ -18,6 +18,7 @@ spec:
     helm:
       valuesObject:
         image:
+          # renovate: depName=ghcr.io/immich-app/immich-server
           tag: v1.140.1
         env:
           DB_HOSTNAME: immich-db-rw
