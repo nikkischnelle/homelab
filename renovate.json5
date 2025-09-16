@@ -4,27 +4,22 @@
     "config:recommended",
     ":reviewer(nikkischnelle)"
   ],
+
+  // Make each update a separate PR
+  "separateMajorMinor": true,
+  "separateMinorPatch": true,
+  "separateMultipleMajor": true,
+
   "argocd": {
-    "managerFilePatterns": [
-      "/\\.ya?ml$/",
-    ]
+    "fileMatch": ["\\.ya?ml$"]
   },
   "kubernetes": {
-    "managerFilePatterns": [
-      "/\\.ya?ml$/",
-    ]
+    "fileMatch": ["\\.ya?ml$"]
   },
-  "packageRules": [
-    {
-      "matchCategories": ["docker"],
-      "pinDigests": true
-    }
-  ],
-  "enabledManagers": ["regex", "helm-values"],
-  // Keep helm-values enabled for future migration to valuesObject and for any real values.yaml files.
   "helm-values": {
     "fileMatch": ["\\.ya?ml$"]
   },
+
   "regexManagers": [
     {
       "description": "Update tag using a renovate comment near the tag (works inside values: | and valuesObject)",
@@ -47,12 +42,13 @@
       ]
     }
   ],
+
   "packageRules": [
     {
-      "matchManagers": ["regex", "helm-values"],
-      "matchFileNames": ["**/*.yaml", "**/*.yml"],
-      "groupName": "Image updates in {{packageFile}}",
-      "groupSlug": "images-{{packageFileSlug}}"
+      "matchCategories": ["docker"],
+      "pinDigests": true
     }
-  ]
+  ],
+
+  "enabledManagers": ["argocd", "kubernetes", "helm-values", "regex"]
 }
