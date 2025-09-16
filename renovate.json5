@@ -4,27 +4,27 @@
     "config:recommended",
     ":reviewer(nikkischnelle)"
   ],
+
+  // Open one PR per update (no grouping)
+  "separateMajorMinor": true,
+  "separateMinorPatch": true,
+  "separateMultipleMajor": true,
+
+  // Avoid throttling PR creation
+  "prHourlyLimit": 5,
+  "prConcurrentLimit": 5,
+
+  // Limit scanning to YAML files
   "argocd": {
-    "managerFilePatterns": [
-      "/\\.ya?ml$/",
-    ]
+    "fileMatch": ["\\.ya?ml$"]
   },
   "kubernetes": {
-    "managerFilePatterns": [
-      "/\\.ya?ml$/",
-    ]
+    "fileMatch": ["\\.ya?ml$"]
   },
-  "packageRules": [
-    {
-      "matchCategories": ["docker"],
-      "pinDigests": true
-    }
-  ],
-  "enabledManagers": ["regex", "helm-values"],
-  // Keep helm-values enabled for future migration to valuesObject and for any real values.yaml files.
   "helm-values": {
     "fileMatch": ["\\.ya?ml$"]
   },
+
   "regexManagers": [
     {
       "description": "Update tag using a renovate comment near the tag (works inside values: | and valuesObject)",
@@ -47,12 +47,14 @@
       ]
     }
   ],
+
   "packageRules": [
     {
-      "matchManagers": ["regex", "helm-values"],
-      "matchFileNames": ["**/*.yaml", "**/*.yml"],
-      "groupName": "Image updates in {{packageFile}}",
-      "groupSlug": "images-{{packageFileSlug}}"
+      "matchCategories": ["docker"],
+      "pinDigests": true
     }
-  ]
+    // NOTE: All grouping rules removed so each update becomes its own PR.
+  ],
+
+  "enabledManagers": ["argocd", "kubernetes", "helm-values", "regex"]
 }
