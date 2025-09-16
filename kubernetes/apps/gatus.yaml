@@ -13,7 +13,7 @@ spec:
   sources:
     - chart: gatus
       repoURL: https://twin.github.io/helm-charts
-      targetRevision: 1.4.1
+      targetRevision: 1.4.2
       helm:
         valuesObject:
           serviceMonitor:
