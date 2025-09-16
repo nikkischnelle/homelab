@@ -4,27 +4,18 @@
     "config:recommended",
     ":reviewer(nikkischnelle)"
   ],
+
+  // Limit scanning to YAML files (valid option is fileMatch, not managerFilePatterns)
   "argocd": {
-    "managerFilePatterns": [
-      "/\\.ya?ml$/",
-    ]
+    "fileMatch": ["\\.ya?ml$"]
   },
   "kubernetes": {
-    "managerFilePatterns": [
-      "/\\.ya?ml$/",
-    ]
+    "fileMatch": ["\\.ya?ml$"]
   },
-  "packageRules": [
-    {
-      "matchCategories": ["docker"],
-      "pinDigests": true
-    }
-  ],
-  "enabledManagers": ["regex", "helm-values"],
-  // Keep helm-values enabled for future migration to valuesObject and for any real values.yaml files.
   "helm-values": {
     "fileMatch": ["\\.ya?ml$"]
   },
+
   "regexManagers": [
     {
       "description": "Update tag using a renovate comment near the tag (works inside values: | and valuesObject)",
@@ -47,12 +38,25 @@
       ]
     }
   ],
+
   "packageRules": [
+    {
+      "matchCategories": ["docker"],
+      "pinDigests": true
+    },
     {
       "matchManagers": ["regex", "helm-values"],
       "matchFileNames": ["**/*.yaml", "**/*.yml"],
       "groupName": "Image updates in {{packageFile}}",
       "groupSlug": "images-{{packageFileSlug}}"
+    },
+    {
+      "matchManagers": ["argocd"],
+      "groupName": "Argo CD chart updates",
+      "separateMinorPatch": true
     }
-  ]
+  ],
+
+  // If you prefer explicit control, you can add:
+  "enabledManagers": ["argocd", "kubernetes", "helm-values", "regex"]
 }
