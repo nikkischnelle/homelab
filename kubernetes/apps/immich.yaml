@@ -19,7 +19,7 @@ spec:
       valuesObject:
         image:
           # renovate: depName=ghcr.io/immich-app/immich-server
-          tag: v1.142.1
+          tag: v1.143.0
         env:
           DB_HOSTNAME: immich-db-rw
           DB_USERNAME:
