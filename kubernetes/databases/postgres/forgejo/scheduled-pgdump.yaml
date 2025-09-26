@@ -14,7 +14,7 @@ spec:
         spec:
           containers:
             - name: pgdump
-              image: postgres:17
+              image: postgres:18
               command: ["pg_dump", "-h", "forgejo-db-rw", "-d", "forgejo", "-U", "forgejo", "-f", "/backup/forgejo_backup.sql"]
               env:
                 - name: PGPASSWORD
