@@ -1,60 +1,69 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices",
-    ":reviewer(nikkischnelle)"
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:best-practices',
+    ':reviewer(nikkischnelle)',
   ],
-
-  // Open one PR per update (no grouping)
-  "separateMajorMinor": true,
-  "separateMinorPatch": true,
-  "separateMultipleMajor": true,
-
-  // Avoid throttling PR creation
-  "prHourlyLimit": 5,
-  "prConcurrentLimit": 5,
-
-  // Limit scanning to YAML files
-  "argocd": {
-    "fileMatch": ["\\.ya?ml$"]
+  separateMajorMinor: true,
+  separateMinorPatch: true,
+  separateMultipleMajor: true,
+  prHourlyLimit: 5,
+  prConcurrentLimit: 5,
+  argocd: {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
   },
-  "kubernetes": {
-    "fileMatch": ["\\.ya?ml$"]
+  kubernetes: {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
   },
-  "helm-values": {
-    "fileMatch": ["\\.ya?ml$"]
+  'helm-values': {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
   },
-
-  "regexManagers": [
+  customManagers: [
     {
-      "description": "Update tag using a renovate comment near the tag (works inside values: | and valuesObject)",
-      "fileMatch": ["\\.ya?ml$"],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker",
-      "depNameTemplate": "{{{ depName }}}",
-      "matchStrings": [
-        "#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*\"?(?<currentValue>[^\\s\"'#]+)\"?",
-        "[\\t \\-:_a-zA-Z0-9.]*tag:\\s*\"?(?<currentValue>[^\\s\"'#]+)\"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)"
-      ]
+      customType: 'regex',
+      description: 'Update tag using a renovate comment near the tag (works inside values: | and valuesObject)',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
+      ],
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      depNameTemplate: '{{{ depName }}}',
+      matchStrings: [
+        '#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
+        '[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)',
+      ],
     },
     {
-      "description": "Update when both image.repository and image.tag are present (works in valuesObject or values: |)",
-      "fileMatch": ["\\.ya?ml$"],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker",
-      "matchStrings": [
-        "image:\\s*[\\s\\S]*?repository:\\s*\"?(?<depName>[^\\s\"#]+)\"?[\\s\\S]*?tag:\\s*\"?(?<currentValue>[^\\s\"#]+)\"?"
-      ]
-    }
+      customType: 'regex',
+      description: 'Update when both image.repository and image.tag are present (works in valuesObject or values: |)',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
+      ],
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      matchStrings: [
+        'image:\\s*[\\s\\S]*?repository:\\s*"?(?<depName>[^\\s"#]+)"?[\\s\\S]*?tag:\\s*"?(?<currentValue>[^\\s"#]+)"?',
+      ],
+    },
   ],
-
-  "packageRules": [
+  packageRules: [
     {
-      "matchCategories": ["docker"],
-      "pinDigests": true
-    }
-    // NOTE: All grouping rules removed so each update becomes its own PR.
+      matchCategories: [
+        'docker',
+      ],
+      pinDigests: true,
+    },
   ],
-
-  "enabledManagers": ["argocd", "kubernetes", "helm-values", "regex"]
+  enabledManagers: [
+    'argocd',
+    'kubernetes',
+    'helm-values',
+    'custom.regex',
+  ],
 }
