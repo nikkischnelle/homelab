@@ -39,7 +39,7 @@ spec:
                       requests:
                         storage: 10Gi
             service:
-              type: NodePort
+              type: ClusterIP
             ingress:
               enabled: true
               annotations:
@@ -69,7 +69,7 @@ spec:
                     - grafana.kub.schnelle.dev
                     - metrics.schnelle.dev
             service:
-              type: NodePort
+              type: ClusterIP
             persistence:
               enabled: true
               size: 4Gi
@@ -94,7 +94,7 @@ spec:
                   hosts:
                     - alertmanager.kub.schnelle.dev
             service:
-              type: NodePort
+              type: ClusterIP
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
