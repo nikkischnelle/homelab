@@ -79,6 +79,7 @@ spec:
             alertmanagerSpec:
               useExistingSecret: true
               configSecret: alertmanager-configuration
+              replicas: 3
             ingress:
               enabled: true
               annotations:
