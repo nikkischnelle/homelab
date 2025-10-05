@@ -2,3 +2,4 @@ secrets.env
 ca.crt
 ca.key
 *secret.yaml
+compose.env
