@@ -22,9 +22,8 @@ spec:
       helm:
         valuesObject:
           image:
-            repository: ghcr.io/blueprintframework/blueprint
-            # renovate: depName=ghcr.io/blueprintframework/blueprint
-            tag: v1.11.11@sha256:f3cda074563445dda2f31740fdf01ae20ecd221b79e19f569001ba5b7cb9519b
+            # renovate: depName=ghcr.io/pterodactyl/panel
+            tag: v1.11.11@sha256:3ad185c83818944cfd4dba4dcefbca5ffb64655aaa63363f8f76ce41cd19873f
           replicas: 3
           resources:
             limits:
@@ -75,14 +74,6 @@ spec:
                   - panel.schnelle.dev
           valkey:
             enabled: false
-          additionalVolumeMounts:
-            - name: blueprint-extensions
-              mountPath: /blueprint_extensions
-          additionalVolumes:
-            - name: blueprint-extensions
-              nfs:
-                server: 10.20.0.20
-                path: /blueprint-extensions
     # REDIS
     - chart: redis
       repoURL: https://ot-container-kit.github.io/helm-charts/
