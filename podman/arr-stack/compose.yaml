@@ -153,23 +153,6 @@ services:
     networks:
       servarrnetwork:
         ipv4_address: 172.39.0.5
-  bazarr:
-    image: lscr.io/linuxserver/bazarr:v1.5.3
-    container_name: bazarr
-    restart: unless-stopped
-    environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ}
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /docker/bazarr:/config
-      - /data:/data
-    ports:
-      - 6767:6767
-    networks:
-      servarrnetwork:
-        ipv4_address: 172.39.0.6
   watchtower:
     container_name: watchtower
     image: containrrr/watchtower
