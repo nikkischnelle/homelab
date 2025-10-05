@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: gate
-          image: ghcr.io/minekube/gate:latest
+          image: ghcr.io/minekube/gate:latest@sha256:8963697a7a1a574f93962d18b7693e7587039a5187f1b3f269feecbb25f8aada
           ports:
             - containerPort: 25565
               name: minecraft

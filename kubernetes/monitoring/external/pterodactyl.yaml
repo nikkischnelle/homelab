@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: pterodactyl-exporter
-          image: docker.io/loens2/pterodactyl_exporter:latest
+          image: docker.io/loens2/pterodactyl_exporter:latest@sha256:0c80af889a72e4b2e97c7eef167b7794363d01258df2aa2088d123ed829bcb35
           ports:
             - containerPort: 9531
               name: metrics

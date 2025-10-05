@@ -33,7 +33,7 @@ services:
       retries: 5
     restart: unless-stopped
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.1.2
+    image: lscr.io/linuxserver/qbittorrent:5.1.2@sha256:f83e2741b0b1b74901c97e36caa4aa3e0f2817c616426608eabf5aeef7f4a40a
     container_name: qbittorrent
     restart: unless-stopped
     labels:
@@ -59,7 +59,7 @@ services:
       timeout: 10s
   # See the 'qBittorrent Stalls with VPN Timeout' section for more information.
   deunhealth:
-    image: qmcgaw/deunhealth:v0.3.0
+    image: qmcgaw/deunhealth:v0.3.0@sha256:c7701152da980967875ec840f4b105867f2e5862742c33bf912ba7e3ff429e5c
     container_name: deunhealth
     network_mode: "none"
     environment:
@@ -87,7 +87,7 @@ services:
     restart: unless-stopped
     network_mode: service:gluetun
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:2.0.5
+    image: lscr.io/linuxserver/prowlarr:2.0.5@sha256:fa81e471a7e46a24b121838563a10d468cf82eecd1587a464c6df4927ecc3248
     container_name: prowlarr
     environment:
       - PUID=${PUID}
@@ -103,7 +103,7 @@ services:
         restart: true
     network_mode: service:gluetun
   sonarr:
-    image: lscr.io/linuxserver/sonarr:4.0.15
+    image: lscr.io/linuxserver/sonarr:4.0.15@sha256:b003a3bc286e0cd9a946e2c6edbb67b66e09536b1d1f035749d5aacaccddb7a5
     container_name: sonarr
     restart: unless-stopped
     environment:
@@ -120,7 +120,7 @@ services:
       servarrnetwork:
         ipv4_address: 172.39.0.3
   radarr:
-    image: lscr.io/linuxserver/radarr:5.27.5
+    image: lscr.io/linuxserver/radarr:5.27.5@sha256:f2fbf24f1a08f2b6966432982a83e3492cc0c65325186a87b2c50fa0bca601a6
     container_name: radarr
     restart: unless-stopped
     environment:
@@ -138,7 +138,7 @@ services:
         ipv4_address: 172.39.0.4
   lidarr:
     container_name: lidarr
-    image: lscr.io/linuxserver/lidarr:2.13.3
+    image: lscr.io/linuxserver/lidarr:2.13.3@sha256:8cbd7cae8d7e948bba41f7139bc1139098e04e79fe3fd55de0a576b97cd2cf06
     restart: unless-stopped
     volumes:
       - /etc/localtime:/etc/localtime:ro
@@ -154,7 +154,7 @@ services:
       servarrnetwork:
         ipv4_address: 172.39.0.5
   flaresolverr:
-    image: ghcr.io/thephaseless/byparr:latest
+    image: ghcr.io/thephaseless/byparr:2.0.1@sha256:dd2ab939fd616c17da5f58d85f5264e5ad125de1db732f3f27a4b52e96b78cbb
     container_name: flaresolverr
     environment:
       - LOG_LEVEL=${LOG_LEVEL:-info}
@@ -165,7 +165,7 @@ services:
     network_mode: service:gluetun
   jellyseer:
     container_name: jellyseerr
-    image: fallenbagel/jellyseerr:2.7.3
+    image: fallenbagel/jellyseerr:2.7.3@sha256:4538137bc5af902dece165f2bf73776d9cf4eafb6dd714670724af8f3eb77764
     environment:
       - PUID=${PUID}
       - PGID=${PGID}

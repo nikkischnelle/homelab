@@ -24,7 +24,7 @@ spec:
           image:
             repository: ghcr.io/blueprintframework/blueprint
             # renovate: depName=ghcr.io/blueprintframework/blueprint
-            tag: v1.11.11
+            tag: v1.11.11@sha256:f3cda074563445dda2f31740fdf01ae20ecd221b79e19f569001ba5b7cb9519b
           replicas: 3
           resources:
             limits:

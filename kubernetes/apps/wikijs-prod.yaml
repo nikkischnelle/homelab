@@ -25,7 +25,7 @@ spec:
           image:
             repository: ghcr.io/requarks/wiki
             # renovate: depName=ghcr.io/requarks/wiki
-            tag: 2.5
+            tag: 2.5@sha256:1eaa2de751c2925871a95a02e0ddbdd5c48bf2e016653b2e4a8f0c646cc4ff83
           resources:
             limits:
               cpu: 500m

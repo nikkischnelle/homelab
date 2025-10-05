@@ -14,7 +14,7 @@ spec:
         spec:
           containers:
             - name: pgdump
-              image: postgres:17
+              image: postgres:17@sha256:2389bd8fd0d93c6553b781d4ef268a45bab8973a44a4b5849e5148665ba33b27
               command: ["pg_dump", "-h", "authentik-db-rw", "-d", "authentik", "-U", "authentik", "-f", "/backup/authentik_backup.sql"]
               env:
                 - name: PGPASSWORD
