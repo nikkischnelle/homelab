@@ -108,6 +108,7 @@ spec:
       helm:
         valuesObject:
           redisStandalone:
+            name: "forgejo-redis-prod"
             resources:
               requests:
                 memory: 256Mi
