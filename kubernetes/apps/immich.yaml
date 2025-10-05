@@ -32,14 +32,13 @@ spec:
                 secretKeyRef:
                   name: immich-postgres-secrets
                   key: password
+            REDIS_HOSTNAME: immich-redis
           immich:
             metrics:
               enabled: true
             persistence:
               library:
                 existingClaim: immich-library
-          redis:
-            enabled: true
           server:
             ingress:
               main:
@@ -60,6 +59,32 @@ spec:
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: kubernetes/databases/postgres/immich
       targetRevision: HEAD
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.6
+      helm:
+        valuesObject:
+          redisStandalone:
+            name: "immich-redis"
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 100m
+              limits:
+                memory: 512Mi
+                cpu: 200m
+          serviceMonitor:
+            enabled: true
+          redisExporter:
+            enabled: true
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 100m
+                memory: 128Mi
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
