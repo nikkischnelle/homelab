@@ -19,7 +19,8 @@ if [ "$USE_SUDO" = true ]; then
 fi
 
 cd $REPO_DIR
-git pull origin main
+git fetch
+git reset origin/main --hard
 
 for service in $(ls $SUB_DIR); do
     # skip if file
