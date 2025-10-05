@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: tickets-bot
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
 spec:
   project: default
   sources:

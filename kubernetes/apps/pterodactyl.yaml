@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: pterodactyl-panel
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
 spec:
   project: default
   destination:

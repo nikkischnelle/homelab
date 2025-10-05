@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: longhorn
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "base"
 spec:
   syncPolicy:
     automated: {}

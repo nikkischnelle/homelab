@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: prometheus-pushgateway
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "monitoring"
 spec:
   project: default
   syncPolicy:

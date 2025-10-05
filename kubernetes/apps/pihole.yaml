@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: pihole
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
 spec:
   destination:
     server: https://kubernetes.default.svc

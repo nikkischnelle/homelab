@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: authentik
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
 spec:
   project: default
   syncPolicy:

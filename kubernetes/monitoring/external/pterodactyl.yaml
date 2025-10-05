@@ -4,6 +4,8 @@ kind: Deployment
 metadata:
   name: pterodactyl-exporter
   namespace: monitoring
+  labels:
+    dev.schnelle.kub/type: "monitoring"
 spec:
   replicas: 1
   selector:

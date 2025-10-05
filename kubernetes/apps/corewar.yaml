@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: corewar-main
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
 spec:
   syncPolicy:
     syncOptions:

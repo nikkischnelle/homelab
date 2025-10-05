@@ -5,7 +5,7 @@ metadata:
   name: longhorn-backups
   namespace: argocd
   labels:
-    dev.schnelle.kub/meta: "true"
+    dev.schnelle.kub/type: "meta"
 spec:
   project: default
   source:

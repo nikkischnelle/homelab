@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: rook-ceph-operator
   namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operator"
 spec:
   project: default
   syncPolicy:
