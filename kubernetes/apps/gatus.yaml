@@ -12,166 +12,166 @@ spec:
     syncOptions:
       - CreateNamespace=true
   project: default
-  sources:
-    - chart: gatus
-      repoURL: https://twin.github.io/helm-charts
-      targetRevision: 1.4.2
-      helm:
-        valuesObject:
-          serviceMonitor:
-            enabled: false
-          envFrom:
-            - secretRef:
-                name: gatus-env
-          serviceAccount:
-            create: true
-            name: gatus
-          ingress:
-            enabled: true
-            ingressClassName: traefik
-            name: gatus
-            annotations:
-              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-              cert-manager.io/cluster-issuer: selfsigned-issuer
-            hosts:
-              - gatus.kub.schnelle.dev
-            tls:
-              - hosts:
-                  - gatus.kub.schnelle.dev
-                secretName: gatus-tls-secret
-          persistence:
-            enabled: true
-            storageClass: longhorn-storageclass
-            accessModes:
-              - ReadWriteMany
-            size: 1Gi
-          config:
-            security:
-              basic:
-                username: $BASIC_AUTH_USERNAME
-                password-bcrypt-base64: $BASIC_AUTH_PASSWORD
-            alerting:
-              discord:
-                webhook-url: "$DEFAULT_DISCORD_WEBHOOK_URL"
-                default-alert:
-                  send-on-resolved: true
-                  failure-threshold: 3
-                  success-threshold: 2
-            storage:
-              type: sqlite
-              path: /data/data.db
-            endpoints:
-              - name: k3s LoadBalanced
-                url: tcp://10.20.10.200:6443
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: &default-alerts
-                  - type: discord
-              - name: k3s00
-                url: tcp://10.20.10.100:6443
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: k3s01
-                url: tcp://10.20.10.101:6443
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: k3s02
-                url: tcp://10.20.10.102:6443
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: odin
-                url: https://10.20.0.10:8006
-                client:
-                  insecure: true
-                  ignore-redirect: false
-                  timeout: 10s
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: vanaheim
-                url: https://192.168.6.2:8007
-                client:
-                  insecure: true
-                  ignore-redirect: false
-                  timeout: 10s
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 2000"
-                alerts: *default-alerts
-              - name: HomeAssistant
-                url: https://ha.schnelle.dev/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: Immich
-                url: https://photos.schnelle.dev/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: Jellyfin
-                url: https://jelly.schnelle.dev/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: Staticpage nikki.tschierske.com
-                url: https://nikki.tschierske.com/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: Wiki
-                url: https://wiki.schnelle.dev/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: QueerCrew Discord Bot
-                url: https://bot.discord.queercrew.de/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: Corewar
-                url: https://main.corewar.shonk.software/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: Authentik
-                url: https://auth.queercrew.de/-/health/ready/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: QueerCrew Nextcloud
-                url: https://cloud.queercrew.de/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 5000"
-                alerts: *default-alerts
-              - name: QueerCrew TURN Server TCP Ping
-                url: tcp://cloud.queercrew.de:3478
-                conditions:
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
-              - name: QueerCrew Vaultwarden
-                url: https://vault.queercrew.de/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
+  source:
+    chart: gatus
+    repoURL: https://twin.github.io/helm-charts
+    targetRevision: 1.4.2
+    helm:
+      valuesObject:
+        serviceMonitor:
+          enabled: false
+        envFrom:
+          - secretRef:
+              name: gatus-env
+        serviceAccount:
+          create: true
+          name: gatus
+        ingress:
+          enabled: true
+          ingressClassName: traefik
+          name: gatus
+          annotations:
+            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          hosts:
+            - gatus.kub.schnelle.dev
+          tls:
+            - hosts:
+                - gatus.kub.schnelle.dev
+              secretName: gatus-tls-secret
+        persistence:
+          enabled: true
+          storageClass: longhorn-storageclass
+          accessModes:
+            - ReadWriteMany
+          size: 1Gi
+        config:
+          security:
+            basic:
+              username: $BASIC_AUTH_USERNAME
+              password-bcrypt-base64: $BASIC_AUTH_PASSWORD
+          alerting:
+            discord:
+              webhook-url: "$DEFAULT_DISCORD_WEBHOOK_URL"
+              default-alert:
+                send-on-resolved: true
+                failure-threshold: 3
+                success-threshold: 2
+          storage:
+            type: sqlite
+            path: /data/data.db
+          endpoints:
+            - name: k3s LoadBalanced
+              url: tcp://10.20.10.200:6443
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 500"
+              alerts: &default-alerts
+                - type: discord
+            - name: k3s00
+              url: tcp://10.20.10.100:6443
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: k3s01
+              url: tcp://10.20.10.101:6443
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: k3s02
+              url: tcp://10.20.10.102:6443
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: odin
+              url: https://10.20.0.10:8006
+              client:
+                insecure: true
+                ignore-redirect: false
+                timeout: 10s
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: vanaheim
+              url: https://192.168.6.2:8007
+              client:
+                insecure: true
+                ignore-redirect: false
+                timeout: 10s
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 2000"
+              alerts: *default-alerts
+            - name: HomeAssistant
+              url: https://ha.schnelle.dev/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: Immich
+              url: https://photos.schnelle.dev/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: Jellyfin
+              url: https://jelly.schnelle.dev/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: Staticpage nikki.tschierske.com
+              url: https://nikki.tschierske.com/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: Wiki
+              url: https://wiki.schnelle.dev/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: QueerCrew Discord Bot
+              url: https://bot.discord.queercrew.de/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: Corewar
+              url: https://main.corewar.shonk.software/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: Authentik
+              url: https://auth.queercrew.de/-/health/ready/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: QueerCrew Nextcloud
+              url: https://cloud.queercrew.de/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 5000"
+              alerts: *default-alerts
+            - name: QueerCrew TURN Server TCP Ping
+              url: tcp://cloud.queercrew.de:3478
+              conditions:
+                - "[CONNECTED] == true"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
+            - name: QueerCrew Vaultwarden
+              url: https://vault.queercrew.de/
+              conditions:
+                - "[STATUS] == 200"
+                - "[RESPONSE_TIME] < 500"
+              alerts: *default-alerts
   destination:
     server: https://kubernetes.default.svc
     namespace: gatus

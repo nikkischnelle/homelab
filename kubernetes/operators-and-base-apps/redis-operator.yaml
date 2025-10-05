@@ -13,10 +13,10 @@ spec:
       - CreateNamespace=true
       - ServerSideApply=true
   project: default
-  sources:
-    - chart: redis-operator
-      repoURL: https://ot-container-kit.github.io/helm-charts/
-      targetRevision: 0.22.1
+  source:
+    chart: redis-operator
+    repoURL: https://ot-container-kit.github.io/helm-charts/
+    targetRevision: 0.22.1
   destination:
     server: https://kubernetes.default.svc
     namespace: ot-operators

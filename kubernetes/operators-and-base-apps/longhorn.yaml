@@ -12,26 +12,26 @@ spec:
     syncOptions:
       - CreateNamespace=true
   project: default
-  sources:
-    - chart: longhorn
-      repoURL: https://charts.longhorn.io/
-      targetRevision: 1.10.0
-      helm:
-        valuesObject:
-          preUpgradeChecker:
-            jobEnabled: false
-          ingress:
+  source:
+    chart: longhorn
+    repoURL: https://charts.longhorn.io/
+    targetRevision: 1.10.0
+    helm:
+      valuesObject:
+        preUpgradeChecker:
+          jobEnabled: false
+        ingress:
+          enabled: true
+          ingressClassName: traefik
+          annotations:
+            traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
+            traefik.ingress.kubernetes.io/router.middlewares: default-basic-auth@kubernetescrd
+            cert-manager.io/cluster-issuer: selfsigned-issuer
+          host: longhorn.kub.schnelle.dev
+          tls: true
+        metrics:
+          serviceMonitor:
             enabled: true
-            ingressClassName: traefik
-            annotations:
-              traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
-              traefik.ingress.kubernetes.io/router.middlewares: default-basic-auth@kubernetescrd
-              cert-manager.io/cluster-issuer: selfsigned-issuer
-            host: longhorn.kub.schnelle.dev
-            tls: true
-          metrics:
-            serviceMonitor:
-              enabled: true
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
