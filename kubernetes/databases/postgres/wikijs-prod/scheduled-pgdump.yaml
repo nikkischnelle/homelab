@@ -21,7 +21,7 @@ spec:
         spec:
           containers:
             - name: pgdump
-              image: postgres:17@sha256:2389bd8fd0d93c6553b781d4ef268a45bab8973a44a4b5849e5148665ba33b27
+              image: postgres:17@sha256:e6a4209d1a4893f2df3bdcde58f8926c3c929c4d51df90990ed1b36d83c1382a
               command: ["pg_dump", "-h", "db-wikijs-prod-rw", "-d", "wikijs", "-U", "wikijs", "-f", "/backup/wikijs_prod_backup.sql"]
               env:
                 - name: PGPASSWORD
