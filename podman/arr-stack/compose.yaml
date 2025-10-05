@@ -153,11 +153,6 @@ services:
     networks:
       servarrnetwork:
         ipv4_address: 172.39.0.5
-  watchtower:
-    container_name: watchtower
-    image: containrrr/watchtower
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
   flaresolverr:
     image: ghcr.io/thephaseless/byparr:latest
     container_name: flaresolverr
