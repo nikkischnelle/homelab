@@ -58,3 +58,7 @@ spec:
             postgresqlHost: db-wikijs-prod-rw
             existingSecret: wikijs-secrets
             existingSecretKey: password
+    # Database
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/postgres/wikijs-prod
+      targetRevision: HEAD

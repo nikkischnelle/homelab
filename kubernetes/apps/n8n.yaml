@@ -19,89 +19,93 @@ spec:
         duration: 5s
         factor: 2
         maxDuration: 3m0s
-  source:
-    chart: n8n
-    repoURL: 8gears.container-registry.com/library
-    targetRevision: 1.0.15
-    helm:
-      valuesObject:
-        ingress:
-          enabled: true
-          className: traefik
-          annotations:
-            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-            cert-manager.io/cluster-issuer: selfsigned-issuer
-          hosts:
-            - host: &url n8n.kub.schnelle.dev
-              paths: ["/"]
-          tls:
-            - hosts:
-                - *url
-              secretName: n8n-tls-cert
-        main:
-          resources:
-            limits:
-              cpu: 2500m
-              memory: 3Gi
-            requests:
-              cpu: 500m
-              memory: 512Mi
-          persistence:
+  sources:
+    - chart: n8n
+      repoURL: 8gears.container-registry.com/library
+      targetRevision: 1.0.15
+      helm:
+        valuesObject:
+          ingress:
             enabled: true
-            type: dynamic
-            accessModes: [ReadWriteMany]
-            size: 1Gi
-          config:
-            n8n:
-              diagnostics:
-                enabled: false
-              public_api:
-                swaggerui_disabled: false
-                disabled: false
-              payload_size:
-                max: 512
-              metrics: true
-            generic:
-              timezone: "Europe/Berlin"
-            db:
-              type: postgresdb
-              postgresdb:
-                host: db-n8n-prod-rw
-            node:
-              function_allow_builtin: "*"
-          extraEnv:
-            N8N_ENCRYPTION_KEY:
-              valueFrom:
-                secretKeyRef:
-                  name: &secret n8n-app-prod
-                  key: encryption-key
-            DB_POSTGRESDB_USER:
-              valueFrom:
-                secretKeyRef:
-                  name: *secret
-                  key: username
-            DB_POSTGRESDB_PASSWORD:
-              valueFrom:
-                secretKeyRef:
-                  name: *secret
-                  key: password
-            N8N_SMTP_HOST:
-              valueFrom:
-                secretKeyRef:
-                  name: *secret
-                  key: email-host
-            N8N_SMTP_USER:
-              valueFrom:
-                secretKeyRef:
-                  name: *secret
-                  key: email-user
-            N8N_SMTP_PASS:
-              valueFrom:
-                secretKeyRef:
-                  name: *secret
-                  key: email-pass
-            N8N_SMTP_SENDER:
-              valueFrom:
-                secretKeyRef:
-                  name: *secret
-                  key: email-sender
+            className: traefik
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - host: &url n8n.kub.schnelle.dev
+                paths: ["/"]
+            tls:
+              - hosts:
+                  - *url
+                secretName: n8n-tls-cert
+          main:
+            resources:
+              limits:
+                cpu: 2500m
+                memory: 3Gi
+              requests:
+                cpu: 500m
+                memory: 512Mi
+            persistence:
+              enabled: true
+              type: dynamic
+              accessModes: [ReadWriteMany]
+              size: 1Gi
+            config:
+              n8n:
+                diagnostics:
+                  enabled: false
+                public_api:
+                  swaggerui_disabled: false
+                  disabled: false
+                payload_size:
+                  max: 512
+                metrics: true
+              generic:
+                timezone: "Europe/Berlin"
+              db:
+                type: postgresdb
+                postgresdb:
+                  host: db-n8n-prod-rw
+              node:
+                function_allow_builtin: "*"
+            extraEnv:
+              N8N_ENCRYPTION_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: &secret n8n-app-prod
+                    key: encryption-key
+              DB_POSTGRESDB_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: username
+              DB_POSTGRESDB_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: password
+              N8N_SMTP_HOST:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: email-host
+              N8N_SMTP_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: email-user
+              N8N_SMTP_PASS:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: email-pass
+              N8N_SMTP_SENDER:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: email-sender
+    # Database
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/postgres/n8n
+      targetRevision: HEAD

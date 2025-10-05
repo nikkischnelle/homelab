@@ -11,51 +11,55 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: immich
-  source:
-    chart: immich
-    repoURL: ghcr.io/immich-app/immich-charts
-    targetRevision: 0.9.3
-    helm:
-      valuesObject:
-        image:
-          # renovate: depName=ghcr.io/immich-app/immich-server
-          tag: v2.0.1
-        env:
-          DB_HOSTNAME: immich-db-rw
-          DB_USERNAME:
-            valueFrom:
-              secretKeyRef:
-                name: immich-postgres-secrets
-                key: username
-          DB_PASSWORD:
-            valueFrom:
-              secretKeyRef:
-                name: immich-postgres-secrets
-                key: password
-        immich:
-          metrics:
-            enabled: true
-          persistence:
-            library:
-              existingClaim: immich-library
-        redis:
-          enabled: true
-        server:
-          ingress:
-            main:
+  sources:
+    - chart: immich
+      repoURL: ghcr.io/immich-app/immich-charts
+      targetRevision: 0.9.3
+      helm:
+        valuesObject:
+          image:
+            # renovate: depName=ghcr.io/immich-app/immich-server
+            tag: v2.0.1
+          env:
+            DB_HOSTNAME: immich-db-rw
+            DB_USERNAME:
+              valueFrom:
+                secretKeyRef:
+                  name: immich-postgres-secrets
+                  key: username
+            DB_PASSWORD:
+              valueFrom:
+                secretKeyRef:
+                  name: immich-postgres-secrets
+                  key: password
+          immich:
+            metrics:
               enabled: true
-              annotations:
-                traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-                cert-manager.io/cluster-issuer: selfsigned-issuer
-              hosts:
-                - host: photos.schnelle.dev
-                  paths:
-                    - path: /
-                      pathType: Prefix
-              tls:
-                - secretName: immich-tls-secret
-                  hosts:
-                    - photos.schnelle.dev
+            persistence:
+              library:
+                existingClaim: immich-library
+          redis:
+            enabled: true
+          server:
+            ingress:
+              main:
+                enabled: true
+                annotations:
+                  traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                  cert-manager.io/cluster-issuer: selfsigned-issuer
+                hosts:
+                  - host: photos.schnelle.dev
+                    paths:
+                      - path: /
+                        pathType: Prefix
+                tls:
+                  - secretName: immich-tls-secret
+                    hosts:
+                      - photos.schnelle.dev
+    # Database
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/postgres/immich
+      targetRevision: HEAD
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

@@ -19,79 +19,82 @@ spec:
         duration: 5s
         factor: 2
         maxDuration: 3m0s
-  source:
-    chart: paperless
-    repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: 0.1.31
-    helm:
-      valuesObject:
-        ingress:
-          enabled: true
-          className: traefik
-          annotations:
-            traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-            cert-manager.io/cluster-issuer: selfsigned-issuer
-          hosts:
-            - host: paperless.kub.schnelle.dev
-              paths:
-                - path: /
-                  pathType: Prefix
-                  backend:
-                    service:
-                      name: paperless
-                      port:
-                        number: 8000
-          tls:
-            - secretName: staticpages-tls
-              hosts:
-                - paperless.kub.schnelle.dev
-        networkPolicy:
-          enabled: true
+  sources:
+    - chart: paperless
+      repoURL: https://schnelle-dev.github.io/charts
+      targetRevision: 0.1.31
+      helm:
+        valuesObject:
           ingress:
             enabled: true
-            rules:
-              - from:
-                  - namespaceSelector:
-                      matchLabels:
-                        kubernetes.io/metadata.name: kube-system
-                    podSelector:
-                      matchLabels:
-                        app.kubernetes.io/name: traefik
-                ports:
-                  - port: 8000
-                    protocol: TCP
-          egress:
-            enabled: false
-        TZ: Europe/Amsterdam
-        paperless:
-          url: https://paperless.kub.schnelle.dev
-          ocrLanguage: deu
-          dbHost: paperless-db-rw
-          dbPort: 5432
-          dbName: paperless
-          dbUser: paperless
-          redisHost: paperless-valkey-primary
-          redisPort: '6379'
-          existingSecret:
-            name: paperless-ngx-secret
-            secretKey: secret-key
-            dbPasswordKey: db-password
-            redisPasswordKey: redis-password
-        valkey:
-          enabled: true
-          resourcesPreset: micro
-          architecture: standalone
-          auth:
+            className: traefik
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - host: paperless.kub.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+                    backend:
+                      service:
+                        name: paperless
+                        port:
+                          number: 8000
+            tls:
+              - secretName: staticpages-tls
+                hosts:
+                  - paperless.kub.schnelle.dev
+          networkPolicy:
             enabled: true
-            existingSecret: paperless-ngx-secret
-            existingSecretPasswordKey: redis-password
-          global:
-          master:
-            persistence:
+            ingress:
+              enabled: true
+              rules:
+                - from:
+                    - namespaceSelector:
+                        matchLabels:
+                          kubernetes.io/metadata.name: kube-system
+                      podSelector:
+                        matchLabels:
+                          app.kubernetes.io/name: traefik
+                  ports:
+                    - port: 8000
+                      protocol: TCP
+            egress:
               enabled: false
-          replica:
-            persistence:
-              enabled: false
-
+          TZ: Europe/Amsterdam
+          paperless:
+            url: https://paperless.kub.schnelle.dev
+            ocrLanguage: deu
+            dbHost: paperless-db-rw
+            dbPort: 5432
+            dbName: paperless
+            dbUser: paperless
+            redisHost: paperless-valkey-primary
+            redisPort: "6379"
+            existingSecret:
+              name: paperless-ngx-secret
+              secretKey: secret-key
+              dbPasswordKey: db-password
+              redisPasswordKey: redis-password
+          valkey:
+            enabled: true
+            resourcesPreset: micro
+            architecture: standalone
+            auth:
+              enabled: true
+              existingSecret: paperless-ngx-secret
+              existingSecretPasswordKey: redis-password
+            global:
+            master:
+              persistence:
+                enabled: false
+            replica:
+              persistence:
+                enabled: false
+    # Database
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/postgres/paperless
+      targetRevision: HEAD
 # Manual export:
 # kubectl exec $(kubectl get pods -n paperless | grep -v redis | grep -v postgresql | grep paperless | cut -d' ' -f1) -- document_exporter /usr/src/paperless/export
