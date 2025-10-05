@@ -14,11 +14,6 @@ spec:
     server: https://kubernetes.default.svc
     namespace: authentik
   sources:
-    - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/postgres/authentik
-      targetRevision: HEAD
-      directory:
-        recurse: true
     - chart: authentik
       repoURL: https://charts.goauthentik.io
       targetRevision: 2025.8.4
@@ -86,7 +81,7 @@ spec:
                     name: authentik-postgres-secrets
                     key: password
               - name: AUTHENTIK_REDIS__HOST
-                value: "authentik-redis-master"
+                value: "authentik-redis"
           server:
             ingress:
               enabled: true
@@ -108,10 +103,46 @@ spec:
               secretKeys:
                 userPasswordKey: password
           redis:
+            enabled: false
+    # DATABASE
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/postgres/authentik
+      targetRevision: HEAD
+      directory:
+        recurse: true
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.6
+      helm:
+        valuesObject:
+          redisStandalone:
+            name: "authentik-redis"
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 100m
+              limits:
+                memory: 512Mi
+                cpu: 200m
+          serviceMonitor:
             enabled: true
-            master:
-              persistence:
-                enabled: false
+          redisExporter:
+            enabled: true
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 100m
+                memory: 128Mi
+          storageSpec:
+            volumeClaimTemplate:
+              spec:
+                accessModes: ["ReadWriteOnce"]
+                resources:
+                  requests:
+                    storage: 2Gi
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
