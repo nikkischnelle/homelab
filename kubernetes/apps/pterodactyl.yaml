@@ -43,7 +43,7 @@ spec:
                 secretName: panel-secret
                 key: APP_KEY
             redis:
-              host: pterodactyl-panel-valkey-primary
+              host: pterodactyl-redis
               port: 6379
               auth:
                 enabled: true
@@ -72,14 +72,7 @@ spec:
                 hosts:
                   - panel.schnelle.dev
           valkey:
-            enabled: true
-            primary:
-              persistence:
-                enabled: false
-            auth:
-              enabled: true
-              existingSecret: panel-secret
-              existingSecretPasswordKey: REDIS_PASSWORD
+            enabled: false
           additionalVolumeMounts:
             - name: blueprint-extensions
               mountPath: /blueprint_extensions
@@ -88,6 +81,35 @@ spec:
               nfs:
                 server: 10.20.0.20
                 path: /blueprint-extensions
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.6
+      helm:
+        valuesObject:
+          redisStandalone:
+            name: "pterodactyl-redis"
+            redisSecret:
+              secretName: panel-secret
+              secretKey: REDIS_PASSWORD
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 100m
+              limits:
+                memory: 512Mi
+                cpu: 200m
+          serviceMonitor:
+            enabled: true
+          redisExporter:
+            enabled: true
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 100m
+                memory: 128Mi
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: kubernetes/databases/mariadb/pterodactyl
