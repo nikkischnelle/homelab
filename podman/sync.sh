@@ -55,7 +55,7 @@ for service in $(ls $SUB_DIR); do
         if [[ "$OLD_SUM" != "$NEW_SUM" ]]; then
             SECRETS_CHANGED=true
             echo "Secrets changed for $service. Decrypting..."
-            sops --decrypt --input-type dotenv --output-type dotenv $SOPS_FILE > compose.env
+            sops --decrypt --input-type dotenv --output-type dotenv $SOPS_FILE > .env
 
             if [ $? -ne 0 ]; then
                 echo "Failed to decrypt $SOPS_FILE for $service. Skipping..."
