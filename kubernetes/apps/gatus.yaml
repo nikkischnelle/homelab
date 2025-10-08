@@ -23,6 +23,9 @@ spec:
         envFrom:
           - secretRef:
               name: gatus-env
+        env:
+          - name: GATUS_LOG_LEVEL
+            value: WARN
         serviceAccount:
           create: true
           name: gatus
