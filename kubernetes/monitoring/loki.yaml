@@ -23,10 +23,15 @@ spec:
           extraEnvFrom:
             - secretRef:
                 name: loki-s3-credentials
+            - secretRef:
+                name: loki-tenants
           extraArgs:
             - "-config.expand-env=true"
         loki:
-          auth_enabled: false
+          auth_enabled: true
+          tenants:
+            - name: "${LOKI_TENANT_ID}"
+              password: "${LOKI_TENANT_PASSWORD}"
           schemaConfig:
             configs:
               - from: "2024-04-01"
