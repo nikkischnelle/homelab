@@ -100,4 +100,5 @@ spec:
           replicas: 0
         gateway:
           service:
-            type: ClusterIP
+            type: LoadBalancer
+            loadBalancerIP: "10.20.10.213"
