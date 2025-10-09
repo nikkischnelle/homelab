@@ -50,13 +50,19 @@ spec:
             max_query_series: 10000
             max_query_parallelism: 32
           storage:
+            use_thanos_objstore: true
             bucketNames:
-              chunks: ""
-              ruler: ""
-              admin: ""
-            s3:
-              s3: https://${ACCESS_KEY_ID}:${SECRET_ACCESS_KEY}@${S3_ENDPOINT}/${S3_BUCKET}
-              s3ForcePathStyle: true
+              chunks: "${S3_BUCKET}"
+              ruler: "${S3_BUCKET}"
+              admin: "${S3_BUCKET}"
+            object_store:
+              s3:
+                bucket_name: ${S3_BUCKET}
+                endpoint: ${S3_ENDPOINT}
+                access_key_id: ${ACCESS_KEY_ID}
+                secret_access_key: ${SECRET_ACCESS_KEY}
+                bucket_lookup_type: path
+              storage_prefix: loki
         deploymentMode: Distributed
         ingester:
           replicas: 3
