@@ -19,22 +19,28 @@ spec:
       targetRevision: 0.10.0
       helm:
         valuesObject:
-          image:
-            # renovate: depName=ghcr.io/immich-app/immich-server
-            tag: v2.0.1@sha256:8286638680f0a38a7cb380be64ed77d1d1cfe6d0e0b843f64bff92b24289078d
-          env:
-            DB_HOSTNAME: immich-db-rw
-            DB_USERNAME:
-              valueFrom:
-                secretKeyRef:
-                  name: immich-postgres-secrets
-                  key: username
-            DB_PASSWORD:
-              valueFrom:
-                secretKeyRef:
-                  name: immich-postgres-secrets
-                  key: password
-            REDIS_HOSTNAME: immich-redis
+          controllers:
+            main:
+              containers:
+                main:
+                  image:
+                    # renovate: depName=ghcr.io/immich-app/immich-server
+                    tag: v2.0.1@sha256:8286638680f0a38a7cb380be64ed77d1d1cfe6d0e0b843f64bff92b24289078d
+                  env:
+                    DB_HOSTNAME:
+                      value: immich-db-rw
+                    DB_USERNAME:
+                      valueFrom:
+                        secretKeyRef:
+                          name: immich-postgres-secrets
+                          key: username
+                    DB_PASSWORD:
+                      valueFrom:
+                        secretKeyRef:
+                          name: immich-postgres-secrets
+                          key: password
+                    REDIS_HOSTNAME:
+                      value: immich-redis
           immich:
             metrics:
               enabled: true
@@ -42,9 +48,13 @@ spec:
               library:
                 existingClaim: immich-library
           server:
-            image:
-              # renovate: depName=ghcr.io/immich-app/immich-server
-              tag: v2.0.1@sha256:8286638680f0a38a7cb380be64ed77d1d1cfe6d0e0b843f64bff92b24289078d
+            controllers:
+              main:
+                containers:
+                  main:
+                    image:
+                      # renovate: depName=ghcr.io/immich-app/immich-server
+                      tag: v2.0.1@sha256:8286638680f0a38a7cb380be64ed77d1d1cfe6d0e0b843f64bff92b24289078d
             ingress:
               main:
                 enabled: true
@@ -56,14 +66,21 @@ spec:
                     paths:
                       - path: /
                         pathType: Prefix
+                        service:
+                          identifier: main
                 tls:
                   - secretName: immich-tls-secret
                     hosts:
                       - photos.schnelle.dev
           machine-learning:
-            image:
-              # renovate: depName=ghcr.io/immich-app/immich-server
-              tag: v2.0.1@sha256:45626a33361ef7ed361de41b0d2dc19e5949442cdf0a8eb64b157dc8a04e9855
+            enabled: true
+            controllers:
+              main:
+                containers:
+                  main:
+                    image:
+                      # renovate: depName=ghcr.io/immich-app/immich-server
+                      tag: v2.0.1@sha256:45626a33361ef7ed361de41b0d2dc19e5949442cdf0a8eb64b157dc8a04e9855
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: kubernetes/databases/postgres/immich
