@@ -120,7 +120,7 @@ services:
       servarrnetwork:
         ipv4_address: 172.39.0.3
   radarr:
-    image: lscr.io/linuxserver/radarr:5.27.5
+    image: lscr.io/linuxserver/radarr:5.28.0@sha256:fae2aafa6ecace3524fc79d102f5bfd25fb151caed6a454cee46479236ac33bf
     container_name: radarr
     restart: unless-stopped
     environment:
