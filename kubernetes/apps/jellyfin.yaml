@@ -21,6 +21,9 @@ spec:
     targetRevision: 2.4.0
     helm:
       valuesObject:
+        image:
+          # renovate: depName=docker.io/jellyfin/jellyfin
+          tag: 10.11.0
         securityContext:
           capabilities:
             add:
