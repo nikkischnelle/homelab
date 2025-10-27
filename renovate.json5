@@ -59,6 +59,15 @@
       ],
       pinDigests: true,
     },
+    {
+      matchCategories: [
+        'docker',
+      ],
+      matchFileNames: [
+        'podman/arr-stack/**',
+      ],
+      pinDigests: false,
+    },
   ],
   enabledManagers: [
     'argocd',
