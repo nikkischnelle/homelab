@@ -59,6 +59,12 @@
       ],
       pinDigests: true,
     },
+    // Do not pin digests in the arr-stack directory
+    {
+      matchCategories: ['docker'],
+      matchPaths: ['podman/arr-stack/**'],
+      pinDigests: false,
+    },
   ],
   enabledManagers: [
     'argocd',
