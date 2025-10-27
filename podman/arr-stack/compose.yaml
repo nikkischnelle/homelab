@@ -87,7 +87,7 @@ services:
     restart: unless-stopped
     network_mode: service:gluetun
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:2.0.5
+    image: lscr.io/linuxserver/prowlarr:2.1.5
     container_name: prowlarr
     environment:
       - PUID=${PUID}
@@ -120,7 +120,7 @@ services:
       servarrnetwork:
         ipv4_address: 172.39.0.3
   radarr:
-    image: lscr.io/linuxserver/radarr:5.28.0@sha256:fae2aafa6ecace3524fc79d102f5bfd25fb151caed6a454cee46479236ac33bf
+    image: lscr.io/linuxserver/radarr:5.28.0
     container_name: radarr
     restart: unless-stopped
     environment:
