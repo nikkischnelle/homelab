@@ -106,7 +106,7 @@ spec:
     # REDIS
     - chart: redis
       repoURL: https://ot-container-kit.github.io/helm-charts/
-      targetRevision: 0.16.6
+      targetRevision: 0.16.7
       helm:
         valuesObject:
           redisStandalone:
