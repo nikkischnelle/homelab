@@ -23,7 +23,7 @@ spec:
       valuesObject:
         image:
           # renovate: depName=docker.io/jellyfin/jellyfin
-          tag: 10.11.1
+          tag: 10.11.2
         securityContext:
           capabilities:
             add:
