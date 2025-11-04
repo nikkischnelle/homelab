@@ -4,14 +4,14 @@ kind: ConfigMap
 metadata:
   name: argocd-cmd-params-cm
 data:
-  server.insecure: 'true'
+  server.insecure: "true"
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: argocd-cm
 data:
-  statusbadge.enabled: 'true'
+  statusbadge.enabled: "true"
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -20,7 +20,7 @@ metadata:
 data:
   service.github: |
     appID: 1175726
-    installationID: 62522608
+    installationID: 92994965
     privateKey: $github-privateKey
   trigger.on-sync-succeeded: |
     - when: app.status.operationState.phase in ['Succeeded']
