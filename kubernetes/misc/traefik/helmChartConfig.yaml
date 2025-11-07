@@ -6,6 +6,12 @@ metadata:
   namespace: kube-system
 spec:
   valuesContent: |-
+    service:
+      annotations:
+        tailscale.com/expose: "true"
+        tailscale.com/hostname: "k3s-traefik-proxy"
+
+
     additionalArguments:
       - "--metrics.prometheus=true"
       - "--metrics.prometheus.addEntryPointsLabels=true"
