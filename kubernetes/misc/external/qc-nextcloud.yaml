@@ -1,0 +1,65 @@
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: qc-nextcloud-slice
+  namespace: default
+  labels:
+    app: qc-nextcloud
+    kubernetes.io/service-name: qc-nextcloud
+    endpointslice.kubernetes.io/managed-by: cluster-admins
+addressType: IPv4
+ports:
+  - name: http
+    protocol: TCP
+    port: 11000
+endpoints:
+  - addresses:
+      - 10.20.20.200
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qc-nextcloud
+  namespace: default
+  labels:
+    app: qc-nextcloud
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 11000
+      targetPort: http
+---
+# ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: qc-nextcloud
+  namespace: default
+  labels:
+    app: qc-nextcloud
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
+    traefik.ingress.kubernetes.io/router.middlewares: default-redirect-to-https@kubernetescrd
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+spec:
+  rules:
+    - host: cloud.queercrew.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: qc-nextcloud
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - cloud.queercrew.de
+      secretName: qc-nextcloud-tls-secret
