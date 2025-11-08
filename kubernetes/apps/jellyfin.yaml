@@ -33,6 +33,9 @@ spec:
           privileged: true
         deploymentStrategy:
           type: Recreate
+        service:
+          type: LoadBalancer
+          loadBalancerIP: 10.20.10.214
         ingress:
           enabled: true
           className: traefik
