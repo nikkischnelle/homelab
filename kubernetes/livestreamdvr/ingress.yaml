@@ -1,0 +1,26 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: livestreamdvr-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    # traefik.ingress.kubernetes.io/router.middlewares: default-basic-auth@kubernetescrd
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: livestreamdvr.schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: livestreamdvr
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - livestreamdvr.schnelle.dev
+      secretName: livestreamdvr-tls-secret

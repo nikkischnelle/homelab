@@ -1,0 +1,62 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: livestreamdvr
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &labels
+      app: livestreamdvr
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: livestreamdvr
+          image: mrbrax/twitchautomator:master
+          ports:
+            - containerPort: 8080
+              name: http
+          volumeMounts:
+            - name: data
+              mountPath: /usr/local/share/twitchautomator/data
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 250m
+            limits:
+              memory: 2Gi
+              cpu: 500m
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: TCD_ENABLE_FILES_API
+              value: "0"
+            - name: TCD_EXPOSE_LOGS_TO_PUBLIC
+              value: "0"
+            - name: TCD_MIGRATE_OLD_VOD_JSON
+              value: "0"
+      volumes:
+        - name: data
+          nfs:
+            server: 10.20.0.20
+            path: /media/streams/dvr
