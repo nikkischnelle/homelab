@@ -178,3 +178,13 @@ services:
     networks:
       servarrnetwork:
         ipv4_address: 172.39.0.20
+  tunarr:
+    image: chrisbenincasa/tunarr:latest
+    container_name: tunarr
+    ports:
+      - 8000:8000
+    environment:
+      - LOG_LEVEL=${TUNARR_LOG_LEVEL:-INFO}
+      - TZ=${TZ}
+    volumes:
+      - /docker/tunarr:/config/tunarr

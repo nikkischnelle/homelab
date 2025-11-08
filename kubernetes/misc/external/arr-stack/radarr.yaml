@@ -25,6 +25,9 @@ ports:
   - name: qbittorrent
     protocol: TCP
     port: 8080
+  - name: tunarr
+    protocol: TCP
+    port: 8000
 endpoints:
   - addresses:
       - 10.20.20.21
@@ -58,6 +61,9 @@ spec:
     - name: qbittorrent
       port: 8080
       targetPort: qbittorrent
+    - name: tunarr
+      port: 8000
+      targetPort: tunarr
 ---
 # ingress
 apiVersion: networking.k8s.io/v1
@@ -123,6 +129,16 @@ spec:
                 name: arr-stack
                 port:
                   name: jellyseer
+    - host: tunarr.kub.schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: arr-stack
+                port:
+                  name: tunarr
   tls:
     - hosts:
         - radarr.kub.schnelle.dev
@@ -130,4 +146,5 @@ spec:
         - prowlarr.kub.schnelle.dev
         - qbittorrent.kub.schnelle.dev
         - jellyseer.kub.schnelle.dev
+        - tunarr.kub.schnelle.dev
       secretName: arr-stack-tls-secret
