@@ -87,7 +87,7 @@ services:
     restart: unless-stopped
     network_mode: service:gluetun
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:2.1.5
+    image: lscr.io/linuxserver/prowlarr:2.3.0
     container_name: prowlarr
     environment:
       - PUID=${PUID}
