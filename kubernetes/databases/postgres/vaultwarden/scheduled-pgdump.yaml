@@ -14,7 +14,7 @@ spec:
         spec:
           containers:
             - name: pgdump
-              image: postgres:17@sha256:2b6239f32680c308921cf212902f881355c31ae92da0795b4fef29d8f0033021
+              image: postgres:17@sha256:5ecd7c63c618bed8b554567d3e9959636956be2058d8acbf12d0313dd16f67f8
               command: ["pg_dump", "-h", "vaultwarden-db-rw", "-d", "vaultwarden", "-U", "vaultwarden", "-f", "/backup/vaultwarden_backup.sql"]
               env:
                 - name: PGPASSWORD
