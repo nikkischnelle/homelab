@@ -6,3 +6,4 @@ metadata:
 spec:
   monitorNamespace: monitoring
   monitorAccount: prometheus-kube-prometheus-prometheus
+  serviceMonitorNamespace: kubevirt
