@@ -14,7 +14,7 @@ spec:
         spec:
           containers:
             - name: pgdump
-              image: postgres:17@sha256:5ecd7c63c618bed8b554567d3e9959636956be2058d8acbf12d0313dd16f67f8
+              image: postgres:17@sha256:f337b026cb1fb954a93f2e33a62bf9ea7fffc1dafc1586c53b93922a8d6ee018
               command: ["pg_dump", "-h", "tickets-bot-db-rw", "-d", "tickets", "-U", "tickets", "-f", "/backup/tickets_backup.sql"]
               env:
                 - name: PGPASSWORD
