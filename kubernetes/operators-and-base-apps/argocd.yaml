@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: argocd
+  name: argocd-meta
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "base"
@@ -14,7 +14,7 @@ spec:
       - CreateNamespace=true
   source:
     repoURL: https://github.com/nikkischnelle/homelab.git
-    path: kubernetes/manual/argocd/installation
+    path: kubernetes/argocd
     targetRevision: HEAD
   destination:
     server: https://kubernetes.default.svc
