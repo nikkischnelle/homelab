@@ -43,8 +43,6 @@ spec:
     spec:
       evictionStrategy: LiveMigrate
       domain:
-        machine:
-          type: pc-q35-2.10
         cpu:
           sockets: 1
           cores: 2
