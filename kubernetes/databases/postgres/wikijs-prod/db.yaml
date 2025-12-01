@@ -20,7 +20,7 @@ spec:
   monitoring:
     enablePodMonitor: true
   storage:
-    size: 4Gi
+    size: 6Gi
     storageClass: longhorn-strict-local-no-backup
   bootstrap:
     initdb:
@@ -47,7 +47,6 @@ spec:
       memory: 1Gi # [B]
     limits:
       memory: 1537Mi
-
 # Restore instructions:
 # - comment plugins section [A]
 # - set memory request to 513Mi (or one off whatever it's set to) [B]
