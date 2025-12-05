@@ -39,15 +39,7 @@ spec:
               paths:
                 - path: /
                   pathType: Prefix
-            - host: nikki.schnelle.dev
-              paths:
-                - path: /
-                  pathType: Prefix
             - host: tschierske.com
-              paths:
-                - path: /
-                  pathType: Prefix
-            - host: nikki.tschierske.com
               paths:
                 - path: /
                   pathType: Prefix
@@ -55,9 +47,7 @@ spec:
             - secretName: staticpages-tls
               hosts:
                 - schnelle.dev
-                - nikki.schnelle.dev
                 - tschierske.com
-                - nikki.tschierske.com
         networkPolicy:
           enabled: true
           ingress:

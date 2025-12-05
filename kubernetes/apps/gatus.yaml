@@ -107,10 +107,6 @@ spec:
               url: https://jelly.schnelle.dev/
               conditions: *http-conditions
               alerts: *default-alerts
-            - name: Staticpage nikki.tschierske.com
-              url: https://nikki.tschierske.com/
-              conditions: *http-conditions
-              alerts: *default-alerts
             - name: Wiki
               url: https://wiki.schnelle.dev/
               conditions: *http-conditions
