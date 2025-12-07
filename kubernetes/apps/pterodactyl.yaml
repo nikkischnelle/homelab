@@ -24,10 +24,12 @@ spec:
           image:
             # renovate: depName=ghcr.io/pterodactyl/panel
             tag: v1.11.11@sha256:3ad185c83818944cfd4dba4dcefbca5ffb64655aaa63363f8f76ce41cd19873f
-          replicas: 3
+          replicas: 1
           resources:
+            requests:
+              cpu: 250m
             limits:
-              cpu: 500m
+              cpu: 1000m
           panel:
             telemetry: false
             url: "https://panel.schnelle.dev"
