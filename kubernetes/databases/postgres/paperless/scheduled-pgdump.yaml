@@ -14,7 +14,7 @@ spec:
         spec:
           containers:
             - name: pgdump
-              image: postgres:17@sha256:f337b026cb1fb954a93f2e33a62bf9ea7fffc1dafc1586c53b93922a8d6ee018
+              image: postgres:17@sha256:929190a12e0833c89276f78c7cf665aaaa62b5930e6f852e9f733f8b737d3f8f
               command: ["pg_dump", "-h", "paperless-db-rw", "-d", "paperless", "-U", "paperless", "-f", "/backup/paperless_backup.sql"]
               env:
                 - name: PGPASSWORD
