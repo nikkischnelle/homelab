@@ -34,6 +34,17 @@ jobs:
             password: ${{ secrets.GITHUB_TOKEN }}
             username: not-used
           EOF
+          cat > secrets/github-token.yaml << "EOF"
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: github-token
+            namespace: argocd
+            labels:
+              argocd.argoproj.io/secret-type: scm-creds
+          stringData:
+           token: ${{ secrets.GITHUB_TOKEN }}
+          EOF
       - name: Generate Diff
         run: |
           docker run \
