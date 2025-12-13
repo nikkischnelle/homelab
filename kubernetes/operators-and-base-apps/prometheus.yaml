@@ -81,7 +81,7 @@ spec:
             size: 4Gi
             type: pvc
             accessModes:
-              - ReadWriteOnce
+              - ReadWriteMany
         alertmanager:
           alertmanagerSpec:
             useExistingSecret: true
