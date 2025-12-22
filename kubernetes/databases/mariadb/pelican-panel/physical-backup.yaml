@@ -1,0 +1,28 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: PhysicalBackup
+metadata:
+  name: pelican-panel-mariadb-backup
+  namespace: default
+spec:
+  mariaDbRef:
+    name: pelican-panel-mariadb
+  schedule:
+    cron: "*/30 * * * *"
+    suspend: false
+    immediate: true
+  compression: gzip
+  maxRetention: 720h
+  storage:
+    s3:
+      bucket: schnelle-postgres-backups
+      prefix: "mariadb/pelican-panel"
+      endpoint: nbg1.your-objectstorage.com
+      accessKeyIdSecretKeyRef:
+        name: mariadb-s3-secret
+        key: accessKeyId
+      secretAccessKeySecretKeyRef:
+        name: mariadb-s3-secret
+        key: secretAccessKey
+      tls:
+        enabled: true

@@ -1,0 +1,43 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: Database
+metadata:
+  name: pelican-panel-mariadb-database
+  namespace: default
+spec:
+  name: pelican
+  mariaDbRef:
+    name: pelican-panel-mariadb
+  characterSet: utf8mb4
+  collate: utf8mb4_unicode_ci
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: User
+metadata:
+  name: pelican-panel-mariadb-user
+  namespace: default
+spec:
+  name: pelican
+  host: "10.42.%"
+  mariaDbRef:
+    name: pelican-panel-mariadb
+  passwordSecretKeyRef:
+    name: pelican-panel-secret
+    key: DB_PASSWORD
+  maxUserConnections: 50
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: Grant
+metadata:
+  name: pelican-panel-mariadb-grant
+  namespace: default
+spec:
+  mariaDbRef:
+    name: pelican-panel-mariadb
+  privileges:
+    - ALL
+  database: pelican
+  host: "10.42.%"
+  table: "*"
+  username: pelican
+  grantOption: true

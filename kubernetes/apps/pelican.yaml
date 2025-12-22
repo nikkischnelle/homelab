@@ -1,0 +1,105 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pelican-panel
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - chart: pelican-panel
+      repoURL: https://schnelle-dev.github.io/charts
+      targetRevision: 0.2.2
+      helm:
+        valuesObject:
+          image:
+            repository: ghcr.io/nikkischnelle/pelican-panel
+            tag: "main@sha256:f8250d13d89e0a685bf49cf5a6bc840c1addf5fc2da872434e14cef6e704c409"
+          podSecurityContext:
+            fsGroup: 82
+            fsGroupChangePolicy: "Always"
+          podLabels:
+            dev.schnelle.kub/app: pelican
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          pelican:
+            appUrl: "https://pelican.schnelle.dev"
+            externalDatabase:
+              enabled: true
+              host: pelican-panel-mariadb
+              port: 3306
+              database: pelican
+              auth:
+                externalSecretName: &secret "pelican-panel-secret"
+                usernameKey: DB_USERNAME
+                passwordKey: DB_PASSWORD
+            redis:
+              enabled: true
+              host: &redisHost pelican-redis
+              port: 6379
+              auth:
+                enabled: true
+                externalSecretName: *secret
+                passwordKey: &redis_pw REDIS_PASSWORD
+            dataPVC:
+              storageClassName: &storageClass "longhorn-storageclass"
+              accessModes: &accessModes
+              size: 5Gi
+            logsPVC:
+              storageClassName: *storageClass
+              accessModes: *accessModes
+              size: 2Gi
+          ingress:
+            enabled: true
+            className: "traefik"
+            annotations:
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - host: &host pelican.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: ImplementationSpecific
+            tls:
+              - secretName: pelican-tls
+                hosts:
+                  - *host
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.8
+      helm:
+        valuesObject:
+          redisStandalone:
+            name: *redisHost
+            redisSecret:
+              secretName: *secret
+              secretKey: *redis_pw
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 100m
+              limits:
+                memory: 512Mi
+                cpu: 200m
+          serviceMonitor:
+            enabled: false
+          redisExporter:
+            enabled: false
+    # Database
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/mariadb/pelican-panel
+      targetRevision: HEAD
