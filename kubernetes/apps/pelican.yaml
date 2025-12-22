@@ -103,3 +103,7 @@ spec:
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: kubernetes/databases/mariadb/pelican-panel
       targetRevision: HEAD
+    # Wings Database
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: kubernetes/databases/mariadb/pelican-wings
+      targetRevision: HEAD
