@@ -22,8 +22,11 @@ spec:
       helm:
         valuesObject:
           image:
-            # renovate: depName=ghcr.io/pterodactyl/panel
-            tag: v1.11.11@sha256:3ad185c83818944cfd4dba4dcefbca5ffb64655aaa63363f8f76ce41cd19873f
+            # # renovate: depName=ghcr.io/pterodactyl/panel
+            # tag: v1.11.11@sha256:3ad185c83818944cfd4dba4dcefbca5ffb64655aaa63363f8f76ce41cd19873f
+            repository: ghcr.io/nikkischnelle/pterodactyl-panel
+            # renovate: depName=ghcr.io/nikkischnelle/pterodactyl-panel
+            tag: "main@sha256:d27e5a8549c27616e4ae0d7277b97f36259ccb1b89d444b37f73260bb9e0ec0b"
           replicas: 1
           resources:
             requests:
