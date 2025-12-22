@@ -27,6 +27,7 @@ spec:
       targetRevision: 0.4.3
       helm:
         valuesObject:
+          replicaCount: 0
           ingress:
             enabled: true
             className: traefik
