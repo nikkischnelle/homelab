@@ -14,3 +14,8 @@ spec:
   replicas: 3
   galera:
     enabled: true
+  podMetadata:
+    labels:
+      dev.schnelle.kub/app: pelican-panel-mariadb
+      dev.schnelle.kub/type: database
+      dev.schnelle.kub/part-of: pelican

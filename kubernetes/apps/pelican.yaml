@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.2.3
+      targetRevision: 0.3.2
       helm:
         valuesObject:
           image:
@@ -60,6 +60,27 @@ spec:
               storageClassName: *storageClass
               accessModes: *accessModes
               size: 2Gi
+          networkPolicy:
+            enabled: true
+            egressRules:
+              - to:
+                  - podSelector:
+                      matchLabels: &redis-labels
+                        dev.schnelle.kub/app: pelican-redis
+                        dev.schnelle.kub/type: cache
+                        dev.schnelle.kub/part-of: pelican
+                ports:
+                  - port: 6379
+                    protocol: TCP
+              - to:
+                  - podSelector:
+                      matchLabels:
+                        dev.schnelle.kub/app: pelican-panel-mariadb
+                        dev.schnelle.kub/type: database
+                        dev.schnelle.kub/part-of: pelican
+                ports:
+                  - port: 3306
+                    protocol: TCP
           ingress:
             enabled: true
             className: "traefik"
@@ -89,6 +110,7 @@ spec:
       targetRevision: 0.16.8
       helm:
         valuesObject:
+          labels: *redis-labels
           redisStandalone:
             name: *redisHost
             redisSecret:
