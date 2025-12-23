@@ -77,6 +77,15 @@ spec:
               - secretName: pelican-tls
                 hosts:
                   - *host
+          readinessProbe: &probe
+            httpGet:
+              port: http
+              path: /up
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe: *probe
     # REDIS
     - chart: redis
       repoURL: https://ot-container-kit.github.io/helm-charts/
