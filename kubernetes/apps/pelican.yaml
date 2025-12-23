@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.2.3
+      targetRevision: 0.2.4
       helm:
         valuesObject:
           image:
