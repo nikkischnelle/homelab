@@ -6,6 +6,7 @@ metadata:
   namespace: paperless
 spec:
   schedule: "0 0 * * *"
+  suspend: true
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
