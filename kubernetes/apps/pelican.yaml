@@ -18,15 +18,12 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.2.2
+      targetRevision: 0.2.3
       helm:
         valuesObject:
           image:
             repository: ghcr.io/nikkischnelle/pelican-panel
             tag: "main@sha256:f8250d13d89e0a685bf49cf5a6bc840c1addf5fc2da872434e14cef6e704c409"
-          podSecurityContext:
-            fsGroup: 82
-            fsGroupChangePolicy: "Always"
           podLabels:
             dev.schnelle.kub/app: pelican
           resources:
