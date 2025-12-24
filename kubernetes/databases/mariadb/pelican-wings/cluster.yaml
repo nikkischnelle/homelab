@@ -24,9 +24,9 @@ spec:
     limits:
       memory: 1536Mi
       cpu: 500m
-  replicas: 3
+  replicas: 1
   galera:
-    enabled: true
+    enabled: false
   podMetadata:
     labels:
       dev.schnelle.kub/app: pelican-panel-mariadb

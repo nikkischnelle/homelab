@@ -5,7 +5,7 @@ metadata:
   name: tickets-bot-db
   namespace: tickets-bot
 spec:
-  instances: 2
+  instances: 1
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog

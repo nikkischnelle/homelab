@@ -11,6 +11,6 @@ spec:
   port: 3306
   storage:
     size: 5Gi
-  replicas: 3
+  replicas: 1
   galera:
-    enabled: true
+    enabled: false
