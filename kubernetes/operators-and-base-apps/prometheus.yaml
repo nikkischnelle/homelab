@@ -34,7 +34,7 @@ spec:
             probeSelectorNilUsesHelmValues: false
             ruleSelectorNilUsesHelmValues: false
             serviceMonitorSelectorNilUsesHelmValues: false
-            replicas: 2
+            replicas: 1
             retention: 31d
             retentionSize: "8GB"
             storageSpec:
