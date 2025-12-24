@@ -95,7 +95,7 @@ spec:
                   hosts:
                     - auth.queercrew.de
           worker:
-            replicas: 2
+            replicas: 1
           postgresql:
             enabled: false
             postgresqlDatabase: authentik

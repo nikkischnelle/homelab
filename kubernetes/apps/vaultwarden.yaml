@@ -30,7 +30,7 @@ spec:
             existingSecretKey: ""
             existingSecretUserKey: username
             existingSecretPasswordKey: password
-          replicas: 3
+          replicas: 1
           service:
             sessionAffinity: ClientIP
             sessionAffinityConfig:

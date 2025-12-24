@@ -21,7 +21,7 @@ spec:
       targetRevision: 2.2.24
       helm:
         valuesObject:
-          replicaCount: 2
+          replicaCount: 1
           image:
             repository: docker.io/requarks/wiki
             # renovate: depName=docker.io/requarks/wiki
