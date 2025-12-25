@@ -37,7 +37,7 @@ spec:
             telemetry: false
             url: "https://panel.schnelle.dev"
             database:
-              host: mariadb-primary
+              host: mariadb
               port: 3306
               name: panel
               existingSecret:
