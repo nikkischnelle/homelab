@@ -1,0 +1,51 @@
+---
+cluster:
+  network:
+    cni:
+      name: none
+  proxy:
+    disabled: true
+machine:
+  kernel:
+    modules:
+      - name: thunderbolt
+      - name: thunderbolt_net
+  network:
+    interfaces:
+      - interface: enp89s0
+        dhcp: false
+        addresses:
+          - 10.20.20.102/16
+        routes:
+          - network: 0.0.0.0/0
+            gateway: 10.20.0.1
+        vip:
+          ip: 10.20.20.150
+      - deviceSelector:
+          busPath: 0-1.0 # talos00
+        dhcp: false
+        mtu: 65520
+        addresses:
+          - 10.20.20.102/32
+        routes:
+          - network: 10.20.20.100/32
+            metric: 10
+      - deviceSelector:
+          busPath: 1-1.0 # talos01
+        dhcp: false
+        mtu: 65520
+        addresses:
+          - 10.20.20.102/32
+        routes:
+          - network: 10.20.20.101/32
+            metric: 10
+    nameservers:
+      - 9.9.9.9
+      - 149.112.112.112
+  install:
+    disk: /dev/nvme0n1
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: talos02

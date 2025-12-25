@@ -1,0 +1,6 @@
+secrets.yaml
+talosconfig
+alternative-kubeconfig
+controlplane.yaml
+worker.yaml
+

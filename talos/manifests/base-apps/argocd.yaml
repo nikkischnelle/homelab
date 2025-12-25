@@ -1,0 +1,79 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "base"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  source:
+    repoURL: https://argoproj.github.io/argo-helm
+    chart: argo-cd
+    targetRevision: 9.2.1
+    helm:
+      valuesObject:
+        global:
+          domain: argocd.talos.schnelle.dev
+        configs:
+          cm:
+            statusbadge.enabled: true
+          params:
+            server.insecure: true
+        server:
+          replicas: 2
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 256Mi
+              cpu: 500m
+          ingress:
+            enabled: true
+            ingressClassName: traefik
+            annotations:
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - argocd.talos.schnelle.dev
+            tls:
+              - secretName: argocd-tls
+                hosts:
+                  - argocd.talos.schnelle.dev
+        redis-ha:
+          enabled: true
+        controller:
+          resources:
+            requests:
+              memory: 1Gi
+              cpu: 100m
+            limits:
+              memory: 2Gi
+              cpu: 500m
+          replicas: 1
+        repoServer:
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 256Mi
+              cpu: 500m
+          replicas: 2
+        applicationSet:
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 256Mi
+              cpu: 500m
+          replicas: 2
