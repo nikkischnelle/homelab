@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: sealed-secrets-dir
+  name: operators-dir
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "base"
@@ -17,5 +17,7 @@ spec:
     namespace: argocd
   source:
     repoURL: https://github.com/nikkischnelle/homelab.git
-    path: talos/manifests/sealed-secrets
+    path: talos/manifests/operators
     targetRevision: HEAD
+    directory:
+      recurse: true
