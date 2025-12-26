@@ -1,0 +1,106 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prometheus
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "base"
+spec:
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  source:
+    chart: kube-prometheus-stack
+    repoURL: https://prometheus-community.github.io/helm-charts
+    targetRevision: 80.6.0
+    helm:
+      valuesObject:
+        kube-state-metrics:
+          metricLabelsAllowlist:
+            - nodes=[kubevirt.io/schedulable]
+        kubeControllerManager:
+          enabled: true
+        kubeProxy:
+          enabled: false
+        kubeScheduler:
+          enabled: true
+        prometheus:
+          prometheusSpec:
+            podMonitorSelectorNilUsesHelmValues: false
+            probeSelectorNilUsesHelmValues: false
+            ruleSelectorNilUsesHelmValues: false
+            serviceMonitorSelectorNilUsesHelmValues: false
+            replicas: 1
+            retention: 31d
+            retentionSize: "8GB"
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  accessModes: ["ReadWriteOnce"]
+                  resources:
+                    requests:
+                      storage: 50Gi
+          service:
+            type: ClusterIP
+          ingress:
+            enabled: true
+            annotations:
+              kubernetes.io/ingress.class: traefik
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              traefik.ingress.kubernetes.io/router.middlewares: default-basic-auth@kubernetescrd
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - prometheus.talos.schnelle.dev
+            tls:
+              - secretName: prometheus-tls
+                hosts:
+                  - prometheus.talos.schnelle.dev
+        grafana:
+          enabled: false
+          # ingress:
+          #   enabled: true
+          #   ingressClassName: traefik
+          #   annotations:
+          #     cert-manager.io/cluster-issuer: selfsigned-issuer
+          #   hosts:
+          #     - grafana.talos.schnelle.dev
+          #     - metrics.schnelle.dev
+          #   tls:
+          #     - secretName: grafana-tls
+          #       hosts:
+          #         - grafana.talos.schnelle.dev
+          #         - metrics.schnelle.dev
+          # service:
+          #   type: ClusterIP
+          # persistence:
+          #   enabled: true
+          #   size: 5Gi
+          #   type: pvc
+          #   storageClassName: ceph-filesystem-nvme
+          #   accessModes:
+          #     - ReadWriteMany
+        alertmanager:
+          alertmanagerSpec:
+            useExistingSecret: true
+            configSecret: alertmanager-configuration
+            replicas: 2
+          ingress:
+            enabled: true
+            ingressClassName: traefik
+            annotations:
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            hosts:
+              - alertmanager.talos.schnelle.dev
+            tls:
+              - secretName: alertmanager-tls
+                hosts:
+                  - alertmanager.talos.schnelle.dev
+          service:
+            type: ClusterIP
