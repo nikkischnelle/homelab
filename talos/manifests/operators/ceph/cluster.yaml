@@ -130,7 +130,7 @@ spec:
               dataPools:
                 - failureDomain: host
                   replicated:
-                    size: 3
+                    size: 2
                   deviceClass: hdd
                   name: data0
               metadataServer:
