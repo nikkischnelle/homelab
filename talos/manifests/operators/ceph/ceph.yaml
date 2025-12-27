@@ -22,6 +22,5 @@ spec:
     targetRevision: v1.18.8
     helm:
       valuesObject:
-        # TODO: monitoring
         monitoring:
-          enabled: false
+          enabled: true

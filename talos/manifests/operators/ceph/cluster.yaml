@@ -23,6 +23,9 @@ spec:
       valuesObject:
         toolbox:
           enabled: true
+        monitoring:
+          enabled: true
+          createPrometheusRules: true
         cephClusterSpec:
           mgr:
             modules:
