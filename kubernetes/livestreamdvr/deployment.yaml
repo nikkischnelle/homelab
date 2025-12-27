@@ -11,6 +11,8 @@ spec:
   template:
     metadata:
       labels: *labels
+      annotations:
+        backup.velero.io/backup-volumes-excludes: "data"
     spec:
       containers:
         - name: livestreamdvr
