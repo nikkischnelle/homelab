@@ -27,7 +27,9 @@ spec:
       targetRevision: 0.4.3
       helm:
         valuesObject:
-          replicaCount: 0
+          replicaCount: &replicas 0
+          podDistruptionBudget:
+            minAvailable: *replicas
           ingress:
             enabled: true
             className: traefik
