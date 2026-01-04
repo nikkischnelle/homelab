@@ -10,11 +10,11 @@ server:
   replicas: 2
   resources:
     requests:
-      memory: 128Mi
-      cpu: 100m
+      memory: 32Mi
+      cpu: 10m
     limits:
-      memory: 256Mi
-      cpu: 500m
+      memory: 128Mi
+      cpu: 40m
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -26,32 +26,59 @@ server:
       - secretName: argocd-tls
         hosts:
           - argocd.talos.schnelle.dev
+notifications:
+  enabled: true
+  resources:
+    requests:
+      memory: 32Mi
+      cpu: 1m
+    limits:
+      memory: 128Mi
+      cpu: 10m
+dex:
+  enabled: false
 redis-ha:
   enabled: true
+  redis:
+    resources:
+      requests:
+        memory: 32Mi
+        cpu: 50m
+      limits:
+        memory: 256Mi
+        cpu: 250m
+  haproxy:
+    resources:
+      requests:
+        memory: 128Mi
+        cpu: 10m
+      limits:
+        memory: 256Mi
+        cpu: 50m
 controller:
   resources:
     requests:
-      memory: 1Gi
-      cpu: 100m
+      memory: 500Mi
+      cpu: 200m
     limits:
       memory: 2Gi
-      cpu: 500m
+      cpu: 512m
   replicas: 1
 repoServer:
   resources:
     requests:
-      memory: 128Mi
-      cpu: 100m
+      memory: 64Mi
+      cpu: 10m
     limits:
       memory: 256Mi
-      cpu: 500m
+      cpu: 200m
   replicas: 2
 applicationSet:
   resources:
     requests:
       memory: 128Mi
-      cpu: 100m
+      cpu: 50m
     limits:
       memory: 256Mi
-      cpu: 500m
+      cpu: 100m
   replicas: 2
