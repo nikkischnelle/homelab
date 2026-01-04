@@ -5,8 +5,8 @@ deployment:
   replicas: 3
 resources:
   limits:
-    cpu: "500m"
+    cpu: "250m"
     memory: "512Mi"
   requests:
-    cpu: "250m"
-    memory: "256Mi"
+    cpu: "10m"
+    memory: "128Mi"
