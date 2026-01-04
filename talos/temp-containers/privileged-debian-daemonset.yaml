@@ -1,9 +1,9 @@
 ---
-# deamonset doing the same
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: privileged-debian-daemonset
+  namespace: kube-system
   labels:
     app: privileged-debian
 spec:
