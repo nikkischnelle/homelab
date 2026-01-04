@@ -3,6 +3,8 @@ apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
   name: gitops-dirs
+  labels:
+    dev.schnelle.kub/type: "appsets"
 spec:
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
@@ -12,10 +14,11 @@ spec:
           - dirName: appsets
           - dirName: basics
           - dirName: operators
-          - dirName: monitoring-extras
   template:
     metadata:
       name: "{{.dirName}}-dir"
+      labels:
+        dev.schnelle.kub/type: "base-dir"
     spec:
       project: default
       syncPolicy:

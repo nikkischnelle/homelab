@@ -5,7 +5,7 @@ metadata:
   name: grafana-operator
   namespace: argocd
   labels:
-    dev.schnelle.kub/type: "operator"
+    dev.schnelle.kub/type: "operators"
 spec:
   syncPolicy:
     automated: {}
