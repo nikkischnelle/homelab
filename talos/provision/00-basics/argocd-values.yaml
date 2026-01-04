@@ -48,6 +48,11 @@ redis-ha:
         memory: 256Mi
         cpu: 250m
   haproxy:
+    deploymentStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 50%
+        maxUnavailable: 50%
     resources:
       requests:
         memory: 128Mi
