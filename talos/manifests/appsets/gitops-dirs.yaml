@@ -14,6 +14,7 @@ spec:
           - dirName: appsets
           - dirName: basics
           - dirName: operators
+          - dirName: apps
   template:
     metadata:
       name: "{{.dirName}}-dir"
