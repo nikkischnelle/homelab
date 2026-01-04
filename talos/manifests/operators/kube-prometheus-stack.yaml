@@ -23,14 +23,37 @@ spec:
     helm:
       valuesObject:
         kube-state-metrics:
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
           metricLabelsAllowlist:
             - nodes=[kubevirt.io/schedulable]
         kubeControllerManager:
           enabled: true
-        kubeProxy:
-          enabled: false
         kubeScheduler:
           enabled: true
+        kubeProxy:
+          enabled: false
+        prometheus-node-exporter:
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+        prometheusOperator:
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "500m"
+              memory: "128Mi"
         prometheus:
           prometheusSpec:
             podMonitorSelectorNilUsesHelmValues: false
@@ -47,6 +70,13 @@ spec:
                   resources:
                     requests:
                       storage: 50Gi
+            resources:
+              requests:
+                cpu: "100m"
+                memory: "1Gi"
+              limits:
+                cpu: "1"
+                memory: "2Gi"
           service:
             type: ClusterIP
           ingress:
@@ -73,7 +103,14 @@ spec:
           alertmanagerSpec:
             useExistingSecret: true
             configSecret: alertmanager-configuration
-            replicas: 2
+            replicas: 3
+            resources:
+              requests:
+                cpu: "50m"
+                memory: "64Mi"
+              limits:
+                cpu: "250m"
+                memory: "256Mi"
           ingress:
             enabled: true
             ingressClassName: traefik

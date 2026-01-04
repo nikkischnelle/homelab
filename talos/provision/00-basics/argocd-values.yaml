@@ -11,10 +11,10 @@ server:
   resources:
     requests:
       memory: 32Mi
-      cpu: 10m
+      cpu: 100m
     limits:
       memory: 128Mi
-      cpu: 40m
+      cpu: 500m
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -31,10 +31,10 @@ notifications:
   resources:
     requests:
       memory: 32Mi
-      cpu: 1m
+      cpu: 10m
     limits:
       memory: 128Mi
-      cpu: 10m
+      cpu: 100m
 dex:
   enabled: false
 redis-ha:
@@ -43,7 +43,7 @@ redis-ha:
     resources:
       requests:
         memory: 32Mi
-        cpu: 50m
+        cpu: 100m
       limits:
         memory: 256Mi
         cpu: 250m
@@ -73,17 +73,17 @@ repoServer:
   resources:
     requests:
       memory: 64Mi
-      cpu: 10m
+      cpu: 100m
     limits:
       memory: 256Mi
-      cpu: 200m
+      cpu: 500m
   replicas: 2
 applicationSet:
   resources:
     requests:
       memory: 128Mi
-      cpu: 50m
+      cpu: 100m
     limits:
       memory: 256Mi
-      cpu: 100m
+      cpu: 400m
   replicas: 2

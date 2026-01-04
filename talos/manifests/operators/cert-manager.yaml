@@ -26,7 +26,7 @@ spec:
         resources:
           requests:
             memory: 128Mi
-            cpu: 1m
+            cpu: 4m
           limits:
             memory: 256Mi
             cpu: 50m
@@ -34,7 +34,7 @@ spec:
           resources:
             requests:
               memory: 64Mi
-              cpu: 1m
+              cpu: 4m
             limits:
               memory: 128Mi
               cpu: 50m
@@ -42,7 +42,7 @@ spec:
           resources:
             requests:
               memory: 128Mi
-              cpu: 1m
+              cpu: 2m
             limits:
               memory: 256Mi
               cpu: 50m
