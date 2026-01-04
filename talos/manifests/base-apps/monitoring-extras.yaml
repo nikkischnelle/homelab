@@ -1,0 +1,23 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring-extras-dir
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "base"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  source:
+    repoURL: https://github.com/nikkischnelle/homelab.git
+    path: talos/manifests/monitoring-extras
+    targetRevision: HEAD
+    directory:
+      recurse: true

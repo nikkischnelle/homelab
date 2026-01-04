@@ -64,28 +64,11 @@ spec:
                   - prometheus.talos.schnelle.dev
         grafana:
           enabled: false
-          # ingress:
-          #   enabled: true
-          #   ingressClassName: traefik
-          #   annotations:
-          #     cert-manager.io/cluster-issuer: selfsigned-issuer
-          #   hosts:
-          #     - grafana.talos.schnelle.dev
-          #     - metrics.schnelle.dev
-          #   tls:
-          #     - secretName: grafana-tls
-          #       hosts:
-          #         - grafana.talos.schnelle.dev
-          #         - metrics.schnelle.dev
-          # service:
-          #   type: ClusterIP
-          # persistence:
-          #   enabled: true
-          #   size: 5Gi
-          #   type: pvc
-          #   storageClassName: ceph-filesystem-nvme
-          #   accessModes:
-          #     - ReadWriteMany
+          forceDeployDashboards: true
+          operator:
+            dashboardsConfigMapRefEnabled: true
+            matchLabels:
+              dashboards: "grafana"
         alertmanager:
           alertmanagerSpec:
             useExistingSecret: true

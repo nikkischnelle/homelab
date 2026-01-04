@@ -1,0 +1,31 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana-operator
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operator"
+spec:
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  source:
+    chart: grafana-operator
+    repoURL: ghcr.io/grafana/helm-charts
+    targetRevision: 5.21.3
+    helm:
+      valuesObject:
+        crds:
+          immutable: false
+        dashboard:
+          enabled: true
+        defaultResyncPeriod: 5m
+        serviceMonitor:
+          enabled: true
