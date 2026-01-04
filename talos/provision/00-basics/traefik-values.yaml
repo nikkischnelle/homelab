@@ -10,3 +10,10 @@ resources:
   requests:
     cpu: "10m"
     memory: "128Mi"
+metrics:
+  prometheus:
+    service:
+      enabled: true
+    serviceMonitor:
+      enabled: true
+      namespace: monitoring
