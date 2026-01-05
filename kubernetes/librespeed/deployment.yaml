@@ -16,7 +16,7 @@ spec:
         - name: librespeed
           image: ghcr.io/librespeed/speedtest:5.5.0
           ports:
-            - containerPort: 80
+            - containerPort: 8080
               name: http
           resources:
             requests:
@@ -28,12 +28,12 @@ spec:
           livenessProbe:
             httpGet:
               path: /
-              port: 80
+              port: 8080
             initialDelaySeconds: 10
           readinessProbe:
             httpGet:
               path: /
-              port: 80
+              port: 8080
             initialDelaySeconds: 10
           env:
             - name: MODE
