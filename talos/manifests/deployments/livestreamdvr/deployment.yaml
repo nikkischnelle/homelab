@@ -17,7 +17,7 @@ spec:
       serviceAccountName: livestreamdvr
       automountServiceAccountToken: false
       securityContext:
-        fsGroup: 1000
+        fsGroup: 10000
         fsGroupChangePolicy: Always
       containers:
         - name: livestreamdvr
@@ -26,22 +26,8 @@ spec:
             - containerPort: 8080
               name: http
           volumeMounts:
-            - name: perm
-              mountPath: /usr/local/share/twitchautomator/data/
             - name: storage
-              mountPath: /usr/local/share/twitchautomator/data/storage
-            - name: logs
-              mountPath: /usr/local/share/twitchautomator/data/logs
-            - name: config
-              mountPath: /usr/local/share/twitchautomator/data/config
-            - name: backup
-              mountPath: /usr/local/share/twitchautomator/data/backup
-            - name: payloads
-              mountPath: /usr/local/share/twitchautomator/data/payloads
-            - name: cache
-              mountPath: /usr/local/share/twitchautomator/data/cache
-            - name: plugins
-              mountPath: /usr/local/share/twitchautomator/plugins
+              mountPath: /usr/local/share/twitchautomator/data
             - name: public
               mountPath: /usr/local/share/twitchautomator/public
             - name: tmp
@@ -54,8 +40,8 @@ spec:
               memory: 2Gi
               cpu: 500m
           securityContext:
-            runAsUser: 1000
-            runAsGroup: 1000
+            runAsUser: 10000
+            runAsGroup: 10000
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
@@ -82,26 +68,8 @@ spec:
         - name: storage
           nfs:
             server: 10.20.20.201
-            path: /streamdvr/storage
-        - name: logs
-          persistentVolumeClaim:
-            claimName: livestreamdvr-logs
-        - name: config
-          persistentVolumeClaim:
-            claimName: livestreamdvr-config
-        - name: backup
-          persistentVolumeClaim:
-            claimName: livestreamdvr-backup
-        - name: payloads
-          persistentVolumeClaim:
-            claimName: livestreamdvr-payloads
-        - name: cache
-          emptyDir: {}
-        - name: plugins
-          emptyDir: {}
+            path: /streamdvr
         - name: tmp
-          emptyDir: {}
-        - name: perm
           emptyDir: {}
         - name: public
           emptyDir: {}
