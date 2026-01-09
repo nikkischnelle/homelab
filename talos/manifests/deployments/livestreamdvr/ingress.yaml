@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: &url dvr.schnelle.dev
+    - host: &url twitchdvr.schnelle.dev
       http:
         paths:
           - path: /
