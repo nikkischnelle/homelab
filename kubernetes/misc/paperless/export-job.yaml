@@ -17,7 +17,7 @@ spec:
           serviceAccountName: paperless-export-sa
           containers:
             - name: paperless-export
-              image: docker.io/alpine/k8s:1.35.0@sha256:b01ed7ee5807e1abce433fba29447595b6157851054a649c2aafd6c22a3aa16c
+              image: docker.io/alpine/k8s:1.35.0@sha256:18bc02c1e0df04451f4f9194eb7b7341c1165da5495459b52f85f72fb9545032
               command: ["/bin/sh", "-c", "kubectl exec -n paperless $(kubectl get pods -n paperless -l app.kubernetes.io/name=paperless -o jsonpath='{.items[0].metadata.name}') -- document_exporter /usr/src/paperless/export"]
               securityContext:
                 runAsUser: 1000
