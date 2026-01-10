@@ -15,6 +15,7 @@ spec:
           - dirName: basics
           - dirName: operators
           - dirName: apps
+          - dirName: monitoring-extras
   template:
     metadata:
       name: "{{.dirName}}-dir"

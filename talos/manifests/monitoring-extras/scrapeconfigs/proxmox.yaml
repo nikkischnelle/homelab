@@ -2,13 +2,18 @@
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ScrapeConfig
 metadata:
-  name: static-config
+  name: proxmox-metrics
   namespace: monitoring
   labels:
     release: prometheus
 spec:
+  metricsPath: /pve
+  params:
+    module: [default]
+    cluster: ["1"]
+    node: ["1"]
   staticConfigs:
     - labels:
         job: proxmox-metrics
       targets:
-        - http://10.20.0.10:9221/pve?module=default&cluster=1&node=1
+        - 10.20.0.10:9221
