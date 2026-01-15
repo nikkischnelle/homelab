@@ -1,0 +1,19 @@
+---
+# podmonitor
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: pihole-exporter
+  namespace: monitoring
+  labels:
+    app: pihole-exporter
+spec:
+  selector:
+    matchLabels:
+      app: pihole-exporter
+  namespaceSelector:
+    matchNames:
+      - pihole
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 10s
