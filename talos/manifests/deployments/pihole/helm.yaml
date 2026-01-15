@@ -21,6 +21,13 @@ spec:
     targetRevision: 2.35.0
     helm:
       valuesObject:
+        dnsmasq:
+          customDnsEntries:
+            - address=/talos/10.20.20.200
+            - address=/kub/10.20.10.210
+          customCnameEntries:
+            - cname=talos.schnelle.dev,talos
+            - cname=kub.schnelle.dev,kub
         probes:
           liveness:
             initialDelaySeconds: 20
