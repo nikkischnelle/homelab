@@ -9,8 +9,9 @@ spec:
     matchLabels:
       dashboards: "grafana"
   datasource:
-    name: prometheus
+    name: Prometheus
     type: prometheus
+    uid: prometheus
     access: proxy
     basicAuth: false
     url: http://prometheus-kube-prometheus-prometheus:9090
