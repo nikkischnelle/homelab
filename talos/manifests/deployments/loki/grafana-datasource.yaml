@@ -1,0 +1,32 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: loki-datasource
+  namespace: monitoring
+spec:
+  valuesFrom:
+    - targetPath: "basicAuthUser"
+      valueFrom:
+        secretKeyRef:
+          name: loki-tenants
+          key: LOKI_TENANT_ID
+    - targetPath: "secureJsonData.basicAuthPassword"
+      valueFrom:
+        secretKeyRef:
+          name: loki-tenants
+          key: LOKI_TENANT_PASSWORD
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  datasource:
+    name: Loki
+    type: loki
+    uid: loki
+    access: proxy
+    basicAuth: true
+    url: http://loki-gateway
+    isDefault: false
+    basicAuthUser: ${LOKI_TENANT_ID}
+    secureJsonData:
+      "basicAuthPassword": ${LOKI_TENANT_PASSWORD}
