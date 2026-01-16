@@ -109,3 +109,11 @@ spec:
           service:
             type: LoadBalancer
             loadBalancerIP: "10.20.20.202"
+        chunksCache:
+          resources:
+            requests:
+              memory: 3Gi
+              cpu: 500m
+            limits:
+              memory: 6Gi
+              cpu: 1
