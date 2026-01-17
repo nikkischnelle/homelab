@@ -16,6 +16,7 @@ spec:
   numberOfInstances: 1
   volume:
     size: "1Gi"
+    storageClass: "ceph-block-nvme"
   users:
     blocky: []
     monitoring.grafana: []
