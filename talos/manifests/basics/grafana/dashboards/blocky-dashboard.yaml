@@ -767,10 +767,10 @@ spec:
         },
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_DATASOURCE}"
+            "type": "grafana-postgresql-datasource",
+            "uid": "${PG_DATASOURCE}"
           },
-          "description": "How many of cached entries were prefetched automatically",
+          "description": "The number of unique IP addresses that have requested dns entries",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -783,10 +783,6 @@ spec:
                   {
                     "color": "green",
                     "value": 0
-                  },
-                  {
-                    "color": "red",
-                    "value": 80
                   }
                 ]
               }
@@ -820,18 +816,36 @@ spec:
           "pluginVersion": "12.3.0",
           "targets": [
             {
+              "dataset": "blocky",
               "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_DATASOURCE}"
+                "type": "grafana-postgresql-datasource",
+                "uid": "${PG_DATASOURCE}"
               },
               "editorMode": "code",
-              "expr": "sum(increase(blocky_prefetch_hits_total{job=~\"$job\"}[$__range])) / (sum(increase(blocky_cache_hits_total{job=~\"$job\"}[$__range])))",
-              "legendFormat": "__auto",
-              "range": true,
-              "refId": "A"
+              "format": "table",
+              "rawQuery": true,
+              "rawSql": "SELECT count(DISTINCT t.client_name) as count from log_entries t;",
+              "refId": "A",
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              }
             }
           ],
-          "title": "Prefetch Hit ratio",
+          "title": "Number of clients",
           "type": "stat"
         },
         {
@@ -1059,6 +1073,7 @@ spec:
                 "type": "postgres",
                 "uid": "eade27ba-8fde-4b6d-b121-8a43d6406568"
               },
+              "editorMode": "code",
               "format": "table",
               "group": [],
               "hide": false,
@@ -1076,6 +1091,23 @@ spec:
                   }
                 ]
               ],
+              "sql": {
+                "columns": [
+                  {
+                    "parameters": [],
+                    "type": "function"
+                  }
+                ],
+                "groupBy": [
+                  {
+                    "property": {
+                      "type": "string"
+                    },
+                    "type": "groupBy"
+                  }
+                ],
+                "limit": 50
+              },
               "table": "log_entries",
               "timeColumn": "request_ts",
               "where": []
@@ -2135,12 +2167,12 @@ spec:
         ]
       },
       "time": {
-        "from": "now-1h",
+        "from": "now-6h",
         "to": "now"
       },
       "timepicker": {},
       "timezone": "browser",
       "title": "blocky",
       "uid": "adfd8sd",
-      "version": 2
+      "version": 5
     }
