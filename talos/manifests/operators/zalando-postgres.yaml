@@ -23,3 +23,6 @@ spec:
     helm:
       valuesObject:
         enableJsonLogging: true
+        configKubernetes:
+          enable_owner_references: true
+          enable_cross_namespace_secret: true

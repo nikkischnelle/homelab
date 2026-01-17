@@ -1,0 +1,37 @@
+---
+apiVersion: "acid.zalan.do/v1"
+kind: "postgresql"
+metadata:
+  name: "db-blocky"
+  namespace: "default"
+  labels:
+    app: "blocky"
+    component: "database"
+spec:
+  teamId: "acid"
+  postgresql:
+    version: "17"
+    parameters:
+      password_encryption: "scram-sha-256"
+  numberOfInstances: 1
+  volume:
+    size: "1Gi"
+  users:
+    blocky: []
+    monitoring.grafana: []
+  databases:
+    blocky: blocky
+  resources:
+    requests:
+      cpu: 100m
+      memory: 100Mi
+    limits:
+      cpu: 300m
+      memory: 250Mi
+# the grafana user needs to be granted access to the database
+# GRANT USAGE ON SCHEMA public TO "monitoring.grafana";
+#
+# GRANT SELECT ON ALL TABLES IN SCHEMA public TO "monitoring.grafana";
+#
+# ALTER DEFAULT PRIVILEGES FOR ROLE blocky IN SCHEMA public
+# GRANT SELECT ON TABLES TO "monitoring.grafana";

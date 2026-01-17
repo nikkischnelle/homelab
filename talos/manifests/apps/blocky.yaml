@@ -21,70 +21,105 @@ spec:
         duration: 5s
         factor: 2
         maxDuration: 3m0s
-  source:
-    chart: blocky
-    repoURL: https://schnelle-dev.github.io/charts
-    targetRevision: 0.1.1
-    helm:
-      valuesObject:
-        blocky:
-          config:
-            log:
-              level: debug
-            upstreams:
-              groups:
-                default:
-                  - https://dns.quad9.net/dns-query
-                  - tcp-tls:dns.quad9.net:853
-            bootstrapDns:
-              - https://1.1.1.1/dns-query
-              - tcp+udp:9.9.9.9
-            customDNS:
-              customTTL: 1h
-              mapping:
-                talos.schnelle.dev: 10.20.20.200
-                kub.schnelle.dev: 10.20.10.210
-                .: 10.20.20.200 # all unqualified hostnames
-            fqdnOnly:
-              enable: true
-            blocking:
-              denylists:
-                ads:
-                  - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
-                  - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt
-              clientGroupsBlock:
-                default:
-                  - ads
-            prometheus:
-              enable: true
-            caching:
-              prefetching: true
-            ports:
-              dns: 53
-              tls: 853
-              http: 4000
-        dns:
-          tcpService:
-            enabled: true
-            annotations:
-              lbipam.cilium.io/sharing-key: "dns"
-            type: LoadBalancer
-            loadBalancerIP: "10.20.20.203"
-          udpService:
-            enabled: true
-            annotations:
-              lbipam.cilium.io/sharing-key: "dns"
-            type: LoadBalancer
-            loadBalancerIP: "10.20.20.203"
-        monitoring:
-          enablePodMonitors: true
-        replicaCount: 2
-        podDistruptionBudget:
-          minAvailable: 1
-        resources:
-          requests:
-            cpu: 200m
-            memory: 256Mi
-          limits:
-            cpu: "1"
-            memory: 256Mi
+  sources:
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/databases/postgres/blocky
+      targetRevision: HEAD
+    - chart: blocky
+      repoURL: https://schnelle-dev.github.io/charts
+      targetRevision: 0.1.2
+      helm:
+        valuesObject:
+          extraEnv:
+            - name: PGHOST
+              value: db-blocky
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: blocky.db-blocky.credentials.postgresql.acid.zalan.do
+                  key: username
+            # - name: PGPASSFILE
+            #   value: /var/secrets/pgpassword/password
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: blocky.db-blocky.credentials.postgresql.acid.zalan.do
+                  key: password
+            - name: PGDATABASE
+              value: blocky
+          volumeMounts:
+            - name: pgpassword
+              mountPath: /var/secrets/password
+              readOnly: true
+          volumes:
+            - name: pgpassword
+              secret:
+                secretName: blocky.db-blocky.credentials.postgresql.acid.zalan.do
+                items:
+                  - key: password
+                    path: password
+          blocky:
+            config:
+              queryLog:
+                type: postgresql
+                target: ""
+                logRetentionDays: 7
+              log:
+                level: info
+              upstreams:
+                groups:
+                  default:
+                    - https://dns.quad9.net/dns-query
+                    - tcp-tls:dns.quad9.net:853
+              bootstrapDns:
+                - https://1.1.1.1/dns-query
+                - tcp+udp:9.9.9.9
+              customDNS:
+                customTTL: 1h
+                mapping:
+                  talos.schnelle.dev: 10.20.20.200
+                  kub.schnelle.dev: 10.20.10.210
+                  .: 10.20.20.200 # all unqualified hostnames
+              fqdnOnly:
+                enable: true
+              blocking:
+                denylists:
+                  ads:
+                    - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+                    - https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt
+                clientGroupsBlock:
+                  default:
+                    - ads
+              prometheus:
+                enable: true
+              caching:
+                prefetching: true
+              ports:
+                dns: 53
+                tls: 853
+                http: 4000
+          dns:
+            tcpService:
+              enabled: true
+              annotations:
+                lbipam.cilium.io/sharing-key: "dns"
+              type: LoadBalancer
+              loadBalancerIP: "10.20.20.203"
+            udpService:
+              enabled: true
+              annotations:
+                lbipam.cilium.io/sharing-key: "dns"
+              type: LoadBalancer
+              loadBalancerIP: "10.20.20.203"
+          monitoring:
+            enablePodMonitors: true
+          replicaCount: 2
+          podDistruptionBudget:
+            minAvailable: 1
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
