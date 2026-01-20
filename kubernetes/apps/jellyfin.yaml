@@ -25,7 +25,7 @@ spec:
           backup.velero.io/backup-volumes-excludes: "movies,shows,music,arr-movies,arr-shows"
         image:
           # renovate: depName=docker.io/jellyfin/jellyfin
-          tag: 10.11.5
+          tag: 10.11.6
         securityContext:
           capabilities:
             add:
