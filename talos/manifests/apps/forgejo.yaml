@@ -59,7 +59,7 @@ spec:
             config:
               database:
                 DB_TYPE: postgres
-                HOST: db-forgejo
+                HOST: forgejo-db-rw
                 NAME: forgejo
               indexer:
                 ISSUE_INDEXER_TYPE: bleve
@@ -76,12 +76,12 @@ spec:
               - name: FORGEJO__database__PASSWD
                 valueFrom:
                   secretKeyRef:
-                    name: forgejo.db-forgejo.credentials.postgresql.acid.zalan.do
+                    name: forgejo-postgres-secrets
                     key: password
               - name: FORGEJO__database__USER
                 valueFrom:
                   secretKeyRef:
-                    name: forgejo.db-forgejo.credentials.postgresql.acid.zalan.do
+                    name: forgejo-postgres-secrets
                     key: username
             oauth:
               - name: "Authentik"

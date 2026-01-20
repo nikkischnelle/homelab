@@ -1,0 +1,69 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nextcloud
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 2
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m0s
+  sources:
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/databases/postgres/nextcloud
+      targetRevision: HEAD
+    - chart: nextcloud
+      repoURL: https://nextcloud.github.io/helm/
+      targetRevision: 8.8.1
+      helm:
+        valuesObject:
+          ingress:
+            enabled: true
+            className: traefik
+            annotations:
+              cert-manager.io/cluster-issuer: selfsigned-issuer
+            tls:
+              - hosts:
+                  - &host nextcloud.schnelle.dev
+                secretName: nextcloud-schnelle-dev-tls
+            nextcloud:
+              host: *host
+              existingSecret:
+                enabled: true
+                secretName: nextcloud
+                usernameKey: username
+                passwordKey: password
+                smtpUsernameKey: smtp-username
+                smtpPasswordKey: smtp-password
+                smtpHostKey: smtp-host
+              mail:
+                enabled: true
+                fromAddress: "admin@schnelle.dev"
+                domain: "schnelle.dev"
+                smtp:
+                  secure: "ssl"
+                  port: 465
+            externalDatabase:
+              enabled: true
+              type: postgresql
+              host: db-nextcloud.default.svc
+              port: 5432
+              database: nextcloud
+              existingSecret:
+                enabled: true
+                secretName: nextcloud.db-nextcloud.credentials.postgresql.acid.zalan.do
+                usernameKey: username
+                passwordKey: password

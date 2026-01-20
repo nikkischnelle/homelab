@@ -1,27 +1,45 @@
 ---
-apiVersion: "acid.zalan.do/v1"
-kind: "postgresql"
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
 metadata:
-  name: "db-forgejo"
-  namespace: "default"
-  labels:
-    app: "forgejo"
-    component: "database"
+  name: forgejo-db
+  namespace: default
 spec:
-  teamId: "acid"
-  postgresql:
-    version: "17"
-  numberOfInstances: 1
-  volume:
-    size: "10Gi"
-  users:
-    forgejo: []
-  databases:
-    forgejo: forgejo
+  instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 18
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    size: 8Gi
+    storageClass: ceph-block-nvme
+  bootstrap:
+    initdb:
+      database: forgejo
+      owner: forgejo
+      secret:
+        name: forgejo-postgres-secrets
+        # recovery:
+        #   source: hetzner-objectstore
+  externalClusters:
+    - name: hetzner-objectstore
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: hetzner-objectstore
+          serverName: forgejo-db
+  plugins: # [A]
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner-objectstore
   resources:
     requests:
-      cpu: 100m
-      memory: 100Mi
+      cpu: 250m
+      memory: 256Mi
     limits:
       cpu: 500m
-      memory: 500Mi
+      memory: 512Mi
