@@ -27,7 +27,7 @@ spec:
       targetRevision: HEAD
     - chart: nextcloud
       repoURL: https://nextcloud.github.io/helm/
-      targetRevision: 8.8.1
+      targetRevision: 8.8.2
       helm:
         valuesObject:
           ingress:
