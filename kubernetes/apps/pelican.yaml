@@ -23,7 +23,7 @@ spec:
         valuesObject:
           image:
             repository: ghcr.io/nikkischnelle/pelican-panel
-            tag: "main@sha256:ea0ee8b274d6bce34be218b22aca8464006d94910645b211fd2e882833b42be4"
+            tag: "main@sha256:e0ce548d4802620556f87f1217c74168e44fe36c53b1fed1f74d21aeef066260"
           podLabels:
             dev.schnelle.kub/app: pelican
           resources:
