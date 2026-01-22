@@ -53,7 +53,9 @@ spec:
           dashboard:
             ingressClassName: traefik
             annotations:
-              cert-manager.io/cluster-issuer: selfsigned-issuer
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
             host:
               name: ceph.talos.schnelle.dev
               path: /
@@ -191,7 +193,9 @@ spec:
               enabled: true
               port: 80
               annotations:
-                cert-manager.io/cluster-issuer: selfsigned-issuer
+                cert-manager.io/cluster-issuer: homelab
+                cert-manager.io/private-key-algorithm: ECDSA
+                cert-manager.io/private-key-size: "521"
               host:
                 name: objectstore.talos.schnelle.dev
                 path: /

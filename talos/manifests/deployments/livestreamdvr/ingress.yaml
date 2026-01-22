@@ -4,7 +4,9 @@ kind: Ingress
 metadata:
   name: livestreamdvr-ingress
   annotations:
-    cert-manager.io/cluster-issuer: selfsigned-issuer
+    cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "521"
 spec:
   ingressClassName: traefik
   rules:

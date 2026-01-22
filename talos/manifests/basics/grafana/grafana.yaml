@@ -21,6 +21,10 @@ spec:
   ingress:
     spec:
       ingressClassName: traefik
+      annotations:
+        cert-manager.io/cluster-issuer: homelab
+        cert-manager.io/private-key-algorithm: ECDSA
+        cert-manager.io/private-key-size: "521"
       rules:
         - host: &grafanaUrl1 grafana.talos.schnelle.dev
           http: &grafana-http

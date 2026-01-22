@@ -33,7 +33,9 @@ server:
     enabled: true
     ingressClassName: traefik
     annotations:
-      cert-manager.io/cluster-issuer: selfsigned-issuer
+      cert-manager.io/cluster-issuer: homelab
+      cert-manager.io/private-key-algorithm: ECDSA
+      cert-manager.io/private-key-size: "521"
     hosts:
       - argocd.talos.schnelle.dev
     tls:
