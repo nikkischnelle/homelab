@@ -1,5 +1,8 @@
 secrets.env
-ca.crt
-ca.key
 *secret.yaml
 compose.env
+*.crt
+*.key
+*.csr
+*.ext
+*.srl
