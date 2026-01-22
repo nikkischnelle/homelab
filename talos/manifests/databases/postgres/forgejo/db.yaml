@@ -17,13 +17,7 @@ spec:
     size: 8Gi
     storageClass: ceph-block-nvme
   bootstrap:
-    initdb:
-      database: forgejo
-      owner: forgejo
-      secret:
-        name: forgejo-postgres-secrets
-        # recovery:
-        #   source: hetzner-objectstore
+    initdb: {}
   externalClusters:
     - name: hetzner-objectstore
       plugin:
