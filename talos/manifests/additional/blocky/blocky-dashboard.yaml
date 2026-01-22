@@ -988,8 +988,8 @@ spec:
         },
         {
           "datasource": {
-            "type": "postgres",
-            "uid": "eade27ba-8fde-4b6d-b121-8a43d6406568"
+            "type": "grafana-postgresql-datasource",
+            "uid": "${PG_DATASOURCE}"
           },
           "description": "",
           "fieldConfig": {
@@ -1070,8 +1070,8 @@ spec:
           "targets": [
             {
               "datasource": {
-                "type": "postgres",
-                "uid": "eade27ba-8fde-4b6d-b121-8a43d6406568"
+                "type": "grafana-postgresql-datasource",
+                "uid": "${PG_DATASOURCE}"
               },
               "editorMode": "code",
               "format": "table",
@@ -1853,8 +1853,8 @@ spec:
         },
         {
           "datasource": {
-            "type": "postgres",
-            "uid": "eade27ba-8fde-4b6d-b121-8a43d6406568"
+            "type": "grafana-postgresql-datasource",
+            "uid": "${PG_DATASOURCE}"
           },
           "description": "Last 100 queries, newest on top",
           "fieldConfig": {
@@ -1911,8 +1911,8 @@ spec:
           "targets": [
             {
               "datasource": {
-                "type": "postgres",
-                "uid": "eade27ba-8fde-4b6d-b121-8a43d6406568"
+                "type": "grafana-postgresql-datasource",
+                "uid": "${PG_DATASOURCE}"
               },
               "format": "table",
               "group": [],

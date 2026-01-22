@@ -25,6 +25,9 @@ spec:
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/manifests/databases/postgres/blocky
       targetRevision: HEAD
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/blocky
+      targetRevision: HEAD
     - chart: blocky
       repoURL: https://schnelle-dev.github.io/charts
       targetRevision: 0.1.2
@@ -32,32 +35,38 @@ spec:
         valuesObject:
           extraEnv:
             - name: PGHOST
-              value: db-blocky
+              valueFrom:
+                secretKeyRef:
+                  name: blocky-db-app
+                  key: host
             - name: PGUSER
               valueFrom:
                 secretKeyRef:
-                  name: blocky.db-blocky.credentials.postgresql.acid.zalan.do
+                  name: blocky-db-app
                   key: username
             # - name: PGPASSFILE
             #   value: /var/secrets/pgpassword/password
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: blocky.db-blocky.credentials.postgresql.acid.zalan.do
+                  name: blocky-db-app
                   key: password
             - name: PGDATABASE
-              value: blocky
-          volumeMounts:
-            - name: pgpassword
-              mountPath: /var/secrets/password
-              readOnly: true
-          volumes:
-            - name: pgpassword
-              secret:
-                secretName: blocky.db-blocky.credentials.postgresql.acid.zalan.do
-                items:
-                  - key: password
-                    path: password
+              valueFrom:
+                secretKeyRef:
+                  name: blocky-db-app
+                  key: dbname
+          # volumeMounts:
+          #   - name: pgpassword
+          #     mountPath: /var/secrets/password
+          #     readOnly: true
+          # volumes:
+          #   - name: pgpassword
+          #     secret:
+          #       secretName: blocky-postgres-secrets
+          #       items:
+          #         - key: password
+          #           path: password
           blocky:
             config:
               queryLog:

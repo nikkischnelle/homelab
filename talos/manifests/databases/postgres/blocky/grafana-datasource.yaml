@@ -3,30 +3,31 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
 metadata:
   name: blocky-postgres
-  namespace: monitoring
+  namespace: default
 spec:
   valuesFrom:
     - targetPath: "user"
       valueFrom:
         secretKeyRef:
-          name: monitoring.grafana.db-blocky.credentials.postgresql.acid.zalan.do
+          name: blocky-postgres-readonly-secret
           key: username
     - targetPath: "secureJsonData.password"
       valueFrom:
         secretKeyRef:
-          name: monitoring.grafana.db-blocky.credentials.postgresql.acid.zalan.do
+          name: blocky-postgres-readonly-secret
           key: password
   instanceSelector:
     matchLabels:
       dashboards: "grafana"
+  allowCrossNamespaceImport: true
   datasource:
     name: blocky-postgres
     type: postgres
-    url: db-blocky.default.svc:5432
+    url: blocky-db-r.default.svc:5432
     access: proxy
     user: ${username}
     secureJsonData:
       password: ${password}
     jsonData:
-      database: blocky
+      database: app
       sslmode: "require"

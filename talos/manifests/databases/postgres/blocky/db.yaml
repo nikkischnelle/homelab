@@ -1,38 +1,36 @@
 ---
-apiVersion: "acid.zalan.do/v1"
-kind: "postgresql"
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
 metadata:
-  name: "db-blocky"
-  namespace: "default"
-  labels:
-    app: "blocky"
-    component: "database"
+  name: blocky-db
+  namespace: default
 spec:
-  teamId: "acid"
-  postgresql:
-    version: "17"
-    parameters:
-      password_encryption: "scram-sha-256"
-  numberOfInstances: 1
-  volume:
-    size: "1Gi"
-    storageClass: "ceph-block-nvme"
-  users:
-    blocky: []
-    monitoring.grafana: []
-  databases:
-    blocky: blocky
+  instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 18
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    size: 2Gi
+    storageClass: ceph-block-nvme
+  bootstrap:
+    initdb: {}
+  managed:
+    roles:
+      - name: grafana
+        ensure: present
+        login: true
+        passwordSecret:
+          name: blocky-postgres-readonly-secret
+        inRoles:
+          - pg_read_all_data
   resources:
     requests:
-      cpu: 100m
-      memory: 100Mi
+      cpu: 250m
+      memory: 256Mi
     limits:
-      cpu: 300m
-      memory: 250Mi
-# the grafana user needs to be granted access to the database
-# GRANT USAGE ON SCHEMA public TO "monitoring.grafana";
-#
-# GRANT SELECT ON ALL TABLES IN SCHEMA public TO "monitoring.grafana";
-#
-# ALTER DEFAULT PRIVILEGES FOR ROLE blocky IN SCHEMA public
-# GRANT SELECT ON TABLES TO "monitoring.grafana";
+      cpu: 500m
+      memory: 512Mi
