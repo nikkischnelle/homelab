@@ -83,6 +83,10 @@ spec:
               fqdnOnly:
                 enable: true
               blocking:
+                allowlists:
+                  ads:
+                    - |
+                      bstats.org
                 denylists:
                   ads:
                     - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
