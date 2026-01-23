@@ -1,12 +1,13 @@
 # Talos setup
 
-Image schematic ID: `afc0cb54c112e68723defad26fead674d23755408b8da431563275028c8a6ee6`
+Image schematic ID: `ab8c9b20fed86ce7b716e87a3c5dc18175c132a736967fe3ad7f4dd981363540`
 
 ```yaml
 customization:
     extraKernelArgs:
         - intel_iommu=on
         - iommu=pt
+        - net.ifnames=0
     systemExtensions:
         officialExtensions:
             - siderolabs/i915

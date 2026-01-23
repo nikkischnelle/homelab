@@ -12,6 +12,17 @@ cluster:
     extraArgs:
       bind-address: 0.0.0.0
 machine:
+  systemDiskEncryption:
+    ephemeral:
+      provider: luks2
+      keys:
+        - nodeID: {}
+          slot: 0
+    state:
+      provider: luks2
+      keys:
+        - nodeID: {}
+          slot: 0
   kernel:
     modules:
       - name: thunderbolt
