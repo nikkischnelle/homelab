@@ -67,9 +67,8 @@ spec:
               value: "0"
       volumes:
         - name: storage
-          nfs:
-            server: 10.20.20.201
-            path: /streamdvr
+          persistentVolumeClaim:
+            claimName: livestreamdvr-nfs-pvc
         - name: tmp
           emptyDir: {}
         - name: public
