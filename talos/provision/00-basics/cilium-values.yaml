@@ -1,6 +1,8 @@
 ---
 ipam:
   mode: kubernetes
+hostFirewall:
+  enabled: true
 securityContext:
   capabilities:
     ciliumAgent:
