@@ -1,0 +1,30 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tickets-bot
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 2
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m0s
+  sources:
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/databases/postgres/tickets-bot
+      targetRevision: HEAD
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/deployments/tickets-bot/
+      targetRevision: HEAD

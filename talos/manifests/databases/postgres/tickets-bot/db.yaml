@@ -1,0 +1,40 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: tickets-bot-db
+spec:
+  instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 18
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    size: 2Gi
+    storageClass: ceph-block-nvme
+  bootstrap:
+    initdb: {}
+    # recovery:
+    #   source: hetzner-objectstore
+  # externalClusters:
+  #   - name: hetzner-objectstore
+  #     plugin:
+  #       name: barman-cloud.cloudnative-pg.io
+  #       parameters:
+  #         barmanObjectName: hetzner-objectstore
+  #         serverName: tickets-bot-db
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner-objectstore
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 250m
+    limits:
+      memory: 1Gi
+      cpu: 500m

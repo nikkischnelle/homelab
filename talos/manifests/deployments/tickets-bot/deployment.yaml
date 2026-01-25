@@ -1,0 +1,93 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &labels
+      app: tickets-bot
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      restartPolicy: Always
+      serviceAccountName: tickets-bot
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10000
+        fsGroupChangePolicy: Always
+      containers:
+        - name: tickets-bot
+          image: ghcr.io/discord-tickets/bot:4.0.49@sha256:7dc03bad5f8fd15dfd8bd8c2dcdecb66c76e3654172a722cb39fa698d63c7c60
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 250m
+            limits:
+              memory: 2Gi
+              cpu: 500m
+          securityContext:
+            runAsUser: 10000
+            runAsGroup: 10000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false # GOD DAMN THIS APP
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          ports:
+            - containerPort: 8169
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: 8169
+            initialDelaySeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: 8169
+            initialDelaySeconds: 30
+          envFrom:
+            - secretRef:
+                name: tickets-bot-secrets
+          env:
+            - name: HTTP_EXTERNAL
+              value: https://tickets.discord.queercrew.de/
+            - name: HTTP_HOST
+              value: 0.0.0.0
+            - name: HTTP_PORT
+              value: "8169"
+            - name: HTTP_TRUST_PROXY
+              value: "true"
+            - name: PUBLIC_BOT
+              value: "false"
+            - name: PUBLISH_COMMANDS
+              value: "true"
+            - name: DB_PROVIDER
+              value: postgresql
+            - name: DB_CONNECTION_URL
+              valueFrom:
+                secretKeyRef:
+                  name: tickets-bot-db-app
+                  key: uri
+          volumeMounts:
+            - name: home
+              mountPath: /home/container/user
+            - name: logs
+              mountPath: /home/container/logs
+      volumes:
+        - name: home
+          persistentVolumeClaim:
+            claimName: tickets-bot-data
+        - name: logs
+          emptyDir: {}

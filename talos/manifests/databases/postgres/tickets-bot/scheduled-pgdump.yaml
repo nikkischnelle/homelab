@@ -1,0 +1,47 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: tickets-bot-pgdump
+spec:
+  schedule: "0 0 * * *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pgdump
+              image: postgres:18
+              command: ["pg_dump", "-h", "$PGHOST", "-d", "$PGDATABASE", "-U", "$PGUSER", "-f", "/backup/tickets_backup.sql"]
+              env:
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: &secret tickets-bot-db-app
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: password
+                - name: PGHOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: host
+                - name: PGDATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: dbname
+              volumeMounts:
+                - name: pgdump-volume
+                  mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: pgdump-volume
+              nfs: # TODO: replace with PV
+                server: 10.20.0.20
+                path: /backup/databases
