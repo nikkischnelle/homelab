@@ -42,7 +42,7 @@ spec:
       source:
         chart: corewar
         repoURL: https://shonk-software.github.io/charts
-        targetRevision: 1.0.2
+        targetRevision: 1.0.3
         helm:
           valuesObject:
             backend:
@@ -56,7 +56,6 @@ spec:
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
                   cert-manager.io/cluster-issuer: selfsigned-issuer
-                  traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
                 hosts:
                   - host: corewar.shonk.software
                     paths:
@@ -80,8 +79,7 @@ spec:
                 className: traefik
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-                  cert-manager.io/cluster-issuer: selfsigned-issuer
-                  traefik.ingress.kubernetes.io/router.middlewares: default-no-cache@kubernetescrd
+                  cert-manager.io/cluster-issuer: homelab
                 hosts:
                   - host: corewar.shonk.software
                     paths:
