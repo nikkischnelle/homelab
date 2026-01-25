@@ -85,9 +85,15 @@ spec:
               mountPath: /home/container/user
             - name: logs
               mountPath: /home/container/logs
+            - name: config
+              mountPath: /home/container/user/config.yml
+              subPath: config.yml
       volumes:
         - name: home
           persistentVolumeClaim:
             claimName: tickets-bot-data
         - name: logs
           emptyDir: {}
+        - name: config
+          configMap:
+            name: tickets-bot-config
