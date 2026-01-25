@@ -28,6 +28,13 @@ spec:
                 name: loki-tenants
           extraArgs:
             - "-config.expand-env=true"
+        monitoring:
+          dashboards:
+            enabled: true
+          rules:
+            enabled: true
+          serviceMonitor:
+            enabled: true
         loki:
           auth_enabled: true
           tenants:
