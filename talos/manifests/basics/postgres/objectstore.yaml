@@ -6,8 +6,8 @@ metadata:
   namespace: default
 spec:
   configuration:
-    destinationPath: s3://schnelle-postgres-backups
-    endpointURL: https://nbg1.your-objectstorage.com
+    destinationPath: s3://schnelle-talos-db-backups
+    endpointURL: https://fsn1.your-objectstorage.com
     s3Credentials:
       accessKeyId:
         name: cnpg-s3-secret
