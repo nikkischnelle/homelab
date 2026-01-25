@@ -1,0 +1,14 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: hubble-grafana-dashboard
+  namespace: kube-system
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  configMapRef:
+    name: hubble-dashboard
+    key: hubble-dashboard.json
+  allowCrossNamespaceImport: true
