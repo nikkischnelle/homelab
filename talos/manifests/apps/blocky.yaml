@@ -87,6 +87,7 @@ spec:
                 customTTL: 1h
                 mapping:
                   talos.schnelle.dev: 10.20.20.200
+                  local.schnelle.dev: 10.20.20.200
                   kub.schnelle.dev: 10.20.10.210
                   .: 10.20.20.200 # all unqualified hostnames
               fqdnOnly:
