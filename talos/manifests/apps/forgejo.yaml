@@ -53,6 +53,8 @@ spec:
             enabled: false
           persistence:
             enabled: true
+            labels:
+              dev.schnelle.kub/backup: "hourly"
           ingress:
             enabled: true
             className: traefik

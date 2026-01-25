@@ -89,6 +89,11 @@ spec:
                 csi.storage.k8s.io/node-stage-secret-name: rook-csi-rbd-node
                 csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
                 csi.storage.k8s.io/fstype: ext4
+        cephBlockPoolsVolumeSnapshotClass:
+          enabled: true
+          name: ceph-block
+          isDefault: false
+          deletionPolicy: Delete
         cephFileSystems:
           - name: ceph-nvme
             spec:
@@ -159,7 +164,7 @@ spec:
             storageClass:
               enabled: false
         cephFileSystemVolumeSnapshotClass:
-          enbaled: true
+          enabled: true
           name: ceph-filesystem-snapshot-class
           isDefault: true
           deletionPolicy: Delete
