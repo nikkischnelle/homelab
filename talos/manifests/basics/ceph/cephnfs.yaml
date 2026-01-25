@@ -7,13 +7,13 @@ metadata:
 spec:
   server:
     active: 1
-    # resources:
-    #   limits:
-    #     cpu: "1"
-    #     memory: "2Gi"
-    #   requests:
-    #     cpu: "1"
-    #     memory: "1Gi"
+    resources:
+      limits:
+        cpu: "4"
+        memory: "4Gi"
+      requests:
+        cpu: "4"
+        memory: "2Gi"
     logLevel: NIV_INFO
 ---
 apiVersion: v1
