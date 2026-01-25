@@ -1,0 +1,65 @@
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: pelican-wings-00-slice
+  namespace: default
+  labels:
+    app: pelican-wings-00
+    kubernetes.io/service-name: pelican-wings-00
+    endpointslice.kubernetes.io/managed-by: cluster-admins
+addressType: IPv4
+ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+endpoints:
+  - addresses:
+      - 10.20.100.50
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pelican-wings-00
+  namespace: default
+  labels:
+    app: pelican-wings-00
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+# ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pelican-wings-00
+  namespace: default
+  labels:
+    app: pelican-wings-00
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
+    traefik.ingress.kubernetes.io/router.middlewares: default-redirect-to-https@kubernetescrd
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+spec:
+  rules:
+    - host: pelican-wings-00.schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pelican-wings-00
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - pelican-wings-00.schnelle.dev
+      secretName: pelican-wings-00-tls-secret
