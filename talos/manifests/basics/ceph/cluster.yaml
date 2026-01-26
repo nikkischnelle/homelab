@@ -41,7 +41,10 @@ spec:
               - name: rgw
                 enabled: true
           dashboard:
+            enabled: true
             ssl: false
+            prometheusEndpoint: http://prometheus-kube-prometheus-prometheus.monitoring.svc:9090
+            prometheusEndpointSSLVerify: false
           network:
             connections:
               encryption:
