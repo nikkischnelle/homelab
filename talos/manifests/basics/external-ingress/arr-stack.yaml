@@ -76,7 +76,7 @@ metadata:
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
     traefik.ingress.kubernetes.io/router.middlewares: default-redirect-to-https@kubernetescrd
-    cert-manager.io/cluster-issuer: selfsigned-issuer
+    cert-manager.io/cluster-issuer: homelab
 spec:
   rules:
     - host: radarr.local.schnelle.dev
