@@ -29,6 +29,9 @@ spec:
         defaultResyncPeriod: 5m
         serviceMonitor:
           enabled: true
+        podSecurityContext:
+          runAsUser: 100240
+          runAsGroup: 100240
         resources:
           requests:
             cpu: "20m"
