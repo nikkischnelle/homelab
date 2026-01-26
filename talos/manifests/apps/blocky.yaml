@@ -72,11 +72,8 @@ spec:
               upstreams:
                 groups:
                   default:
-                    - https://dns.quad9.net/dns-query
-                    - tcp-tls:dns.quad9.net:853
-              bootstrapDns:
-                - https://1.1.1.1/dns-query
-                - tcp+udp:9.9.9.9
+                    - https://1.1.1.1/dns-query
+                    - tcp+udp:9.9.9.9
               customDNS:
                 customTTL: 1h
                 mapping:
