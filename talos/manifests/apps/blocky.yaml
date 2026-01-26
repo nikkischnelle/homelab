@@ -30,9 +30,11 @@ spec:
       targetRevision: HEAD
     - chart: blocky
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.1.2
+      targetRevision: 0.1.4
       helm:
         valuesObject:
+          toolbox:
+            enabled: false
           extraEnv:
             - name: PGHOST
               valueFrom:
@@ -44,29 +46,21 @@ spec:
                 secretKeyRef:
                   name: blocky-db-app
                   key: username
-            # - name: PGPASSFILE
-            #   value: /var/secrets/pgpassword/password
-            - name: PGPASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: blocky-db-app
-                  key: password
+            - name: PGPASSFILE
+              value: /var/secrets/postgres/pgpass
             - name: PGDATABASE
               valueFrom:
                 secretKeyRef:
                   name: blocky-db-app
                   key: dbname
-          # volumeMounts:
-          #   - name: pgpassword
-          #     mountPath: /var/secrets/password
-          #     readOnly: true
-          # volumes:
-          #   - name: pgpassword
-          #     secret:
-          #       secretName: blocky-postgres-secrets
-          #       items:
-          #         - key: password
-          #           path: password
+          volumeMounts:
+            - name: postgres
+              mountPath: /var/secrets/postgres
+              readOnly: true
+          volumes:
+            - name: postgres
+              secret:
+                secretName: blocky-db-app
           blocky:
             config:
               queryLog:
