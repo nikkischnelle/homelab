@@ -8,10 +8,29 @@ metadata:
     dashboards: "grafana"
     dev.schnelle.kub/backup: "hourly"
 spec:
-  disableDefaultAdminSecret: true
+  disableDefaultAdminSecret: false
   config:
     log:
       mode: console
+    auth:
+      disable_login_form: "true"
+    auth.generic_oauth:
+      enabled: "true"
+      name: "Authentik"
+      allow_sign_up: "true"
+      client_id: "${AUTH_CLIENT_ID}"
+      client_secret: "${AUTH_CLIENT_SECRET}"
+      scopes: "openid email profile offline_access roles"
+      email_attribute_path: email
+      login_attribute_path: username
+      name_attribute_path: full_name
+      groups_attribute_path: groups
+      auth_url: "https://auth.schnelle.dev/application/o/authorize/"
+      token_url: "https://auth.schnelle.dev/application/o/token/"
+      api_url: "https://auth.schnelle.dev/application/o/userinfo/"
+      role_attribute_path: "contains(groups[*], 'grafana-admins') && 'Admin' || contains(groups[*], 'grafana-editors') && 'Editor' || 'Viewer'"
+    server:
+      root_url: https://grafana.talos.schnelle.dev/
   persistentVolumeClaim:
     spec:
       accessModes:
@@ -33,7 +52,7 @@ spec:
                       number: 3000
                 path: /
                 pathType: Prefix
-        - host: &grafanaUrl2 monitoring.schnelle.dev
+        - host: &grafanaUrl2 grafana.schnelle.dev
           http: *grafana-http
       tls:
         - hosts:
@@ -51,16 +70,16 @@ spec:
               readinessProbe:
                 failureThreshold: 3
               env:
-                - name: GF_SECURITY_ADMIN_USER
+                - name: AUTH_CLIENT_ID
                   valueFrom:
                     secretKeyRef:
-                      key: user
-                      name: custom-grafana-admin-credentials
-                - name: GF_SECURITY_ADMIN_PASSWORD
+                      key: client-id
+                      name: grafana-oauth-secret
+                - name: AUTH_CLIENT_SECRET
                   valueFrom:
                     secretKeyRef:
-                      key: password
-                      name: custom-grafana-admin-credentials
+                      key: client-secret
+                      name: grafana-oauth-secret
           volumes:
             - name: grafana-data
               persistentVolumeClaim:
