@@ -26,6 +26,17 @@ spec:
         valueFiles:
           - $values/talos/provision/00-basics/argocd-values.yaml
         valuesObject:
+          global:
+            extraVolumes:
+              - name: trustbundle
+                configMap:
+                  name: trustbundle
+                  items:
+                    - key: ca.crt
+                      path: ca.crt
+            extraVolumeMounts:
+              - name: trustbundle
+                mountPath: /etc/ssl/certs/ca.crt
           configs:
             cm:
               oidc.config: |
@@ -34,3 +45,16 @@ spec:
                 clientID: NVQLYiWqF4jh1Ade9RpaWaoteQM5lDE8nYj3BvCx
                 clientSecret: $authentik-secret:clientSecret
                 requestedScopes: ["openid", "profile", "email", "groups"]
+                rootCA: |
+                  -----BEGIN CERTIFICATE-----
+                  MIIBwDCCAWWgAwIBAgIUDCKZ6DowrYXUY6SFvTigE0uWx0EwCgYIKoZIzj0EAwIw
+                  NTEYMBYGA1UEAwwPSG9tZWxhYiBSb290IENBMRkwFwYDVQQKDBBTY2huZWxsZSBI
+                  b21lbGFiMB4XDTI2MDEyMjE5MDk1MFoXDTM2MDEyMDE5MDk1MFowNTEYMBYGA1UE
+                  AwwPSG9tZWxhYiBSb290IENBMRkwFwYDVQQKDBBTY2huZWxsZSBIb21lbGFiMFkw
+                  EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZE6MbbTmIAeFrNZBpVUCx06nluwgXsIQ
+                  rqxCnRq9h2v9y0/hcn1WG6qZ29mIt5HgqcLwireAHzu3EV2O3lMACqNTMFEwHQYD
+                  VR0OBBYEFB9hpVfwkOwqh6HEfysdCzlFpNf3MB8GA1UdIwQYMBaAFB9hpVfwkOwq
+                  h6HEfysdCzlFpNf3MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSQAwRgIh
+                  AKo5voH55Jl/9FQ/Uqf/IKGKkyggByKH5jfhy1Qz7f6QAiEA00MMaRJntx9p91tY
+                  EznaodLSp2c20/znLHWGYdMpl4A=
+                  -----END CERTIFICATE-----
