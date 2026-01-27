@@ -39,11 +39,12 @@ spec:
             annotations:
               traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
               cert-manager.io/cluster-issuer: homelab
+              traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
             hosts:
-              - gatus.talos.schnelle.dev
+              - gatus.schnelle.dev
             tls:
               - hosts:
-                  - gatus.talos.schnelle.dev
+                  - gatus.schnelle.dev
                 secretName: gatus-tls-secret
           persistence:
             enabled: true
