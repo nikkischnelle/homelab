@@ -32,7 +32,7 @@ spec:
           podSecurityContext:
             fsGroup: 10000
             fsGroupChangePolicy: Always
-          containerSecurityContext: &secContext
+          containerSecurityContext: &secContextForgejo
             runAsUser: 10000
             runAsGroup: 10000
             allowPrivilegeEscalation: false
@@ -42,7 +42,7 @@ spec:
                 - ALL
             seccompProfile:
               type: RuntimeDefault
-          securityContext: *secContext
+          securityContext: *secContextForgejo
           valkey-cluster:
             enabled: false
           valkey:
@@ -138,9 +138,18 @@ spec:
       helm:
         valuesObject:
           podSecurityContext:
-            fsGroup: 10000
+            fsGroup: 1000
             fsGroupChangePolicy: Always
-          securityContext: *secContext
+          securityContext: &secContext
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           redisStandalone:
             name: "forgejo-redis-prod"
             resources:
