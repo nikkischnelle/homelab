@@ -1,0 +1,180 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authentik
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: authentik
+  sources:
+    - chart: authentik
+      repoURL: https://charts.goauthentik.io
+      targetRevision: 2025.12.1
+      helm:
+        valuesObject:
+          global:
+            securityContext:
+              runAsUser: 1069000
+              runAsGroup: 1069000
+              fsGroup: 1069000
+            env:
+              - name: AUTHENTIK_EMAIL__HOST
+                valueFrom:
+                  secretKeyRef:
+                    name: &email-secret authentik-email-secret
+                    key: host
+              - name: AUTHENTIK_EMAIL__PORT
+                valueFrom:
+                  secretKeyRef:
+                    name: *email-secret
+                    key: port
+              - name: AUTHENTIK_EMAIL__USERNAME
+                valueFrom:
+                  secretKeyRef:
+                    name: *email-secret
+                    key: username
+              - name: AUTHENTIK_EMAIL__PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: *email-secret
+                    key: password
+              - name: AUTHENTIK_EMAIL__FROM
+                valueFrom:
+                  secretKeyRef:
+                    name: *email-secret
+                    key: from
+              - name: AUTHENTIK_EMAIL__USE_TLS
+                valueFrom:
+                  secretKeyRef:
+                    name: *email-secret
+                    key: use-tls
+              - name: AUTHENTIK_EMAIL__USE_SSL
+                valueFrom:
+                  secretKeyRef:
+                    name: *email-secret
+                    key: use-ssl
+              - name: AUTHENTIK_SECRET_KEY
+                valueFrom:
+                  secretKeyRef:
+                    name: authentik-secret-key-secret
+                    key: secret-key
+              - name: AUTHENTIK_POSTGRESQL__HOST
+                valueFrom:
+                  secretKeyRef:
+                    name: &pg-secret authentik-db-app
+                    key: host
+              - name: AUTHENTIK_POSTGRESQL__USER
+                valueFrom:
+                  secretKeyRef:
+                    name: *pg-secret
+                    key: username
+              - name: AUTHENTIK_POSTGRESQL__PASSWORD
+                valueFrom:
+                  secretKeyRef:
+                    name: *pg-secret
+                    key: password
+              - name: AUTHENTIK_POSTGRESQL__NAME
+                valueFrom:
+                  secretKeyRef:
+                    name: *pg-secret
+                    key: dbname
+              - name: AUTHENTIK_REDIS__HOST
+                value: "authentik-redis"
+          server:
+            containerSecurityContext:
+              runAsNonRoot: true
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              seccompProfile:
+                type: RuntimeDefault
+              capabilities:
+                drop:
+                  - ALL
+            ingress:
+              enabled: true
+              ingressClassName: traefik
+              annotations:
+                traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                cert-manager.io/cluster-issuer: homelab
+              hosts:
+                - auth.schnelle.dev
+              tls:
+                - secretName: authentik-tls
+                  hosts:
+                    - auth.schnelle.dev
+          worker:
+            replicas: 2
+            containerSecurityContext:
+              runAsNonRoot: true
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              seccompProfile:
+                type: RuntimeDefault
+              capabilities:
+                drop:
+                  - ALL
+          postgresql:
+            enabled: false
+          redis:
+            enabled: false
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/authentik
+      targetRevision: HEAD
+      directory:
+        recurse: true
+    # DATABASE
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/databases/postgres/authentik
+      targetRevision: HEAD
+      directory:
+        recurse: true
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.8
+      helm:
+        valuesObject:
+          redisStandalone:
+            name: "authentik-redis"
+            resources:
+              requests:
+                memory: 256Mi
+                cpu: 100m
+              limits:
+                memory: 512Mi
+                cpu: 200m
+          podSecurityContext:
+            fsGroup: 1000
+            fsGroupChangePolicy: Always
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop:
+                - ALL
+          serviceMonitor:
+            enabled: false
+          redisExporter:
+            enabled: false
+          storageSpec:
+            volumeClaimTemplate:
+              spec:
+                accessModes: ["ReadWriteOnce"]
+                resources:
+                  requests:
+                    storage: 1Gi
