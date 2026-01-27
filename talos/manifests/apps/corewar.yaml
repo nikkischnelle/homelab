@@ -16,7 +16,7 @@ spec:
   source:
     chart: corewar
     repoURL: https://shonk-software.github.io/charts
-    targetRevision: 1.0.3
+    targetRevision: 1.0.4
     helm:
       valuesObject:
         backend:
