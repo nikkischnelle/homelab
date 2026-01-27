@@ -114,8 +114,7 @@ spec:
           replicas: 0
         gateway:
           service:
-            type: LoadBalancer
-            loadBalancerIP: "10.20.20.202"
+            type: ClusterIP
         chunksCache:
           resources:
             requests:
