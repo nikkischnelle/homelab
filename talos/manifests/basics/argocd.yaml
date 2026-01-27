@@ -39,9 +39,14 @@ spec:
                 mountPath: /etc/ssl/certs/ca.crt
           configs:
             cm:
+              admin.enabled: "false"
               oidc.config: |
                 name: Authentik
                 issuer: https://auth.schnelle.dev/application/o/argocd/
                 clientID: NVQLYiWqF4jh1Ade9RpaWaoteQM5lDE8nYj3BvCx
                 clientSecret: $authentik-secret:clientSecret
                 requestedScopes: ["openid", "profile", "email", "groups"]
+            rbac:
+              policy.csv: |
+                g, argocd-admins, role:admin
+              scopes: "[groups, email]"
