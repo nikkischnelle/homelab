@@ -14,6 +14,9 @@ spec:
     - Egress
   ingress:
     - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
         - podSelector:
             matchLabels:
               app.kubernetes.io/instance: prometheus-kube-prometheus-prometheus
@@ -42,6 +45,7 @@ spec:
         - protocol: TCP
           port: 8000
     - to:
+        - namespaceSelector: {}
         - podSelector:
             matchLabels:
               app.kubernetes.io/managed-by: cloudnative-pg
@@ -56,6 +60,28 @@ spec:
       ports:
         - protocol: TCP
           port: 9090
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+        - podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 192.168.0.0/16
+              - 172.16.0.0/20
+      ports:
+        - protocol: TCP
+          port: 443
+        - protocol: TCP
+          port: 80
 ---
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
