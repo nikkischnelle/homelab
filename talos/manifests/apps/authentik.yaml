@@ -107,12 +107,14 @@ spec:
                 cert-manager.io/cluster-issuer: homelab
               hosts:
                 - auth.schnelle.dev
+                - auth.talos.schnelle.dev
               tls:
                 - secretName: authentik-tls
                   hosts:
                     - auth.schnelle.dev
+                    - auth.talos.schnelle.dev
           worker:
-            replicas: 2
+            replicas: 1
             containerSecurityContext:
               runAsNonRoot: true
               readOnlyRootFilesystem: true
