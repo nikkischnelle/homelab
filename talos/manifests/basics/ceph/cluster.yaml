@@ -206,6 +206,7 @@ spec:
                 cert-manager.io/cluster-issuer: homelab
                 cert-manager.io/private-key-algorithm: ECDSA
                 cert-manager.io/private-key-size: "521"
+                traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
               host:
                 name: objectstore.talos.schnelle.dev
                 path: /
