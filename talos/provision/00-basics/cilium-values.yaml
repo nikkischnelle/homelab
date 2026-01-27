@@ -64,6 +64,17 @@ hubble:
       limits:
         cpu: "250m"
         memory: "256Mi"
+    ingress:
+      enabled: true
+      annotations:
+        traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+        cert-manager.io/cluster-issuer: homelab
+      hosts:
+        - hubble.talos.schnelle.dev
+      tls:
+        - secretName: hubble-tls
+          hosts:
+            - hubble.talos.schnelle.dev
 envoy:
   resources:
     requests:
