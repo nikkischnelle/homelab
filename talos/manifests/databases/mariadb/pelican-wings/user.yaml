@@ -6,7 +6,7 @@ metadata:
   namespace: default
 spec:
   name: pelican
-  host: "10.%"
+  host: "%"
   mariaDbRef:
     name: pelican-wings-mariadb
   passwordSecretKeyRef:
@@ -37,6 +37,6 @@ spec:
   privileges:
     - "ALL PRIVILEGES"
   database: "*"
-  host: "10.%"
+  host: "%"
   username: pelican
   grantOption: true

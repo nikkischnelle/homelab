@@ -3,14 +3,24 @@ apiVersion: k8s.mariadb.com/v1alpha1
 kind: MariaDB
 metadata:
   name: mariadb
-  namespace: pterodactyl
 spec:
+  bootstrapFrom:
+    backupRef:
+      name: pterodactyl-mariadb-backup
+      kind: PhysicalBackup
   rootPasswordSecretKeyRef:
     name: mariadb-secret
     key: root-password
   port: 3306
   storage:
     size: 5Gi
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 250m
+    limits:
+      memory: 1Gi
+      cpu: 500m
   replicas: 3
   galera:
     enabled: true

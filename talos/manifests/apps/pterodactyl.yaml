@@ -10,11 +10,9 @@ spec:
   project: default
   destination:
     server: https://kubernetes.default.svc
-    namespace: pterodactyl
+    namespace: default
   syncPolicy:
     automated: {}
-    syncOptions:
-      - CreateNamespace=true
   sources:
     - chart: pterodactyl-panel
       repoURL: https://schnelle-dev.github.io/charts
@@ -41,12 +39,12 @@ spec:
               port: 3306
               name: panel
               existingSecret:
-                secretName: panel-secret
+                secretName: pterodactyl-panel-secret
                 usernameKey: DB_USERNAME
                 passwordKey: DB_PASSWORD
             appKey:
               existingSecret:
-                secretName: panel-secret
+                secretName: pterodactyl-panel-secret
                 key: APP_KEY
             redis:
               host: pterodactyl-redis
@@ -54,7 +52,7 @@ spec:
               auth:
                 enabled: true
                 existingSecret:
-                  secretName: panel-secret
+                  secretName: pterodactyl-panel-secret
                   passwordKey: REDIS_PASSWORD
             cache_driver: redis
             session_driver: redis
@@ -62,12 +60,14 @@ spec:
           persistence:
             accessModes:
               - ReadWriteMany
-            size: 4Gi
+            size: 100Mi # these seem to be empty when using Redis for cache/session/queue
           ingress:
             enabled: true
             className: "traefik"
             annotations:
-              cert-manager.io/cluster-issuer: selfsigned-issuer
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
             hosts:
               - host: panel.schnelle.dev
                 paths:
@@ -88,7 +88,7 @@ spec:
           redisStandalone:
             name: "pterodactyl-redis"
             redisSecret:
-              secretName: panel-secret
+              secretName: pterodactyl-panel-secret
               secretKey: REDIS_PASSWORD
             resources:
               requests:
@@ -97,18 +97,11 @@ spec:
               limits:
                 memory: 512Mi
                 cpu: 200m
-          serviceMonitor:
-            enabled: true
-          redisExporter:
-            enabled: true
-            resources:
-              requests:
-                cpu: 100m
-                memory: 128Mi
-              limits:
-                cpu: 100m
-                memory: 128Mi
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/mariadb/pterodactyl
+      path: talos/manifests/databases/mariadb/pterodactyl
+      targetRevision: HEAD
+    # Additional
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/pterodactyl
       targetRevision: HEAD

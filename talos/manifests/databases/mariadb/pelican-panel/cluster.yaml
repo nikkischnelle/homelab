@@ -2,27 +2,25 @@
 apiVersion: k8s.mariadb.com/v1alpha1
 kind: MariaDB
 metadata:
-  name: pelican-wings-mariadb
+  name: pelican-panel-mariadb
   namespace: default
 spec:
+  bootstrapFrom:
+    backupRef:
+      name: pelican-panel-mariadb-backup
+      kind: PhysicalBackup
   rootPasswordSecretKeyRef:
-    name: pelican-wings-mariadb-secret
+    name: pelican-panel-mariadb-secret
     key: root-password
   port: 3306
-  service:
-    type: LoadBalancer
-    loadBalancerIP: 10.20.10.217
-  myCnf: |
-    [mariadb]
-    bind-address=*
   storage:
-    size: 20Gi
+    size: 5Gi
   resources:
     requests:
       memory: 512Mi
       cpu: 250m
     limits:
-      memory: 1536Mi
+      memory: 1Gi
       cpu: 500m
   replicas: 1
   galera:

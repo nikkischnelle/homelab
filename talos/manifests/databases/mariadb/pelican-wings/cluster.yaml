@@ -1,0 +1,38 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: MariaDB
+metadata:
+  name: pelican-wings-mariadb
+  namespace: default
+spec:
+  bootstrapFrom:
+    backupRef:
+      name: pelican-wings-mariadb-backup
+      kind: PhysicalBackup
+  rootPasswordSecretKeyRef:
+    name: pelican-wings-mariadb-secret
+    key: root-password
+  port: 3306
+  service:
+    type: LoadBalancer
+    loadBalancerIP: 10.20.20.217
+  myCnf: |
+    [mariadb]
+    bind-address=*
+  storage:
+    size: 20Gi
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 250m
+    limits:
+      memory: 1536Mi
+      cpu: 500m
+  replicas: 1
+  galera:
+    enabled: false
+  podMetadata:
+    labels:
+      dev.schnelle.kub/app: pelican-panel-mariadb
+      dev.schnelle.kub/type: database
+      dev.schnelle.kub/part-of: pelican

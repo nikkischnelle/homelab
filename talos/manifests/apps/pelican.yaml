@@ -53,8 +53,9 @@ spec:
                 externalSecretName: *secret
                 passwordKey: &redis_pw REDIS_PASSWORD
             dataPVC:
-              storageClassName: &storageClass "longhorn-storageclass"
+              storageClassName: &storageClass ceph-filesystem-nvme
               accessModes: &accessModes
+                - ReadWriteOnce
               size: 5Gi
             logsPVC:
               storageClassName: *storageClass
@@ -62,6 +63,12 @@ spec:
               size: 2Gi
           networkPolicy:
             enabled: true
+            defaultPolicy:
+              traefikIngress:
+                enabled: true
+                namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: traefik
             egressRules:
               - to:
                   - podSelector:
@@ -85,7 +92,9 @@ spec:
             enabled: true
             className: "traefik"
             annotations:
-              cert-manager.io/cluster-issuer: selfsigned-issuer
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
             hosts:
               - host: &host pelican.schnelle.dev
                 paths:
@@ -123,15 +132,15 @@ spec:
               limits:
                 memory: 512Mi
                 cpu: 200m
-          serviceMonitor:
-            enabled: false
-          redisExporter:
-            enabled: false
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/mariadb/pelican-panel
+      path: talos/manifests/databases/mariadb/pelican-panel
       targetRevision: HEAD
     # Wings Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/mariadb/pelican-wings
+      path: talos/manifests/databases/mariadb/pelican-wings
+      targetRevision: HEAD
+    # Additional
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/pelican
       targetRevision: HEAD

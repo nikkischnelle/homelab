@@ -18,7 +18,7 @@ metadata:
   namespace: default
 spec:
   name: pelican
-  host: "10.42.%"
+  host: "172.16.%"
   mariaDbRef:
     name: pelican-panel-mariadb
   passwordSecretKeyRef:
@@ -37,7 +37,7 @@ spec:
   privileges:
     - ALL
   database: pelican
-  host: "10.42.%"
+  host: "172.16.%"
   table: "*"
   username: pelican
   grantOption: true
