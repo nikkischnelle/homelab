@@ -1,0 +1,40 @@
+---
+cluster:
+  allowSchedulingOnControlPlanes: true
+  network:
+    podSubnets:
+      - 172.16.0.0/16
+    serviceSubnets:
+      - 172.17.0.0/16
+    cni:
+      name: none
+  proxy:
+    disabled: true
+  controllerManager:
+    extraArgs:
+      bind-address: 0.0.0.0
+  scheduler:
+    extraArgs:
+      bind-address: 0.0.0.0
+machine:
+  install:
+    image: factory.talos.dev/metal-installer-secureboot/ab8c9b20fed86ce7b716e87a3c5dc18175c132a736967fe3ad7f4dd981363540:v1.12.2
+  systemDiskEncryption:
+    ephemeral:
+      provider: luks2
+      keys:
+        - tpm: {}
+          slot: 0
+    state:
+      provider: luks2
+      keys:
+        - tpm: {}
+          slot: 0
+  kernel:
+    modules:
+      - name: thunderbolt
+      - name: thunderbolt_net
+  network:
+    nameservers:
+      - 9.9.9.9
+      - 149.112.112.112
