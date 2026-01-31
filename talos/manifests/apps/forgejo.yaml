@@ -134,7 +134,7 @@ spec:
     # REDIS
     - chart: redis
       repoURL: https://ot-container-kit.github.io/helm-charts/
-      targetRevision: 0.16.8
+      targetRevision: 0.16.9
       helm:
         valuesObject:
           podSecurityContext:
