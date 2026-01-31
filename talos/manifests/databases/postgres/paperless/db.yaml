@@ -1,0 +1,38 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: paperless-db
+spec:
+  instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+    major: 18
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    size: 8Gi
+    storageClass: ceph-block-nvme
+  bootstrap:
+    initdb: {}
+    # recovery:
+    #   source: hetzner-objectstore
+  # externalClusters:
+  #   - name: hetzner-objectstore
+  #     plugin:
+  #       name: barman-cloud.cloudnative-pg.io
+  #       parameters:
+  #         barmanObjectName: hetzner-objectstore
+  #         serverName: vaultwarden-db
+  plugins: # [A]
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: hetzner-objectstore
+  resources:
+    requests:
+      memory: 512Mi
+    limits:
+      memory: 1Gi

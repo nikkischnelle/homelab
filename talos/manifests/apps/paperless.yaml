@@ -10,7 +10,7 @@ spec:
   project: default
   destination:
     server: https://kubernetes.default.svc
-    namespace: paperless
+    namespace: default
   syncPolicy:
     automated: {}
     syncOptions:
@@ -24,7 +24,7 @@ spec:
   sources:
     - chart: paperless
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.4.5
+      targetRevision: 0.5.1
       helm:
         valuesObject:
           replicaCount: &replicas 1
@@ -35,9 +35,11 @@ spec:
             className: traefik
             annotations:
               traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-              cert-manager.io/cluster-issuer: selfsigned-issuer
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
             hosts:
-              - host: paperless.kub.schnelle.dev
+              - host: paperless.talos.schnelle.dev
                 paths:
                   - path: /
                     pathType: Prefix
@@ -47,9 +49,9 @@ spec:
                         port:
                           number: 8000
             tls:
-              - secretName: staticpages-tls
+              - secretName: paperless-tls
                 hosts:
-                  - paperless.kub.schnelle.dev
+                  - paperless.talos.schnelle.dev
           networkPolicy:
             enabled: true
             ingress:
@@ -58,7 +60,7 @@ spec:
                 - from:
                     - namespaceSelector:
                         matchLabels:
-                          kubernetes.io/metadata.name: kube-system
+                          kubernetes.io/metadata.name: traefik
                       podSelector:
                         matchLabels:
                           app.kubernetes.io/name: traefik
@@ -69,19 +71,27 @@ spec:
               enabled: false
           TZ: Europe/Amsterdam
           paperless:
-            url: https://paperless.kub.schnelle.dev
+            url: https://paperless.talos.schnelle.dev
             ocrLanguage: deu
-            dbHost: paperless-db-rw
-            dbPort: 5432
-            dbName: paperless
-            dbUser: paperless
-            redisHost: paperless-redis
-            redisPort: "6379"
+            database:
+              existingSecret:
+                name: paperless-db-app
+                dbHostKey: host
+                dbPortKey: port
+                dbNameKey: dbname
+                dbUserKey: username
+                dbPasswordKey: password
+            redis:
+              host: paperless-redis
+              port: 6379
+              existingSecret:
+                name: paperless-ngx-secret
+                redisPasswordKey: redis-password
             existingSecret:
               name: paperless-ngx-secret
-              secretKey: secret-key
-              dbPasswordKey: db-password
-              redisPasswordKey: redis-password
+              secretKeyKey: secret-key
+              adminUsernameKey: admin-username
+              adminPasswordKey: admin-password
           valkey:
             enabled: false
     # REDIS
@@ -102,20 +112,12 @@ spec:
               limits:
                 memory: 512Mi
                 cpu: 200m
-          serviceMonitor:
-            enabled: true
-          redisExporter:
-            enabled: true
-            resources:
-              requests:
-                cpu: 100m
-                memory: 128Mi
-              limits:
-                cpu: 100m
-                memory: 128Mi
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/postgres/paperless
+      path: talos/manifests/databases/postgres/paperless
+      targetRevision: HEAD
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/paperless
       targetRevision: HEAD
 # Manual export:
 # kubectl exec $(kubectl get pods -n paperless | grep -v redis | grep -v postgresql | grep paperless | cut -d' ' -f1) -- document_exporter /usr/src/paperless/export
