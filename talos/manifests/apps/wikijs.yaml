@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: wikijs-prod
+  name: wikijs
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
@@ -33,34 +33,50 @@ spec:
             requests:
               cpu: 100m
               memory: 256Mi
+          podSecurityContext:
+            fsGroup: 1000
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: temp
+              mountPath: /wiki/data
+          volumes:
+            - name: temp
+              emptyDir: {}
           ingress:
             enabled: true
+            ingressClassName: traefik
             hosts:
               - host: wiki.schnelle.dev
                 paths:
                   - path: /
                     pathType: Prefix
-              - host: wiki.kub.schnelle.dev
+              - host: wiki.talos.schnelle.dev
                 paths:
                   - path: /
                     pathType: Prefix
             annotations:
-              kubernetes.io/ingress.class: traefik
               traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-              cert-manager.io/cluster-issuer: selfsigned-issuer
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
             tls:
               - secretName: wikijs-tls
                 hosts:
                   - wiki.schnelle.dev
-                  - wiki.kub.schnelle.dev
+                  - wiki.talos.schnelle.dev
           postgresql:
             enabled: false
-            postgresqlUser: wikijs
-            postgresqlDatabase: wikijs
-            postgresqlHost: db-wikijs-prod-rw
-            existingSecret: wikijs-secrets
+            postgresqlUser: app
+            postgresqlDatabase: app
+            postgresqlHost: wikijs-db-rw
+            existingSecret: wikijs-db-app
             existingSecretKey: password
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/postgres/wikijs-prod
+      path: talos/manifests/databases/postgres/wikijs
       targetRevision: HEAD
