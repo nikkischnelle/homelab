@@ -99,6 +99,5 @@ spec:
           restartPolicy: OnFailure
           volumes:
             - name: pgdump-volume
-              nfs:
-                server: 10.20.0.20
-                path: /backup/databases
+              persistentVolumeClaim:
+                claimName: vaultwarden-pgdump-pvc
