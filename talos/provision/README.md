@@ -38,3 +38,7 @@ helm upgrade --install cilium cilium/cilium --namespace kube-system --values 00-
 ```bash
 helm upgrade --install traefik traefik/traefik --namespace traefik --create-namespace --values 00-basics/traefik-values.yaml --set="metrics.prometheus.serviceMonitor.enabled=false"
 ```
+
+```bash
+helm upgrade --install argoc-cd argo/argo-cd --namespace argocd --create-namespace --values 00-basics/argocd-values.yaml
+```
