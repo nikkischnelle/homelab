@@ -3,31 +3,24 @@ apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
   name: vaultwarden-db
-  namespace: vaultwarden
 spec:
   instances: 2
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
-    name: postgresql
-    major: 17
+    name: postgresql-minimal-trixie
+    major: 18
   monitoring:
     enablePodMonitor: true
   storage:
     size: 8Gi
-    storageClass: longhorn-strict-local-no-backup
+    storageClass: ceph-block-nvme
   bootstrap:
     initdb:
       database: vaultwarden
       owner: vaultwarden
       secret:
         name: vaultwarden-postgres-secrets
-        # import:
-        #   type: microservice
-        #   databases:
-        #     - vaultwarden
-        #   source:
-        #     externalCluster: old
         # recovery:
         #   source: hetzner-objectstore
   externalClusters:

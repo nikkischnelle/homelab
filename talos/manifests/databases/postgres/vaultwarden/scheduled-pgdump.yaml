@@ -1,0 +1,104 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: vaultwarden-pgdump-pv
+spec:
+  capacity:
+    storage: 100Gi # ignored by NFS
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  mountOptions:
+    - nfsvers=4.1
+  nfs:
+    server: 10.20.20.201
+    path: /backup/databases
+  storageClassName: ""
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vaultwarden-pgdump-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 100Gi # ignored by NFS
+  volumeName: vaultwarden-pgdump-pv
+  storageClassName: ""
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vaultwarden-pgdump
+spec:
+  schedule: "0 0 * * *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          securityContext:
+            runAsUser: 10100
+            runAsGroup: 10100
+            fsGroup: 10100
+            runAsNonRoot: true
+          containers:
+            - name: pgdump
+              image: postgres:18
+              command: ["/bin/sh"]
+              args:
+                - "-c"
+                - |
+                  pg_dump -f /backup/vaultwarden_backup.dump &&
+                  echo "PG dump completed. Compressing" &&
+                  mv /backup/vaultwarden_backup.dump.zst /backup/vaultwarden_backup.dump.zst.old || true &&
+                  zstd /backup/vaultwarden_backup.dump &&
+                  rm /backup/vaultwarden_backup.dump &&
+                  echo "Compression completed."
+              securityContext:
+                runAsUser: 10100
+                runAsGroup: 10100
+                runAsNonRoot: true
+                readOnlyRootFilesystem: true
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+              resources:
+                requests:
+                  memory: "128Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "256Mi"
+                  cpu: "250m"
+              env:
+                - name: PGUSER
+                  valueFrom:
+                    secretKeyRef:
+                      name: &secret vaultwarden-db-app
+                      key: username
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: password
+                - name: PGHOST
+                  value: vaultwarden-db-r
+                - name: PGDATABASE
+                  value: vaultwarden
+              volumeMounts:
+                - name: pgdump-volume
+                  mountPath: /backup
+          restartPolicy: OnFailure
+          volumes:
+            - name: pgdump-volume
+              nfs:
+                server: 10.20.0.20
+                path: /backup/databases

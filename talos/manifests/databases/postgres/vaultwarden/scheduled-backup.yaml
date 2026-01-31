@@ -3,11 +3,10 @@ apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
   name: vaultwarden-db-scheduled-backup
-  namespace: vaultwarden
 spec:
   cluster:
     name: vaultwarden-db
-  schedule: '0 0 0 * * *'
+  schedule: "0 0 * * * *"
   backupOwnerReference: self
   method: plugin
   pluginConfiguration:

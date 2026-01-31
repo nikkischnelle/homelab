@@ -10,11 +10,9 @@ spec:
   project: default
   syncPolicy:
     automated: {}
-    syncOptions:
-      - CreateNamespace=true
   destination:
     server: https://kubernetes.default.svc
-    namespace: vaultwarden
+    namespace: default
   sources:
     - chart: vaultwarden
       repoURL: https://guerzon.github.io/vaultwarden
@@ -49,10 +47,15 @@ spec:
           ingress:
             enabled: true
             class: traefik
+            nginxIngressAnnotations: false
+            additionalAnnotations:
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
             tlsSecret: vaultwarden-tls
             hostname: vault.queercrew.de
             allowList: "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/postgres/vaultwarden
+      path: talos/manifests/databases/postgres/vaultwarden
       targetRevision: HEAD
