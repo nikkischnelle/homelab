@@ -43,7 +43,7 @@ spec:
               oidc.config: |
                 name: Authentik
                 issuer: https://auth.schnelle.dev/application/o/argocd/
-                clientID: NVQLYiWqF4jh1Ade9RpaWaoteQM5lDE8nYj3BvCx
+                clientID: 0g4SKf96xXTu57XXM2wM0Oz9OwIR5snYMhxhyuSS
                 clientSecret: $authentik-secret:clientSecret
                 requestedScopes: ["openid", "profile", "email", "groups"]
             rbac:
