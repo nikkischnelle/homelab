@@ -12,7 +12,7 @@ spec:
     automated: {}
   destination:
     server: https://kubernetes.default.svc
-    namespace: immich
+    namespace: default
   sources:
     - chart: immich
       repoURL: ghcr.io/immich-app/immich-charts
@@ -28,17 +28,25 @@ spec:
                     tag: v2.5.2
                   env:
                     DB_HOSTNAME:
-                      value: immich-db-rw
+                      valueFrom:
+                        secretKeyRef:
+                          name: &immich-db-secret immich-db-app
+                          key: host
                     DB_USERNAME:
                       valueFrom:
                         secretKeyRef:
-                          name: immich-postgres-secrets
+                          name: *immich-db-secret
                           key: username
                     DB_PASSWORD:
                       valueFrom:
                         secretKeyRef:
-                          name: immich-postgres-secrets
+                          name: *immich-db-secret
                           key: password
+                    DB_DATABASE_NAME:
+                      valueFrom:
+                        secretKeyRef:
+                          name: *immich-db-secret
+                          key: dbname
                     REDIS_HOSTNAME:
                       value: immich-redis
           immich:
@@ -48,8 +56,22 @@ spec:
               library:
                 existingClaim: immich-library
           server:
+            defaultPodOptions:
+              securityContext:
+                runAsUser: 100000
+                runAsGroup: 100000
+                fsGroup: 100000
+                runAsNonRoot: true
+                seccompProfile:
+                  type: RuntimeDefault
             controllers:
               main:
+                defaultContainerOptions:
+                  securityContext:
+                    allowPrivilegeEscalation: false
+                    capabilities:
+                      drop:
+                        - ALL
                 containers:
                   main:
                     image:
@@ -60,9 +82,17 @@ spec:
                 enabled: true
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-                  cert-manager.io/cluster-issuer: selfsigned-issuer
+                  cert-manager.io/cluster-issuer: homelab
+                  cert-manager.io/private-key-algorithm: ECDSA
+                  cert-manager.io/private-key-size: "521"
                 hosts:
                   - host: photos.schnelle.dev
+                    paths:
+                      - path: /
+                        pathType: Prefix
+                        service:
+                          identifier: main
+                  - host: photos.talos.schnelle.dev
                     paths:
                       - path: /
                         pathType: Prefix
@@ -72,18 +102,37 @@ spec:
                   - secretName: immich-tls-secret
                     hosts:
                       - photos.schnelle.dev
+                      - photos.talos.schnelle.dev
           machine-learning:
             enabled: true
+            defaultPodOptions:
+              securityContext:
+                runAsUser: 100000
+                runAsGroup: 100000
+                fsGroup: 100000
+                runAsNonRoot: true
+                seccompProfile:
+                  type: RuntimeDefault
             controllers:
               main:
+                defaultContainerOptions:
+                  securityContext:
+                    allowPrivilegeEscalation: false
+                    capabilities:
+                      drop:
+                        - ALL
                 containers:
                   main:
                     image:
                       # renovate: depName=ghcr.io/immich-app/immich-server
                       tag: v2.5.2
+    # Additional
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/immich
+      targetRevision: HEAD
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: kubernetes/databases/postgres/immich
+      path: talos/manifests/databases/postgres/immich
       targetRevision: HEAD
     # REDIS
     - chart: redis
@@ -100,26 +149,3 @@ spec:
               limits:
                 memory: 512Mi
                 cpu: 200m
-          serviceMonitor:
-            enabled: true
-          redisExporter:
-            enabled: true
-            resources:
-              requests:
-                cpu: 100m
-                memory: 128Mi
-              limits:
-                cpu: 100m
-                memory: 128Mi
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: immich-library
-  namespace: immich
-spec:
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: 10Gi
