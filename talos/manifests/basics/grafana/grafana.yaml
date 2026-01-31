@@ -7,6 +7,10 @@ metadata:
   labels:
     dashboards: "grafana"
     dev.schnelle.kub/backup: "hourly"
+  annotations:
+    cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "521"
 spec:
   disableDefaultAdminSecret: false
   config:
