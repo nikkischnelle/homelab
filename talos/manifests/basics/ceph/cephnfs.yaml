@@ -9,10 +9,10 @@ spec:
     active: 1
     resources:
       limits:
-        cpu: "500m"
+        cpu: 2
         memory: "4Gi"
       requests:
-        cpu: "250m"
+        cpu: "500m"
         memory: "2Gi"
     logLevel: NIV_INFO
 ---
