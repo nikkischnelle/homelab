@@ -11,8 +11,8 @@
   separateMajorMinor: true,
   separateMinorPatch: true,
   separateMultipleMajor: true,
-  prHourlyLimit: 5,
-  prConcurrentLimit: 5,
+  prHourlyLimit: 10,
+  prConcurrentLimit: 15,
   argocd: {
     managerFilePatterns: [
       '/\\.ya?ml$/',
