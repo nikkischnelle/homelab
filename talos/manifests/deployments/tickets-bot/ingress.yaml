@@ -6,6 +6,8 @@ metadata:
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
     cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "521"
 spec:
   ingressClassName: traefik
   rules:

@@ -46,6 +46,8 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
     traefik.ingress.kubernetes.io/router.middlewares: default-redirect-to-https@kubernetescrd
     cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "521"
 spec:
   rules:
     - host: cloud.queercrew.de
