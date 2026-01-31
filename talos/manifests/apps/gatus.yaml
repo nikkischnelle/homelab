@@ -9,8 +9,6 @@ metadata:
 spec:
   syncPolicy:
     automated: {}
-    syncOptions:
-      - CreateNamespace=true
   project: default
   sources:
     - repoURL: https://github.com/nikkischnelle/homelab.git
@@ -123,4 +121,4 @@ spec:
                 alerts: *default-alerts
   destination:
     server: https://kubernetes.default.svc
-    namespace: gatus
+    namespace: default
