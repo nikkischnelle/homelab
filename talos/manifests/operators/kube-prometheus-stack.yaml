@@ -66,6 +66,7 @@ spec:
             storageSpec:
               volumeClaimTemplate:
                 spec:
+                  storageClassName: ceph-block-nvme
                   accessModes: ["ReadWriteOnce"]
                   resources:
                     requests:
