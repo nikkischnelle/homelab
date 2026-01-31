@@ -6,6 +6,8 @@ metadata:
   namespace: backup
 spec:
   schedule: "*/30 * * * *"
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
       template:
