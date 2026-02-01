@@ -37,10 +37,15 @@ spec:
           resources:
             osd:
               limits:
-                memory: "3Gi"
+                memory: "2Gi"
               requests:
                 cpu: "500m"
-                memory: "1500Mi"
+                memory: "1Gi"
+            mon:
+              limits:
+                memory: "2Gi"
+              requests:
+                memory: "512Mi"
           mgr:
             modules:
               - name: rook
@@ -125,10 +130,10 @@ spec:
                 resources:
                   limits:
                     cpu: "2"
-                    memory: "2Gi"
+                    memory: "1Gi"
                   requests:
                     cpu: "500m"
-                    memory: "1Gi"
+                    memory: "256Mi"
                 priorityClassName: system-cluster-critical
             storageClass:
               enabled: true
@@ -168,10 +173,10 @@ spec:
                 resources:
                   limits:
                     cpu: "2"
-                    memory: "2Gi"
+                    memory: "512Mi"
                   requests:
                     cpu: "500m"
-                    memory: "1Gi"
+                    memory: "128Mi"
                 priorityClassName: system-cluster-critical
             storageClass:
               enabled: false
@@ -198,10 +203,10 @@ spec:
                 port: 80
                 resources:
                   limits:
-                    memory: "2Gi"
+                    memory: "512Mi"
                   requests:
                     cpu: "1"
-                    memory: "1Gi"
+                    memory: "256Mi"
                 instances: 1
                 priorityClassName: system-cluster-critical
             storageClass:
