@@ -145,6 +145,20 @@ spec:
               limits:
                 memory: 512Mi
                 cpu: 200m
+          podSecurityContext:
+            fsGroup: 1000
+            fsGroupChangePolicy: Always
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop:
+                - ALL
           storageSpec:
             volumeClaimTemplate:
               spec:
