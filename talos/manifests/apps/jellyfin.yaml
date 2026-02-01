@@ -1,0 +1,85 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jellyfin
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jellyfin
+  sources:
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/jellyfin
+      targetRevision: HEAD
+      directory:
+        recurse: true
+    # JELLYFIN
+    - chart: jellyfin
+      repoURL: https://jellyfin.github.io/jellyfin-helm
+      targetRevision: 2.7.0
+      helm:
+        valuesObject:
+          image:
+            # renovate: depName=docker.io/jellyfin/jellyfin
+            tag: 10.11.6
+          securityContext:
+            capabilities:
+              add:
+                - "SYS_ADMIN"
+              drop:
+                - "ALL"
+            privileged: true
+          deploymentStrategy:
+            type: Recreate
+          service:
+            type: LoadBalancer
+            loadBalancerIP: 10.20.20.214
+          ingress:
+            enabled: true
+            className: traefik
+            annotations:
+              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "521"
+            hosts:
+              - host: jelly.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+            tls:
+              - secretName: jellyfin-tls
+                hosts:
+                  - jelly.schnelle.dev
+          volumes:
+            - name: dri
+              hostPath:
+                path: /dev/dri
+            - name: my-media
+              persistentVolumeClaim:
+                claimName: jellyfin-media-pvc
+          volumeMounts:
+            - name: dri
+              mountPath: /dev/dri
+            - name: my-media
+              mountPath: /mnt
+          nodeSelector:
+            gpu: intel-xe # replace with node capabilities? or whatever they're called now
+          persistence:
+            config:
+              enabled: true
+              size: 10Gi
+            media:
+              enabled: false
+          metrics:
+            enabled: true
+            serviceMonitor:
+              enabled: true
