@@ -21,8 +21,8 @@ spec:
         - CREATE EXTENSION earthdistance CASCADE;
   resources:
     requests:
-      memory: 512Mi
+      memory: 128Mi
       cpu: 250m
     limits:
-      memory: 1Gi
+      memory: 256Gi
       cpu: 500m

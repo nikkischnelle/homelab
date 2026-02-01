@@ -124,7 +124,7 @@ spec:
           resources:
             requests:
               cpu: 200m
-              memory: 256Mi
+              memory: 64Mi
             limits:
-              cpu: "1"
-              memory: 256Mi
+              cpu: 400m
+              memory: 128Mi
