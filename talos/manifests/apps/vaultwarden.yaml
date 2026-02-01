@@ -28,6 +28,13 @@ spec:
             existingSecretKey: ""
             existingSecretUserKey: username
             existingSecretPasswordKey: password
+          resources:
+            requests:
+              memory: 50Mi
+              cpu: 100m
+            limits:
+              memory: 512Mi
+              cpu: 500m
           replicas: 1
           service:
             sessionAffinity: ClientIP

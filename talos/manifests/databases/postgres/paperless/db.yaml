@@ -26,13 +26,13 @@ spec:
   #       parameters:
   #         barmanObjectName: hetzner-objectstore
   #         serverName: vaultwarden-db
-  plugins: # [A]
+  plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
         barmanObjectName: hetzner-objectstore
   resources:
     requests:
-      memory: 512Mi
+      memory: 256Mi
     limits:
-      memory: 1Gi
+      memory: 512Mi

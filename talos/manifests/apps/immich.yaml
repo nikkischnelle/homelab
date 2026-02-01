@@ -57,6 +57,13 @@ spec:
                 existingClaim: immich-library
           server:
             defaultPodOptions:
+              resources:
+                requests:
+                  memory: 512Mi
+                  cpu: 250m
+                limits:
+                  memory: 2Gi
+                  cpu: 1
               securityContext:
                 runAsUser: 100000
                 runAsGroup: 100000
@@ -106,6 +113,13 @@ spec:
           machine-learning:
             enabled: true
             defaultPodOptions:
+              resources:
+                requests:
+                  memory: 256Mi
+                  cpu: 250m
+                limits:
+                  memory: 2Gi
+                  cpu: 2
               securityContext:
                 runAsUser: 100000
                 runAsGroup: 100000
@@ -144,8 +158,8 @@ spec:
             name: "immich-redis"
             resources:
               requests:
-                memory: 256Mi
+                memory: 20Mi
                 cpu: 100m
               limits:
-                memory: 512Mi
+                memory: 128Mi
                 cpu: 200m
