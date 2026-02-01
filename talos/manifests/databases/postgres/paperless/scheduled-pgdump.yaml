@@ -43,9 +43,9 @@ spec:
       template:
         spec:
           securityContext:
-            runAsUser: 10100
-            runAsGroup: 10100
-            fsGroup: 10100
+            runAsUser: 11111111
+            runAsGroup: 11111111
+            fsGroup: 11111111
             runAsNonRoot: true
           containers:
             - name: pgdump
@@ -61,8 +61,8 @@ spec:
                   rm /backup/paperless_backup.dump &&
                   echo "Compression completed."
               securityContext:
-                runAsUser: 10100
-                runAsGroup: 10100
+                runAsUser: 11111111
+                runAsGroup: 11111111
                 runAsNonRoot: true
                 readOnlyRootFilesystem: true
                 allowPrivilegeEscalation: false
