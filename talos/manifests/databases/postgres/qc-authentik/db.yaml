@@ -5,7 +5,7 @@ metadata:
   name: qc-authentik-db
   namespace: queercrew
 spec:
-  instances: 3
+  instances: 2
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
@@ -39,7 +39,7 @@ spec:
   resources:
     requests:
       cpu: 250m
-      memory: 1Gi
+      memory: 256Mi
     limits:
       cpu: 500m
-      memory: 2Gi
+      memory: 512Mi
