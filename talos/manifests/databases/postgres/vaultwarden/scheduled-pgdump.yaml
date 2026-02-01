@@ -82,7 +82,7 @@ spec:
                 - name: PGUSER
                   valueFrom:
                     secretKeyRef:
-                      name: &secret vaultwarden-db-app
+                      name: &secret vaultwarden-postgres-secrets
                       key: username
                 - name: PGPASSWORD
                   valueFrom:
