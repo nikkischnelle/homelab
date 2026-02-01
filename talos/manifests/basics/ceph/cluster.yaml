@@ -22,7 +22,14 @@ spec:
     helm:
       valuesObject:
         toolbox:
-          enabled: true
+          enabled: false
+          resources:
+            limits:
+              memory: 256Mi
+              cpu: 500m
+            requests:
+              memory: 128Mi
+              cpu: 100m
         monitoring:
           enabled: true
           createPrometheusRules: true
