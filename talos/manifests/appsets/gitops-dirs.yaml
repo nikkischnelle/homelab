@@ -16,6 +16,7 @@ spec:
           - dirName: operators
           - dirName: apps
           - dirName: monitoring-extras
+          - dirName: vms
   template:
     metadata:
       name: "{{.dirName}}-dir"

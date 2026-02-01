@@ -1,0 +1,42 @@
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: nextcloud-flatcar
+  namespace: queercrew
+  labels:
+    app: queercrew-nextcloud
+spec:
+  running: true
+  template:
+    spec:
+      domain:
+        devices:
+          disks:
+            - name: disk0
+              disk:
+                bus: virtio
+            - name: ncdata-volume
+              disk:
+                bus: virtio
+            - name: cloudinitdisk
+              disk:
+                bus: virtio
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+          limits:
+            cpu: "2"
+            memory: 4Gi
+      volumes:
+        - name: disk0
+          persistentVolumeClaim:
+            claimName: flatcar-beta
+        - name: ncdata-volume
+          persistentVolumeClaim:
+            claimName: nextcloud-data-pvc
+        - name: cloudinitdisk
+          cloudInitConfigDrive:
+            secretRef:
+              name: nextcloud-flatcar-cloudinit

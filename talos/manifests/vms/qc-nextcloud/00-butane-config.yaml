@@ -1,0 +1,70 @@
+---
+# -- this needs to be transpiled into json and then pasted into the machine configuration.
+# podman run --rm -i quay.io/coreos/butane:latest < talos/manifests/vms/qc-nextcloud/00-butane-config.yaml
+variant: flatcar
+version: 1.0.0
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG+r1Gqwxstxou7BUXz1MIi8mKB8dLeMKDPgVOhTW4Ak nikki@schnelle.dev"
+storage:
+  filesystems:
+    - device: /dev/vdb
+      format: xfs
+      label: ncdata
+      with_mount_unit: true
+      path: /mnt/ncdata
+systemd:
+  units:
+    - name: mnt-backup.mount
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Mount Backup VirtioFS
+        After=network-online.target
+        Wants=network-online.target
+
+        [Mount]
+        What=10.20.0.20:/backup/nextcloud-queercrew
+        Where=/mnt/backup
+        Type=nfs
+        Options=defaults
+
+        [Install]
+        WantedBy=multi-user.target
+    - name: nextcloud-aio.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Nextcloud AIO Master Container
+        After=docker.service mnt-backup.mount mnt-ncdata.mount
+        Requires=docker.service mnt-backup.mount mnt-ncdata.mount
+
+        [Service]
+        TimeoutStartSec=0
+        Restart=always
+
+        ExecStartPre=-/usr/bin/docker pull nextcloud/all-in-one:latest
+        ExecStartPre=-/usr/bin/docker rm -f nextcloud-aio-mastercontainer
+
+        ExecStart=/usr/bin/docker run --init \
+            --sig-proxy=false \
+            --name nextcloud-aio-mastercontainer \
+            --restart always \
+            --publish 8080:8080 \
+            --volume nextcloud_aio_mastercontainer:/mnt/docker-aio-config \
+            --volume /var/run/docker.sock:/var/run/docker.sock:ro \
+            --env APACHE_PORT=11000 \
+            --env APACHE_IP_BINDING=0.0.0.0 \
+            --env TALK_PORT=3478 \
+            --env NEXTCLOUD_MOUNT="/mnt/" \
+            --env NEXTCLOUD_UPLOAD_LIMIT=100G \
+            --env NEXTCLOUD_MAX_TIME=7200 \
+            --env NEXTCLOUD_MEMORY_LIMIT=2048M \
+            --env "NEXTCLOUD_ADDITIONAL_APKS=imagemagick libreoffice libreoffice-lang-de" \
+            --env NEXTCLOUD_ADDITIONAL_PHP_EXTENSIONS=imagick \
+            nextcloud/all-in-one:latest
+
+        [Install]
+        WantedBy=multi-user.target

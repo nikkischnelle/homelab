@@ -12,6 +12,7 @@ spec:
     developerConfiguration:
       featureGates:
         - LiveMigration
+        - KubevirtSeccompProfile
     smbios:
       sku: "TalosCloud"
       version: "v0.1.0"

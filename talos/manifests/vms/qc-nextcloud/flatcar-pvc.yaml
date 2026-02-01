@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flatcar-beta
+  namespace: queercrew
+  annotations:
+    cdi.kubevirt.io/storage.import.endpoint: "https://beta.release.flatcar-linux.net/amd64-usr/current/flatcar_production_kubevirt_image.qcow2"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 15Gi
+  storageClassName: ceph-block-nvme
