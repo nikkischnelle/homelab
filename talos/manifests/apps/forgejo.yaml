@@ -112,8 +112,8 @@ spec:
               - name: "Authentik"
                 provider: "openidConnect"
                 existingSecret: forgejo-authentik-oauth
-                autoDiscoverUrl: "https://auth.queercrew.de/application/o/forgejo/.well-known/openid-configuration"
-                iconUrl: "https://auth.queercrew.de/static/dist/assets/icons/icon.png"
+                autoDiscoverUrl: "https://auth.schnelle.dev/application/o/forgejo/.well-known/openid-configuration"
+                iconUrl: "https://auth.schnelle.dev/static/dist/assets/icons/icon.png"
                 scopes: "email profile"
             metrics:
               enabled: true
