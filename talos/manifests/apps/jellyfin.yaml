@@ -31,13 +31,20 @@ spec:
           image:
             # renovate: depName=docker.io/jellyfin/jellyfin
             tag: 10.11.6
+          podSecurityContext:
+            fsGroup: 3003
+            runAsUser: 3003
+            runAsGroup: 44
           securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: true # NEEDED FOR VAAPI
+            readOnlyRootFilesystem: false # TODO
+            seccompProfile:
+              type: RuntimeDefault
             capabilities:
-              add:
-                - "SYS_ADMIN"
               drop:
                 - "ALL"
-            privileged: true
+            privileged: true # NEEDED FOR privilegeEscalation
           deploymentStrategy:
             type: Recreate
           service:
