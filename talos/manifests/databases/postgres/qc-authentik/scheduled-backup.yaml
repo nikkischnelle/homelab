@@ -1,0 +1,14 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: qc-authentik-db-scheduled-backup
+  namespace: queercrew
+spec:
+  cluster:
+    name: qc-authentik-db
+  schedule: "0 0 * * * *"
+  backupOwnerReference: self
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
