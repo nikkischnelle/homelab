@@ -1,0 +1,30 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: qc-nextcloud
+  namespace: queercrew
+  labels:
+    app: queercrew-nextcloud
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
+    traefik.ingress.kubernetes.io/router.middlewares: default-redirect-to-https@kubernetescrd
+    cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "521"
+spec:
+  rules:
+    - host: cloud.queercrew.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: nextcloud-service
+                port:
+                  number: 11000
+  tls:
+    - hosts:
+        - cloud.queercrew.de
+      secretName: qc-nextcloud-tls-secret
