@@ -8,6 +8,7 @@ spec:
   schedule: "*/30 * * * *"
   successfulJobsHistoryLimit: 5
   failedJobsHistoryLimit: 3
+  concurrencyPolicy: Replace
   jobTemplate:
     spec:
       template:
