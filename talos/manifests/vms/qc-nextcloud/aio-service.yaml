@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nextcloud-service
+  namespace: queercrew
+  labels:
+    app: queercrew-nextcloud
+spec:
+  selector:
+    vm.kubevirt.io/name: nextcloud-flatcar
+  ports:
+    - protocol: TCP
+      port: 11000
+      targetPort: 11000
+  type: ClusterIP
