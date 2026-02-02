@@ -1,9 +1,0 @@
----
-apiVersion: postgresql.cnpg.io/v1
-kind: ClusterImageCatalog
-metadata:
-  name: postgresql
-spec:
-  images:
-    - major: 17
-      image: ghcr.io/cloudnative-pg/postgresql:17.6-1-bookworm@sha256:3099c2dc4f7f23e62abf370bb9d693e81685244fe5479329cedebb51d2af2e6b

@@ -6,7 +6,6 @@ metadata:
   namespace: argocd
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
-    traefik.ingress.kubernetes.io/router.middlewares: default-redirect-to-https@kubernetescrd
     cert-manager.io/cluster-issuer: selfsigned-issuer
 spec:
   ingressClassName: traefik
