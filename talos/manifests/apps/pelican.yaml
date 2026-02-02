@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.3.3
+      targetRevision: 0.4.4
       helm:
         valuesObject:
           image:
@@ -35,6 +35,12 @@ spec:
               memory: 1Gi
           pelican:
             appUrl: "https://pelican.schnelle.dev"
+            appName: "Schnelle"
+            trustedProxies: "172.16.0.0/16"
+            appKeyExistingSecret:
+              enabled: true
+              name: pelican-panel-secret
+              key: APP_KEY
             externalDatabase:
               enabled: true
               host: pelican-panel-mariadb
@@ -61,6 +67,18 @@ spec:
               storageClassName: *storageClass
               accessModes: *accessModes
               size: 2Gi
+            backup:
+              s3:
+                enabled: true
+                usePathStyleEndpoint: false
+                region: eu-central
+                endpoint: https://nbg1.your-objectstorage.com
+                existingSecret:
+                  name: pelican-panel-secret
+                  regionKey: AWS_BACKUP_REGION
+                  bucketKey: AWS_BACKUP_BUCKET
+                  accessKeyIdKey: AWS_BACKUP_ACCESS_KEY_ID
+                  secretAccessKeyKey: AWS_BACKUP_SECRET_ACCESS_KEY
           networkPolicy:
             enabled: true
             defaultPolicy:
@@ -113,6 +131,17 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
           livenessProbe: *probe
+          volumes:
+            - name: mariadb-trustbundle
+              secret:
+                secretName: pelican-panel-mariadb-ca-bundle
+          volumeMounts:
+            - name: mariadb-trustbundle
+              mountPath: /etc/ssl/certs/mariadb-trustbundle
+              readOnly: true
+          env:
+            - name: MYSQL_ATTR_SSL_CA
+              value: /etc/ssl/certs/mariadb-trustbundle/ca.crt
     # REDIS
     - chart: redis
       repoURL: https://ot-container-kit.github.io/helm-charts/

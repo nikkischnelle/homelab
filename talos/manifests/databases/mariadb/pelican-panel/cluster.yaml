@@ -12,6 +12,10 @@ spec:
   rootPasswordSecretKeyRef:
     name: pelican-panel-mariadb-secret
     key: root-password
+  tls:
+    enabled: true
+    required: true
+    galeraSSTEnabled: false
   port: 3306
   storage:
     size: 5Gi
@@ -22,9 +26,9 @@ spec:
     limits:
       memory: 256Mi
       cpu: 500m
-  replicas: 1
+  replicas: 3
   galera:
-    enabled: false
+    enabled: true
   podMetadata:
     labels:
       dev.schnelle.kub/app: pelican-panel-mariadb

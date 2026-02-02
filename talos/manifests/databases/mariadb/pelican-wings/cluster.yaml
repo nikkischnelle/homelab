@@ -12,6 +12,10 @@ spec:
   rootPasswordSecretKeyRef:
     name: pelican-wings-mariadb-secret
     key: root-password
+  tls:
+    enabled: true
+    required: false
+    galeraSSTEnabled: false
   port: 3306
   service:
     type: LoadBalancer
