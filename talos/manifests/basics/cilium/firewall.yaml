@@ -25,6 +25,8 @@ spec:
         - ports:
             - port: "50000"
               protocol: TCP
+            - port: "50001"
+              protocol: TCP
             - port: "6443"
               protocol: TCP
     - fromEntities:
@@ -92,3 +94,5 @@ spec:
               protocol: "TCP"
             - port: "51871"
               protocol: "UDP"
+            - port: "50001"
+              protocol: "TCP"
