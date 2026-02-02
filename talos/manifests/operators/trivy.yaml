@@ -1,0 +1,52 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trivy-operator
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operators"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: trivy-system
+  source:
+    repoURL: https://aquasecurity.github.io/helm-charts/
+    chart: trivy-operator
+    targetRevision: v0.29.0
+    helm:
+      valuesObject:
+        serviceMonitor:
+          enabled: true
+        trivy:
+          severity: HIGH,CRITICAL
+        nodeCollector:
+          volumeMounts:
+            volumeMounts:
+              - name: var-lib-etcd
+                mountPath: /var/lib/etcd
+                readOnly: true
+              - name: var-lib-kubelet
+                mountPath: /var/lib/kubelet
+                readOnly: true
+              - name: var-lib-kube-scheduler
+                mountPath: /var/lib/kube-scheduler
+                readOnly: true
+              - name: var-lib-kube-controller-manager
+                mountPath: /var/lib/kube-controller-manager
+                readOnly: true
+              - name: lib-systemd
+                mountPath: /lib/systemd/
+                readOnly: true
+              - name: etc-kubernetes
+                mountPath: /etc/kubernetes
+                readOnly: true
+              - name: etc-cni-netd
+                mountPath: /etc/cni/net.d/
+                readOnly: true
