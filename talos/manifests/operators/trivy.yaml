@@ -27,7 +27,7 @@ spec:
         trivy:
           severity: HIGH,CRITICAL
         operator:
-          metricsVulnIdEnabled: true
+          metricsVulnIdEnabled: false
         nodeCollector:
           volumeMounts:
             volumeMounts:
