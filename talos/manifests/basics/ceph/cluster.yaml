@@ -132,7 +132,7 @@ spec:
                     cpu: "2"
                     memory: "1Gi"
                   requests:
-                    cpu: "500m"
+                    cpu: "250m"
                     memory: "256Mi"
                 priorityClassName: system-cluster-critical
             storageClass:
@@ -175,7 +175,7 @@ spec:
                     cpu: "2"
                     memory: "512Mi"
                   requests:
-                    cpu: "500m"
+                    cpu: "250m"
                     memory: "128Mi"
                 priorityClassName: system-cluster-critical
             storageClass:
@@ -203,9 +203,10 @@ spec:
                 port: 80
                 resources:
                   limits:
+                    cpu: "2"
                     memory: "512Mi"
                   requests:
-                    cpu: "1"
+                    cpu: "250m"
                     memory: "256Mi"
                 instances: 2
                 priorityClassName: system-cluster-critical
