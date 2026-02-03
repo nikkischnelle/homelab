@@ -115,3 +115,5 @@ spec:
         gateway:
           service:
             type: ClusterIP
+        chunksCache:
+          enabled: false
