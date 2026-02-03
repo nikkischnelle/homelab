@@ -207,7 +207,7 @@ spec:
                   requests:
                     cpu: "1"
                     memory: "256Mi"
-                instances: 1
+                instances: 2
                 priorityClassName: system-cluster-critical
             storageClass:
               enabled: false
