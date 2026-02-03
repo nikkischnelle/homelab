@@ -2,8 +2,8 @@
 apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
-  name: ceph-loki-bucket
+  name: loki-bucket
   namespace: monitoring
 spec:
-  bucketName: talos-loki-bucket
+  bucketName: loki-bucket
   storageClassName: rook-ceph-ssd-bucket

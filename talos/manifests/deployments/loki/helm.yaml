@@ -22,7 +22,7 @@ spec:
         global:
           extraEnvFrom:
             - secretRef: &ceph-bucket-refs
-                name: ceph-loki-bucket
+                name: loki-bucket
             - configMapRef: *ceph-bucket-refs
             - secretRef:
                 name: loki-tenants
@@ -42,7 +42,7 @@ spec:
               password: "${LOKI_TENANT_PASSWORD}"
           schemaConfig:
             configs:
-              - from: "2024-04-01"
+              - from: "2026-01-01"
                 store: tsdb
                 object_store: s3
                 schema: v13
@@ -91,8 +91,8 @@ spec:
         queryScheduler:
           replicas: 2
         distributor:
-          replicas: 2
-          maxUnavailable: 1
+          replicas: 3
+          maxUnavailable: 2
         compactor:
           replicas: 1
         indexGateway:
@@ -115,11 +115,3 @@ spec:
         gateway:
           service:
             type: ClusterIP
-        chunksCache:
-          resources:
-            requests:
-              memory: 3Gi
-              cpu: 500m
-            limits:
-              memory: 6Gi
-              cpu: 1
