@@ -56,6 +56,20 @@ spec:
                 forward_to = [loki.write.default.receiver]
               }
 
+              local.file_match "kube_audit_logs" {
+                path_targets = [{
+                  __path__ = "/var/log/audit/kube/*.log",
+                  job = "node/kube_audit",
+                  node_name = sys.env("HOSTNAME"),
+                  cluster = "talos.schnelle.dev",
+                }]
+              }
+
+              loki.source.file "kube_audit_logs" {
+                targets    = local.file_match.kube_audit_logs.targets
+                forward_to = [loki.write.default.receiver]
+              }
+
               discovery.kubernetes "pod" {
                 role = "pod"
                 // Restrict to pods on the node to reduce cpu & memory usage
