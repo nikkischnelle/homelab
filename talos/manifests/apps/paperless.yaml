@@ -24,7 +24,7 @@ spec:
   sources:
     - chart: paperless
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.5.1
+      targetRevision: 0.5.2
       helm:
         valuesObject:
           replicaCount: &replicas 1
