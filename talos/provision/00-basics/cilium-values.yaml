@@ -1,6 +1,7 @@
 ---
 ipam:
   mode: kubernetes
+upgradeCompatibility: "1.18" # on reinstalls: set to current Cilium version
 hostFirewall:
   enabled: true
 securityContext:
