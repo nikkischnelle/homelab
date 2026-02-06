@@ -2,6 +2,7 @@
 ipam:
   mode: kubernetes
 upgradeCompatibility: "1.18" # on reinstalls: set to current Cilium version
+rollOutCiliumPods: true # Roll out cilium agent pods automatically when configmap is updated
 hostFirewall:
   enabled: true
 securityContext:
