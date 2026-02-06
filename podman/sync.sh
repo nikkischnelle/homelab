@@ -6,8 +6,8 @@ REPO_DIR="$HOME/homelab"
 SUB_DIR="podman"
 SOPS_FILE="compose.env.sops"
 
-USE_SUDO=false
-USE_DOAS=true
+USE_SUDO=true
+USE_DOAS=false
 
 if [ "$USE_DOAS" = true ]; then
     CONTAINER_ENGINE="doas $CONTAINER_ENGINE"
