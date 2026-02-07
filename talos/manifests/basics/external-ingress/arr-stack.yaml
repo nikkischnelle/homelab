@@ -30,7 +30,7 @@ ports:
     port: 8000
 endpoints:
   - addresses:
-      - 10.20.20.21
+      - 10.20.33.10
     conditions:
       ready: true
       serving: true
