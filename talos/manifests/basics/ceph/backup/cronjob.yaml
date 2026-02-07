@@ -5,7 +5,7 @@ metadata:
   name: ceph-hetzner-backup-rclone
   namespace: backup
 spec:
-  schedule: "*/30 * * * *"
+  schedule: "0 */3 * * *"
   successfulJobsHistoryLimit: 5
   failedJobsHistoryLimit: 3
   concurrencyPolicy: Replace
