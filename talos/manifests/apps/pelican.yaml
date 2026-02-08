@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.4.4
+      targetRevision: 0.4.5
       helm:
         valuesObject:
           image:
@@ -33,10 +33,12 @@ spec:
             limits:
               cpu: 500m
               memory: 1Gi
+          caddy:
+            maxBodySize: 5000M
           pelican:
-            appUrl: "https://pelican.schnelle.dev"
+            appUrl: "https://panel.schnelle.dev/"
             appName: "Schnelle"
-            trustedProxies: "172.16.0.0/16"
+            trustedProxies: "172.16.0.0/16,127.0.0.1/32"
             appKeyExistingSecret:
               enabled: true
               name: pelican-panel-secret
@@ -114,7 +116,7 @@ spec:
               cert-manager.io/private-key-algorithm: ECDSA
               cert-manager.io/private-key-size: "521"
             hosts:
-              - host: &host pelican.schnelle.dev
+              - host: &host panel.schnelle.dev
                 paths:
                   - path: /
                     pathType: ImplementationSpecific
