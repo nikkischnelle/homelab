@@ -154,7 +154,7 @@ services:
       servarrnetwork:
         ipv4_address: 172.39.0.5
   flaresolverr:
-    image: ghcr.io/thephaseless/byparr:2.0.1
+    image: ghcr.io/thephaseless/byparr:2.1.0
     container_name: flaresolverr
     environment:
       - LOG_LEVEL=${LOG_LEVEL:-info}
