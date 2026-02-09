@@ -19,12 +19,71 @@ spec:
     targetRevision: 1.6.0
     helm:
       valuesObject:
+        controller:
+          volumes:
+            extra:
+              - name: geoip-db
+                emptyDir: {}
+              - name: tmp
+                emptyDir: {}
+          initContainers:
+            - name: init-geoip-db
+              image: curlimages/curl:8.4.0
+              securityContext:
+                runAsNonRoot: true
+                runAsUser: 1000000
+                runAsGroup: 1000000
+                capabilities:
+                  drop: ["ALL"]
+                seccompProfile:
+                  type: RuntimeDefault
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -e
+                  echo "Waiting for network connectivity..."
+                  tries=0
+                  until curl -s https://github.com > /dev/null; do
+                    echo "Waiting for network..."
+                    sleep 2
+                    tries=$((tries + 1))
+                    if [ $tries -gt 5 ]; then
+                      echo "Network is not available after multiple attempts. Exiting."
+                      exit 1
+                    fi
+                  done
+                  echo "Downloading GeoLite2-City.mmdb..."
+                  curl -L -o /tmp/GeoLite2-City.tar.gz "https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-City&license_key=${MAXMIND_LICENSE_KEY}&suffix=tar.gz"
+                  if [ $(stat -c%s /tmp/GeoLite2-City.tar.gz) -lt 1000 ]; then
+                    echo "Failed to download GeoLite2-City.mmdb. Response:"
+                    cat /tmp/GeoLite2-City.tar.gz
+                    exit 1
+                  fi
+                  echo "Extracting GeoLite2-City.mmdb..."
+                  tar -xzf /tmp/GeoLite2-City.tar.gz -C /tmp --strip-components=1 --no-same-owner --no-same-permissions
+                  mv /tmp/GeoLite2-City.mmdb /geodb/
+                  rm -f /tmp/GeoLite2-City.tar.gz
+                  echo "GeoLite2-City.mmdb downloaded and extracted successfully."
+              env:
+                - name: MAXMIND_LICENSE_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: maxmind-license
+                      key: license_key
+              volumeMounts:
+                - name: geoip-db
+                  mountPath: /geodb
+                - name: tmp
+                  mountPath: /tmp
         alloy:
           envFrom:
             - secretRef:
                 name: loki-tenants
           mounts:
             varlog: true
+            extra:
+              - name: geoip-db
+                mountPath: /geodb
           configMap:
             content: |-
               logging {
@@ -151,7 +210,38 @@ spec:
                     }
                 }
 
+                forward_to = [loki.process.add_geoip.receiver]
+              }
+
+              loki.process "add_geoip" {
                 forward_to = [loki.write.default.receiver]
+
+                stage.match {
+                  selector = "{app=\"traefik\"}"
+
+                  stage.json {
+                    expressions = {
+                      ClientHost = "ClientHost",
+                    }
+                  }
+
+                  stage.geoip {
+                    db = "/geodb/GeoLite2-City.mmdb"
+                    db_type = "city"
+                    source  = "ClientHost"
+                  }
+                  stage.labels {
+                        values = {
+                            geoip_city_name          = "",
+                            geoip_country_name       = "",
+                            geoip_country_code       = "",
+                            geoip_location_latitude  = "",
+                            geoip_location_longitude = "",
+                            geoip_subdivision_name   = "",
+                            geoip_subdivision_code   = "",
+                        }
+                  }
+                }
               }
 
               loki.source.kubernetes_events "cluster_events" {
