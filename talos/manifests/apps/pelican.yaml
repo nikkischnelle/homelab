@@ -137,10 +137,14 @@ spec:
             - name: mariadb-trustbundle
               secret:
                 secretName: pelican-panel-mariadb-ca-bundle
+            - name: upload
+              emptyDir: {}
           volumeMounts:
             - name: mariadb-trustbundle
               mountPath: /etc/ssl/certs/mariadb-trustbundle
               readOnly: true
+            - name: upload
+              mountPath: /var/www/html/storage/app/private/livewire-tmp
           env:
             - name: MYSQL_ATTR_SSL_CA
               value: /etc/ssl/certs/mariadb-trustbundle/ca.crt
