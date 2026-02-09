@@ -27,3 +27,19 @@ logs:
   access:
     enabled: true
     format: json
+service:
+  spec:
+    externalTrafficPolicy: Local
+ports:
+  web:
+    forwardedHeaders:
+      trustedIPs: &trustedIPs
+        - "192.168.2.0/24"
+        - "172.16.0.0/12"
+    proxyProtocol:
+      trustedIPs: *trustedIPs
+  websecure:
+    forwardedHeaders:
+      trustedIPs: *trustedIPs
+    proxyProtocol:
+      trustedIPs: *trustedIPs
