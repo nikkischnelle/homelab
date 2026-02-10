@@ -25,7 +25,7 @@ spec:
                 main:
                   image:
                     # renovate: depName=ghcr.io/immich-app/immich-server
-                    tag: v2.5.5
+                    tag: v2.5.6
                   env:
                     DB_HOSTNAME:
                       valueFrom:
@@ -83,7 +83,7 @@ spec:
                   main:
                     image:
                       # renovate: depName=ghcr.io/immich-app/immich-server
-                      tag: v2.5.5
+                      tag: v2.5.6
             ingress:
               main:
                 enabled: true
@@ -139,7 +139,7 @@ spec:
                   main:
                     image:
                       # renovate: depName=ghcr.io/immich-app/immich-server
-                      tag: v2.5.5
+                      tag: v2.5.6
     # Additional
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/manifests/additional/immich
