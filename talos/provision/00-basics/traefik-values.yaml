@@ -2,7 +2,8 @@
 image:
   pullPolicy: Always
 deployment:
-  replicas: 3
+  kind: DaemonSet # necessary for service type LoadBalancer with externalTrafficPolicy: Local
+  # replicas: 3
 resources:
   limits:
     cpu: "250m"
