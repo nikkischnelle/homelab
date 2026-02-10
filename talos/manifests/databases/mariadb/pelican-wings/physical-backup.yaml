@@ -15,9 +15,9 @@ spec:
   maxRetention: 720h
   storage:
     s3:
-      bucket: schnelle-postgres-backups
+      bucket: schnelle-talos-db-backups
       prefix: "mariadb/pelican-wings"
-      endpoint: nbg1.your-objectstorage.com
+      endpoint: fsn1.your-objectstorage.com
       accessKeyIdSecretKeyRef:
         name: mariadb-s3-secret
         key: accessKeyId
