@@ -18,7 +18,7 @@ cluster:
       bind-address: 0.0.0.0
 machine:
   install:
-    image: factory.talos.dev/metal-installer-secureboot/ab8c9b20fed86ce7b716e87a3c5dc18175c132a736967fe3ad7f4dd981363540:v1.12.2
+    image: factory.talos.dev/metal-installer-secureboot/ab8c9b20fed86ce7b716e87a3c5dc18175c132a736967fe3ad7f4dd981363540:v1.12.3
   udev:
     rules:
       - SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="44", MODE="0660"
