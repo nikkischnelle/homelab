@@ -16,9 +16,12 @@ spec:
       targetRevision: HEAD
     - chart: gatus
       repoURL: https://twin.github.io/helm-charts
-      targetRevision: 1.4.5
+      targetRevision: 1.5.0
       helm:
         valuesObject:
+          image:
+            # renovate: depName=twinproduction/gatus
+            tag: v5.34.0
           serviceMonitor:
             enabled: false
           envFrom:
