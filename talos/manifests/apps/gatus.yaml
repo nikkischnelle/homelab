@@ -51,10 +51,10 @@ spec:
                 secretName: gatus-tls-secret
           persistence:
             enabled: true
-            storageClass: longhorn-storageclass
+            storageClass: ceph-filesystem-nvme
             accessModes:
               - ReadWriteMany
-            size: 1Gi
+            size: 5Gi
           resources:
             requests:
               memory: 20Mi
@@ -77,6 +77,8 @@ spec:
             storage:
               type: sqlite
               path: /data/data.db
+              maximum-number-of-results: 10000
+              maximum-number-of-events: 250
             endpoints:
               - name: HomeAssistant
                 url: https://ha.schnelle.dev/
