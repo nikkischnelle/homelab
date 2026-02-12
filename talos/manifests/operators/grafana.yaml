@@ -37,5 +37,5 @@ spec:
             cpu: "20m"
             memory: "32Mi"
           limits:
-            cpu: "200m"
-            memory: "128Mi"
+            cpu: "1"
+            memory: "512Mi"
