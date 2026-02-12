@@ -17,7 +17,7 @@ controller:
       cpu: 200m
     limits:
       memory: 2Gi
-      cpu: 512m
+      cpu: 3
   replicas: 1
 server:
   metrics: *metrics
@@ -28,7 +28,7 @@ server:
       cpu: 100m
     limits:
       memory: 128Mi
-      cpu: 500m
+      cpu: 1
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -95,5 +95,5 @@ applicationSet:
       cpu: 100m
     limits:
       memory: 256Mi
-      cpu: 400m
+      cpu: 2
   replicas: 2
