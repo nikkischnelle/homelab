@@ -36,7 +36,7 @@ spec:
       api_url: "https://auth.schnelle.dev/application/o/userinfo/"
       role_attribute_path: "contains(groups[*], 'grafana-admins') && 'Admin' || contains(groups[*], 'grafana-editors') && 'Editor' || 'Viewer'"
     server:
-      root_url: https://grafana.talos.schnelle.dev/
+      root_url: https://grafana.schnelle.dev/
   persistentVolumeClaim:
     spec:
       accessModes:
