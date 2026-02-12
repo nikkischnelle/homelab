@@ -22,4 +22,4 @@ spec:
     type: apricote-hcloud-datasource
     access: proxy
     secureJsonData:
-      "apiToken": ${HCLOUD_API_TOKEN}
+      "apiToken": ${apiToken}
