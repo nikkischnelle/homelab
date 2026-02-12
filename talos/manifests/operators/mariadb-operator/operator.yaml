@@ -19,3 +19,7 @@ spec:
     repoURL: https://helm.mariadb.com/mariadb-operator
     chart: mariadb-operator
     targetRevision: 25.10.4
+    helm:
+      valuesObject:
+        metrics:
+          enabled: true
