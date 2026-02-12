@@ -1,0 +1,16 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: MaxScale
+metadata:
+  name: pelican-panel-mariadb-maxscale
+spec:
+  replicas: 3
+  auth:
+    generate: true
+  mariaDbRef:
+    name: pelican-panel-mariadb
+  podMetadata:
+    labels:
+      dev.schnelle.kub/app: pelican-panel-mariadb
+      dev.schnelle.kub/type: database
+      dev.schnelle.kub/part-of: pelican

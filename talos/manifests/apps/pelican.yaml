@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.4.5
+      targetRevision: 0.4.6
       helm:
         valuesObject:
           image:
@@ -45,7 +45,8 @@ spec:
               key: APP_KEY
             externalDatabase:
               enabled: true
-              host: pelican-panel-mariadb
+              waitForDatabase: false # broken with maxscale?
+              host: pelican-panel-mariadb-maxscale
               port: 3306
               database: pelican
               auth:
@@ -136,7 +137,7 @@ spec:
           volumes:
             - name: mariadb-trustbundle
               secret:
-                secretName: pelican-panel-mariadb-ca-bundle
+                secretName: pelican-panel-mariadb-maxscale-ca-bundle
             - name: upload
               emptyDir: {}
           volumeMounts:
