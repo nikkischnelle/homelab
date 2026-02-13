@@ -103,8 +103,7 @@ spec:
               - to:
                   - podSelector:
                       matchLabels:
-                        dev.schnelle.kub/app: pelican-panel-mariadb
-                        dev.schnelle.kub/type: database
+                        dev.schnelle.kub/type: database-pooler
                         dev.schnelle.kub/part-of: pelican
                 ports:
                   - port: 3306

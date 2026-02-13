@@ -11,8 +11,8 @@ spec:
     name: pelican-panel-mariadb
   podMetadata:
     labels:
-      dev.schnelle.kub/app: pelican-panel-mariadb
-      dev.schnelle.kub/type: database
+      dev.schnelle.kub/app: pelican-panel-mariadb-maxscale
+      dev.schnelle.kub/type: database-pooler
       dev.schnelle.kub/part-of: pelican
   metrics:
     enabled: true
