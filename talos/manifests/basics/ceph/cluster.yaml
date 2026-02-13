@@ -70,9 +70,7 @@ spec:
           dashboard:
             ingressClassName: traefik
             annotations:
-              cert-manager.io/cluster-issuer: homelab
-              cert-manager.io/private-key-algorithm: ECDSA
-              cert-manager.io/private-key-size: "521"
+              cert-manager.io/cluster-issuer: hetzner-acme
             host:
               name: ceph.talos.schnelle.dev
               path: /

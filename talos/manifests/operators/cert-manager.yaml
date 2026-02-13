@@ -27,6 +27,14 @@ spec:
           enableGatewayAPI: true
         crds:
           enabled: true
+        extraArgs:
+          - --enable-certificate-owner-ref=true
+          - --dns01-recursive-nameservers-only
+          - --dns01-recursive-nameservers=1.1.1.1:53,8.8.8.8:53
+        prometheus:
+          enabled: true
+          servicemonitor:
+            enabled: true
         resources:
           requests:
             memory: 128Mi
