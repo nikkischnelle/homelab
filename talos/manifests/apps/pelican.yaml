@@ -124,6 +124,25 @@ spec:
               - secretName: pelican-tls
                 hosts:
                   - *host
+          httpRoute:
+            enabled: true
+            annotations: {}
+            parentRefs:
+              - name: cilium
+                sectionName: https-schnelle-dev
+                namespace: gateway
+            hostnames:
+              - panel.schnelle.dev
+            rules:
+              - matches:
+                  - path:
+                      type: PathPrefix
+                      value: /
+                      #   filters:
+                      #   - type: RequestHeaderModifier
+                      #     requestHeaderModifier:
+                      #       remove:
+                      #       - User-Agent
           readinessProbe: &probe
             httpGet:
               port: http
