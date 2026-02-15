@@ -17,7 +17,6 @@ controller:
       cpu: 200m
     limits:
       memory: 2Gi
-      cpu: 3
   replicas: 1
 server:
   metrics: *metrics
@@ -28,7 +27,6 @@ server:
       cpu: 100m
     limits:
       memory: 128Mi
-      cpu: 1
   ingress:
     enabled: true
     ingressClassName: traefik
@@ -51,7 +49,6 @@ notifications:
       cpu: 10m
     limits:
       memory: 128Mi
-      cpu: 100m
 dex:
   enabled: false
 redis-ha:
@@ -63,7 +60,6 @@ redis-ha:
         cpu: 100m
       limits:
         memory: 256Mi
-        cpu: 250m
   haproxy:
     deploymentStrategy:
       type: RollingUpdate
@@ -76,7 +72,6 @@ redis-ha:
         cpu: 10m
       limits:
         memory: 256Mi
-        cpu: 50m
 repoServer:
   metrics: *metrics
   resources:
@@ -85,7 +80,6 @@ repoServer:
       cpu: 100m
     limits:
       memory: 256Mi
-      cpu: 500m
   replicas: 2
 applicationSet:
   metrics: *metrics
@@ -95,5 +89,4 @@ applicationSet:
       cpu: 100m
     limits:
       memory: 256Mi
-      cpu: 2
   replicas: 2

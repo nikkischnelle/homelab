@@ -5,12 +5,11 @@ deployment:
   kind: DaemonSet # necessary for service type LoadBalancer with externalTrafficPolicy: Local
   # replicas: 3
 resources:
-  limits:
-    cpu: "250m"
-    memory: "512Mi"
   requests:
     cpu: "10m"
     memory: "128Mi"
+  limits:
+    memory: "512Mi"
 providers:
   kubernetesCRD:
     allowCrossNamespace: true
