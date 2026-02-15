@@ -41,7 +41,6 @@ spec:
             cpu: 4m
           limits:
             memory: 256Mi
-            cpu: 50m
         webhook:
           resources:
             requests:
@@ -49,7 +48,6 @@ spec:
               cpu: 4m
             limits:
               memory: 128Mi
-              cpu: 50m
         cainjector:
           resources:
             requests:
@@ -57,4 +55,3 @@ spec:
               cpu: 2m
             limits:
               memory: 256Mi
-              cpu: 50m

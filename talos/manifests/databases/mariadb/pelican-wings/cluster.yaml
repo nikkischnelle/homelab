@@ -31,7 +31,6 @@ spec:
       cpu: 250m
     limits:
       memory: 512Mi
-      cpu: 500m
   replicas: 1
   galera:
     enabled: false

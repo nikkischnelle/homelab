@@ -144,7 +144,6 @@ spec:
                 cpu: 100m
               limits:
                 memory: 512Mi
-                cpu: 200m
           podSecurityContext:
             fsGroup: 1000
             fsGroupChangePolicy: Always
