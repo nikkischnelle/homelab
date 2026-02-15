@@ -1,0 +1,19 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: jellyfin-exporter
+  namespace: jellyfin
+  labels:
+    app: jellyfin-exporter
+spec:
+  selector:
+    matchLabels:
+      app: jellyfin-exporter
+  endpoints:
+    - port: metrics
+      honorLabels: true
+      path: /metrics
+      scheme: http
+      interval: 30s
+      scrapeTimeout: 20s

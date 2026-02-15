@@ -1,0 +1,70 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jellyfin-exporter
+  namespace: jellyfin
+  labels:
+    app: jellyfin-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jellyfin-exporter
+  template:
+    metadata:
+      labels:
+        app: jellyfin-exporter
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000000000
+        runAsGroup: 1000000000
+        runAsNonRoot: true
+        fsGroup: 1000000000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: jellyfin-exporter
+          image: rebelcore/jellyfin-exporter:v1.4.0
+          imagePullPolicy: Always
+          args:
+            - "--jellyfin.address=http://jellyfin:8096"
+            - "--jellyfin.token=$(JELLYFIN_TOKEN)"
+          ports:
+            - containerPort: 9594
+              name: metrics
+          env:
+            - name: JELLYFIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: jellyfin-exporter-secret
+                  key: token
+          resources:
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+          securityContext:
+            runAsUser: 1000000000
+            runAsGroup: 1000000000
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+          livenessProbe:
+            httpGet:
+              path: /
+              port: metrics
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /
+              port: metrics
+            initialDelaySeconds: 10
+            periodSeconds: 30
+      restartPolicy: Always
