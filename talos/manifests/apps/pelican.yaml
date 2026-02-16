@@ -132,6 +132,11 @@ spec:
               cert-manager.io/cluster-issuer: homelab
               cert-manager.io/private-key-algorithm: ECDSA
               cert-manager.io/private-key-size: "521"
+              nginx.ingress.kubernetes.io/affinity: "cookie"
+              nginx.ingress.kubernetes.io/session-cookie-name: "pelican_session"
+              nginx.ingress.kubernetes.io/session-cookie-expires: "3600"
+              nginx.ingress.kubernetes.io/session-cookie-max-age: "3600"
+              nginx.ingress.kubernetes.io/session-cookie-path: "/"
             hosts:
               - host: &host panel.schnelle.dev
                 paths:
