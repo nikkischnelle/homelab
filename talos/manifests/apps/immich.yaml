@@ -21,6 +21,11 @@ spec:
         valuesObject:
           controllers:
             main:
+              revisionHistoryLimit: 0
+              strategy: RollingUpdate
+              rollingUpdate:
+                unavailable: 1
+                surge: 1
               containers:
                 main:
                   image:
@@ -57,6 +62,14 @@ spec:
                 existingClaim: immich-library
           server:
             defaultPodOptions:
+              affinity:
+                podAntiAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    - labelSelector:
+                        matchLabels:
+                          app.kubernetes.io/instance: immich
+                          app.kubernetes.io/name: server
+                      topologyKey: "kubernetes.io/hostname"
               resources:
                 requests:
                   memory: 512Mi
@@ -72,6 +85,7 @@ spec:
                   type: RuntimeDefault
             controllers:
               main:
+                replicas: 3
                 defaultContainerOptions:
                   securityContext:
                     allowPrivilegeEscalation: false
