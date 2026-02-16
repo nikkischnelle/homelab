@@ -36,8 +36,8 @@ spec:
     enabled: false
   podMetadata:
     labels:
-      dev.schnelle.kub/app: pelican-panel-mariadb
-      dev.schnelle.kub/type: database
+      dev.schnelle.kub/app: pelican-wings-mariadb
+      dev.schnelle.kub/type: wings-database
       dev.schnelle.kub/part-of: pelican
   affinity:
     podAntiAffinity:
