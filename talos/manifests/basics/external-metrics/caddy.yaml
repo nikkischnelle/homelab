@@ -1,0 +1,52 @@
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: caddy-slice
+  namespace: monitoring
+  labels:
+    app: caddy
+    kubernetes.io/service-name: caddy-metrics
+    endpointslice.kubernetes.io/managed-by: cluster-admins
+addressType: IPv4
+ports:
+  - name: metrics
+    protocol: TCP
+    port: 2019
+endpoints:
+  - addresses:
+      - 192.168.2.2
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: caddy-metrics
+  namespace: monitoring
+  labels:
+    app: caddy
+spec:
+  type: ClusterIP
+  ports:
+    - name: metrics
+      port: 2019
+      targetPort: metrics
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: caddy-metrics
+  namespace: monitoring
+  labels:
+    app: caddy
+spec:
+  selector:
+    matchLabels:
+      app: caddy
+  endpoints:
+    - port: metrics
+      interval: 15s
+      scrapeTimeout: 10s
