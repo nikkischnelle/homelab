@@ -63,7 +63,7 @@ spec:
             dataPVC:
               storageClassName: &storageClass ceph-filesystem-nvme
               accessModes: &accessModes
-                - ReadWriteOnce
+                - ReadWriteMany
               size: 5Gi
             logsPVC:
               storageClassName: *storageClass
