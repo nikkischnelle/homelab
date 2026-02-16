@@ -14,5 +14,19 @@ spec:
       dev.schnelle.kub/app: pelican-panel-mariadb-maxscale
       dev.schnelle.kub/type: database-pooler
       dev.schnelle.kub/part-of: pelican
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: dev.schnelle.kub/app
+                operator: In
+                values:
+                  - pelican-panel-mariadb-maxscale
+          topologyKey: kubernetes.io/hostname
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
   metrics:
     enabled: true
