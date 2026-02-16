@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.4.10
+      targetRevision: 0.4.11
       helm:
         valuesObject:
           image:
@@ -81,6 +81,8 @@ spec:
                   bucketKey: AWS_BACKUP_BUCKET
                   accessKeyIdKey: AWS_BACKUP_ACCESS_KEY_ID
                   secretAccessKeyKey: AWS_BACKUP_SECRET_ACCESS_KEY
+          pluginDownloader:
+            enabled: false
           networkPolicy:
             enabled: true
             defaultPolicy:
