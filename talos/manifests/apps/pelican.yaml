@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://schnelle-dev.github.io/charts
-      targetRevision: 0.4.11
+      targetRevision: 0.4.12
       helm:
         valuesObject:
           image:
@@ -26,6 +26,22 @@ spec:
             tag: "main@sha256:f3e930667d7cad1abbdec6dee9ae0e012b34ae203cc8226198fe7f92591d5b96"
           podLabels:
             dev.schnelle.kub/app: pelican
+          replicas: 3
+          strategy:
+            type: RollingUpdate
+            rollingUpdate:
+              maxUnavailable: 1
+              maxSurge: 1
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchExpressions:
+                      - key: dev.schnelle.kub/app
+                        operator: In
+                        values:
+                          - pelican
+                  topologyKey: kubernetes.io/hostname
           resources:
             requests:
               cpu: 250m
