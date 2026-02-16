@@ -121,6 +121,16 @@ spec:
           replicaCount: 2
           podDistruptionBudget:
             minAvailable: 1
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchExpressions:
+                      - key: app.kubernetes.io/instance
+                        operator: In
+                        values:
+                          - blocky
+                  topologyKey: kubernetes.io/hostname
           resources:
             requests:
               cpu: 200m
