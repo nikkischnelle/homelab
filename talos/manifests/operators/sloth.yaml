@@ -1,0 +1,22 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sloth
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operators"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sloth
+  source:
+    chart: sloth
+    repoURL: https://slok.github.io/sloth
+    targetRevision: 0.15.0
