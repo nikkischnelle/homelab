@@ -23,7 +23,7 @@ spec:
             # renovate: depName=twinproduction/gatus
             tag: v5.34.0
           serviceMonitor:
-            enabled: false
+            enabled: true
           envFrom:
             - secretRef:
                 name: gatus-env
@@ -62,6 +62,7 @@ spec:
             limits:
               memory: 128Mi
           config:
+            metrics: true
             security:
               basic:
                 username: $BASIC_AUTH_USERNAME
