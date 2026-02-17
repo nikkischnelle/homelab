@@ -80,6 +80,7 @@ spec:
               - name: AUTHENTIK_REDIS__HOST
                 value: "authentik-redis"
           server:
+            replicas: 2
             containerSecurityContext:
               runAsNonRoot: true
               readOnlyRootFilesystem: true
@@ -104,7 +105,7 @@ spec:
                   hosts:
                     - auth.queercrew.de
           worker:
-            replicas: 1
+            replicas: 2
             containerSecurityContext:
               runAsNonRoot: true
               readOnlyRootFilesystem: true

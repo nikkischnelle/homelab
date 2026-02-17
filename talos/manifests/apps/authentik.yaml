@@ -90,6 +90,7 @@ spec:
               - name: AUTHENTIK_REDIS__HOST
                 value: "authentik-redis"
           server:
+            replicas: 2
             containerSecurityContext:
               runAsNonRoot: true
               readOnlyRootFilesystem: true
@@ -116,7 +117,7 @@ spec:
                     - auth.schnelle.dev
                     - auth.talos.schnelle.dev
           worker:
-            replicas: 1
+            replicas: 2
             containerSecurityContext:
               runAsNonRoot: true
               readOnlyRootFilesystem: true
