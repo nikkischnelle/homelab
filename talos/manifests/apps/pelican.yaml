@@ -125,6 +125,14 @@ spec:
                 ports:
                   - port: 3306
                     protocol: TCP
+              - to:
+                  - podSelector:
+                      matchLabels:
+                        dev.schnelle.kub/type: wings-database
+                        dev.schnelle.kub/part-of: pelican
+                ports:
+                  - port: 3306
+                    protocol: TCP
           ingress:
             enabled: true
             className: "traefik"
