@@ -22,12 +22,6 @@ spec:
           category: "availability"
         annotations:
           runbook: "https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubeapierrorshigh"
-        page_alert:
-          labels:
-            severity: critical
-        ticket_alert:
-          labels:
-            severity: warning
     - name: "requests-latency"
       objective: 99
       description: "Warn that we apiserver responses are being slow and this will affect the clients  (kubectl users, controllers...)."
@@ -48,9 +42,3 @@ spec:
           category: "latency"
         annotations:
           runbook: "https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubeapilatencyhigh"
-        page_alert:
-          labels:
-            severity: critical
-        ticket_alert:
-          labels:
-            severity: warning
