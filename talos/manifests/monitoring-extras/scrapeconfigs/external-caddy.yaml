@@ -1,0 +1,15 @@
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: external-caddy-metrics
+  namespace: monitoring
+  labels:
+    release: external-caddy
+spec:
+  metricsPath: /metrics
+  staticConfigs:
+    - labels:
+        job: external-caddy-metrics
+      targets:
+        - 192.168.2.2:2019
