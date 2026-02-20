@@ -16,4 +16,4 @@ spec:
     - labels:
         job: proxmox-metrics
       targets:
-        - 10.20.0.10:9221
+        - 10.20.10.5:9221
