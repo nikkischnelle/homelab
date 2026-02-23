@@ -125,12 +125,6 @@ spec:
                 url: https://vault.queercrew.de/
                 conditions: *http-conditions
                 alerts: *default-alerts
-              - name: Aimsub direct
-                url: tcp://aimsub.schnelle.dev:25575
-                conditions: &tcp-conditions
-                  - "[CONNECTED] == true"
-                  - "[RESPONSE_TIME] < 500"
-                alerts: *default-alerts
   destination:
     server: https://kubernetes.default.svc
     namespace: default
