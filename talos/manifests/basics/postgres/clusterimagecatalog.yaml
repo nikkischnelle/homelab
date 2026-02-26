@@ -6,4 +6,4 @@ metadata:
 spec:
   images:
     - major: 18
-      image: ghcr.io/cloudnative-pg/postgresql:18.2-minimal-trixie
+      image: ghcr.io/cloudnative-pg/postgresql:18.3-minimal-trixie
