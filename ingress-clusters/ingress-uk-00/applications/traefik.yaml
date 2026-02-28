@@ -43,7 +43,7 @@ spec:
               maxUnavailable: 1
           ports:
             web:
-              hostPort: 80
+              hostPort: 8080
               http:
                 redirections:
                   entryPoint:
@@ -51,7 +51,7 @@ spec:
                     scheme: https
                     permanent: true
             websecure:
-              hostPort: 443
+              hostPort: 8443
               http:
                 middlewares:
                   - traefik-default-headers@kubernetescrd
