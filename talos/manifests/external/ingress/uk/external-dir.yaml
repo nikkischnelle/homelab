@@ -11,7 +11,7 @@ spec:
   source:
     repoURL: https://github.com/nikkischnelle/homelab.git
     targetRevision: HEAD
-    path: ingress-clusters/ingress-uk-00/manifests/
+    path: ingress-clusters/ingress-uk-00/applications/
     directory:
       recurse: true
   destination:
