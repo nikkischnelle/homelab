@@ -6,8 +6,5 @@ metadata:
   namespace: default
 spec:
   headers:
-    frameDeny: true
-    browserXssFilter: true
     customResponseHeaders:
-      Strict-Transport-Security: "15552000"
       X-Frame-Options: SAMEORIGIN
