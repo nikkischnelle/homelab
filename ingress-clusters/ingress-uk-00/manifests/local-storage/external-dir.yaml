@@ -1,0 +1,19 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress-uk-00-local-path
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "external-app"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nikkischnelle/homelab.git
+    targetRevision: HEAD
+    path: ingress-clusters/ingress-uk-00/kustomized/local-path-provisioner
+  destination:
+    server: https://192.168.2.3:6443
+    namespace: default
+  syncPolicy:
+    automated: {}
