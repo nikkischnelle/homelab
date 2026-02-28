@@ -12,6 +12,7 @@ spec:
     automated: {}
     syncOptions:
       - CreateNamespace=true
+      - ServerSideApply=true
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
