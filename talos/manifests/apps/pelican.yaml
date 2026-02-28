@@ -90,7 +90,7 @@ spec:
                 enabled: true
                 usePathStyleEndpoint: false
                 region: eu-central
-                endpoint: https://nbg1.your-objectstorage.com
+                endpoint: https://fsn1.your-objectstorage.com
                 existingSecret:
                   name: pelican-panel-secret
                   regionKey: AWS_BACKUP_REGION
