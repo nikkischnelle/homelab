@@ -21,6 +21,7 @@ spec:
     targetRevision: v1.19.4
     helm:
       valuesObject:
+        fullnameOverride: cert-manager
         config:
           apiVersion: controller.config.cert-manager.io/v1alpha1
           kind: ControllerConfiguration
