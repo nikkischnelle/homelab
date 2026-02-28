@@ -7,6 +7,8 @@ from typing import Any
 
 import yaml
 
+override_annotation = "dev.schnelle.kub/override-lint"
+
 forbidden_kind_matchers = [
     {"apiVersion": "v1", "kind": "Secret"},
     {"apiVersion": "v1", "kind": "Endpoints"},
@@ -71,9 +73,14 @@ def check_argocd_app_rules(doc: dict[str, Any]) -> Result:
 def check_doc(doc: dict[str, Any]) -> Result:
     for matcher in forbidden_kind_matchers:
         if all(doc.get(k) == v for k, v in matcher.items()):
-            return Result.invalid_result(
-                f"Disallowed kind found: {doc['kind']} with apiVersion {doc['apiVersion']}"
-            )
+            print(doc.get("metadata", {}).get("annotations", {}))
+            if (
+                doc.get("metadata", {}).get("annotations", {}).get(override_annotation)
+                is None
+            ):
+                return Result.invalid_result(
+                    f"Disallowed kind found: {doc['kind']} with apiVersion {doc['apiVersion']}"
+                )
 
     argocd_check_result = check_argocd_app_rules(doc)
     if not argocd_check_result.valid:
