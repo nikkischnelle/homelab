@@ -6,4 +6,5 @@ metadata:
   namespace: traefik
 spec:
   headers:
-    X-Robots-Tag: "none"
+    customResponseHeaders:
+      X-Robots-Tag: "none"

@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: cert-manager-webhook-hetzner
+  name: ingress-uk-00-cert-manager-webhook-hetzner
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "base"
