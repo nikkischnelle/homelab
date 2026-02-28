@@ -2,17 +2,17 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: wildcard-schnelle-dev
-  namespace: gateway
+  name: wildcard-talos-schnelle-dev
+  namespace: default
 spec:
-  secretName: wildcard-schnelle-dev-tls
+  secretName: wildcard-talos-schnelle-dev-tls
   privateKey:
     algorithm: ECDSA
     size: 384
-  commonName: schnelle.dev
+  commonName: talos.schnelle.dev
   dnsNames:
-    - schnelle.dev
-    - "*.schnelle.dev"
+    - talos.schnelle.dev
+    - "*.talos.schnelle.dev"
   issuerRef:
     name: hetzner-acme
     kind: ClusterIssuer
