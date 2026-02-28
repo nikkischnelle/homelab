@@ -26,6 +26,15 @@ spec:
         valueFiles:
           - $values/talos/provision/00-basics/traefik-values.yaml
         valuesObject:
+          fullnameOverride: traefik
+          providers:
+            kubernetesCRD:
+              allowCrossNamespace: true
+              allowExternalNameServices: true
+            kubernetesIngress:
+              allowExternalNameServices: true
+              publishedService:
+                enabled: true
           deployment:
             kind: Deployment
             replicas: 1
@@ -45,9 +54,9 @@ spec:
               hostPort: 443
               http:
                 middlewares:
-                  - name: default-headers@kubernetescrd
-                  - name: compress@kubernetescrd
-                  - name: rate-limit@kubernetescrd
+                  - traefik-default-headers@kubernetescrd
+                  - traefik-compress@kubernetescrd
+                  - traefik-rate-limit@kubernetescrd
                 tls:
                   options: "default"
           tlsOptions:
