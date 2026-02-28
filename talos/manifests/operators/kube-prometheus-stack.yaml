@@ -81,7 +81,7 @@ spec:
             enabled: true
             annotations:
               kubernetes.io/ingress.class: traefik
-              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              traefik.ingress.kubernetes.io/router.entrypoints: internal
               traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
               cert-manager.io/cluster-issuer: homelab
               cert-manager.io/private-key-algorithm: ECDSA
@@ -117,6 +117,7 @@ spec:
               cert-manager.io/cluster-issuer: homelab
               cert-manager.io/private-key-algorithm: ECDSA
               cert-manager.io/private-key-size: "521"
+              traefik.ingress.kubernetes.io/router.entrypoints: internal
               traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
             hosts:
               - alertmanager.talos.schnelle.dev

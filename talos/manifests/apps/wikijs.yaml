@@ -67,7 +67,6 @@ spec:
               - secretName: wikijs-tls
                 hosts:
                   - wiki.schnelle.dev
-                  - wiki.talos.schnelle.dev
           postgresql:
             enabled: false
           externalPostgresql:

@@ -31,7 +31,7 @@ spec:
               ingress:
                 enabled: true
                 annotations:
-                  traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+                  traefik.ingress.kubernetes.io/router.entrypoints: internal
                   cert-manager.io/cluster-issuer: homelab
                   cert-manager.io/private-key-algorithm: ECDSA
                   cert-manager.io/private-key-size: "521"

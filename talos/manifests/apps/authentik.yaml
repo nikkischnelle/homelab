@@ -110,12 +110,10 @@ spec:
                 cert-manager.io/private-key-size: "521"
               hosts:
                 - auth.schnelle.dev
-                - auth.talos.schnelle.dev
               tls:
                 - secretName: authentik-tls
                   hosts:
                     - auth.schnelle.dev
-                    - auth.talos.schnelle.dev
           worker:
             replicas: 2
             containerSecurityContext:
