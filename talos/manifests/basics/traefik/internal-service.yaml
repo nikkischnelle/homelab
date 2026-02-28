@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik-internal
+  namespace: traefik
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.20.20.202
+  selector:
+    app.kubernetes.io/name: traefik
+  ports:
+    - name: internal
+      port: 443
+      targetPort: 7443
