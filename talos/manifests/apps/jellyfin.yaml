@@ -54,6 +54,7 @@ spec:
             enabled: true
             className: traefik
             annotations:
+              traefik.ingress.kubernetes.io/middlewares: traefik-frame-deny-headers@kubernetescrd
               cert-manager.io/cluster-issuer: homelab
               cert-manager.io/private-key-algorithm: ECDSA
               cert-manager.io/private-key-size: "521"
