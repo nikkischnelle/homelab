@@ -108,7 +108,7 @@ spec:
                 conditions: *http-conditions
                 alerts: *default-alerts
               - name: Corewar
-                url: https://main.corewar.shonk.software/
+                url: https://corewar.shonk.software/
                 conditions: *http-conditions
                 alerts: *default-alerts
               - name: Authentik

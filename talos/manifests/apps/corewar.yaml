@@ -16,7 +16,7 @@ spec:
   source:
     chart: corewar
     repoURL: https://shonk-software.github.io/charts
-    targetRevision: 1.0.4
+    targetRevision: 1.0.6
     helm:
       valuesObject:
         backend:
@@ -32,7 +32,7 @@ spec:
               cpu: "500m"
           ingress:
             enabled: true
-            prefix: "main"
+            prefix: ~
             className: "traefik"
             annotations:
               traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
@@ -63,7 +63,7 @@ spec:
           api_url: "/api"
           ingress:
             enabled: true
-            prefix: "main"
+            prefix: ~
             className: "traefik"
             annotations:
               traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
