@@ -42,7 +42,7 @@ spec:
       source:
         chart: corewar
         repoURL: https://shonk-software.github.io/charts
-        targetRevision: 1.0.4
+        targetRevision: 1.0.6
         helm:
           valuesObject:
             backend:
