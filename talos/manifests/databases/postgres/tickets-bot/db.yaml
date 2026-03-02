@@ -36,5 +36,5 @@ spec:
       memory: 1Gi
       cpu: 250m
     limits:
-      memory: 1536i
+      memory: 1536Mi
       cpu: 500m
