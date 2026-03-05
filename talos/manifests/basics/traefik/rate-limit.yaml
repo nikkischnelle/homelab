@@ -6,6 +6,6 @@ metadata:
   namespace: traefik
 spec:
   rateLimit:
-    average: 100
+    average: 1000
     period: 1s
-    burst: 50
+    burst: 250
