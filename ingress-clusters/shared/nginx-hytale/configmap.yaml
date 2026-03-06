@@ -1,0 +1,50 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-hytale-config
+data:
+  nginx.conf: |
+    worker_processes auto;
+    error_log /var/log/nginx/error.log warn;
+    pid /var/run/nginx.pid;
+
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        server {
+            listen 8081      reuseport;
+            listen [::]:8081 reuseport;
+
+            location /up {
+                return 200 'OK\n';
+                add_header Content-Type text/plain;
+            }
+        }
+    }
+
+    stream {
+        log_format proxy '$remote_addr [$time_local] '
+                         '$protocol $status $bytes_sent $bytes_received '
+                         '$session_time "$upstream_addr"';
+
+        access_log /var/log/nginx/stream-access.log proxy;
+
+        upstream hytale {
+            server pelican-wings-00:5520;
+        }
+
+        server {
+            listen 5520 udp reuseport;
+            listen [::]:5520 udp reuseport;
+
+            proxy_pass hytale;
+
+            proxy_protocol      on;
+
+            proxy_timeout 60s;
+            proxy_connect_timeout 5s;
+        }
+    }

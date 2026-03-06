@@ -1,0 +1,23 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress-uk-00-minekube-gate
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "external-app"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nikkischnelle/homelab.git
+    targetRevision: HEAD
+    path: ingress-clusters/shared/minekube-gate
+    directory:
+      recurse: true
+  destination:
+    server: https://192.168.2.3:6443
+    namespace: gatus
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true

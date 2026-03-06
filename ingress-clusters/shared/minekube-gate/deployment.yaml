@@ -1,0 +1,53 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minekube-gate
+spec:
+  selector:
+    matchLabels: &labels
+      app.kubernetes.io/component: proxy
+      app: minekube-gate
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: &user 1000000
+        runAsGroup: &group 1000000
+        fsGroup: *group
+      containers:
+        - name: gate
+          image: ghcr.io/minekube/gate:latest@sha256:0211e7107e499ad764244d4a42f10eba8d296c7b2d680f21726726b554bd0fa4
+          ports:
+            - containerPort: 25565
+              hostPort: 25565
+              name: minecraft
+            - containerPort: 8080
+              name: api
+          volumeMounts:
+            - name: config
+              mountPath: /config.yml
+              subPath: config.yml
+          resources:
+            limits:
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 512Mi
+          securityContext:
+            runAsUser: *user
+            runAsGroup: *group
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: config
+          configMap:
+            name: gate-config
