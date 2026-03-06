@@ -137,9 +137,9 @@ spec:
             enabled: true
             className: "traefik"
             annotations:
-              cert-manager.io/cluster-issuer: homelab
+              cert-manager.io/cluster-issuer: hetzner-acme
               cert-manager.io/private-key-algorithm: ECDSA
-              cert-manager.io/private-key-size: "521"
+              cert-manager.io/private-key-size: "384"
               nginx.ingress.kubernetes.io/affinity: "cookie"
               nginx.ingress.kubernetes.io/session-cookie-name: "pelican_session"
               nginx.ingress.kubernetes.io/session-cookie-expires: "3600"

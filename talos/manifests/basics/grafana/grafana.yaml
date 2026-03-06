@@ -8,9 +8,9 @@ metadata:
     dashboards: "grafana"
     dev.schnelle.kub/backup: "hourly"
   annotations:
-    cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/cluster-issuer: hetzner-acme
     cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "521"
+    cert-manager.io/private-key-size: "384"
 spec:
   # renovate: depName=docker.io/grafana/grafana
   version: 12.3.2
