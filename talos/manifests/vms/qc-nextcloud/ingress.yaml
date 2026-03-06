@@ -7,9 +7,9 @@ metadata:
   labels:
     app: queercrew-nextcloud
   annotations:
-    cert-manager.io/cluster-issuer: homelab
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
     cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "521"
+    cert-manager.io/private-key-size: "384"
 spec:
   rules:
     - host: cloud.queercrew.de
