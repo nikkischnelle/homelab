@@ -7,6 +7,7 @@ metadata:
   labels:
     app: queercrew-nextcloud
   annotations:
+    traefik.ingress.kubernetes.io/middlewares: traefik-frame-deny-headers@kubernetescrd,traefik-no-index-header@kubernetescrd
     cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
     cert-manager.io/private-key-algorithm: ECDSA
     cert-manager.io/private-key-size: "384"

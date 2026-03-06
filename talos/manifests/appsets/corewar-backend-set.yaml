@@ -55,9 +55,9 @@ spec:
                 className: traefik
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-                  cert-manager.io/cluster-issuer: homelab
+                  cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
                   cert-manager.io/private-key-algorithm: ECDSA
-                  cert-manager.io/private-key-size: "521"
+                  cert-manager.io/private-key-size: "384"
                 hosts:
                   - host: corewar.shonk.software
                     paths:
@@ -81,9 +81,9 @@ spec:
                 className: traefik
                 annotations:
                   traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-                  cert-manager.io/cluster-issuer: homelab
+                  cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
                   cert-manager.io/private-key-algorithm: ECDSA
-                  cert-manager.io/private-key-size: "521"
+                  cert-manager.io/private-key-size: "384"
                 hosts:
                   - host: corewar.shonk.software
                     paths:
