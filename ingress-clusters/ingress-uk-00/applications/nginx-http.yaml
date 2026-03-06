@@ -2,7 +2,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ingress-uk-00-misc
+  name: ingress-uk-00-nginx-http
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "external-app"
@@ -11,7 +11,7 @@ spec:
   source:
     repoURL: https://github.com/nikkischnelle/homelab.git
     targetRevision: HEAD
-    path: ingress-clusters/ingress-uk-00/misc
+    path: ingress-clusters/ingress-uk-00/nginx-http
     directory:
       recurse: true
   destination:
