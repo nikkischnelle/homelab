@@ -44,9 +44,10 @@ metadata:
   labels:
     app: pelican-wings-00
   annotations:
-    cert-manager.io/cluster-issuer: homelab
+    traefik.ingress.kubernetes.io/middlewares: traefik-frame-deny-headers@kubernetescrd,traefik-no-index-header@kubernetescrd
+    cert-manager.io/cluster-issuer: hetzner-acme
     cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "521"
+    cert-manager.io/private-key-size: "384"
 spec:
   rules:
     - host: pelican-wings-00.schnelle.dev
