@@ -89,13 +89,13 @@ spec:
                 alerts: *default-alerts
               - name: QueerCrew Discord Bot
                 url: https://bot.discord.queercrew.de/
-                conditions:
-                  - "[STATUS] == 200"
-                  - "[RESPONSE_TIME] < 800"
+                conditions: *http-conditions
                 alerts: *default-alerts
               - name: QueerCrew Discord Ticket Bot
                 url: https://tickets.discord.queercrew.de/
-                conditions: *http-conditions
+                conditions:
+                  - "[STATUS] == 200"
+                  - "[RESPONSE_TIME] < 800"
                 alerts: *default-alerts
               - name: Corewar
                 url: https://corewar.shonk.software/
