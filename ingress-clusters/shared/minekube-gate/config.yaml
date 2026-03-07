@@ -46,6 +46,126 @@ data:
               players:
                 online: 6
                 max: 9
+          - host: zero.schnelle.dev
+            backend: pelican-wings-00:8000
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: two.schnelle.dev
+            backend: pelican-wings-00:8002
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: three.schnelle.dev
+            backend: pelican-wings-00:8003
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: four.schnelle.dev
+            backend: pelican-wings-00:8004
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: five.schnelle.dev
+            backend: pelican-wings-00:8005
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: six.schnelle.dev
+            backend: pelican-wings-00:8006
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: seven.schnelle.dev
+            backend: pelican-wings-00:8007
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: eight.schnelle.dev
+            backend: pelican-wings-00:8008
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: nine.schnelle.dev
+            backend: pelican-wings-00:8009
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
+          - host: ten.schnelle.dev
+            backend: pelican-wings-00:8010
+            fallback:
+              motd: |
+                The server is offline.
+                §eCheck back later!
+              version:
+                name: '§cTry again later!'
+                protocol: -1
+              players:
+                online: 0
+                max: 0
       connectionTimeout: 5s
       readTimeout: 30s
       debug: false
