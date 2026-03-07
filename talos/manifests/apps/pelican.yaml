@@ -98,7 +98,17 @@ spec:
                   accessKeyIdKey: AWS_BACKUP_ACCESS_KEY_ID
                   secretAccessKeyKey: AWS_BACKUP_SECRET_ACCESS_KEY
           pluginDownloader:
-            enabled: false
+            enabled: true
+            repoDownloads:
+              - url: "https://github.com/pelican-dev/plugins/archive/refs/heads/main.zip"
+                replaceExisting: false
+                plugins:
+                  - "minecraft-modrinth"
+                  - "mclogs-uploader"
+                  - "robo-avatars"
+                  - "snowflakes"
+                  - "user-creatable-servers"
+                  - "pterodactyl-theme"
           networkPolicy:
             enabled: true
             defaultPolicy:
