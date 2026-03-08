@@ -24,6 +24,8 @@ spec:
             - containerPort: &hc-port 8081
             - containerPort: 2022
               hostPort: 2022
+            - containerPort: 2023
+              hostPort: 2023
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/nginx.conf

@@ -32,7 +32,7 @@ data:
 
         access_log /var/log/nginx/stream-access.log proxy;
 
-        upstream pterodactyl_sftp {
+        upstream pelican-wings-00 {
             server pelican-wings-00:2022;
         }
 
@@ -40,7 +40,23 @@ data:
             listen 2022      reuseport;
             listen [::]:2022 reuseport;
 
-            proxy_pass pterodactyl_sftp;
+            proxy_pass pelican-wings-00;
+
+            proxy_protocol      on;
+
+            proxy_timeout 60s;
+            proxy_connect_timeout 5s;
+        }
+
+        upstream wings-bs-01 {
+            server wings-bs-01:2023;
+        }
+
+        server {
+            listen 2023      reuseport;
+            listen [::]:2023 reuseport;
+
+            proxy_pass wings-bs-01;
 
             proxy_protocol      on;
 
