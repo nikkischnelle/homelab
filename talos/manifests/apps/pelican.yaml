@@ -109,6 +109,8 @@ spec:
                   - "snowflakes"
                   - "user-creatable-servers"
                   - "pterodactyl-theme"
+                  - "neobrutalism-theme"
+                  - "subdomains"
           networkPolicy:
             enabled: true
             defaultPolicy:
@@ -178,11 +180,6 @@ spec:
                   - path:
                       type: PathPrefix
                       value: /
-                      #   filters:
-                      #   - type: RequestHeaderModifier
-                      #     requestHeaderModifier:
-                      #       remove:
-                      #       - User-Agent
           readinessProbe: &probe
             httpGet:
               port: http
@@ -198,12 +195,16 @@ spec:
                 secretName: pelican-panel-mariadb-maxscale-ca-bundle
             - name: upload
               emptyDir: {}
+            - name: yarn-cache
+              emptyDir: {}
           volumeMounts:
             - name: mariadb-trustbundle
               mountPath: /etc/ssl/certs/mariadb-trustbundle
               readOnly: true
             - name: upload
               mountPath: /var/www/html/storage/app/private/livewire-tmp
+            - name: yarn-cache
+              mountPath: /home/www-data/.cache/yarn
           env:
             - name: MYSQL_ATTR_SSL_CA
               value: /etc/ssl/certs/mariadb-trustbundle/ca.crt
