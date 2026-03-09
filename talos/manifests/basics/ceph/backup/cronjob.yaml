@@ -53,26 +53,6 @@ spec:
                 - name: backup-script
                   mountPath: /script/backup.sh
                   subPath: backup.sh
-            - name: rclone-backup-local
-              image: rclone/rclone:latest
-              command: ["/bin/sh", "/script/backup.sh", "/local-backup"]
-              securityContext:
-                runAsNonRoot: false
-                capabilities:
-                  drop:
-                    - ALL
-              volumeMounts:
-                - name: hdd-data
-                  mountPath: /data/hdd
-                - name: nvme-data
-                  mountPath: /data/nvme
-                - name: pvc-list
-                  mountPath: /pvc-list
-                - name: backup-script
-                  mountPath: /script/backup.sh
-                  subPath: backup.sh
-                - name: local-backup-storage
-                  mountPath: /local-backup
           volumes:
             - name: hdd-data
               nfs:
@@ -96,7 +76,3 @@ spec:
                 items:
                   - key: backup.sh
                     path: backup.sh
-            - name: local-backup-storage
-              nfs:
-                server: 10.20.0.20
-                path: /backup/ceph
