@@ -16,4 +16,4 @@ spec:
   source:
     chart: cert-manager-webhook-hetzner
     repoURL: https://charts.hetzner.cloud
-    targetRevision: 0.6.6
+    targetRevision: 0.6.7
