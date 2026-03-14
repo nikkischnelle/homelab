@@ -19,4 +19,4 @@ spec:
   source:
     repoURL: https://helm.mariadb.com/mariadb-operator
     chart: mariadb-operator-crds
-    targetRevision: 25.10.4
+    targetRevision: 26.3.0
