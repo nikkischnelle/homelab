@@ -19,7 +19,7 @@ spec:
   source:
     chart: grafana-operator
     repoURL: ghcr.io/grafana/helm-charts
-    targetRevision: 5.22.0
+    targetRevision: 5.22.1
     helm:
       valuesObject:
         crds:
