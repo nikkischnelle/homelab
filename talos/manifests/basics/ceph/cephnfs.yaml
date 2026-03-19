@@ -21,12 +21,13 @@ kind: Service
 metadata:
   name: rook-ceph-nfs-my-nfs-load-balancer
   namespace: rook-ceph
+  annotations:
+    io.cilium/lb-ipam-ips: "10.20.200.11"
 spec:
   ports:
     - name: nfs
       port: 2049
   type: LoadBalancer
-  loadBalancerIP: 10.20.20.201
   selector:
     app: rook-ceph-nfs
     ceph_nfs: my-nfs
