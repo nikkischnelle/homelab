@@ -114,9 +114,22 @@ spec:
           replicas: 0
         gateway:
           service:
-            type: LoadBalancer
+            type: ClusterIP
+          ingress:
+            enabled: true
             annotations:
-              io.cilium/lb-ipam-ips: "10.20.200.30"
+              cert-manager.io/cluster-issuer: hetzner-acme
+              traefik.ingress.kubernetes.io/router.entrypoints: internal
+            ingressClassName: traefik
+            hosts:
+              - host: loki.talos.schnelle.dev
+                paths:
+                  - path: /
+                    pathType: Prefix
+            tls:
+              - secretName: loki-gateway-tls
+                hosts:
+                  - loki.talos.schnelle.dev
         chunksCache:
           enabled: true
           allocatedMemory: 2048
