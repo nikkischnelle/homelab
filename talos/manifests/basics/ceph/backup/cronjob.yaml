@@ -56,11 +56,11 @@ spec:
           volumes:
             - name: hdd-data
               nfs:
-                server: 10.20.20.201
+                server: 10.20.200.11
                 path: /backup-read-hdd
             - name: nvme-data
               nfs:
-                server: 10.20.20.201
+                server: 10.20.200.11
                 path: /backup-read-nvme
             - name: pvc-list
               emptyDir: {}

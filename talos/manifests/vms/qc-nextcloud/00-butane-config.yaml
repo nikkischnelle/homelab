@@ -26,7 +26,7 @@ systemd:
         Wants=network-online.target
 
         [Mount]
-        What=10.20.20.201:/backup/nextcloud-queercrew
+        What=10.20.200.11:/backup/nextcloud-queercrew
         Where=/mnt/backup
         Type=nfs
         Options=defaults
