@@ -114,7 +114,9 @@ spec:
           replicas: 0
         gateway:
           service:
-            type: ClusterIP
+            type: LoadBalancer
+            annotations:
+              io.cilium/lb-ipam-ips: "10.20.200.30"
         chunksCache:
           enabled: true
           allocatedMemory: 2048
