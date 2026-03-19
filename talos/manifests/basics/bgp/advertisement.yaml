@@ -12,5 +12,5 @@ spec:
         addresses:
           - LoadBalancerIP
       selector:
-        matchLabels:
-          bgp.cilium.io/advertise-service: default
+        matchExpressions:
+          - {key: kub.schnelle.dev/lb, operator: NotIn, values: ["not-bgp"]}
