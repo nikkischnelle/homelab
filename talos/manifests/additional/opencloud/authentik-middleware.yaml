@@ -1,0 +1,18 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: authentik-cors-opencloud
+  namespace: traefik
+spec:
+  headers:
+    accessControlAllowOriginList:
+      - "https://cloud.schnelle.dev"
+    accessControlAllowHeaders:
+      - "Origin"
+      - "Authorization"
+      - "Content-Type"
+    accessControlAllowMethods:
+      - "GET"
+      - "OPTIONS"
+    accessControlMaxAge: 3600
