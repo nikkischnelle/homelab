@@ -75,7 +75,7 @@ spec:
                   memory: 512Mi
                   cpu: 250m
                 limits:
-                  memory: 2Gi
+                  memory: 4Gi
               securityContext:
                 runAsUser: 100000
                 runAsGroup: 100000
