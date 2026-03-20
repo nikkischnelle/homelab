@@ -1,0 +1,107 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: oxicloud
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: oxicloud
+  sources:
+    - path: charts/oxicloud
+      repoURL: https://github.com/nikkischnelle/OxiCloud.git
+      targetRevision: feature/helm-chart-improvements # pin once 0.5.3 is released
+      helm:
+        valuesObject:
+          replicaCount: 1
+          image:
+            repository: oxicloud
+            pullPolicy: IfNotPresent
+            # renovate: depName=docker.io/diocrafts/oxicloud
+            tag: "v0.5.1"
+          postgresql:
+            enabled: false
+            auth:
+              username: app
+              password: ~
+              database: app
+          extraEnv:
+            - name: OXICLOUD_DB_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: oxicloud-db-app
+                  key: uri
+          config:
+            server:
+              port: 8086
+              host: "0.0.0.0"
+              baseUrl: "http://cloud.schnelle.dev"
+            features:
+              enableAuth: "true"
+              enableSharing: "true"
+            mimalloc:
+              purgeDelay: "0"
+              allowLargeOsPages: "0"
+          persistence:
+            enabled: true
+            storageClass: "ceph-filesystem-nvme"
+            accessMode: ReadWriteMany
+            size: 10Gi
+          wopi:
+            enabled: true
+            collabora:
+              url: &domain cloud.schnelle.dev
+              image:
+                repository: collabora/code
+                tag: latest
+                pullPolicy: IfNotPresent
+              service:
+                port: 9980
+              admin:
+                username: admin
+                password: "wopi_admin_password"
+              extraParams: "--o:ssl.enable=false --o:ssl.termination=false --o:net.frame_ancestors=http://* https://*"
+          secrets:
+            existingSecret: "oxicloud-secrets"
+            oidcClientSecret: ""
+          service:
+            type: ClusterIP
+            port: 8086
+          ingress:
+            enabled: true
+            className: "traefik"
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: websecure
+              traefik.ingress.kubernetes.io/middlewares: traefik-no-index-header@kubernetescrd
+              cert-manager.io/cluster-issuer: hetzner-acme
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "384"
+            hosts:
+              - host: *domain
+                paths:
+                  - path: /
+                    pathType: ImplementationSpecific
+            tls:
+              - secretName: oxicloud-tls
+                hosts:
+                  - *domain
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/oxicloud
+      targetRevision: HEAD
+      directory:
+        recurse: true
+    # DATABASE
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/databases/postgres/oxicloud
+      targetRevision: HEAD
+      directory:
+        recurse: true
