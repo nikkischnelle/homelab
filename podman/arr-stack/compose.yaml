@@ -57,6 +57,19 @@ services:
       retries: 3
       start_period: 20s
       timeout: 10s
+  gluetun-qbittorrent-port-manager:
+    image: snoringdragon/gluetun-qbittorrent-port-manager:latest
+    restart: unless-stopped
+    volumes:
+      - /docker/gluetun:/tmp/gluetun
+    network_mode: service:gluetun
+    environment:
+      QBITTORRENT_SERVER: localhost
+      QBITTORRENT_PORT: 8080
+      QBITTORRENT_USER: ${QBITTORRENT_USER:-admin}
+      QBITTORRENT_PASS: ${QBITTORRENT_PASS}
+      PORT_FORWARDED: /tmp/gluetun/forwarded_port
+      HTTP_S: http
   # See the 'qBittorrent Stalls with VPN Timeout' section for more information.
   deunhealth:
     image: qmcgaw/deunhealth:v0.3.0@sha256:c7701152da980967875ec840f4b105867f2e5862742c33bf912ba7e3ff429e5c
