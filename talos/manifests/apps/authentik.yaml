@@ -105,7 +105,7 @@ spec:
               ingressClassName: traefik
               annotations:
                 traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-                traefik.ingress.kubernetes.io/middlewares: traefik-frame-deny-headers@kubernetescrd,traefik-no-index-header@kubernetescrd
+                traefik.ingress.kubernetes.io/middlewares: traefik-no-index-header@kubernetescrd
                 cert-manager.io/cluster-issuer: hetzner-acme
                 cert-manager.io/private-key-algorithm: ECDSA
                 cert-manager.io/private-key-size: "384"
