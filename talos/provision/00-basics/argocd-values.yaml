@@ -77,10 +77,10 @@ repoServer:
   metrics: *metrics
   resources:
     requests:
-      memory: 64Mi
+      memory: 256Mi
       cpu: 100m
     limits:
-      memory: 256Mi
+      memory: 1Gi
   replicas: 2
 applicationSet:
   metrics: *metrics
