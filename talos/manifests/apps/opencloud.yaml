@@ -38,7 +38,7 @@ spec:
             enabled: false
             external:
               issuerUrl: "https://auth.schnelle.dev/application/o/opencloud"
-              clientId: "YPDMRnhqO1kK1pUlMa9Y1YUr5oUn7SJc79xmbljX"
+              clientId: "web"
               accountUrl: "https://auth.schnelle.dev/if/user/#/settings"
           # =====================================================================
           # EXTENSIONS
