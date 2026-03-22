@@ -145,6 +145,12 @@ spec:
                 ports:
                   - port: 3306
                     protocol: TCP
+              - ports:
+                  - port: 443 # HTTPS (e.g. for S3)
+                    protocol: TCP
+              - ports:
+                  - port: 465 # SMTP
+                    protocol: TCP
           ingress:
             enabled: true
             className: "traefik"
