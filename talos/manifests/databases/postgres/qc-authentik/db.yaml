@@ -31,11 +31,11 @@ spec:
         parameters:
           barmanObjectName: hetzner-objectstore
           serverName: qc-authentik-db
-  plugins:
-    - name: barman-cloud.cloudnative-pg.io
-      isWALArchiver: true
-      parameters:
-        barmanObjectName: hetzner-objectstore
+  # plugins:
+  #   - name: barman-cloud.cloudnative-pg.io
+  #     isWALArchiver: true
+  #     parameters:
+  #       barmanObjectName: hetzner-objectstore
   resources:
     requests:
       cpu: 250m
