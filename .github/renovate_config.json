@@ -1,0 +1,10 @@
+{
+  "branchPrefix": "rnv/",
+  "username": "nikkischnelle",
+  "gitAuthor": "Renovate Bot <renovate@bot.schnelle.dev>",
+  "onboarding": false,
+  "platform": "github",
+  "repositories": [
+    "nikkischnelle/homelab",
+  ]
+}
