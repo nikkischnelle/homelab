@@ -18,7 +18,7 @@ spec:
   sources:
     - chart: opencloud
       repoURL: ghcr.io/tim-herbie/opencloud-helm
-      targetRevision: 2.0.1
+      targetRevision: 2.1.0
       helm:
         valuesObject:
           global:
