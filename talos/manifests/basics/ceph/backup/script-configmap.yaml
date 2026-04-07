@@ -9,7 +9,7 @@ data:
     #!/bin/sh
     set -e
 
-    RCLONE_FLAGS="--config /config/rclone.conf --log-level INFO --transfers 4 --checkers 8 --delete-after"
+    RCLONE_FLAGS="--config /config/rclone.conf --log-level INFO --transfers 4 --checkers 8 --delete-after --multi-thread-streams 8 --multi-thread-cutoff 250M"
     DESTINATION="$1"
     echo "Destination: $DESTINATION"
 
