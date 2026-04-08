@@ -151,7 +151,7 @@ services:
         ipv4_address: 172.39.0.4
   lidarr:
     container_name: lidarr
-    image: lscr.io/linuxserver/lidarr:3.1.0@sha256:dbffcf91da47d48e09e613857032c95a62755b928a71a7718688e3ab03fbbd26
+    image: lscr.io/linuxserver/lidarr:3.1.0@sha256:dc03c122899c9ffda8a7f2dded803701491b6040e6842329281a44c6a6c298db
     restart: unless-stopped
     volumes:
       - /etc/localtime:/etc/localtime:ro
