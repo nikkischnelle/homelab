@@ -28,7 +28,7 @@ spec:
                 emptyDir: {}
           initContainers:
             - name: init-geoip-db
-              image: curlimages/curl:8.18.0
+              image: curlimages/curl:8.19.0
               securityContext:
                 runAsNonRoot: true
                 runAsUser: 1000000
