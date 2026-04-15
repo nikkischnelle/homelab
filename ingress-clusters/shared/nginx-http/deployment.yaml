@@ -19,7 +19,7 @@ spec:
         runAsGroup: *group
       containers:
         - name: nginx-http
-          image: nginx:1.29-trixie
+          image: nginx:1.30-trixie
           ports:
             - containerPort: &hc-port 8081
             - containerPort: 8080
