@@ -36,12 +36,12 @@ data:
         access_log /var/log/nginx/stream-access.log proxy;
 
         upstream homelab_http {
-            server 10.20.200.2:80       max_fails=3 fail_timeout=10s;
+            server bslocal.duckdns.org:80       max_fails=3 fail_timeout=10s;
             # server ingress.tailnet-name.ts.net:80  backup;
         }
 
         upstream homelab_https {
-            server 10.20.200.2:443      max_fails=3 fail_timeout=10s;
+            server bslocal.duckdns.org:443      max_fails=3 fail_timeout=10s;
             # server ingress.tailnet-name.ts.net:443 backup;
         }
 
