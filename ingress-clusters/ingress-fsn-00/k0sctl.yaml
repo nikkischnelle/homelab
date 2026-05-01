@@ -20,6 +20,8 @@ spec:
         api:
           k0sApiPort: 9443
           port: 6443
+          sans:
+            - "192.168.2.4"
         installConfig:
           users:
             etcdUser: etcd
