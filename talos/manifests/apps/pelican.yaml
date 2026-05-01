@@ -61,7 +61,7 @@ spec:
             externalDatabase:
               enabled: true
               waitForDatabase: false # broken with maxscale?
-              host: pelican-panel-mariadb-maxscale
+              host: pelican-panel-mariadb
               port: 3306
               database: pelican
               auth:
@@ -132,7 +132,7 @@ spec:
               - to:
                   - podSelector:
                       matchLabels:
-                        dev.schnelle.kub/type: database-pooler
+                        dev.schnelle.kub/type: database
                         dev.schnelle.kub/part-of: pelican
                 ports:
                   - port: 3306
@@ -198,7 +198,7 @@ spec:
           volumes:
             - name: mariadb-trustbundle
               secret:
-                secretName: pelican-panel-mariadb-maxscale-ca-bundle
+                secretName: pelican-panel-mariadb-ca-bundle
             - name: upload
               emptyDir: {}
             - name: yarn-cache

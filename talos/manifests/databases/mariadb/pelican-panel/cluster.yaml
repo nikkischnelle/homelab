@@ -15,7 +15,6 @@ spec:
   tls:
     enabled: true
     required: true
-    galeraSSTEnabled: true
   port: 3306
   storage:
     size: 5Gi
@@ -25,9 +24,7 @@ spec:
       cpu: 250m
     limits:
       memory: 256Mi
-  replicas: 3
-  galera:
-    enabled: true
+  replicas: 1
   podMetadata:
     labels:
       dev.schnelle.kub/app: pelican-panel-mariadb
