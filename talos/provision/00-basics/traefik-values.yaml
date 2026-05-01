@@ -41,6 +41,7 @@ ports:
       trustedIPs: &trustedIPs
         - "192.168.2.0/24"
         - "172.16.0.0/12"
+        - "46.224.137.13/32"
     proxyProtocol:
       trustedIPs: *trustedIPs
     http:
