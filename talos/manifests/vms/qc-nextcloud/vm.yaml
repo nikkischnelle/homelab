@@ -28,7 +28,7 @@ spec:
             memory: 4Gi
           limits:
             cpu: "4"
-            memory: 6Gi
+            memory: 4Gi
       volumes:
         - name: disk0
           persistentVolumeClaim:

@@ -26,7 +26,7 @@ spec:
             tag: "main@sha256:56b69ecc2e81ccd13627c53e9c503577eb6a7cced99ea7697af9195194a7336c"
           podLabels:
             dev.schnelle.kub/app: pelican
-          replicas: 3
+          replicas: 2
           strategy:
             type: RollingUpdate
             rollingUpdate:

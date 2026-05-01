@@ -85,7 +85,7 @@ spec:
                   type: RuntimeDefault
             controllers:
               main:
-                replicas: 3
+                replicas: 1
                 defaultContainerOptions:
                   securityContext:
                     allowPrivilegeEscalation: false
