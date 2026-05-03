@@ -105,12 +105,11 @@ spec:
                 plugins:
                   - "minecraft-modrinth"
                   - "mclogs-uploader"
-                  - "robo-avatars"
                   - "snowflakes"
                   - "user-creatable-servers"
-                  - "pterodactyl-theme"
-                  - "neobrutalism-theme"
                   - "subdomains"
+                  - "player-counter"
+                  - "theme-customizer"
           networkPolicy:
             enabled: true
             defaultPolicy:
