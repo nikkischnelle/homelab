@@ -1,0 +1,63 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: haproxy-config
+data:
+  haproxy.cfg: |
+    global
+        # Log to stdout for Kubernetes to capture
+        log stdout format raw local0 info
+        maxconn 4096
+
+    defaults
+        log     global
+        mode    tcp
+        option  tcplog
+        timeout connect 5s
+        timeout client  60s
+        timeout server  60s
+
+    # Tell HAProxy to use Kubernetes CoreDNS by parsing the pod's resolv.conf
+    resolvers k8s-dns
+        parse-resolv-conf
+        accepted_payload_size 8192
+        resolve_retries       3
+        timeout resolve       1s
+        timeout retry         1s
+        # How long to cache different types of responses
+        hold other           30s
+        hold refused         30s
+        hold nx              30s
+        hold timeout         30s
+        hold valid           10s
+        hold obsolete        30s
+
+    # Liveness/Readiness Probe Endpoint
+    frontend health_check
+        mode http
+        bind :8081
+        http-request return status 200 content-type "text/plain" string "OK\n" if { path /up }
+
+    # Stream HTTP (Host 80 -> Container 8080)
+    frontend http_front
+        bind :8080
+        default_backend homelab_http
+
+    # Stream HTTPS (Host 443 -> Container 8443)
+    frontend https_front
+        bind :8443
+        timeout client  600s
+        default_backend homelab_https
+
+    backend homelab_http
+        # resolvers k8s-dns: Checks DNS periodically based on the 'hold valid' timer
+        # resolve-prefer ipv4: Forces HAProxy to prefer A records over AAAA
+        # init-addr libc,none: Allows HAProxy pod to start even if DNS is temporarily down
+        server bslocal bslocal.duckdns.org:80 check fall 3 send-proxy resolvers k8s-dns resolve-prefer ipv4 init-addr libc,none
+        # server ingress ingress.tailnet-name.ts.net:80 check backup send-proxy resolvers k8s-dns resolve-prefer ipv4 init-addr libc,none
+
+    backend homelab_https
+        timeout server 600s
+        server bslocal bslocal.duckdns.org:443 check fall 3 send-proxy resolvers k8s-dns resolve-prefer ipv4 init-addr libc,none
+        # server ingress ingress.tailnet-name.ts.net:443 check backup send-proxy resolvers k8s-dns resolve-prefer ipv4 init-addr libc,none

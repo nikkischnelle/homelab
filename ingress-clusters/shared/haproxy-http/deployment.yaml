@@ -2,12 +2,12 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-http
+  name: haproxy-ingress
 spec:
   replicas: 1
   selector:
     matchLabels: &labels
-      app: nginx-http
+      app: haproxy-ingress
   template:
     metadata:
       labels: *labels
@@ -18,8 +18,8 @@ spec:
         runAsUser: &user 100000
         runAsGroup: *group
       containers:
-        - name: nginx-http
-          image: nginx:1.30-trixie
+        - name: haproxy
+          image: haproxy:3.3-trixie
           ports:
             - containerPort: &hc-port 8081
             - containerPort: 8080
@@ -27,17 +27,10 @@ spec:
             - containerPort: 8443
               hostPort: 443
           volumeMounts:
-            - name: nginx-config
-              mountPath: /etc/nginx/nginx.conf
-              subPath: nginx.conf
-            - name: nginx-cache
-              mountPath: /var/cache/nginx
-            - name: access-log
-              mountPath: /var/log/nginx
-            - name: nginx-run
-              mountPath: /var/run
-            - name: tmp
-              mountPath: /tmp
+            - name: haproxy-config
+              mountPath: /usr/local/etc/haproxy/haproxy.cfg
+              subPath: haproxy.cfg
+              readOnly: true
           resources:
             limits:
               memory: "128Mi"
@@ -70,17 +63,9 @@ spec:
             seccompProfile:
               type: RuntimeDefault
       volumes:
-        - name: nginx-config
+        - name: haproxy-config
           configMap:
-            name: nginx-http-config
+            name: haproxy-config
             items:
-              - key: nginx.conf
-                path: nginx.conf
-        - name: nginx-cache
-          emptyDir: {}
-        - name: nginx-run
-          emptyDir: {}
-        - name: tmp
-          emptyDir: {}
-        - name: access-log
-          emptyDir: {}
+              - key: haproxy.cfg
+                path: haproxy.cfg
