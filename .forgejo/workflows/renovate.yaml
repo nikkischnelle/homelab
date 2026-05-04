@@ -1,0 +1,40 @@
+---
+name: Renovate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */3 * * *"
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  renovate:
+    runs-on: docker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Cache Renovate image
+        id: cache-renovate
+        uses: actions/cache@v4
+        with:
+          path: /tmp/renovate-image.tar
+          key: renovate-image-43
+      - name: Load or pull Renovate image
+        run: |
+          if [ -f /tmp/renovate-image.tar ]; then
+            docker load < /tmp/renovate-image.tar
+          else
+            docker pull ghcr.io/renovatebot/renovate:43
+            docker save ghcr.io/renovatebot/renovate:43 > /tmp/renovate-image.tar
+          fi
+      - name: Self-hosted Renovate
+        run: |
+          CONFIG=$(cat ${{ forgejo.workspace }}/.forgejo/renovate_config.json)
+          docker run --rm \
+            --env RENOVATE_TOKEN=${{ secrets.RENOVATE_TOKEN }} \
+            --env RENOVATE_PLATFORM_COMMIT=true \
+            --env RENOVATE_CONFIG="$CONFIG" \
+            ghcr.io/renovatebot/renovate:43

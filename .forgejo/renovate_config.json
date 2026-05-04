@@ -1,0 +1,11 @@
+{
+  "branchPrefix": "rnv/",
+  "username": "Renovate",
+  "gitAuthor": "Renovate <renovate@schnelle.dev>",
+  "onboarding": false,
+  "platform": "forgejo",
+  "endpoint": "https://git.schnelle.dev/api/v1",
+  "repositories": [
+    "nikkischnelle/homelab"
+  ]
+}
