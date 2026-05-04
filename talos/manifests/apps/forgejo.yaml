@@ -71,6 +71,9 @@ spec:
                 hosts:
                   - git.schnelle.dev
           gitea:
+            additionalConfigSources:
+              - secret:
+                  secretName: forgejo-email-secret
             queue:
               TYPE: redis
               CONN_STR: redis://forgejo-redis-prod:6379/0
@@ -92,6 +95,7 @@ spec:
                 ENABLE_PPROF: true
               service:
                 DISABLE_REGISTRATION: true
+                ENABLE_NOTIFY_MAIL: true
               ui:
                 SHOW_USER_EMAIL: false
               oauth:
