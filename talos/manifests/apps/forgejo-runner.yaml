@@ -19,8 +19,8 @@ spec:
       path: talos/manifests/additional/forgejo-runner
       targetRevision: HEAD
     # Chart itself
-    - chart: forgejo-runner
-      repoURL: oci://ghcr.io/bjw-s-labs/helm/app-template
+    - chart: app-template
+      repoURL: ghcr.io/bjw-s-labs/helm
       targetRevision: 4.6.2
       helm:
         valuesObject:
