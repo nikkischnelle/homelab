@@ -59,7 +59,7 @@ spec:
             className: traefik
             annotations:
               traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
-              cert-manager.io/cluster-issuer: hetzner-acme
+              cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
               cert-manager.io/private-key-algorithm: ECDSA
               cert-manager.io/private-key-size: "384"
             hosts:

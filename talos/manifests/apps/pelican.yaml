@@ -202,7 +202,7 @@ spec:
             enabled: true
             className: "traefik"
             annotations:
-              cert-manager.io/cluster-issuer: hetzner-acme
+              cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
               cert-manager.io/private-key-algorithm: ECDSA
               cert-manager.io/private-key-size: "384"
               nginx.ingress.kubernetes.io/affinity: "cookie"

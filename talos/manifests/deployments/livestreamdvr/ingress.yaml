@@ -5,7 +5,7 @@ metadata:
   name: livestreamdvr-ingress
   annotations:
     traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd,authentik-auth@kubernetescrd
-    cert-manager.io/cluster-issuer: hetzner-acme
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
     cert-manager.io/private-key-algorithm: ECDSA
     cert-manager.io/private-key-size: "384"
 spec:
@@ -33,7 +33,7 @@ metadata:
   name: livestreamdvr-webhook-ingress
   annotations:
     traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
-    cert-manager.io/cluster-issuer: hetzner-acme
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
     cert-manager.io/private-key-algorithm: ECDSA
     cert-manager.io/private-key-size: "384"
 spec:
