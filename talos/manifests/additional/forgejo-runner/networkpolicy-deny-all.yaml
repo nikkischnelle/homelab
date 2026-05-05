@@ -26,6 +26,15 @@ spec:
         - ports:
             - port: "3000"
               protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: runner
+            app.kubernetes.io/name: forgejo-runner
+      toPorts:
+        - ports:
+            - port: "40000" # forgejo caches
+              endPort: 49999
+              protocol: TCP
     - toCIDRSet:
         - cidr: 0.0.0.0/0
           except:
