@@ -29,7 +29,7 @@ spec:
       path: talos/manifests/additional/blocky
       targetRevision: HEAD
     - chart: blocky
-      repoURL: https://schnelle-dev.github.io/charts
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
       targetRevision: 0.1.4
       helm:
         valuesObject:

@@ -17,7 +17,7 @@ spec:
       - CreateNamespace=true
   sources:
     - chart: pelican-panel
-      repoURL: https://schnelle-dev.github.io/charts
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
       targetRevision: 0.4.14
       helm:
         valuesObject:

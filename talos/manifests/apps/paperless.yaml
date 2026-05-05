@@ -23,7 +23,7 @@ spec:
         maxDuration: 3m0s
   sources:
     - chart: paperless
-      repoURL: https://schnelle-dev.github.io/charts
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
       targetRevision: 0.5.11
       helm:
         valuesObject:
