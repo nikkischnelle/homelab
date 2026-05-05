@@ -127,6 +127,8 @@ spec:
                 ISSUE_INDEXER_TYPE: bleve
                 REPO_INDEXER_ENABLED: true
               server:
+                SSH_PORT: 9922
+                BUILTIN_SSH_SERVER_USER: git
                 ENABLE_PPROF: true
               service:
                 DISABLE_REGISTRATION: true

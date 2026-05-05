@@ -1,0 +1,50 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-forgejo-ssh-config
+data:
+  nginx.conf: |
+    worker_processes auto;
+    error_log /var/log/nginx/error.log warn;
+    pid /var/run/nginx.pid;
+
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        server {
+            listen 8081      reuseport;
+            listen [::]:8081 reuseport;
+
+            location /up {
+                return 200 'OK\n';
+                add_header Content-Type text/plain;
+            }
+        }
+    }
+
+    stream {
+        log_format proxy '$remote_addr [$time_local] '
+                         '$protocol $status $bytes_sent $bytes_received '
+                         '$session_time "$upstream_addr"';
+
+        access_log /var/log/nginx/stream-access.log proxy;
+
+        upstream bslocal {
+            server bslocal.duckdns.org:31822;
+        }
+
+        server {
+            listen 9922      reuseport;
+            listen [::]:9922 reuseport;
+
+            proxy_pass bslocal;
+
+            proxy_protocol      on;
+
+            proxy_timeout 60s;
+            proxy_connect_timeout 5s;
+        }
+    }
