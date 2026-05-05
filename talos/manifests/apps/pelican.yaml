@@ -18,9 +18,49 @@ spec:
   sources:
     - chart: pelican-panel
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.4.14
+      targetRevision: 0.4.16
       helm:
         valuesObject:
+          extraContainers:
+            - name: anubis
+              image: ghcr.io/techarohq/anubis:v1.25.0
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: BIND
+                  value: ":8080"
+                - name: METRICS_BIND
+                  value: ":9090"
+                - name: "SERVE_ROBOTS_TXT"
+                  value: "true"
+                - name: DIFFICULTY
+                  value: "4"
+                - name: ED25519_PRIVATE_KEY_HEX
+                  valueFrom:
+                    secretKeyRef:
+                      name: pelican-anubis-secret
+                      key: private_key_hex
+                - name: TARGET
+                  value: "http://localhost:80"
+              ports:
+                - containerPort: &anubisPort 8080
+                  name: anubis
+                  protocol: TCP
+              securityContext:
+                runAsUser: 10000
+                runAsGroup: 10000
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+          service:
+            extraPorts:
+              - name: anubis
+                port: *anubisPort
+                targetPort: anubis
+                protocol: TCP
           image:
             repository: ghcr.io/nikkischnelle/pelican-panel
             tag: "main@sha256:d8bf1dccdb6c283e0fa2b9c54cd8b42dca4a5e0394190b1dad7f660f1737bfe0"
@@ -118,6 +158,14 @@ spec:
                 namespaceSelector:
                   matchLabels:
                     kubernetes.io/metadata.name: traefik
+            ingressRules:
+              - from:
+                  - namespaceSelector:
+                      matchLabels:
+                        kubernetes.io/metadata.name: traefik
+                ports:
+                  - port: *anubisPort
+                    protocol: TCP
             egressRules:
               - to:
                   - podSelector:
@@ -167,6 +215,8 @@ spec:
                 paths:
                   - path: /
                     pathType: ImplementationSpecific
+                    port:
+                      name: anubis
             tls:
               - secretName: pelican-tls
                 hosts:
