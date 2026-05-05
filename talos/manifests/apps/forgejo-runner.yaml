@@ -62,8 +62,6 @@ spec:
                     - env:
                         - name: DEBIAN_FRONTEND
                           value: noninteractive
-                        - name: RUNNER_ARCH
-                          value: "X64"
                       image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:f7c797a4a115129ccdca814c933c85759764940223e0f31ea27bf0c052ebac87
                       imagePullPolicy: IfNotPresent
                       name: main
@@ -97,6 +95,8 @@ spec:
                           mountPath: /var/lib/docker
                         - name: docker-certs
                           mountPath: /certs
+                        - name: shared
+                          mountPath: /shared
                       readinessProbe:
                         exec:
                           command:
@@ -115,8 +115,6 @@ spec:
                           value: "1"
                         - name: DOCKER_CERT_PATH
                           value: /certs/client
-                        - name: RUNNER_ARCH
-                          value: "X64"
                       image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:f7c797a4a115129ccdca814c933c85759764940223e0f31ea27bf0c052ebac87
                       imagePullPolicy: IfNotPresent
                       name: main
@@ -131,10 +129,14 @@ spec:
                         - name: docker-certs
                           mountPath: /certs
                           readOnly: true
+                        - name: shared
+                          mountPath: /shared
                   volumes:
                     - name: docker-storage
                       emptyDir: {}
                     - name: docker-certs
+                      emptyDir: {}
+                    - name: shared
                       emptyDir: {}
                   restartPolicy: Never
           controllers:
