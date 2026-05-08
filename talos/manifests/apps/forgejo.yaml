@@ -40,7 +40,7 @@ spec:
                   cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
                   cert-manager.io/private-key-algorithm: ECDSA
                   cert-manager.io/private-key-size: "384"
-                  traefik.ingress.kubernetes.io/router.middlewares: default-block-metrics@kubernetescrd
+                  traefik.ingress.kubernetes.io/router.middlewares: forgejo-block-metrics@kubernetescrd
               spec:
                 ingressClassName: traefik
                 rules:
