@@ -1,11 +1,10 @@
 ---
-apiVersion: "cilium.io/v2"
+apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: forgejo-default-deny
+  name: default-deny
   namespace: forgejo
 spec:
   endpointSelector: {}
-  enableDefaultDeny:
-    egress: true
-    ingress: true
+  ingress: []
+  egress: []
