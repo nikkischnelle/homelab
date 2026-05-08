@@ -10,6 +10,9 @@ spec:
   running: true
   template:
     spec:
+      configuration:
+        seccompConfiguration:
+          type: RuntimeDefault
       domain:
         devices:
           disks:
