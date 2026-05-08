@@ -266,11 +266,11 @@ spec:
               type: LoadBalancer
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: talos/manifests/databases/postgres/forgejo-new
+      path: talos/manifests/databases/postgres/forgejo
       targetRevision: HEAD
     # Additional
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: talos/manifests/additional/forgejo-new
+      path: talos/manifests/additional/forgejo
       targetRevision: HEAD
     # REDIS
     - chart: redis-cluster
