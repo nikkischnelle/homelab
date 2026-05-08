@@ -63,7 +63,7 @@ spec:
                 protocol: TCP
           image:
             repository: ghcr.io/nikkischnelle/pelican-panel
-            tag: "main@sha256:e54ae333c7c665dd0cd3bbef9a58ef24bf621546dc3988e28ce1bbf806957526"
+            tag: "main@sha256:3e7f4e77e30618811e457da5227200da435fd8a580d3835495eaafd6adc1c0e3"
           podLabels:
             dev.schnelle.kub/app: pelican
           replicas: 2
