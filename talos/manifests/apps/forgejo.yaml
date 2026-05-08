@@ -281,16 +281,6 @@ spec:
           podSecurityContext:
             fsGroup: 1000
             fsGroupChangePolicy: Always
-          containerSecurityContext: &secContext
-            runAsUser: 1000
-            runAsGroup: 1000
-            allowPrivilegeEscalation: false
-            runAsNonRoot: true
-            capabilities:
-              drop:
-                - ALL
-            seccompProfile:
-              type: RuntimeDefault
           redisCluster:
             name: "forgejo-redis-prod"
             clusterSize: 3
@@ -301,6 +291,19 @@ spec:
               limits:
                 memory: 512Mi
                 cpu: 200m
+            leader:
+              securityContext: &secContext
+                runAsUser: 1000
+                runAsGroup: 1000
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+            follower:
+              securityContext: *secContext
           serviceMonitor:
             enabled: true
           redisExporter:
