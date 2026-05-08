@@ -28,7 +28,7 @@ cgroup:
     enabled: false
   hostRoot: /sys/fs/cgroup
 gatewayAPI:
-  enabled: true
+  enabled: false
   enableAlpn: true
   enableAppProtocol: true
 k8sClientRateLimit:
