@@ -262,7 +262,7 @@ spec:
                   targetPort: anubis
             ssh:
               annotations:
-                io.cilium/lb-ipam-ips: "10.20.200.120"
+                io.cilium/lb-ipam-ips: "10.20.200.140"
               type: LoadBalancer
     # Database
     - repoURL: https://github.com/nikkischnelle/homelab.git
