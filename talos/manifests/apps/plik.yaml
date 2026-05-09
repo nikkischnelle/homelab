@@ -1,0 +1,93 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: plik
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: plik
+  sources:
+    - chart: plik
+      repoURL: https://root-gg.github.io/plik
+      targetRevision: 1.4.2
+      helm:
+        valuesObject:
+          kind: StatefulSet
+          persistence:
+            enabled: true
+            size: 50Gi
+          dbPersistence:
+            enabled: true
+          ingress:
+            enabled: true
+            className: traefik
+            annotations:
+              traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+              traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
+              cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+              cert-manager.io/private-key-algorithm: ECDSA
+              cert-manager.io/private-key-size: "384"
+            hosts:
+              - host: &url1 plik.schnelle.dev
+                paths: &path
+                  - path: /
+                    pathType: Prefix
+              - host: &url2 plik.aimsey.gay
+                paths: *path
+            tls:
+              - hosts:
+                  - *url1
+                secretName: plik-tls-schnelle-dev
+              - hosts:
+                  - *url2
+                secretName: plik-tls-aimsey-gay
+          plikd:
+            FeatureAuthentication: "forced"
+            MaxFileSizeStr: "10GB"
+            DefaultTTLStr: "7d"
+            MaxTTLStr: "30d"
+            AbuseContact: "nikki schnelle.dev"
+            AssumeHTTPS: "true"
+            FeatureGithub: "disabled"
+            FeatureLocalLogin: "disabled"
+            FeatureOneShot: "enabled"
+            FeaturePassword: "enabled"
+            OIDCClientID: "plik"
+            OIDCProviderName: "Authentik"
+            OIDCProviderURL: "https://auth.schnelle.dev/application/o/plik/"
+          secrets:
+            existingSecret: "plik-secret"
+            oidcClientSecret: "secretKey"
+          podSecurityContext:
+            fsGroup: 100031
+            fsGroupChangePolicy: "OnRootMismatch"
+          securityContext:
+            runAsUser: 100031
+            runAsGroup: 100031
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/manifests/additional/plik
+      targetRevision: HEAD
+      directory:
+        recurse: true
