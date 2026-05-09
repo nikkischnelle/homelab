@@ -14,11 +14,11 @@ data:
         log     global
         mode    tcp
         option  tcplog
-        timeout connect 5s
-        timeout client  60s
-        timeout server  60s
+        timeout connect 10s
+        timeout client  300s
+        timeout server  300s
+        timeout tunnel 1h
 
-    # Tell HAProxy to use Kubernetes CoreDNS by parsing the pod's resolv.conf
     resolvers k8s-dns
         parse-resolv-conf
         accepted_payload_size 8192
