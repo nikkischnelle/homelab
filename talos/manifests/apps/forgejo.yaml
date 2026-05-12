@@ -252,7 +252,7 @@ spec:
           image:
             registry: code.forgejo.org
             repository: forgejo/forgejo
-            tag: 15.0.1-rootless
+            tag: 15.0.2-rootless
             digest: sha256:1f00161a9aa0787f519e3d47c712f433fcb2f6a6f9058a500716095c001c186f
           service:
             http:
