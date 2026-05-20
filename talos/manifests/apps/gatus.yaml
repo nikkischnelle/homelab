@@ -21,7 +21,7 @@ spec:
         valuesObject:
           image:
             # renovate: depName=twinproduction/gatus
-            tag: v5.35.0
+            tag: v5.36.0
           serviceMonitor:
             enabled: true
           envFrom:
