@@ -17,10 +17,12 @@ jobs:
       RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_GITHUB_COM_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231 # v6
+        with:
+          persist-credentials: false
       - name: Cache Renovate image
         id: cache-renovate
-        uses: actions/cache@v4
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
         with:
           path: /tmp/renovate-image.tar
           key: renovate-image-43
@@ -33,8 +35,10 @@ jobs:
             docker save ghcr.io/renovatebot/renovate:43 > /tmp/renovate-image.tar
           fi
       - name: Self-hosted Renovate
+        env:
+          WORKSPACE: ${{ forgejo.workspace }}
         run: |
-          CONFIG=$(cat ${{ forgejo.workspace }}/.forgejo/renovate_config.json)
+          CONFIG=$(cat ${WORKSPACE}/.forgejo/renovate_config.json)
           docker run --rm \
             --env RENOVATE_TOKEN=${{ secrets.RENOVATE_TOKEN }} \
             --env RENOVATE_PLATFORM_COMMIT=true \
