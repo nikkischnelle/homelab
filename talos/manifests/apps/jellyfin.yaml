@@ -30,7 +30,7 @@ spec:
         valuesObject:
           image:
             # renovate: depName=docker.io/jellyfin/jellyfin
-            tag: 10.11.9
+            tag: 10.11.10
           podSecurityContext:
             fsGroup: 3003
             runAsUser: 3003
