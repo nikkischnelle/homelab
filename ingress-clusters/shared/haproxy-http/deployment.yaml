@@ -42,14 +42,14 @@ spec:
               path: /up
               port: *hc-port
             initialDelaySeconds: 2
-            periodSeconds: 1
+            periodSeconds: 5
             failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /up
               port: *hc-port
             initialDelaySeconds: 2
-            periodSeconds: 1
+            periodSeconds: 5
             failureThreshold: 3
           securityContext:
             runAsUser: *user
