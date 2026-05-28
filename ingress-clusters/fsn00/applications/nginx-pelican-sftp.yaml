@@ -1,0 +1,21 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fsn00-nginx-pelican-sftp
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "external-app"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nikkischnelle/homelab.git
+    targetRevision: HEAD
+    path: ingress-clusters/shared/nginx-pelican-sftp
+    directory:
+      recurse: true
+  destination:
+    server: https://192.168.2.6:6443
+    namespace: default
+  syncPolicy:
+    automated: {}

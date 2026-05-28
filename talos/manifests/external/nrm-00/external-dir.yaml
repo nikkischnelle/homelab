@@ -6,6 +6,7 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "external-dir"
+    dev.schnelle.kub/cluster-type: edge
 spec:
   project: default
   source:
