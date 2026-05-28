@@ -33,7 +33,7 @@ data:
         access_log /var/log/nginx/stream-access.log proxy;
 
         upstream hytale {
-            server pelican-wings-00:5520;
+            server 10.20.100.51:5520;
         }
 
         server {
