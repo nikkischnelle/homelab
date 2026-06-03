@@ -13,8 +13,6 @@ permissions:
 jobs:
   renovate:
     runs-on: docker
-    env:
-      RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_GITHUB_COM_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231 # v6
@@ -37,10 +35,12 @@ jobs:
       - name: Self-hosted Renovate
         env:
           WORKSPACE: ${{ forgejo.workspace }}
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_GITHUB_COM_TOKEN }}
         run: |
           CONFIG=$(cat ${WORKSPACE}/.forgejo/renovate_config.json)
           docker run --rm \
             --env RENOVATE_TOKEN=${{ secrets.RENOVATE_TOKEN }} \
+            --env RENOVATE_GITHUB_COM_TOKEN=$RENOVATE_GITHUB_COM_TOKEN \
             --env RENOVATE_PLATFORM_COMMIT=true \
             --env RENOVATE_CONFIG="$CONFIG" \
             ghcr.io/renovatebot/renovate:43
