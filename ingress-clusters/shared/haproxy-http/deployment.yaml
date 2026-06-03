@@ -19,7 +19,7 @@ spec:
         runAsGroup: *group
       containers:
         - name: haproxy
-          image: haproxy:3.3-trixie
+          image: haproxy:3.4-trixie
           ports:
             - containerPort: &hc-port 8081
             - containerPort: 8080
