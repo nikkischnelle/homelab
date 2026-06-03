@@ -68,6 +68,18 @@
       packageNameTemplate: 'code.forgejo.org/{{depName}}',
       autoReplaceStringTemplate: '{{depName}}\n{{indentation}}tag: {{newValue}}\n{{indentation}}digest: {{#if newDigest}}{{{newDigest}}}{{else}}{{{currentDigest}}}{{/if}}',
     },
+    {
+      description: "Update talos factory based on official releases",
+      customType: "regex",
+      fileMatch: [
+        "\\.ya?ml$"
+      ],
+      matchStrings: [
+        "image:\\s*['\"]?factory\\.talos\\.dev\\/[^:]+:(?<currentValue>v[0-9\\.]+[a-zA-Z0-9\\.-]*)['\"]?"
+      ],
+      depNameTemplate: "ghcr.io/siderolabs/talos",
+      datasourceTemplate: "docker",
+    },
   ],
   packageRules: [
     {
@@ -82,6 +94,24 @@
       ],
       matchFileNames: [
         'podman/arr-stack/**',
+      ],
+      pinDigests: false,
+    },
+    {
+      description: "Disable default tracking for talos factory",
+      matchPackagePatterns: [
+        "^factory\\.talos\\.dev/"
+      ],
+      "enabled": "false",
+    },
+    {
+      description: "Talos upgrade notes",
+      matchPackageNames: [
+        "ghcr.io/siderolabs/talos"
+      ],
+      "prBodyNotes": [
+        "### ⚠️ Talos Factory Image Update",
+        "This needs to be applied manually!"
       ],
       pinDigests: false,
     },
