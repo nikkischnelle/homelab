@@ -52,7 +52,7 @@
       datasourceTemplate: 'docker',
       versioningTemplate: 'docker',
       matchStrings: [
-        'image:\\s*[\\s\\S]*?repository:\\s*"?(?<depName>[^\\s"#]+)"?[\\s\\S]*?tag:\\s*"?(?<currentValue>[^\\s"#]+)"?',
+        "image:\\s*[\\s\\S]*?repository:[ \\t]+\"?(?<depName>[^\\s\"'#:]+)\"?[\\s\\S]*?tag:[ \\t]+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
       ],
     },
     {
