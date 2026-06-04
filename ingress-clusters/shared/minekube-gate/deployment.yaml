@@ -19,7 +19,7 @@ spec:
         fsGroup: *group
       containers:
         - name: gate
-          image: ghcr.io/minekube/gate:latest@sha256:315f3ecf706d22e84884e0b84b5e3248315f98de7fac9bf67783f00fe6774e7a
+          image: ghcr.io/minekube/gate:latest@sha256:add9301adbd61ab17ace3ad020cbb0960e876e83887e51e44d01bc6b49c38c27
           ports:
             - containerPort: 25565
               hostPort: 25565
