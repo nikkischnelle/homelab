@@ -30,7 +30,7 @@ machine:
           - network: 10.20.20.102/32
             metric: 10
   install:
-    disk: /dev/nvme1n1
+    disk: /dev/nvme0n1
 ---
 apiVersion: v1alpha1
 kind: HostnameConfig
