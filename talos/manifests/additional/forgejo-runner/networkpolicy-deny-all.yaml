@@ -33,7 +33,7 @@ spec:
       toPorts:
         - ports:
             - port: "30000" # forgejo caches
-              endPort: 49999
+              endPort: 59999
               protocol: TCP
     - toCIDRSet:
         - cidr: 0.0.0.0/0
