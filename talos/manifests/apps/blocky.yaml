@@ -30,7 +30,7 @@ spec:
       targetRevision: HEAD
     - chart: blocky
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.1.4
+      targetRevision: 0.2.0
       helm:
         valuesObject:
           toolbox:
