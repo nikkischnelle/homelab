@@ -22,7 +22,7 @@ spec:
     helm:
       valuesObject:
         toolbox:
-          enabled: false
+          enabled: true
           resources:
             limits:
               memory: 256Mi
