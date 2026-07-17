@@ -14,7 +14,6 @@
   prHourlyLimit: 10,
   prConcurrentLimit: 15,
   minimumReleaseAge: "2 days",
-  prCreation: "not-pending",
   argocd: {
     managerFilePatterns: [
       '/\\.ya?ml$/',
