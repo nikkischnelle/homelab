@@ -61,8 +61,8 @@ extraContainers:
       limits:
         memory: 256Mi
     securityContext:
-      runAsUser: 10000
-      runAsGroup: 10000
+      runAsUser: 1000
+      runAsGroup: 1000
       allowPrivilegeEscalation: false
       readOnlyRootFilesystem: true
       runAsNonRoot: true
@@ -89,8 +89,8 @@ podSecurityContext:
   fsGroup: 1000
   fsGroupChangePolicy: Always
 containerSecurityContext: &secContextForgejo
-  runAsUser: 10000
-  runAsGroup: 10000
+  runAsUser: 1000
+  runAsGroup: 1000
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
   runAsNonRoot: true
@@ -115,9 +115,12 @@ extraVolumes:
   - name: ssh-signing-key
     secret:
       secretName: forgejo-signing-secret
+      defaultMode: 256
       items:
-        - key: privateKey
-          path: privateKey
+        - key: ssh.key
+          path: ssh.pub
+        - key: ssh
+          path: ssh
   - name: tls-config
     secret:
       secretName: forgejo-prod-postgres-app-cert
@@ -131,8 +134,7 @@ extraVolumes:
           path: root.crt
 extraContainerVolumeMounts: &extraVolumeMounts
   - name: ssh-signing-key
-    mountPath: /data/ssh-signing-key
-    subPath: privateKey
+    mountPath: /data/ssh-signing
     readOnly: true
   - name: tls-config
     mountPath: /data/git/.postgresql
@@ -182,9 +184,9 @@ gitea:
         ALLOWED_TYPES: "zip,tar.gz,tar.bz2,tar.xz,tar.zst"
       signing:
         FORMAT: ssh
-        SIGNING_KEY: /data/ssh-signing-key
         SIGNING_NAME: "schnelle forgejo instance"
         SIGNING_EMAIL: admin@schnelle.dev
+        SIGNING_KEY: /data/ssh-signing/ssh
         INITIAL_COMMIT: always
         DEFAULT_TRUST_MODEL: collaborator
         WIKI: never
