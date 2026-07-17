@@ -186,7 +186,7 @@ gitea:
       FORMAT: ssh
       SIGNING_NAME: "schnelle forgejo instance"
       SIGNING_EMAIL: admin@schnelle.dev
-      SIGNING_KEY: /data/ssh-signing/ssh
+      SIGNING_KEY: /data/ssh-signing/ssh.pub
       INITIAL_COMMIT: always
       DEFAULT_TRUST_MODEL: collaborator
       WIKI: never
