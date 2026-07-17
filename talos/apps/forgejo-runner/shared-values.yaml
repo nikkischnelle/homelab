@@ -20,7 +20,7 @@ controllers:
       runner:
         image:
           repository: git.erwanleboucher.dev/eleboucher/runner
-          tag: 12.10.2
+          tag: 12.13.0
         command:
           - sh
           - -ec
@@ -43,7 +43,7 @@ controllers:
       k8s-plugin:
         image:
           repository: git.erwanleboucher.dev/eleboucher/runner-k8s-plugin
-          tag: 12.10.6
+          tag: 12.13.0
         args:
           - --listen
           - unix:///plugin/forgejo-runner-k8s.sock
