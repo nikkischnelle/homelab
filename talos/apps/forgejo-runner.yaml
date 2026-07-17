@@ -33,9 +33,9 @@ spec:
           targetRevision: HEAD
           ref: repo
         # Chart itself
-        - chart: app-template
-          repoURL: ghcr.io/bjw-s-labs/helm
-          targetRevision: 5.0.1
+        - chart: forgejo-runner
+          repoURL: git.erwanleboucher.dev/eleboucher/charts
+          targetRevision: 12.10.9
           helm:
             valueFiles:
               - $repo/talos/apps/forgejo-runner/shared-values.yaml
