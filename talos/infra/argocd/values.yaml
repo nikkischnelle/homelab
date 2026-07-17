@@ -17,7 +17,7 @@ controller:
       memory: 500Mi
       cpu: 200m
     limits:
-      memory: 2Gi
+      memory: 4Gi
   replicas: 1
 server:
   metrics: *metrics
