@@ -44,6 +44,35 @@ podSpecs:
       runAsUser: 1000
       runAsGroup: 1000
     automountServiceAccountToken: false
+    initContainers:
+      - name: inject-passwd
+        image: alpine:latest
+        command:
+          - sh
+          - -c
+          - |
+            cat /etc/passwd > /shared/passwd
+            echo 'runner:x:1000:1000:runner:/tmp:/bin/sh' >> /shared/passwd
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        volumeMounts:
+          - name: shared
+            mountPath: /shared
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false # TODO
+          runAsNonRoot: true
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
     containers:
       - env:
           - name: DEBIAN_FRONTEND
@@ -60,11 +89,15 @@ podSpecs:
         volumeMounts:
           - name: shared
             mountPath: /shared
+          - name: shared
+            mountPath: /etc/passwd
+            subPath: passwd
+            readOnly: true
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
           allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: false # TODO
+          readOnlyRootFilesystem: true
           runAsNonRoot: true
           capabilities:
             drop:
@@ -81,6 +114,35 @@ podSpecs:
       runAsUser: 1000
       runAsGroup: 1000
     automountServiceAccountToken: false
+    initContainers:
+      - name: inject-passwd
+        image: alpine:latest
+        command:
+          - sh
+          - -c
+          - |
+            cat /etc/passwd > /shared/passwd
+            echo 'runner:x:1000:1000:runner:/tmp:/bin/sh' >> /shared/passwd
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        volumeMounts:
+          - name: shared
+            mountPath: /shared
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
     containers:
       - env:
           - name: DEBIAN_FRONTEND
@@ -97,6 +159,10 @@ podSpecs:
         volumeMounts:
           - name: shared
             mountPath: /shared
+          - name: shared
+            mountPath: /etc/passwd
+            subPath: passwd
+            readOnly: true
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
