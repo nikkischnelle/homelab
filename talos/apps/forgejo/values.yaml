@@ -174,24 +174,24 @@ gitea:
     repository:
       DISABLE_STARS: true
       ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT: false
-      pull-request:
-        WORK_IN_PROGRESS_PREFIXES: "WIP:,[WIP],Draft:,[Draft]"
-        DEFAULT_MERGE_STYLE: fast-forward-only
-        DEFAULT_UPDATE_STYLE: rebase
-      upload:
-        ENABLED: false
-      release:
-        ALLOWED_TYPES: "zip,tar.gz,tar.bz2,tar.xz,tar.zst"
-      signing:
-        FORMAT: ssh
-        SIGNING_NAME: "schnelle forgejo instance"
-        SIGNING_EMAIL: admin@schnelle.dev
-        SIGNING_KEY: /data/ssh-signing/ssh
-        INITIAL_COMMIT: always
-        DEFAULT_TRUST_MODEL: collaborator
-        WIKI: never
-        CRUD_ACTIONS: pubkey
-        MERGES: pubkey, headsigned
+    repository.pull-requests:
+      WORK_IN_PROGRESS_PREFIXES: "WIP:,[WIP],Draft:,[Draft]"
+      DEFAULT_MERGE_STYLE: fast-forward-only
+      DEFAULT_UPDATE_STYLE: rebase
+    repository.upload:
+      ENABLED: false
+    repository.release:
+      ALLOWED_TYPES: "zip,tar.gz,tar.bz2,tar.xz,tar.zst"
+    repository.signing:
+      FORMAT: ssh
+      SIGNING_NAME: "schnelle forgejo instance"
+      SIGNING_EMAIL: admin@schnelle.dev
+      SIGNING_KEY: /data/ssh-signing/ssh
+      INITIAL_COMMIT: always
+      DEFAULT_TRUST_MODEL: collaborator
+      WIKI: never
+      CRUD_ACTIONS: pubkey
+      MERGES: pubkey, headsigned
     database:
       DB_TYPE: postgres
       HOST: forgejo-prod-postgres
@@ -212,14 +212,14 @@ gitea:
       ENABLE_BASIC_AUTHENTICATION: true
       ENABLE_INTERNAL_SIGNIN: true
       VALID_SITE_URL_SCHEMES: "https"
-      explore:
-        REQUIRE_SIGNIN_VIEW: true
+    service.explore:
+      REQUIRE_SIGNIN_VIEW: true
     ui:
       SHOW_USER_EMAIL: false
-      meta:
-        AUTHOR: ""
-        DESCRIPTION: ""
-        KEYWORDS: ""
+    ui.meta:
+      AUTHOR: ""
+      DESCRIPTION: ""
+      KEYWORDS: ""
     webhook:
       ALLOWED_HOST_LIST: "*"
     mirror:
