@@ -1,0 +1,32 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: corewar-main
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: corewar
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: corewar
+      repoURL: https://shonk-software.github.io/charts
+      targetRevision: 1.0.6
+      helm:
+        valueFiles:
+          - $repo/talos/apps/corewar/values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/corewar/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

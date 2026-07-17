@@ -1,0 +1,17 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: jellyfin-exporter-token
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: jellyfin-exporter-token
+    creationPolicy: Owner
+  data:
+    - secretKey: token
+      remoteRef:
+        key: "06f00992-cce8-4573-a918-b47d00c234ce"

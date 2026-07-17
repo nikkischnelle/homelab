@@ -1,0 +1,69 @@
+---
+replicaCount: 1
+image:
+  repository: docker.io/requarks/wiki
+  # renovate: depName=docker.io/requarks/wiki
+  tag: 2.5.314@sha256:68f0d1848261ae76492ba358e30a96a76fed5d97a3fff381656082bf90f70d7e
+resources:
+  limits:
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 150Mi
+podSecurityContext:
+  fsGroup: 1000
+securityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+  seccompProfile:
+    type: RuntimeDefault
+volumeMounts:
+  - name: temp
+    mountPath: /wiki/data
+  - name: psql-certs
+    mountPath: /tls
+    readOnly: true
+volumes:
+  - name: temp
+    emptyDir: {}
+  - name: psql-certs
+    secret:
+      secretName: wikijs-postgres-app-cert
+      defaultMode: 0600
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: wiki.schnelle.dev
+      paths:
+        - path: /
+          pathType: Prefix
+    - host: wiki.talos.schnelle.dev
+      paths:
+        - path: /
+          pathType: Prefix
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+  tls:
+    - secretName: wikijs-tls
+      hosts:
+        - wiki.schnelle.dev
+nodeExtraCaCerts: "/tls/ca.crt"
+postgresql:
+  enabled: false
+externalPostgresql:
+  host: wikijs-postgres
+  port: 5432
+  database: app
+  username: app
+  existingSecret: app.wikijs-postgres.credentials.postgresql.acid.zalan.do
+  existingSecretKey: password
+  ssl: true

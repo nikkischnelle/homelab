@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: authentik-files
+  namespace: queercrew
+spec:
+  storageClassName: ceph-filesystem-nvme
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi

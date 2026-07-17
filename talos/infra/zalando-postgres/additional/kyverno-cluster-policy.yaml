@@ -1,0 +1,99 @@
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: zalando-postgresql-securitycontext
+spec:
+  rules:
+    - name: mutate-postgresql-sts
+      skipBackgroundRequests: true
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              selector:
+                matchLabels:
+                  application: spilo
+          - resources:
+              kinds:
+                - Pod
+              selector:
+                matchLabels:
+                  application: db-connection-pooler
+      mutate:
+        patchStrategicMerge:
+          spec:
+            containers:
+              - (name): "*"
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  capabilities:
+                    drop:
+                      - ALL
+                  seccompProfile:
+                    type: RuntimeDefault
+            securityContext:
+              runAsNonRoot: true
+    - name: mutate-postgresql-statefulset
+      skipBackgroundRequests: true
+      match:
+        any:
+          - resources:
+              kinds:
+                - StatefulSet
+              selector:
+                matchLabels:
+                  application: spilo
+      mutate:
+        patchStrategicMerge:
+          spec:
+            template:
+              spec:
+                containers:
+                  - (name): "*"
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      capabilities:
+                        drop:
+                          - ALL
+                      seccompProfile:
+                        type: RuntimeDefault
+                securityContext:
+                  runAsNonRoot: true
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: zalando-postgresql-securitycontext-logical
+spec:
+  rules:
+    - name: mutate-postgresql-sts
+      skipBackgroundRequests: true
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              selector:
+                matchLabels:
+                  application: spilo-logical-backup
+      mutate:
+        patchStrategicMerge:
+          spec:
+            containers:
+              - (name): "*"
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  capabilities:
+                    drop:
+                      - ALL
+                  seccompProfile:
+                    type: RuntimeDefault
+                  runAsUser: 101
+                  runAsGroup: 103
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 101
+              runAsGroup: 103
+              fsGroup: 103

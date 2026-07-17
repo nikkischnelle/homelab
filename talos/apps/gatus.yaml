@@ -1,0 +1,39 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gatus
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gatus
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: gatus
+      repoURL: https://twin.github.io/helm-charts
+      targetRevision: 1.5.0
+      helm:
+        valueFiles:
+          - $repo/talos/apps/gatus/values.yaml
+    - chart: postgres
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      targetRevision: 0.5.9
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/postgres.yaml
+          - $repo/talos/apps/gatus/postgres-values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/gatus/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

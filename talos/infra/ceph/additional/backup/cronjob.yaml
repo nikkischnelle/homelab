@@ -1,0 +1,108 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ceph-hetzner-backup-rclone
+  namespace: backup
+spec:
+  schedule: "0 */3 * * *"
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 3
+  concurrencyPolicy: Replace
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: ceph-hetzner-backup-rclone
+          initContainers:
+            - name: init-get-all-pvc-names
+              image: alpine/kubectl:latest
+              command: ["/bin/sh", "-c"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                privileged: false
+                runAsNonRoot: true
+                runAsUser: 1000
+                runAsGroup: 3000
+                capabilities:
+                  drop:
+                    - ALL
+              args:
+                - |
+                  kubectl get pvc -A -o jsonpath='{range .items[*]}{.metadata.name}{" : "}{.spec.volumeName}{"\n"}{end}' > /pvc-list/pvc-to-pv-mapping.txt
+              volumeMounts:
+                - name: pvc-list
+                  mountPath: /pvc-list
+          containers:
+            - name: rclone-backup-hetzner
+              image: rclone/rclone:latest
+              command: ["/bin/sh", "/script/backup.sh", "hetzner-crypt:"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                privileged: false
+                runAsNonRoot: false
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: rclone-config
+                  mountPath: /config
+                - name: hdd-data
+                  mountPath: /data/hdd
+                - name: nvme-data
+                  mountPath: /data/nvme
+                - name: pvc-list
+                  mountPath: /pvc-list
+                - name: backup-script
+                  mountPath: /script/backup.sh
+                  subPath: backup.sh
+            - name: rclone-backup-local
+              image: rclone/rclone:latest
+              command: ["/bin/sh", "/script/backup.sh", "/local-backup"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                privileged: false
+                runAsNonRoot: false
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: hdd-data
+                  mountPath: /data/hdd
+                - name: nvme-data
+                  mountPath: /data/nvme
+                - name: pvc-list
+                  mountPath: /pvc-list
+                - name: backup-script
+                  mountPath: /script/backup.sh
+                  subPath: backup.sh
+                - name: local-backup-storage
+                  mountPath: /local-backup
+          volumes:
+            - name: hdd-data
+              nfs:
+                server: 10.20.200.11
+                path: /backup-read-hdd
+            - name: nvme-data
+              nfs:
+                server: 10.20.200.11
+                path: /backup-read-nvme
+            - name: pvc-list
+              emptyDir: {}
+            - name: rclone-config
+              secret:
+                secretName: ceph-hetzner-backup-rclone
+                items:
+                  - key: rclone.conf
+                    path: rclone.conf
+            - name: backup-script
+              configMap:
+                name: ceph-hetzner-backup-rclone
+                items:
+                  - key: backup.sh
+                    path: backup.sh
+            - name: local-backup-storage
+              nfs:
+                server: 10.20.0.20
+                path: /backup/ceph

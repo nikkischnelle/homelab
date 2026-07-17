@@ -1,0 +1,76 @@
+---
+apiVersion: k0sctl.k0sproject.io/v1beta1
+kind: Cluster
+metadata:
+  name: fsn00
+  user: fsn-admin
+spec:
+  hosts:
+    - openSSH: # uses ssh config
+        address: fsn00
+      role: controller+worker
+      noTaints: true
+  k0s:
+    config:
+      apiVersion: k0s.k0sproject.io/v1beta1
+      kind: Cluster
+      metadata:
+        name: k0s
+      spec:
+        api:
+          k0sApiPort: 9443
+          port: 6443
+          sans:
+            - "192.168.2.6"
+          extraArgs:
+            oidc-issuer-url: https://auth.schnelle.dev/application/o/cluster-auth/
+            oidc-client-id: talos-cluster-auth
+            oidc-username-claim: email
+            oidc-groups-claim: groups
+        installConfig:
+          users:
+            etcdUser: etcd
+            kineUser: kube-apiserver
+            konnectivityUser: konnectivity-server
+            kubeAPIserverUser: kube-apiserver
+            kubeSchedulerUser: kube-scheduler
+        konnectivity:
+          adminPort: 8133
+          agentPort: 8132
+        network:
+          kubeProxy:
+            disabled: false
+            mode: iptables
+          kuberouter:
+            autoMTU: true
+            mtu: 0
+            peerRouterASNs: ""
+            peerRouterIPs: ""
+          podCIDR: 172.23.0.0/16
+          provider: kuberouter
+          serviceCIDR: 172.24.0.0/16
+        storage:
+          type: etcd
+        telemetry:
+          enabled: false
+  options:
+    wait:
+      enabled: true
+    drain:
+      enabled: false # only one node -> no draining possible
+      gracePeriod: 2m0s
+      timeout: 5m0s
+      force: true
+      ignoreDaemonSets: true
+      deleteEmptyDirData: true
+      podSelector: ""
+      skipWaitForDeleteTimeout: 0s
+    concurrency:
+      limit: 30
+      workerDisruptionPercent: 10
+      uploads: 5
+    evictTaint:
+      enabled: false
+      taint: k0sctl.k0sproject.io/evict=true
+      effect: NoExecute
+      controllerWorkers: false

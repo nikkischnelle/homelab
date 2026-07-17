@@ -1,0 +1,51 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: blocky-postgres
+spec:
+  valuesFrom:
+    - targetPath: "user"
+      valueFrom:
+        secretKeyRef:
+          name: app-reader-user.blocky-postgres.credentials.postgresql.acid.zalan.do
+          key: username
+    - targetPath: "secureJsonData.password"
+      valueFrom:
+        secretKeyRef:
+          name: app-reader-user.blocky-postgres.credentials.postgresql.acid.zalan.do
+          key: password
+    - targetPath: "secureJsonData.tlsCACert"
+      valueFrom:
+        secretKeyRef:
+          name: blocky-postgres-app-reader-user-cert
+          key: ca.crt
+    - targetPath: "secureJsonData.tlsClientCert"
+      valueFrom:
+        secretKeyRef:
+          name: blocky-postgres-app-reader-user-cert
+          key: tls.crt
+    - targetPath: "secureJsonData.tlsClientKey"
+      valueFrom:
+        secretKeyRef:
+          name: blocky-postgres-app-reader-user-cert
+          key: tls.key
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  allowCrossNamespaceImport: true
+  datasource:
+    name: blocky-postgres
+    type: postgres
+    url: blocky-postgres.blocky.svc:5432
+    access: proxy
+    user: ${username}
+    secureJsonData:
+      password: ${password}
+      tlsCACert: ${ca.crt}
+      tlsClientCert: ${tls.crt}
+      tlsClientKey: ${tls.key}
+    jsonData:
+      database: app
+      sslmode: "verify-full"
+      tlsConfigurationMethod: file-content

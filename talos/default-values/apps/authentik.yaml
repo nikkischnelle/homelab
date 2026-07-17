@@ -1,0 +1,72 @@
+---
+authentik:
+  secret_key: "file:///secrets/key/secret-key"
+  email:
+    host: "file:///secrets/email/host"
+    port: "file:///secrets/email/port"
+    username: "file:///secrets/email/username"
+    password: "file:///secrets/email/password"
+    use_tls: "file:///secrets/email/use-tls"
+    use_ssl: "file:///secrets/email/use-ssl"
+    from: "file:///secrets/email/from"
+  postgresql:
+    port: 5432
+    user: &db-user "file:///secrets/postgres/username"
+    password: &db-passwordfile "file:///secrets/postgres/password"
+global:
+  securityContext:
+    runAsUser: 1069000
+    runAsGroup: 1069000
+    fsGroup: 1069000
+server:
+  replicas: 1
+  containerSecurityContext:
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
+  automountServiceAccountToken: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 700Mi
+    limits:
+      memory: 2Gi
+  ingress:
+    enabled: true
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-frame-deny-headers@kubernetescrd
+      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+      cert-manager.io/private-key-algorithm: ECDSA
+      cert-manager.io/private-key-size: "384"
+    hosts:
+      - auth.queercrew.de
+    tls:
+      - secretName: authentik-tls
+        hosts:
+          - auth.queercrew.de
+worker:
+  replicas: 1
+  containerSecurityContext:
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
+  automountServiceAccountToken: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 300Mi
+    limits:
+      memory: 2Gi
+postgresql:
+  enabled: false

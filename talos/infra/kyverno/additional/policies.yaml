@@ -1,0 +1,40 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kyverno-policies
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "basics"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kyverno
+  sources:
+    - repoURL: https://kyverno.github.io/kyverno/
+      chart: kyverno-policies
+      targetRevision: 3.8.2
+      helm:
+        valuesObject:
+          policyExclude:
+            disallow-host-namespaces: &defaultExclude
+              all:
+                - resources:
+                    kinds:
+                      - Pod
+                    namespaces:
+                      - kube-system
+                      - rook-ceph
+                      - nfd
+                      - alloy
+            disallow-host-ports: *defaultExclude
+            disallow-host-path: *defaultExclude
+            disallow-privileged-containers: *defaultExclude
+            disallow-capabilities: *defaultExclude
+            disallow-selinux: *defaultExclude
+            restrict-seccomp: *defaultExclude

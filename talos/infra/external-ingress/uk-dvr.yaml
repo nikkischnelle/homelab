@@ -1,0 +1,64 @@
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: uk-dvr-slice
+  namespace: default
+  labels:
+    app: uk-dvr
+    kubernetes.io/service-name: uk-dvr
+    endpointslice.kubernetes.io/managed-by: cluster-admins
+addressType: IPv4
+ports:
+  - name: http
+    protocol: TCP
+    port: 8081
+endpoints:
+  - addresses:
+      - 192.168.2.3
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: uk-dvr
+  namespace: default
+  labels:
+    app: uk-dvr
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8081
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: uk-dvr
+  namespace: default
+  labels:
+    app: uk-dvr
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+spec:
+  rules:
+    - host: uk-dvr.schnelle.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: uk-dvr
+                port:
+                  name: http
+  tls:
+    - hosts:
+        - uk-dvr.schnelle.dev
+      secretName: uk-dvr-tls-secret

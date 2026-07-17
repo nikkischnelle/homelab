@@ -1,0 +1,86 @@
+---
+image:
+  pullPolicy: Always
+deployment:
+  kind: DaemonSet # necessary for service type LoadBalancer with externalTrafficPolicy: Local
+  # replicas: 3
+resources:
+  requests:
+    cpu: "10m"
+    memory: "128Mi"
+  limits:
+    memory: "512Mi"
+providers:
+  kubernetesCRD:
+    allowCrossNamespace: true
+metrics:
+  prometheus:
+    service:
+      enabled: true
+    serviceMonitor:
+      enabled: true
+      namespace: monitoring
+log:
+  format: json
+  level: INFO
+accessLog:
+  enabled: true
+  format: json
+service:
+  labels:
+    bgp.cilium.io/ip-pool: default
+    bgp.cilium.io/advertise-service: default
+  annotations:
+    io.cilium/lb-ipam-ips: "10.20.200.2"
+  spec:
+    externalTrafficPolicy: Local
+ports:
+  web:
+    forwardedHeaders:
+      trustedIPs: &trustedIPs
+        - "192.168.2.0/24"
+        - "172.16.0.0/12"
+        - "167.233.25.60/32"
+        - "178.105.40.49/32"
+    proxyProtocol:
+      trustedIPs: *trustedIPs
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    forwardedHeaders:
+      trustedIPs: *trustedIPs
+    proxyProtocol:
+      trustedIPs: *trustedIPs
+    http:
+      middlewares:
+        - traefik-default-headers@kubernetescrd
+        - traefik-compress@kubernetescrd
+        - traefik-rate-limit@kubernetescrd
+      tls:
+        options: "default"
+  internal:
+    port: 7443
+    exposedPort: 7443
+    protocol: TCP
+    http:
+      tls:
+        enabled: true
+      http3:
+        enabled: false
+additionalArguments:
+  - "--entrypoints.websecure.transport.respondingTimeouts.readTimeout=600"
+  - "--entrypoints.internal.transport.respondingTimeouts.readTimeout=0"
+tlsOptions:
+  default:
+    minVersion: VersionTLS12
+    cipherSuites:
+      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305
+      - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305

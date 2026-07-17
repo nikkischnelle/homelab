@@ -1,0 +1,36 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-cluster-dashboard
+  namespace: rook-ceph
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  url: "https://raw.githubusercontent.com/rook/rook/refs/heads/release-1.19/deploy/examples/monitoring/grafana/Ceph%20Cluster%20Dashboard.json"
+  allowCrossNamespaceImport: true
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-osd-single-dashboard
+  namespace: rook-ceph
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  url: "https://raw.githubusercontent.com/rook/rook/refs/heads/release-1.19/deploy/examples/monitoring/grafana/Ceph%20OSD%20Single%20Dashboard.json"
+  allowCrossNamespaceImport: true
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-pools-dashboard
+  namespace: rook-ceph
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  url: "https://raw.githubusercontent.com/rook/rook/refs/heads/release-1.19/deploy/examples/monitoring/grafana/Ceph%20Pools%20Dashboard.json"
+  allowCrossNamespaceImport: true

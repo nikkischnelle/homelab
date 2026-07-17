@@ -1,0 +1,94 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: Grafana
+metadata:
+  name: grafana
+  namespace: monitoring
+  labels:
+    dashboards: "grafana"
+    dev.schnelle.kub/backup: "hourly"
+  annotations:
+    cert-manager.io/cluster-issuer: hetzner-acme
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+spec:
+  # renovate: depName=docker.io/grafana/grafana
+  version: 12.3.2
+  disableDefaultAdminSecret: false
+  config:
+    log:
+      mode: console
+    auth:
+      disable_login_form: "true"
+    auth.generic_oauth:
+      enabled: "true"
+      name: "Authentik"
+      allow_sign_up: "true"
+      client_id: "${AUTH_CLIENT_ID}"
+      client_secret: "${AUTH_CLIENT_SECRET}"
+      scopes: "openid email profile offline_access roles"
+      email_attribute_path: email
+      login_attribute_path: username
+      name_attribute_path: full_name
+      groups_attribute_path: groups
+      auth_url: "https://auth.schnelle.dev/application/o/authorize/"
+      token_url: "https://auth.schnelle.dev/application/o/token/"
+      api_url: "https://auth.schnelle.dev/application/o/userinfo/"
+      role_attribute_path: "contains(groups[*], 'grafana-admins') && 'Admin' || contains(groups[*], 'grafana-editors') && 'Editor' || contains(groups[*], 'grafana-viewer') && 'Viewer'"
+    server:
+      root_url: https://grafana.schnelle.dev/
+  persistentVolumeClaim:
+    spec:
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+  ingress:
+    spec:
+      ingressClassName: traefik
+      rules:
+        - host: &grafanaUrl1 grafana.talos.schnelle.dev
+          http: &grafana-http
+            paths:
+              - backend:
+                  service:
+                    name: grafana-service
+                    port:
+                      number: 3000
+                path: /
+                pathType: Prefix
+        - host: &grafanaUrl2 grafana.schnelle.dev
+          http: *grafana-http
+      tls:
+        - hosts:
+            - *grafanaUrl1
+            - *grafanaUrl2
+          secretName: grafana-tls
+  deployment:
+    spec:
+      template:
+        spec:
+          securityContext:
+            fsGroup: 472
+          containers:
+            - name: grafana
+              readinessProbe:
+                failureThreshold: 3
+              env:
+                - name: AUTH_CLIENT_ID
+                  valueFrom:
+                    secretKeyRef:
+                      key: client-id
+                      name: grafana-oauth-secret
+                - name: AUTH_CLIENT_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      key: client-secret
+                      name: grafana-oauth-secret
+          volumes:
+            - name: grafana-data
+              persistentVolumeClaim:
+                claimName: grafana-pvc
+      strategy:
+        type: Recreate

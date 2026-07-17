@@ -1,0 +1,94 @@
+---
+ipam:
+  mode: kubernetes
+upgradeCompatibility: "1.18" # on reinstalls: set to current Cilium version
+rollOutCiliumPods: true # Roll out cilium agent pods automatically when configmap is updated
+hostFirewall:
+  enabled: true
+bpf:
+  masquerade: true
+securityContext:
+  capabilities:
+    ciliumAgent:
+      - CHOWN
+      - KILL
+      - NET_ADMIN
+      - NET_RAW
+      - IPC_LOCK
+      - SYS_ADMIN
+      - SYS_RESOURCE
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    cleanCiliumState:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+cgroup:
+  autoMount:
+    enabled: false
+  hostRoot: /sys/fs/cgroup
+gatewayAPI:
+  enabled: false
+  enableAlpn: true
+  enableAppProtocol: true
+k8sClientRateLimit:
+  qps: 50
+  burst: 100
+kubeProxyReplacement: true
+k8sServiceHost: 10.20.20.150
+k8sServicePort: 6443
+externalIPs:
+  enabled: true
+l2announcements:
+  enabled: true
+  leaseDuration: 15s
+  leaseRenewDeadline: 5s
+  leaseRetryPeriod: 3s
+socketLB:
+  hostNamespaceOnly: true # probably less efficient but fixes kubevirt cluster networking
+routingMode: tunnel
+devices: "thunderbolt+ bond00+"
+hubble:
+  enabled: true
+  relay:
+    enabled: true
+    resources:
+      requests:
+        cpu: "20m"
+        memory: "80Mi"
+      limits:
+        memory: "256Mi"
+  ui:
+    enabled: true
+    resources:
+      requests:
+        cpu: "125m"
+        memory: "80Mi"
+      limits:
+        memory: "256Mi"
+envoy:
+  resources:
+    requests:
+      cpu: "20m"
+      memory: "100Mi"
+    limits:
+      memory: "256Mi"
+operator:
+  resources:
+    requests:
+      cpu: "10m"
+      memory: "128Mi"
+    limits:
+      memory: "512Mi"
+resources:
+  requests:
+    cpu: "150m"
+    memory: "512Mi"
+  limits:
+    memory: "2Gi"
+bgpControlPlane:
+  enabled: true
+  secretsNamespace:
+    name: cilium-secrets

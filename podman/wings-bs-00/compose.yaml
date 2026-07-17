@@ -1,0 +1,31 @@
+---
+services:
+  wings:
+    container_name: wings
+    image: ghcr.io/pelican-dev/wings:v1.0.0-beta26
+    restart: always
+    networks:
+      - wings0
+    ports:
+      - "8080:8080"
+      - "2022:2022"
+    tty: true
+    env_file:
+      - .env
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/var/lib/docker/containers/:/var/lib/docker/containers/"
+      - "/tmp/pelican/:/tmp/pelican/"
+      - "/sops/config.yml:/etc/pelican/config.yml"
+      - "/docker/etc/pelican/:/docker/etc/pelican/"
+      - "/docker/var/lib/pelican/:/docker/var/lib/pelican/"
+      - "/docker/var/log/pelican/:/docker/var/log/pelican/"
+networks:
+  wings0:
+    name: wings0
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "172.21.0.0/16"
+    driver_opts:
+      com.docker.network.bridge.name: wings0

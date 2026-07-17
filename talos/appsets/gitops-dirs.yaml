@@ -1,0 +1,36 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: gitops-directories
+  labels:
+    dev.schnelle.kub/type: "appsets"
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - dirName: apps
+          - dirName: infra
+          - dirName: appsets
+  template:
+    metadata:
+      name: "{{.dirName}}-directory"
+      labels:
+        dev.schnelle.kub/type: "base-dir"
+    spec:
+      project: default
+      syncPolicy:
+        automated: {}
+        syncOptions:
+          - CreateNamespace=true
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: argocd
+      source:
+        repoURL: https://github.com/nikkischnelle/homelab.git
+        targetRevision: HEAD
+        path: talos/{{.dirName}}
+        directory:
+          recurse: false

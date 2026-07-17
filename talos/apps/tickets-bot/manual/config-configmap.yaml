@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tickets-bot-config
+data:
+  config.yml: |
+    logs:
+      files:
+        directory: ./logs
+        enabled: false
+        keepFor: 1
+      level: info
+    presence:
+      activities:
+        - name: /new
+      interval: 20
+      status: online
+    stats: true
+    templates:
+      transcript: transcript.md
+    updates: true

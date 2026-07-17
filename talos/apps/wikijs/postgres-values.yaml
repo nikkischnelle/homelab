@@ -1,0 +1,26 @@
+---
+instances: 1
+volume:
+  size: "4Gi"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+allowPasswordAuthentication: true
+users:
+  app: []
+databases:
+  app: app
+backups:
+  logical:
+    retention_time: "1 days"
+  physical:
+    retain: 1
+ciliumNetworkPolicy:
+  enabled: true
+  fromEndpoints:
+    - matchLabels:
+        app.kubernetes.io/instance: wikijs
+        app.kubernetes.io/name: wiki

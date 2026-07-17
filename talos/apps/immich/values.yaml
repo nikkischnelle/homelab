@@ -1,0 +1,126 @@
+---
+controllers:
+  main:
+    replicas: 2
+    revisionHistoryLimit: 0
+    strategy: RollingUpdate
+    rollingUpdate:
+      surge: 2
+      unavailable: 1
+    containers:
+      main:
+        image:
+          # renovate: depName=ghcr.io/immich-app/immich-server
+          tag: v3.0.2
+        env:
+          A_DB_USERNAME: #A_ prefix because they are sorted alphabetically and this is a dependency of DB_URL. i wish i was kidding.
+            valueFrom:
+              secretKeyRef:
+                name: &immich-db-secret immich-owner-user.immich-postgres.credentials.postgresql.acid.zalan.do
+                key: username
+          A_DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: *immich-db-secret
+                key: password
+          DB_URL: "postgresql://$(A_DB_USERNAME):$(A_DB_PASSWORD)@immich-postgres/immich?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
+          REDIS_HOSTNAME:
+            value: immich-redis
+immich:
+  metrics:
+    enabled: true
+  persistence:
+    library:
+      existingClaim: immich-library
+server:
+  persistence:
+    tls:
+      type: secret
+      defaultMode: 0600
+      name: immich-postgres-immich-owner-user-cert
+  defaultPodOptions:
+    affinity:
+      podAntiAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/instance: immich
+                app.kubernetes.io/name: server
+            topologyKey: "kubernetes.io/hostname"
+    resources:
+      requests:
+        memory: 512Mi
+        cpu: 250m
+      limits:
+        memory: 4Gi
+    securityContext:
+      runAsUser: 100000
+      runAsGroup: 100000
+      fsGroup: 100000
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+  controllers:
+    main:
+      replicas: 1
+      defaultContainerOptions:
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+      containers:
+        main:
+          image:
+            # renovate: depName=ghcr.io/immich-app/immich-server
+            tag: v3.0.2
+  ingress:
+    main:
+      enabled: true
+      annotations:
+        traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+        traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
+        cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+        cert-manager.io/private-key-algorithm: ECDSA
+        cert-manager.io/private-key-size: "384"
+      hosts:
+        - host: photos.schnelle.dev
+          paths:
+            - path: /
+              pathType: Prefix
+              service:
+                identifier: main
+      tls:
+        - secretName: immich-tls-secret
+          hosts:
+            - photos.schnelle.dev
+machine-learning:
+  enabled: true
+  defaultPodOptions:
+    resources:
+      requests:
+        memory: 256Mi
+        cpu: 250m
+      limits:
+        memory: 2Gi
+        cpu: 2
+    securityContext:
+      runAsUser: 100000
+      runAsGroup: 100000
+      fsGroup: 100000
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+  controllers:
+    main:
+      defaultContainerOptions:
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+      containers:
+        main:
+          image:
+            # renovate: depName=ghcr.io/immich-app/immich-server
+            tag: v3.0.2

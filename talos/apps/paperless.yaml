@@ -1,0 +1,49 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: paperless
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: paperless
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: paperless
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      targetRevision: 0.6.2
+      helm:
+        valueFiles:
+          - $repo/talos/apps/paperless/values.yaml
+    - chart: postgres
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      targetRevision: 0.5.9
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/postgres.yaml
+          - $repo/talos/apps/paperless/postgres-values.yaml
+    - chart: valkey
+      repoURL: https://valkey.io/valkey-helm/
+      targetRevision: 0.10.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/valkey.yaml
+          - $repo/talos/apps/paperless/valkey-values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/paperless/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true
+
+# Manual export:
+# kubectl exec $(kubectl get pods -n paperless | grep -v redis | grep -v postgresql | grep paperless | cut -d' ' -f1) -- document_exporter /usr/src/paperless/export

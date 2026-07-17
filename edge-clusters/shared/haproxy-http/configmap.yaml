@@ -1,0 +1,55 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: haproxy-config
+data:
+  haproxy.cfg: |
+    global
+        log stdout format raw local0 info
+        maxconn 4096
+
+    defaults
+        log     global
+        mode    tcp
+        option  tcplog
+        timeout connect 10s
+        timeout client  300s
+        timeout server  300s
+        timeout tunnel 1h
+
+    resolvers k8s-dns
+        parse-resolv-conf
+        accepted_payload_size 8192
+        resolve_retries       3
+        timeout resolve       3s
+        timeout retry         1s
+        hold other           30s
+        hold refused         30s
+        hold nx              30s
+        hold timeout         30s
+        hold valid           60s
+        hold obsolete        30s
+
+    # kube health check
+    frontend health_check
+        mode http
+        bind :8081
+        option dontlog-normal
+        http-request return status 200 content-type "text/plain" string "OK\n" if { path /up }
+
+    frontend http_front
+        bind :8080
+        default_backend homelab_http
+
+    frontend https_front
+        bind :8443
+        timeout client  600s
+        default_backend homelab_https
+
+    backend homelab_http
+        server bslocal bslocal.duckdns.org:80 send-proxy resolvers k8s-dns resolve-prefer ipv4 init-addr libc,none
+
+    backend homelab_https
+        timeout server 600s
+        server bslocal bslocal.duckdns.org:443 send-proxy resolvers k8s-dns resolve-prefer ipv4 init-addr libc,none

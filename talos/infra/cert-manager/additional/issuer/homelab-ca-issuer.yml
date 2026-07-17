@@ -1,0 +1,29 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: homelab-ca
+spec:
+  refreshInterval: 60m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: homelab-ca
+    creationPolicy: Owner
+  data:
+    - secretKey: tls.crt
+      remoteRef:
+        key: "9195c55f-cd14-4333-922c-b47f0120d3b9"
+    - secretKey: tls.key
+      remoteRef:
+        key: "787eda59-8455-4d16-bdbf-b47f0120def5"
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: homelab
+  namespace: cert-manager
+spec:
+  ca:
+    secretName: homelab-ca

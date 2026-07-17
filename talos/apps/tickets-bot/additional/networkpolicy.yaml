@@ -1,0 +1,72 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: default-deny
+  namespace: tickets-bot
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress: []
+  egress: []
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: tickets-bot-server
+  namespace: tickets-bot
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: tickets-bot
+      app.kubernetes.io/name: tickets-bot
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: traefik
+      toPorts:
+        - ports:
+            - port: "8169"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchName: tickets-bot-postgres.tickets-bot.svc.cluster.local
+              - matchPattern: "**.cluster.local"
+              - matchName: discord.com
+              - matchPattern: "**.discord.com"
+              - matchPattern: "**.discord.gg"
+              - matchName: binaries.prisma.sh # AAHHHHH WHHYYYYY
+              - matchName: tickets.discord.queercrew.de
+              - matchName: discordapp.com
+    - toFQDNs:
+        - matchName: discord.com
+        - matchPattern: "**.discord.com"
+        - matchPattern: "**.discord.gg"
+        - matchName: binaries.prisma.sh # AAHHHHH WHHYYYYY
+        - matchName: tickets.discord.queercrew.de
+        - matchName: discordapp.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            cluster-name: tickets-bot-postgres
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP

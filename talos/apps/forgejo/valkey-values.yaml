@@ -1,0 +1,11 @@
+---
+dataStorage:
+  enabled: true
+  requestedSize: 5Gi
+  className: ceph-block-nvme
+auth:
+  enabled: true
+  usersExistingSecret: "forgejo-valkey"
+  aclUsers:
+    default:
+      permissions: "~* &* +@all"

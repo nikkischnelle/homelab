@@ -1,0 +1,33 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: zalando-postgres-operator
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operators"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: postgres-operator
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: postgres-operator
+      repoURL: https://opensource.zalando.com/postgres-operator/charts/postgres-operator
+      targetRevision: 1.15.1
+      helm:
+        valueFiles:
+          - $repo/talos/infra/zalando-postgres/values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/zalando-postgres/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

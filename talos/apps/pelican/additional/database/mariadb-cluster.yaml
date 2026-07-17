@@ -1,0 +1,75 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: MariaDB
+metadata:
+  name: pelican-panel-mariadb
+spec:
+  bootstrapFrom:
+    backupRef:
+      name: pelican-panel-mariadb-backup
+      kind: PhysicalBackup
+  rootPasswordSecretKeyRef:
+    name: pelican-panel-mariadb-secret
+    key: root-password
+  tls:
+    enabled: true
+    required: true
+  port: 3306
+  storage:
+    size: 5Gi
+  resources:
+    requests:
+      memory: 150Mi
+      cpu: 250m
+    limits:
+      memory: 256Mi
+  securityContext: &secContext
+    capabilities:
+      drop: [ALL]
+    privileged: false
+    runAsUser: &id 2000001
+    runAsGroup: *id
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+  podSecurityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsUser: *id
+    runAsGroup: *id
+    fsGroup: *id
+    runAsNonRoot: true
+  volumeMounts:
+    - name: tmp
+      mountPath: /tmp
+    - name: run
+      mountPath: /run/mysqld/
+  volumes:
+    - name: tmp
+      emptyDir: {}
+    - name: run
+      emptyDir: {}
+  replicas: 1
+  podMetadata:
+    labels:
+      dev.schnelle.kub/app: pelican-panel-mariadb
+      dev.schnelle.kub/type: database
+      dev.schnelle.kub/part-of: pelican
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+              - key: dev.schnelle.kub/app
+                operator: In
+                values:
+                  - pelican-panel-mariadb
+          topologyKey: kubernetes.io/hostname
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  metrics:
+    enabled: false
+    exporter:
+      securityContext: *secContext

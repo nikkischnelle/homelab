@@ -1,0 +1,13 @@
+---
+instances: 3
+volume:
+  size: "10Gi"
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+additionalKeys:
+  patroni:
+    synchronous_mode: true

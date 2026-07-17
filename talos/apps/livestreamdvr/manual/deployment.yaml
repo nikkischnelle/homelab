@@ -1,0 +1,76 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: livestreamdvr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: &labels
+      app: livestreamdvr
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: livestreamdvr
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10000
+        fsGroupChangePolicy: Always
+      containers:
+        - name: livestreamdvr
+          image: mrbrax/twitchautomator:master
+          ports:
+            - containerPort: 8080
+              name: http
+          volumeMounts:
+            - name: storage
+              mountPath: /usr/local/share/twitchautomator/data
+            - name: public
+              mountPath: /usr/local/share/twitchautomator/public
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              memory: 400Mi
+              cpu: 250m
+            limits:
+              memory: 800Mi
+          securityContext:
+            runAsUser: 10000
+            runAsGroup: 10000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          livenessProbe: &probe
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            failureThreshold: 200
+          readinessProbe: *probe
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: TCD_ENABLE_FILES_API
+              value: "0"
+            - name: TCD_EXPOSE_LOGS_TO_PUBLIC
+              value: "0"
+            - name: TCD_MIGRATE_OLD_VOD_JSON
+              value: "0"
+      volumes:
+        - name: storage
+          persistentVolumeClaim:
+            claimName: livestreamdvr-nfs-pvc
+        - name: tmp
+          emptyDir: {}
+        - name: public
+          emptyDir: {}

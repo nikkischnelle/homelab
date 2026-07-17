@@ -1,0 +1,141 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    'helpers:pinGitHubActionDigests',
+    ':configMigration',
+    ':pinDevDependencies',
+    'abandonments:recommended',
+    ':reviewer(nikkischnelle)',
+  ],
+  separateMajorMinor: true,
+  separateMinorPatch: true,
+  separateMultipleMajor: true,
+  prHourlyLimit: 10,
+  prConcurrentLimit: 15,
+  minimumReleaseAge: "2 days",
+  prCreation: "not-pending",
+  argocd: {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
+  },
+  kubernetes: {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
+  },
+  'helm-values': {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
+  },
+  customManagers: [
+    {
+      // # renovate: datasource=docker depName=nginx
+      // tag: "1.25.3"
+      // OR
+      // tag: "1.25.3" # renovate: datasource=docker depName=nginx
+      customType: 'regex',
+      description: 'Update tag using a renovate comment near the tag (works inside values: | and valuesObject)',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
+      ],
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      depNameTemplate: '{{{ depName }}}',
+      matchStrings: [
+        '#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
+        '[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)',
+      ],
+    },
+    {
+      // image:
+      //   repository: "ghcr.io/siderolabs/talos"
+      //   pullPolicy: IfNotPresent
+      //   tag: "v1.13.5"
+      customType: 'regex',
+      description: 'Update when both image.repository and image.tag are present (works in valuesObject or values: |)',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
+      ],
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      matchStrings: [
+        "image:\\s*[\\s\\S]*?repository:[ \\t]+\"?(?<depName>[^\\s\"'#:]+)\"?[\\s\\S]*?tag:[ \\t]+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
+      ],
+    },
+    {
+      // forgejo/forgejo
+      //   tag: 1.21.0-0
+      //   digest: sha256:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+      customType: 'regex',
+      description: 'Apply an explicit forgejo digest field match',
+      managerFilePatterns: [
+        '/values\\.ya?ml/',
+      ],
+      matchStrings: [
+        '(?<depName>forgejo\\/forgejo)\\n(?<indentation>\\s+)tag: (?<currentValue>[^@].*?)\\n\\s+digest: (?<currentDigest>sha256:[a-f0-9]+)',
+      ],
+      datasourceTemplate: 'docker',
+      packageNameTemplate: 'code.forgejo.org/{{depName}}',
+      autoReplaceStringTemplate: '{{depName}}\n{{indentation}}tag: {{newValue}}\n{{indentation}}digest: {{#if newDigest}}{{{newDigest}}}{{else}}{{{currentDigest}}}{{/if}}',
+    },
+    {
+      // # renovate depName=ghcr.io/siderolabs/talos
+      // TALOS_VERSION=v1.13.5
+      customType: 'regex',
+      description: 'Update versions in shell scripts using a renovate comment',
+      managerFilePatterns: [
+        '/\\.sh$/',
+      ],
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      matchStrings: [
+        '#\\s*renovate:?\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[a-zA-Z0-9_]+=\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
+      ],
+    },
+  ],
+  packageRules: [
+    {
+      matchCategories: [
+        'docker',
+      ],
+      pinDigests: true,
+    },
+    {
+      matchCategories: [
+        'docker',
+      ],
+      matchFileNames: [
+        'podman/arr-stack/**',
+      ],
+      pinDigests: false,
+    },
+    {
+      description: 'Disable default tracking for talos factory',
+      enabled: false,
+      matchPackageNames: [
+        '/^factory\\.talos\\.dev//',
+      ],
+    },
+    {
+      description: 'Talos upgrade notes',
+      matchPackageNames: [
+        'ghcr.io/siderolabs/talos',
+      ],
+      prBodyNotes: [
+        '### ⚠️ Talos Factory Image Update',
+        'This needs to be applied manually!',
+      ],
+      pinDigests: false,
+      minimumReleaseAge: "3 days",
+    },
+  ],
+  enabledManagers: [
+    'argocd',
+    'kubernetes',
+    'helm-values',
+    'custom.regex',
+  ],
+}

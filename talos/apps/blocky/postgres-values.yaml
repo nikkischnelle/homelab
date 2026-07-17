@@ -1,0 +1,28 @@
+---
+instances: 1
+volume:
+  size: "8Gi"
+users: []
+databases: []
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+preparedDatabases:
+  app:
+    defaultUsers: true
+backups:
+  logical:
+    enabled: false
+  physical:
+    enabled: false
+ciliumNetworkPolicy:
+  enabled: true
+  fromEndpoints:
+    - matchLabels:
+        app.kubernetes.io/name: blocky
+    - matchLabels:
+        k8s:io.kubernetes.pod.namespace: monitoring
+        app: grafana

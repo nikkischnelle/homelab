@@ -1,0 +1,25 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: redis-networkpolicy
+  namespace: forgejo
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: forgejo-prod
+      app.kubernetes.io/name: valkey
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: forgejo-prod
+            app.kubernetes.io/name: valkey
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: forgejo-prod
+            app.kubernetes.io/name: forgejo
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: forgejo-prod
+            app.kubernetes.io/name: valkey

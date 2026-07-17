@@ -1,0 +1,41 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pelican-panel
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pelican
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: pelican-panel
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      targetRevision: 0.5.1
+      helm:
+        valueFiles:
+          - $repo/talos/apps/pelican/values.yaml
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.9
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/redis.yaml
+          - $repo/talos/apps/pelican/redis-values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/pelican/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

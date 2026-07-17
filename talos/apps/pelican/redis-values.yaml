@@ -1,0 +1,10 @@
+---
+labels:
+  dev.schnelle.kub/app: pelican-redis
+  dev.schnelle.kub/type: cache
+  dev.schnelle.kub/part-of: pelican
+redisStandalone:
+  name: pelican-redis
+  redisSecret:
+    secretName: pelican-panel-secret
+    secretKey: REDIS_PASSWORD

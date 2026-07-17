@@ -1,0 +1,180 @@
+---
+configMaps:
+  config:
+    suffix: config
+    data:
+      runner.yaml: |-
+        cache:
+          enabled: true
+          dir: /data/cache
+        container:
+          docker_host: "-"
+          workdir_parent: shared/workdir
+        host:
+          workdir_parent: /data/act
+        kubernetes:
+          namespace: runner
+          poll_timeout: 10m
+        log:
+          level: info
+        plugins:
+          k8s:
+            address: "unix:///plugin/forgejo-runner-k8s.sock"
+            options:
+              namespace: runner
+              poll_timeout: 10m
+              resources: |
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  memory: 512Mi
+        runner:
+          capacity: 5
+          labels:
+            - ubuntu-latest:k8s:/config/podspec-default.yaml
+            - default:k8s:/config/podspec-default.yaml
+            - max:k8s:/config/podspec-max.yaml
+            - docker:k8s:/config/podspec-dind.yaml
+            - ubuntu-22.04:k8s:/config/podspec-default.yaml
+            - ubuntu-24.04:k8s:/config/podspec-default.yaml
+          timeout: 3h
+      podspec-default.yaml: |-
+        securityContext:
+          fsGroup: 1000
+          runAsUser: 1000
+          runAsGroup: 1000
+        automountServiceAccountToken: false
+        containers:
+          - env:
+              - name: DEBIAN_FRONTEND
+                value: noninteractive
+            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+            imagePullPolicy: IfNotPresent
+            name: main
+            resources:
+              limits:
+                memory: 2Gi
+              requests:
+                cpu: 100m
+                memory: 256Mi
+            volumeMounts:
+              - name: shared
+                mountPath: /shared
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: false # TODO
+              runAsNonRoot: true
+              capabilities:
+                drop:
+                  - ALL
+              seccompProfile:
+                type: RuntimeDefault
+        volumes:
+          - name: shared
+            emptyDir: {}
+        restartPolicy: Never
+      podspec-max.yaml: |-
+        securityContext:
+          fsGroup: 1000
+          runAsUser: 1000
+          runAsGroup: 1000
+        automountServiceAccountToken: false
+        containers:
+          - env:
+              - name: DEBIAN_FRONTEND
+                value: noninteractive
+            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+            imagePullPolicy: IfNotPresent
+            name: main
+            resources:
+              limits:
+                memory: 8Gi
+              requests:
+                cpu: 1
+                memory: 2Gi
+            volumeMounts:
+              - name: shared
+                mountPath: /shared
+            securityContext:
+              runAsUser: 1000
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: false # TODO
+              runAsNonRoot: true
+              capabilities:
+                drop:
+                  - ALL
+              seccompProfile:
+                type: RuntimeDefault
+        volumes:
+          - name: shared
+            emptyDir: {}
+        restartPolicy: Never
+      podspec-dind.yaml: |-
+        initContainers:
+          - name: dind
+            image: docker:29-dind
+            securityContext:
+              privileged: true
+            restartPolicy: Always
+            env:
+              - name: DOCKER_TLS_CERTDIR
+                value: /certs
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 4Gi
+            volumeMounts:
+              - name: docker-storage
+                mountPath: /var/lib/docker
+              - name: docker-certs
+                mountPath: /certs
+              - name: shared
+                mountPath: /shared
+            readinessProbe:
+              exec:
+                command:
+                  - sh
+                  - -c
+                  - test -f /certs/client/ca.pem && test -f /certs/client/cert.pem && test -f /certs/client/key.pem
+              initialDelaySeconds: 2
+              periodSeconds: 1
+        containers:
+          - env:
+              - name: DEBIAN_FRONTEND
+                value: noninteractive
+              - name: DOCKER_HOST
+                value: tcp://localhost:2376
+              - name: DOCKER_TLS_VERIFY
+                value: "1"
+              - name: DOCKER_CERT_PATH
+                value: /certs/client
+            image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+            imagePullPolicy: IfNotPresent
+            name: main
+            resources:
+              limits:
+                memory: 2Gi
+              requests:
+                cpu: 100m
+                memory: 256Mi
+            volumeMounts:
+              - name: docker-certs
+                mountPath: /certs
+                readOnly: true
+              - name: shared
+                mountPath: /shared
+        volumes:
+          - name: docker-storage
+            emptyDir: {}
+          - name: docker-certs
+            emptyDir: {}
+          - name: shared
+            emptyDir: {}
+        restartPolicy: Never

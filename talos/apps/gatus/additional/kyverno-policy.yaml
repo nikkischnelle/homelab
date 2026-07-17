@@ -1,0 +1,41 @@
+---
+apiVersion: policies.kyverno.io/v1
+kind: NamespacedMutatingPolicy
+metadata:
+  name: gatus-pod-policy
+spec:
+  evaluation:
+    admission:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ['apps']
+        apiVersions: ['v1']
+        operations: ['CREATE', 'UPDATE']
+        resources: ['deployments']
+  matchConditions:
+    - name: match-labels
+      expression: >-
+        has(object.metadata.labels) &&
+        'app.kubernetes.io/instance' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/instance'] == 'gatus' &&
+        'app.kubernetes.io/name' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/name'] == 'gatus'
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{
+            spec: Object.spec{
+              template: Object.spec.template{
+                spec: Object.spec.template.spec{
+                  volumes: [
+                    Object.spec.template.spec.volumes{
+                      name: "tls",
+                      secret: Object.spec.template.spec.volumes.secret{
+                        defaultMode: 384
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }

@@ -1,0 +1,17 @@
+---
+crds:
+  immutable: false
+dashboard:
+  enabled: true
+defaultResyncPeriod: 5m
+serviceMonitor:
+  enabled: true
+podSecurityContext:
+  runAsUser: 100240
+  runAsGroup: 100240
+resources:
+  requests:
+    cpu: "20m"
+    memory: "32Mi"
+  limits:
+    memory: "512Mi"

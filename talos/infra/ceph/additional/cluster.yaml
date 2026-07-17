@@ -1,0 +1,232 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ceph-cluster
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "base"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rook-ceph
+  source:
+    repoURL: https://charts.rook.io/release
+    chart: rook-ceph-cluster
+    targetRevision: v1.20.2
+    helm:
+      valuesObject:
+        toolbox:
+          enabled: true
+          resources:
+            limits:
+              memory: 256Mi
+              cpu: 500m
+            requests:
+              memory: 128Mi
+              cpu: 100m
+        monitoring:
+          enabled: true
+          createPrometheusRules: true
+        cephClusterSpec:
+          resources:
+            osd:
+              limits:
+                memory: "2Gi"
+              requests:
+                cpu: "500m"
+                memory: "1Gi"
+            mon:
+              limits:
+                memory: "2Gi"
+              requests:
+                memory: "512Mi"
+          mgr:
+            modules:
+              - name: rook
+                enabled: true
+              - name: rgw
+                enabled: true
+          dashboard:
+            enabled: true
+            ssl: false
+            prometheusEndpoint: http://prometheus-kube-prometheus-prometheus.monitoring.svc:9090
+            prometheusEndpointSSLVerify: false
+          network:
+            connections:
+              encryption:
+                enabled: true
+          storage:
+            useAllNodes: true
+            useAllDevices: true
+            config:
+              encryptedDevice: "true"
+        ingress:
+          dashboard:
+            ingressClassName: traefik
+            annotations:
+              cert-manager.io/cluster-issuer: hetzner-acme
+              traefik.ingress.kubernetes.io/router.entrypoints: internal
+              traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
+            host:
+              name: ceph.talos.schnelle.dev
+              path: /
+              pathType: Prefix
+            tls:
+              - secretName: ceph-dashboard-tls
+                hosts:
+                  - ceph.talos.schnelle.dev
+        cephBlockPools:
+          - name: ceph-blockpool-nvme
+            spec:
+              failureDomain: host
+              replicated:
+                size: 3
+              deviceClass: ssd
+            storageClass:
+              enabled: true
+              name: ceph-block-nvme
+              labels: "dev.schnelle.kub/disk-type: nvme"
+              isDefault: false
+              reclaimPolicy: Delete
+              allowVolumeExpansion: true
+              volumeBindingMode: "Immediate"
+              parameters:
+                imageFormat: "2"
+                imageFeatures: layering
+                csi.storage.k8s.io/provisioner-secret-name: rook-csi-rbd-provisioner
+                csi.storage.k8s.io/provisioner-secret-namespace: "{{ .Release.Namespace }}"
+                csi.storage.k8s.io/controller-expand-secret-name: rook-csi-rbd-provisioner
+                csi.storage.k8s.io/controller-expand-secret-namespace: "{{ .Release.Namespace }}"
+                csi.storage.k8s.io/node-stage-secret-name: rook-csi-rbd-node
+                csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
+                csi.storage.k8s.io/fstype: ext4
+        cephBlockPoolsVolumeSnapshotClass:
+          enabled: true
+          name: ceph-block
+          isDefault: false
+          deletionPolicy: Delete
+        cephFileSystems:
+          - name: ceph-nvme
+            spec:
+              metadataPool:
+                replicated:
+                  size: 3
+                deviceClass: ssd
+              dataPools:
+                - failureDomain: host
+                  replicated:
+                    size: 3
+                  deviceClass: ssd
+                  name: data0
+              metadataServer:
+                activeCount: 1
+                activeStandby: true
+                resources:
+                  limits:
+                    cpu: "2"
+                    memory: "1Gi"
+                  requests:
+                    cpu: "250m"
+                    memory: "256Mi"
+                priorityClassName: system-cluster-critical
+            storageClass:
+              enabled: true
+              isDefault: true
+              name: ceph-filesystem-nvme
+              pool: data0
+              reclaimPolicy: Delete
+              allowVolumeExpansion: true
+              volumeBindingMode: "Immediate"
+              annotations: {}
+              labels:
+                dev.schnelle.kub/disk-type: nvme
+              mountOptions: []
+              parameters:
+                csi.storage.k8s.io/provisioner-secret-name: rook-csi-cephfs-provisioner
+                csi.storage.k8s.io/provisioner-secret-namespace: "{{ .Release.Namespace }}"
+                csi.storage.k8s.io/controller-expand-secret-name: rook-csi-cephfs-provisioner
+                csi.storage.k8s.io/controller-expand-secret-namespace: "{{ .Release.Namespace }}"
+                csi.storage.k8s.io/node-stage-secret-name: rook-csi-cephfs-node
+                csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
+                csi.storage.k8s.io/fstype: ext4
+          - name: ceph-hdd
+            spec:
+              metadataPool:
+                replicated:
+                  size: 3
+                deviceClass: ssd
+              dataPools:
+                - failureDomain: host
+                  replicated:
+                    size: 2
+                  deviceClass: hdd
+                  name: data0
+              metadataServer:
+                activeCount: 1
+                activeStandby: true
+                resources:
+                  limits:
+                    cpu: "2"
+                    memory: "512Mi"
+                  requests:
+                    cpu: "250m"
+                    memory: "128Mi"
+                priorityClassName: system-cluster-critical
+            storageClass:
+              enabled: false
+        cephFileSystemVolumeSnapshotClass:
+          enabled: true
+          name: ceph-filesystem-snapshot-class
+          isDefault: true
+          deletionPolicy: Delete
+        cephObjectStores:
+          - name: ceph-ssd-objectstore
+            spec:
+              metadataPool:
+                failureDomain: host
+                deviceClass: ssd
+                replicated:
+                  size: 3
+              dataPool:
+                failureDomain: host
+                deviceClass: ssd
+                replicated:
+                  size: 3
+              preservePoolsOnDelete: true
+              gateway:
+                port: 80
+                resources:
+                  limits:
+                    cpu: "2"
+                    memory: "512Mi"
+                  requests:
+                    cpu: "250m"
+                    memory: "256Mi"
+                instances: 2
+                priorityClassName: system-cluster-critical
+            storageClass:
+              enabled: false
+            ingress:
+              enabled: true
+              port: 80
+              annotations:
+                cert-manager.io/cluster-issuer: homelab
+                cert-manager.io/private-key-algorithm: ECDSA
+                cert-manager.io/private-key-size: "521"
+                traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
+                traefik.ingress.kubernetes.io/router.entrypoints: internal
+              host:
+                name: objectstore.talos.schnelle.dev
+                path: /
+                pathType: Prefix
+              tls:
+                - hosts:
+                    - objectstore.talos.schnelle.dev
+                  secretName: ceph-objectstore-tls
+              ingressClassName: traefik

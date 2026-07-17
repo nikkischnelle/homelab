@@ -1,0 +1,30 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: node-feature-discovery
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nfd
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - repoURL: registry.k8s.io/nfd/charts
+      chart: node-feature-discovery
+      targetRevision: 0.18.3
+    - repoURL: https://github.com/intel/intel-device-plugins-for-kubernetes
+      path: deployments/nfd/overlays/node-feature-rules
+      targetRevision: v0.36.0
+    - repoURL: https://github.com/intel/intel-device-plugins-for-kubernetes
+      path: deployments/gpu_plugin/overlays/nfd_labeled_nodes
+      targetRevision: v0.36.0

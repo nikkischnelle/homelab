@@ -1,0 +1,17 @@
+---
+secureboot: true
+config: # everything past here is the normal config used by the image factory
+  customization:
+    extraKernelArgs:
+      - intel_iommu=on
+      - iommu=pt
+      - net.ifnames=0
+    systemExtensions:
+      officialExtensions:
+        - siderolabs/gvisor
+        - siderolabs/i915
+        - siderolabs/intel-ucode
+        - siderolabs/kata-containers
+        - siderolabs/realtek-firmware
+        - siderolabs/thunderbolt
+        - siderolabs/util-linux-tools

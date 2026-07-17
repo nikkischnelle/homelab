@@ -1,0 +1,33 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cilium
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "basics"
+spec:
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: cilium
+      repoURL: https://helm.cilium.io/
+      targetRevision: 1.19.5
+      helm:
+        valueFiles:
+          - $repo/talos/infra/cilium/values.yaml
+          - $repo/talos/infra/cilium/once-setup-values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/cilium/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

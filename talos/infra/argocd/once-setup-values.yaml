@@ -1,0 +1,30 @@
+---
+configs:
+  cm:
+    admin.enabled: "false"
+    oidc.config: |
+      name: Authentik
+      issuer: https://auth.schnelle.dev/application/o/argocd/
+      clientID: 0g4SKf96xXTu57XXM2wM0Oz9OwIR5snYMhxhyuSS
+      clientSecret: $authentik-secret:clientSecret
+      requestedScopes: ["openid", "profile", "email", "groups"]
+    webhook.github.secret: $github-webhook-secret:secret
+  rbac:
+    policy.csv: |
+      g, argocd-admins, role:admin
+    scopes: "[groups, email]"
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: internal
+      cert-manager.io/cluster-issuer: homelab
+      cert-manager.io/private-key-algorithm: ECDSA
+      cert-manager.io/private-key-size: "521"
+    hosts:
+      - argocd.talos.schnelle.dev
+    tls:
+      - secretName: argocd-tls
+        hosts:
+          - argocd.talos.schnelle.dev

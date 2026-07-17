@@ -1,0 +1,26 @@
+---
+apiVersion: helm.k0sproject.io/v1beta1
+kind: Chart
+metadata:
+  name: minecraft-proxy
+  namespace: kube-system
+spec:
+  chartName: helm/proxy
+  version: 0.1.2
+  namespace: default
+  values: |
+    proxy:
+      portRange:
+        tcp: true
+        udp: true
+        hostPort: true
+        start: 9000
+        end: 9020
+      backend: 10.20.100.50
+      nginx:
+        serverConfig:
+          proxy_protocol: "off"
+          proxy_timeout: 60s
+          proxy_connect_timeout: 5s
+  repository:
+    url: https://git.schnelle.dev/api/packages/nikkischnelle/helm

@@ -1,0 +1,48 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: immich
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: immich
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: immich
+      repoURL: ghcr.io/immich-app/immich-charts
+      targetRevision: 0.13.1
+      helm:
+        valueFiles:
+          - $repo/talos/apps/immich/values.yaml
+    - chart: postgres
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      targetRevision: 0.5.9
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/postgres.yaml
+          - $repo/talos/apps/immich/postgres-values.yaml
+    # REDIS
+    - chart: redis
+      repoURL: https://ot-container-kit.github.io/helm-charts/
+      targetRevision: 0.16.9
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/redis.yaml
+          - $repo/talos/apps/immich/redis-values.yaml
+    # Additional
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/immich/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

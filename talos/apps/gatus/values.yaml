@@ -1,0 +1,133 @@
+---
+image:
+  # renovate: depName=twinproduction/gatus
+  tag: v5.36.0
+serviceMonitor:
+  enabled: true
+envFrom:
+  - secretRef:
+      name: gatus-env
+env:
+  GATUS_LOG_LEVEL: WARN
+  USER: gatus
+  POSTGRES_USER:
+    valueFrom:
+      secretKeyRef:
+        name: &pg-secret app.gatus-postgres.credentials.postgresql.acid.zalan.do
+        key: username
+  POSTGRES_PASSWORD:
+    valueFrom:
+      secretKeyRef:
+        name: *pg-secret
+        key: password
+extraVolumeMounts:
+  - name: tls
+    mountPath: /tls
+    readOnly: true
+    existingSecret: gatus-postgres-app-cert
+serviceAccount:
+  create: true
+  name: gatus
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  name: gatus
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+    traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd,traefik-no-index-header@kubernetescrd
+  hosts:
+    - gatus.schnelle.dev
+  tls:
+    - hosts:
+        - gatus.schnelle.dev
+      secretName: gatus-tls-secret
+persistence:
+  enabled: true
+  storageClass: ceph-filesystem-nvme
+  accessModes:
+    - ReadWriteMany
+  size: 5Gi
+resources:
+  requests:
+    memory: 40Mi
+    cpu: 100m
+  limits:
+    memory: 128Mi
+podSecurityContext:
+  fsGroup: 65534
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  runAsGroup: 65534
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  privileged: false
+  capabilities:
+    drop: [ALL]
+  seccompProfile:
+    type: RuntimeDefault
+config:
+  metrics: true
+  alerting:
+    discord:
+      webhook-url: "$DEFAULT_DISCORD_WEBHOOK_URL"
+      default-alert:
+        send-on-resolved: true
+        failure-threshold: 3
+        success-threshold: 2
+  storage:
+    type: postgres
+    path: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@gatus-postgres:5432/app?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
+    maximum-number-of-results: 10000
+    maximum-number-of-events: 2500
+  endpoints:
+    - name: HomeAssistant
+      url: https://ha.schnelle.dev/
+      conditions: &http-conditions
+        - "[STATUS] == 200"
+        - "[RESPONSE_TIME] < 500"
+      alerts: &default-alerts
+        - type: discord
+    - name: Immich
+      url: https://photos.schnelle.dev/
+      conditions: *http-conditions
+      alerts: *default-alerts
+    - name: Jellyfin
+      url: https://jelly.schnelle.dev/
+      conditions: *http-conditions
+      alerts: *default-alerts
+    - name: Wiki
+      url: https://wiki.schnelle.dev/
+      conditions: *http-conditions
+      alerts: *default-alerts
+    - name: QueerCrew Discord Bot
+      url: https://bot.discord.queercrew.de/
+      conditions: *http-conditions
+      alerts: *default-alerts
+    - name: QueerCrew Discord Ticket Bot
+      url: https://tickets.discord.queercrew.de/
+      conditions:
+        - "[STATUS] == 200"
+        - "[RESPONSE_TIME] < 800"
+      alerts: *default-alerts
+    - name: Corewar
+      url: https://corewar.shonk.software/
+      conditions: *http-conditions
+      alerts: *default-alerts
+    - name: Authentik
+      url: https://auth.queercrew.de/-/health/ready/
+      conditions: *http-conditions
+      alerts: *default-alerts
+    - name: QueerCrew Nextcloud
+      url: https://cloud.queercrew.de/
+      conditions:
+        - "[STATUS] == 200"
+        - "[RESPONSE_TIME] < 5000"
+      alerts: *default-alerts
+    - name: QueerCrew Vaultwarden
+      url: https://vault.queercrew.de/
+      conditions: *http-conditions
+      alerts: *default-alerts

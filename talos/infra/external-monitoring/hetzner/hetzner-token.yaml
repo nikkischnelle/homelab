@@ -1,0 +1,18 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: hetzner-grafana-secret
+  namespace: monitoring
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: hetzner-grafana-secret
+    creationPolicy: Owner
+  data:
+    - secretKey: apiToken
+      remoteRef:
+        key: "3d191217-8f7a-4d0a-aee8-b47d01201a9a"

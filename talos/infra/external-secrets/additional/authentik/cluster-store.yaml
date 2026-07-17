@@ -1,0 +1,20 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: authentik
+spec:
+  provider:
+    webhook:
+      url: "https://auth.schnelle.dev/api/v3/providers/oauth2/{{ .remoteRef.key }}/"
+      result:
+        jsonPath: "$.{{ .remoteRef.property }}"
+      headers:
+        Content-Type: application/json
+        Authorization: Bearer {{ print .auth.token }}
+      secrets:
+        - name: auth
+          secretRef:
+            name: authentik-webhook-secret
+            key: token
+            namespace: external-secrets

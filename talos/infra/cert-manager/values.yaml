@@ -1,0 +1,35 @@
+---
+config:
+  apiVersion: controller.config.cert-manager.io/v1alpha1
+  kind: ControllerConfiguration
+  enableGatewayAPI: true
+crds:
+  enabled: true
+extraArgs:
+  - --enable-certificate-owner-ref=true
+  - --dns01-recursive-nameservers-only
+  - --dns01-recursive-nameservers=1.1.1.1:53,8.8.8.8:53
+prometheus:
+  enabled: true
+  servicemonitor:
+    enabled: true
+resources:
+  requests:
+    memory: 64Mi
+    cpu: 2m
+  limits:
+    memory: 256Mi
+webhook:
+  resources:
+    requests:
+      memory: 32Mi
+      cpu: 1m
+    limits:
+      memory: 128Mi
+cainjector:
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 2m
+    limits:
+      memory: 256Mi

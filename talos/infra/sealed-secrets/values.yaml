@@ -1,0 +1,8 @@
+---
+fullnameOverride: sealed-secrets-controller
+resources:
+  requests:
+    memory: "32Mi"
+    cpu: "10m"
+  limits:
+    memory: "128Mi"

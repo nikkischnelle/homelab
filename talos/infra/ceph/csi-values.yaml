@@ -1,0 +1,10 @@
+---
+drivers:
+  rbd:
+    name: rook-ceph.rbd.csi.ceph.com
+  nfs:
+    enabled: false
+  nvmeof:
+    enabled: false
+  cephfs:
+    name: rook-ceph.cephfs.csi.ceph.com

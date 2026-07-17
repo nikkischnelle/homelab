@@ -1,0 +1,75 @@
+---
+image:
+  # renovate: depName=docker.io/jellyfin/jellyfin
+  tag: 10.11.11
+podSecurityContext:
+  fsGroup: 3003
+  fsGroupChangePolicy: "OnRootMismatch"
+  runAsUser: 3003
+  runAsGroup: 3003
+  supplementalGroups:
+    - 44
+securityContext:
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  seccompProfile:
+    type: RuntimeDefault
+  capabilities:
+    drop:
+      - "ALL"
+  privileged: false
+serviceAccount:
+  automount: false
+resources:
+  requests:
+    gpu.intel.com/i915: "1"
+    memory: 512Mi
+    cpu: 5m
+  limits:
+    memory: 4Gi
+    cpu: 4
+    gpu.intel.com/i915: "1"
+deploymentStrategy:
+  type: Recreate
+service:
+  labels:
+    bgp.cilium.io/ip-pool: default
+    bgp.cilium.io/advertise-service: default
+  annotations:
+    io.cilium/lb-ipam-ips: "10.20.200.14"
+  type: LoadBalancer
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+  hosts:
+    - host: jelly.schnelle.dev
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: jellyfin-tls
+      hosts:
+        - jelly.schnelle.dev
+volumes:
+  - name: my-media
+    persistentVolumeClaim:
+      claimName: jellyfin-media
+volumeMounts:
+  - name: my-media
+    mountPath: /mnt
+persistence:
+  config:
+    enabled: true
+    size: 10Gi
+  media:
+    enabled: false
+metrics:
+  enabled: false
+  serviceMonitor:
+    enabled: false

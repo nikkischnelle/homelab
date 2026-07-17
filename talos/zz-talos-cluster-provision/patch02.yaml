@@ -1,0 +1,52 @@
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: talos02
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: eth0
+up: true
+addresses: []
+routes: []
+---
+apiVersion: v1alpha1
+kind: BondConfig
+name: bond007
+links:
+  - eth0
+  - eth1
+bondMode: active-backup
+miimon: 100
+updelay: 200
+downdelay: 200
+up: true
+addresses:
+  - address: 10.20.20.102/16
+routes:
+  - gateway: 10.20.0.1
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: thunderbolt0
+mtu: 65520
+up: true
+addresses:
+  - address: 10.20.20.102/32
+    routePriority: 1024
+routes:
+  - destination: 10.20.20.100/32
+    metric: 10
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: thunderbolt1
+mtu: 65520
+up: true
+addresses:
+  - address: 10.20.20.102/32
+    routePriority: 1024
+routes:
+  - destination: 10.20.20.101/32
+    metric: 10

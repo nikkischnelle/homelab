@@ -1,0 +1,18 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: mariadb-s3-secret
+  labels:
+    k8s.mariadb.com/watch: "true"
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: mariadb-s3-secret
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: "db9de4fa-ec5a-4732-8798-b47d00c5b4ee"

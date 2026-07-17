@@ -1,0 +1,12 @@
+---
+apiVersion: "cilium.io/v2alpha1"
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: policy1
+spec:
+  interfaces:
+    - ^eth[0-9]+
+    - ^enp.*
+    - ^bond007
+  externalIPs: true
+  loadBalancerIPs: true

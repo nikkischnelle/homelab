@@ -1,0 +1,22 @@
+---
+bitwarden-sdk-server:
+  enabled: true
+  podSecurityContext:
+    fsGroup: 43290
+  securityContext:
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    runAsUser: 43290
+    runAsGroup: 43290
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      memory: 256Mi

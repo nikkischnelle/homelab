@@ -1,0 +1,40 @@
+---
+# values that should only be used once the rest of the cluster is set up
+hubble:
+  ui:
+    ingress:
+      enabled: true
+      annotations:
+        traefik.ingress.kubernetes.io/router.entrypoints: internal
+        cert-manager.io/cluster-issuer: homelab
+        cert-manager.io/private-key-algorithm: ECDSA
+        cert-manager.io/private-key-size: "521"
+        traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
+      hosts:
+        - hubble.talos.schnelle.dev
+      tls:
+        - secretName: hubble-tls
+          hosts:
+            - hubble.talos.schnelle.dev
+  metrics:
+    enabled:
+      - dns:query;ignoreAAAA
+      - drop
+      - tcp
+      - flow
+      - icmp
+      - http
+    serviceMonitor:
+      enabled: true
+    prometheus:
+      enabled: true
+      metricsService: true
+      serviceMonitor:
+        enabled: true
+    dashboards:
+      enabled: true
+      namespace: kube-system
+    envoy:
+      prometheus:
+        serviceMonitor:
+          enabled: true

@@ -1,0 +1,20 @@
+---
+enableJsonLogging: true
+configKubernetes:
+  enable_owner_references: true
+  enable_cross_namespace_secret: true
+  spilo_runasuser: 101
+  spilo_runasgroup: 103
+  spilo_fsgroup: 103
+  spilo_allow_privilege_escalation: false
+resources:
+  limits:
+    memory: 512Mi
+  requests:
+    cpu: 5m
+    memory: 50Mi
+securityContext:
+  capabilities:
+    drop: [ALL]
+  seccompProfile:
+    type: RuntimeDefault

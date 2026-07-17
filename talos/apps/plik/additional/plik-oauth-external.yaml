@@ -1,0 +1,18 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: plik-secret
+spec:
+  refreshInterval: 10m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: authentik
+  target:
+    name: plik-secret
+    creationPolicy: Owner
+  data:
+    - secretKey: PLIK_OIDC_CLIENT_SECRET
+      remoteRef:
+        key: "85"
+        property: client_secret

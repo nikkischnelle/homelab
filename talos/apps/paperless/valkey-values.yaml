@@ -1,0 +1,9 @@
+---
+dataStorage:
+  enabled: false
+auth:
+  enabled: true
+  usersExistingSecret: "paperless-valkey"
+  aclUsers:
+    default:
+      permissions: "~* &* +@all"

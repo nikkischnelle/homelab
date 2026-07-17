@@ -1,0 +1,16 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: forgejo-runner-secret
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: forgejo-runner-secret
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: "acdb7d16-64ea-48e7-9299-b47d00c17095"

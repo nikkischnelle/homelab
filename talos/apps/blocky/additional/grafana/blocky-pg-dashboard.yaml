@@ -1,0 +1,14 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: blocky-pg-dashboard
+  namespace: monitoring
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  datasources:
+    - inputName: "DS_POSTGRES"
+      datasourceName: "blocky-postgres"
+  url: https://0xerr0r.github.io/blocky/latest/blocky-query-grafana-postgres.json

@@ -1,0 +1,50 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ceph-media-backup
+  namespace: backup
+spec:
+  schedule: "0 3 * * *"
+  successfulJobsHistoryLimit: 5
+  failedJobsHistoryLimit: 3
+  concurrencyPolicy: Replace
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: ceph-media-backup
+          containers:
+            - name: rclone-backup-local
+              image: rclone/rclone:latest
+              command:
+                - "rclone"
+                - "sync"
+                - "--log-level=INFO"
+                - "--transfers=4"
+                - "--checkers=8"
+                - "--delete-after"
+                - "/data/hdd/media"
+                - "/local-backup"
+              securityContext:
+                allowPrivilegeEscalation: false
+                privileged: false
+                runAsNonRoot: false
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: hdd-data
+                  mountPath: /data/hdd
+                - name: local-backup-storage
+                  mountPath: /local-backup
+          volumes:
+            - name: hdd-data
+              nfs:
+                server: 10.20.200.11
+                path: /backup-read-hdd
+            - name: local-backup-storage
+              nfs:
+                server: 10.20.0.20
+                path: /backup/media

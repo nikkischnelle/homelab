@@ -1,0 +1,88 @@
+---
+authentik:
+  postgresql:
+    host: "qc-authentik-postgres"
+    name: &db-name "authentik"
+    user: &db-user "file:///secrets/postgres/username"
+    password: &db-passwordfile "file:///secrets/postgres/password"
+global:
+  volumeMounts:
+    - name: client-cert
+      mountPath: /pgcerts
+      readOnly: true
+    - name: files
+      mountPath: /data
+    - name: email-secrets
+      mountPath: /secrets/email
+      readOnly: true
+    - name: pg-secrets
+      mountPath: /secrets/postgres
+      readOnly: true
+    - name: secret-key
+      mountPath: /secrets/key
+      readOnly: true
+  volumes:
+    - name: client-cert
+      secret:
+        secretName: qc-authentik-postgres-authentik-cert
+        defaultMode: 0600
+    - name: files
+      persistentVolumeClaim:
+        claimName: authentik-files
+    - name: email-secrets
+      secret:
+        secretName: authentik-email-secret
+        defaultMode: 0600
+    - name: pg-secrets
+      secret:
+        secretName: authentik.qc-authentik-postgres.credentials.postgresql.acid.zalan.do
+        defaultMode: 0600
+    - name: secret-key
+      secret:
+        secretName: secret-key
+        defaultMode: 0600
+  env:
+    - name: AUTHENTIK_STORAGE__FILE__PATH
+      value: "/data"
+    - name: AUTHENTIK_POSTGRESQL__SSLMODE
+      value: &ssl-mode "verify-full"
+    - name: AUTHENTIK_POSTGRESQL__SSLROOTCERT
+      value: &ssl-ca "/pgcerts/ca.crt"
+    - name: AUTHENTIK_POSTGRESQL__SSLCERT
+      value: &ssl-cert "/pgcerts/tls.crt"
+    - name: AUTHENTIK_POSTGRESQL__SSLKEY
+      value: &ssl-key "/pgcerts/tls.key"
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__HOST
+      value: qc-authentik-postgres-repl
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__NAME
+      value: *db-name
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__USER
+      value: *db-user
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__PASSWORD
+      value: *db-passwordfile
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__SSLMODE
+      value: *ssl-mode
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__SSLROOTCERT
+      value: *ssl-ca
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__SSLCERT
+      value: *ssl-cert
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__SSLKEY
+      value: *ssl-key
+server:
+  replicas: 1
+  ingress:
+    enabled: true
+    annotations:
+      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+      traefik.ingress.kubernetes.io/router.middlewares: traefik-frame-deny-headers@kubernetescrd
+      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+      cert-manager.io/private-key-algorithm: ECDSA
+      cert-manager.io/private-key-size: "384"
+    hosts:
+      - auth.queercrew.de
+    tls:
+      - secretName: authentik-tls
+        hosts:
+          - auth.queercrew.de
+worker:
+  replicas: 1

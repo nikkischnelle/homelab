@@ -1,0 +1,342 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: alloy
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "monitoring"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: alloy
+  source:
+    chart: alloy
+    repoURL: https://grafana.github.io/helm-charts
+    targetRevision: 1.10.0
+    helm:
+      valuesObject:
+        global:
+          podSecurityContext:
+            runAsUser: 65543
+            runAsGroup: 65543
+            fsGroup: 65543
+        rbac:
+          rules: # defaults, except the commented ones
+            # -- Rules required for the `discovery.kubernetes` component.
+            - apiGroups: ["", "discovery.k8s.io", "networking.k8s.io"]
+              resources: ["endpoints", "endpointslices", "ingresses", "pods", "services"]
+              verbs: ["get", "list", "watch"]
+            # -- Rules required for the `loki.source.kubernetes` component.
+            - apiGroups: [""]
+              resources: ["pods", "pods/log", "namespaces"]
+              verbs: ["get", "list", "watch"]
+            # -- Rules required for the `loki.source.podlogs` component.
+            - apiGroups: ["monitoring.grafana.com"]
+              resources: ["podlogs"]
+              verbs: ["get", "list", "watch"]
+            # -- Rules required for the `mimir.rules.kubernetes` component.
+            - apiGroups: ["monitoring.coreos.com"]
+              resources: ["prometheusrules"]
+              verbs: ["get", "list", "watch"]
+            # -- Rules required for the `mimir.alerts.kubernetes` component.
+            - apiGroups: ["monitoring.coreos.com"]
+              resources: ["alertmanagerconfigs"]
+              verbs: ["get", "list", "watch"]
+            # -- Rules required for the `prometheus.operator.*` components.
+            - apiGroups: ["monitoring.coreos.com"]
+              resources: ["podmonitors", "servicemonitors", "probes", "scrapeconfigs"]
+              verbs: ["get", "list", "watch"]
+            # -- Rules required for the `loki.source.kubernetes_events` component.
+            - apiGroups: [""]
+              resources: ["events"]
+              verbs: ["get", "list", "watch"]
+            # # -- Rules required for the `remote.kubernetes.*` components.
+            # - apiGroups: [""]
+            #   resources: ["configmaps", "secrets"] # NOT NEEDED IN MY SETUP. DANGEROUS PERMISSION
+            #   verbs: ["get", "list", "watch"]
+            # -- Rules required for the `otelcol.processor.k8sattributes` component.
+            - apiGroups: ["apps", "extensions"]
+              resources: ["replicasets"]
+              verbs: ["get", "list", "watch"]
+        controller:
+          volumes:
+            extra:
+              - name: geoip-db
+                emptyDir: {}
+              - name: tmp
+                emptyDir: {}
+          initContainers:
+            - name: init-geoip-db
+              image: curlimages/curl:8.21.0
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 1000000
+                runAsGroup: 1000000
+                capabilities:
+                  drop: ["ALL"]
+                seccompProfile:
+                  type: RuntimeDefault
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -e
+                  echo "Waiting for network connectivity..."
+                  tries=0
+                  until curl https://maxmind.com > /dev/null; do
+                    echo "Waiting for network..."
+                    sleep 2
+                    tries=$((tries + 1))
+                    if [ $tries -gt 5 ]; then
+                      echo "Network is not available after multiple attempts. Exiting."
+                      exit 1
+                    fi
+                  done
+                  echo "Downloading GeoLite2-City.mmdb..."
+                  curl -L -o /tmp/GeoLite2-City.tar.gz "https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-City&license_key=${MAXMIND_LICENSE_KEY}&suffix=tar.gz"
+                  if [ $(stat -c%s /tmp/GeoLite2-City.tar.gz) -lt 1000 ]; then
+                    echo "Failed to download GeoLite2-City.mmdb. Response:"
+                    cat /tmp/GeoLite2-City.tar.gz
+                    exit 1
+                  fi
+                  echo "Extracting GeoLite2-City.mmdb..."
+                  tar -xzf /tmp/GeoLite2-City.tar.gz -C /tmp --strip-components=1 --no-same-owner --no-same-permissions
+                  mv /tmp/GeoLite2-City.mmdb /geodb/
+                  rm -f /tmp/GeoLite2-City.tar.gz
+                  echo "GeoLite2-City.mmdb downloaded and extracted successfully."
+              env:
+                - name: MAXMIND_LICENSE_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: maxmind-license
+                      key: license_key
+              volumeMounts:
+                - name: geoip-db
+                  mountPath: /geodb
+                - name: tmp
+                  mountPath: /tmp
+        alloy:
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 50m
+            limits:
+              memory: 1Gi
+              cpu: 4
+          securityContext: &secContext
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            seccompProfile:
+              type: RuntimeDefault
+          envFrom:
+            - secretRef:
+                name: loki-tenants
+          mounts:
+            varlog: true
+            extra:
+              - name: geoip-db
+                mountPath: /geodb
+              - name: tmp
+                mountPath: /tmp
+          configMap:
+            content: |-
+              logging {
+                level = "info"
+                format = "logfmt"
+              }
+
+              loki.write "default" {
+                endpoint {
+                  url = "http://loki-gateway.monitoring.svc:80/loki/api/v1/push"
+                  basic_auth {
+                    username = sys.env("LOKI_TENANT_ID")
+                    password = sys.env("LOKI_TENANT_PASSWORD")
+                  }
+                }
+              }
+
+              local.file_match "node_logs" {
+                path_targets = [{
+                  __path__ = "/var/log/syslog",
+                  job = "node/syslog",
+                  node_name = sys.env("HOSTNAME"),
+                  cluster = "talos.schnelle.dev",
+                }]
+              }
+
+              loki.source.file "node_logs" {
+                targets    = local.file_match.node_logs.targets
+                forward_to = [loki.write.default.receiver]
+              }
+
+              local.file_match "kube_audit_logs" {
+                path_targets = [{
+                  __path__ = "/var/log/audit/kube/*.log",
+                  job = "node/kube_audit",
+                  node_name = sys.env("HOSTNAME"),
+                  cluster = "talos.schnelle.dev",
+                }]
+              }
+
+              loki.source.file "kube_audit_logs" {
+                targets    = local.file_match.kube_audit_logs.targets
+                forward_to = [loki.write.default.receiver]
+              }
+
+              discovery.kubernetes "pod" {
+                role = "pod"
+                // Restrict to pods on the node to reduce cpu & memory usage
+                selectors {
+                  role = "pod"
+                  field = "spec.nodeName=" + coalesce(sys.env("HOSTNAME"), constants.hostname)
+                }
+              }
+              discovery.relabel "pod_logs" {
+                targets = discovery.kubernetes.pod.targets
+
+                // Label creation - "namespace" field from "__meta_kubernetes_namespace"
+                rule {
+                  source_labels = ["__meta_kubernetes_namespace"]
+                  action = "replace"
+                  target_label = "namespace"
+                }
+
+                // Label creation - "pod" field from "__meta_kubernetes_pod_name"
+                rule {
+                  source_labels = ["__meta_kubernetes_pod_name"]
+                  action = "replace"
+                  target_label = "pod"
+                }
+
+                // Label creation - "container" field from "__meta_kubernetes_pod_container_name"
+                rule {
+                  source_labels = ["__meta_kubernetes_pod_container_name"]
+                  action = "replace"
+                  target_label = "container"
+                }
+
+                // Label creation -  "app" field from "__meta_kubernetes_pod_label_app_kubernetes_io_name"
+                rule {
+                  source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
+                  action = "replace"
+                  target_label = "app"
+                }
+
+                // Label creation -  "job" field from "__meta_kubernetes_namespace" and "__meta_kubernetes_pod_container_name"
+                // Concatenate values __meta_kubernetes_namespace/__meta_kubernetes_pod_container_name
+                rule {
+                  source_labels = ["__meta_kubernetes_namespace", "__meta_kubernetes_pod_container_name"]
+                  action = "replace"
+                  target_label = "job"
+                  separator = "/"
+                  replacement = "$1"
+                }
+
+                // Label creation - "__path__" field from "__meta_kubernetes_pod_uid" and "__meta_kubernetes_pod_container_name"
+                // Concatenate values __meta_kubernetes_pod_uid/__meta_kubernetes_pod_container_name.log
+                rule {
+                  source_labels = ["__meta_kubernetes_pod_uid", "__meta_kubernetes_pod_container_name"]
+                  action = "replace"
+                  target_label = "__path__"
+                  separator = "/"
+                  replacement = "/var/log/pods/*$1/*.log"
+                }
+
+                // Label creation -  "container_runtime" field from "__meta_kubernetes_pod_container_id"
+                rule {
+                  source_labels = ["__meta_kubernetes_pod_container_id"]
+                  action = "replace"
+                  target_label = "container_runtime"
+                  regex = "^(\\S+):\\/\\/.+$"
+                  replacement = "$1"
+                }
+              }
+
+              loki.source.kubernetes "pod_logs" {
+                targets    = discovery.relabel.pod_logs.output
+                forward_to = [loki.process.pod_logs.receiver]
+              }
+
+              loki.process "pod_logs" {
+                stage.static_labels {
+                    values = {
+                      cluster = "talos.schnelle.dev",
+                    }
+                }
+
+                forward_to = [loki.process.add_geoip.receiver]
+              }
+
+              loki.process "add_geoip" {
+                forward_to = [loki.write.default.receiver]
+
+                stage.match {
+                  selector = "{app=\"traefik\"}"
+
+                  stage.json {
+                    expressions = {
+                      ClientHost = "ClientHost",
+                    }
+                  }
+
+                  stage.geoip {
+                    db = "/geodb/GeoLite2-City.mmdb"
+                    db_type = "city"
+                    source  = "ClientHost"
+                  }
+                  stage.labels {
+                        values = {
+                            geoip_city_name          = "",
+                            geoip_country_name       = "",
+                            geoip_country_code       = "",
+                            geoip_location_latitude  = "",
+                            geoip_location_longitude = "",
+                            geoip_subdivision_name   = "",
+                            geoip_subdivision_code   = "",
+                        }
+                  }
+                }
+              }
+
+              loki.source.kubernetes_events "cluster_events" {
+                job_name   = "integrations/kubernetes/eventhandler"
+                log_format = "logfmt"
+                forward_to = [
+                  loki.process.cluster_events.receiver,
+                ]
+              }
+
+              // loki.process receives log entries from other loki components, applies one or more processing stages,
+              // and forwards the results to the list of receivers in the component's arguments.
+              loki.process "cluster_events" {
+                forward_to = [loki.write.default.receiver]
+
+                stage.static_labels {
+                  values = {
+                    cluster = "talos.schnelle.dev",
+                  }
+                }
+
+                stage.labels {
+                  values = {
+                    kubernetes_cluster_events = "job",
+                  }
+                }
+              }
+        configReloader:
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "50Mi"
+            limits:
+              cpu: 1
+              memory: "256Mi"
+          securityContext: *secContext

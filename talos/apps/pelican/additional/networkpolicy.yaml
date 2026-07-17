@@ -1,0 +1,225 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: pelican
+  namespace: pelican
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress: []
+  egress: []
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: pelican-panel
+  namespace: pelican
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: pelican-panel
+      app.kubernetes.io/instance: pelican-panel
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: traefik
+      toPorts:
+        - ports:
+            - port: "8080" # traefik to anubis
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: '**.cluster.local'
+              - matchName: fsn1.your-objectstorage.com # for validating s3 backup configuration
+              - matchPattern: "**.schnelle.dev" # for wings connections
+              - matchName: smtp.mailbox.org # for emails
+              - matchName: "discord.com" # discord oauth & webhook
+              - matchName: "hub.pelican.dev"
+              - matchName: "raw.githubusercontent.com"
+              - matchName: "api.github.com"
+              - matchName: "api.modrinth.com"
+              - matchName: "api.atlauncher.com"
+              - matchName: "api.modpacks.ch"
+    - toEndpoints:
+        - matchLabels:
+            dev.schnelle.kub/app: pelican-redis
+            dev.schnelle.kub/type: cache
+            dev.schnelle.kub/part-of: pelican
+      toPorts:
+        - ports:
+            - port: "6379"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            dev.schnelle.kub/type: database
+            dev.schnelle.kub/part-of: pelican
+      toPorts:
+        - ports:
+            - port: "3306"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: fsn1.your-objectstorage.com
+        - matchPattern: "**.schnelle.dev"
+        - matchName: "discord.com"
+        - matchName: "hub.pelican.dev"
+        - matchName: "raw.githubusercontent.com"
+        - matchName: "api.github.com"
+        - matchName: "api.modrinth.com"
+        - matchName: "api.atlauncher.com"
+        - matchName: "api.modpacks.ch"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: smtp.mailbox.org
+      toPorts:
+        - ports:
+            - port: "465" # SMTP
+              protocol: TCP
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: pelican-mariadb
+  namespace: pelican
+spec:
+  endpointSelector:
+    matchLabels: &dbInstance
+      dev.schnelle.kub/type: database
+      dev.schnelle.kub/part-of: pelican
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress:
+    - fromEndpoints:
+        - matchLabels: &operator
+            k8s:io.kubernetes.pod.namespace: mariadb-operator
+            app.kubernetes.io/instance: mariadb-operator
+            app.kubernetes.io/name: mariadb-operator
+        - matchLabels:
+            dev.schnelle.kub/part-of: pelican
+            dev.schnelle.kub/type: database-backup
+        - matchLabels:
+            app.kubernetes.io/name: pelican-panel
+            app.kubernetes.io/instance: pelican-panel
+        - matchLabels: *dbInstance
+      toPorts: &dbConnection
+        - ports:
+            - port: "3306"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels: *dbInstance
+      toPorts: *dbConnection
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "**.pelican.svc.cluster.local"
+              - matchName: fsn1.your-objectstorage.com
+    - toFQDNs:
+        - matchName: fsn1.your-objectstorage.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: pelican-mariadb-physical-backup
+  namespace: pelican
+spec:
+  endpointSelector:
+    matchLabels:
+      dev.schnelle.kub/part-of: pelican
+      dev.schnelle.kub/type: database-backup
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress: []
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "**.pelican.svc.cluster.local"
+              - matchName: fsn1.your-objectstorage.com
+    - toEndpoints:
+        - matchLabels:
+            dev.schnelle.kub/type: database
+            dev.schnelle.kub/part-of: pelican
+      toPorts:
+        - ports:
+            - port: "3306"
+              protocol: TCP
+    - toFQDNs:
+        - matchName: fsn1.your-objectstorage.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: "TCP"
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: pelican-redis
+  namespace: pelican
+spec:
+  endpointSelector:
+    matchLabels: &instance
+      app.kubernetes.io/name: pelican-redis
+      app.kubernetes.io/instance: pelican-redis
+  ingress:
+    - fromEndpoints:
+        - matchLabels: *instance
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: "9121"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: ot-operators
+            name: redis-operator
+        - matchLabels:
+            app.kubernetes.io/name: pelican-panel
+            app.kubernetes.io/instance: pelican-panel
+      toPorts:
+        - ports:
+            - port: "6379"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels: *instance

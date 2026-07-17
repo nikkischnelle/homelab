@@ -1,0 +1,6 @@
+---
+regex_exclude:
+  - '.*\.json'
+formatter:
+  include_document_start: true
+  scan_folded_as_literal: true

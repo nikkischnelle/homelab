@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jellyfin-exporter
+  namespace: jellyfin
+  labels:
+    app: jellyfin-exporter
+spec:
+  selector:
+    app: jellyfin-exporter
+  ports:
+    - protocol: TCP
+      name: metrics
+      port: 9594
+      targetPort: metrics
+  type: ClusterIP

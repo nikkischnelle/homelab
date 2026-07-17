@@ -1,0 +1,41 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: qc-authentik
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: queercrew
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: authentik
+      repoURL: https://charts.goauthentik.io
+      targetRevision: 2026.5.4
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/apps/authentik.yaml
+          - $repo/talos/apps/qc-authentik/values.yaml
+    - chart: postgres
+      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      targetRevision: 0.5.9
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/postgres.yaml
+          - $repo/talos/apps/qc-authentik/postgres-values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/qc-authentik/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

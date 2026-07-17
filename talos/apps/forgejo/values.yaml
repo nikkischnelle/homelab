@@ -1,0 +1,284 @@
+---
+extraDeploy:
+  - apiVersion: traefik.io/v1alpha1
+    kind: Middleware
+    metadata:
+      name: block-metrics
+      namespace: forgejo
+    spec:
+      ipAllowList:
+        sourceRange:
+          - "0.0.0.0/32"
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      name: forgejo-block-metrics
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+        cert-manager.io/private-key-algorithm: ECDSA
+        cert-manager.io/private-key-size: "384"
+        traefik.ingress.kubernetes.io/router.middlewares: forgejo-block-metrics@kubernetescrd
+    spec:
+      ingressClassName: traefik
+      rules:
+        - host: git.schnelle.dev
+          http:
+            paths:
+              - path: /metrics
+                pathType: Exact
+                backend:
+                  service:
+                    name: forgejo-prod-http
+                    port:
+                      name: anubis
+      tls:
+        - secretName: git-tls
+          hosts:
+            - git.schnelle.dev
+extraContainers:
+  - name: anubis
+    image: ghcr.io/techarohq/anubis:v1.25.0
+    imagePullPolicy: IfNotPresent
+    env:
+      - name: BIND
+        value: ":8080"
+      - name: METRICS_BIND
+        value: ":9090"
+      - name: "SERVE_ROBOTS_TXT"
+        value: "true"
+      - name: DIFFICULTY
+        value: "4"
+      - name: TARGET
+        value: "http://localhost:3000"
+    ports:
+      - containerPort: 8080
+        name: anubis
+        protocol: TCP
+    resources:
+      requests:
+        cpu: 1m
+        memory: 20Mi
+      limits:
+        memory: 256Mi
+    securityContext:
+      runAsUser: 10000
+      runAsGroup: 10000
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      capabilities:
+        drop:
+          - ALL
+      seccompProfile:
+        type: RuntimeDefault
+deployment:
+  env:
+    - name: PGSSLROOTCERT
+      value: "/data/git/.postgresql/root.crt"
+    - name: PGSSLCERT
+      value: "/data/git/.postgresql/postgresql.crt"
+    - name: PGSSLKEY
+      value: "/data/git/.postgresql/postgresql.key"
+resources:
+  requests:
+    memory: 256Mi
+    cpu: 250m
+  limits:
+    memory: 1Gi
+podSecurityContext:
+  fsGroup: 1000
+  fsGroupChangePolicy: Always
+containerSecurityContext: &secContextForgejo
+  runAsUser: 10000
+  runAsGroup: 10000
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+securityContext: *secContextForgejo
+serviceAccount:
+  create: true
+  name: forgejo
+  automountServiceAccountToken: false
+persistence:
+  enabled: true
+  claimName: forgejo-data
+  accessModes: ["ReadWriteMany"]
+  size: 25Gi
+  labels:
+    dev.schnelle.kub/backup: "hourly"
+extraVolumes:
+  - name: ssh-signing-key
+    secret:
+      secretName: forgejo-signing-secret
+      items:
+        - key: privateKey
+          path: privateKey
+  - name: tls-config
+    secret:
+      secretName: forgejo-prod-postgres-app-cert
+      defaultMode: 0440
+      items:
+        - key: tls.crt
+          path: postgresql.crt
+        - key: tls.key
+          path: postgresql.key
+        - key: ca.crt
+          path: root.crt
+extraContainerVolumeMounts: &extraVolumeMounts
+  - name: ssh-signing-key
+    mountPath: /data/ssh-signing-key
+    subPath: privateKey
+    readOnly: true
+  - name: tls-config
+    mountPath: /data/git/.postgresql
+    readOnly: true
+initPreScript: |
+  ls -lah /data/git/.postgresql
+extraInitVolumeMounts: *extraVolumeMounts
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+  hosts:
+    - host: git.schnelle.dev
+      paths:
+        - path: /
+          pathType: Prefix
+          port: anubis
+  tls:
+    - secretName: git-tls
+      hosts:
+        - git.schnelle.dev
+gitea:
+  additionalConfigSources:
+    - secret:
+        secretName: forgejo-email-secret
+  config:
+    APP_NAME: "Forgejo"
+    queue:
+      TYPE: redis # CONNECTION URLS IN ENV CONFIG
+    cache:
+      ADAPTER: redis
+    session:
+      PROVIDER: redis
+    repository:
+      DISABLE_STARS: true
+      ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT: false
+      pull-request:
+        WORK_IN_PROGRESS_PREFIXES: "WIP:,[WIP],Draft:,[Draft]"
+        DEFAULT_MERGE_STYLE: fast-forward-only
+        DEFAULT_UPDATE_STYLE: rebase
+      upload:
+        ENABLED: false
+      release:
+        ALLOWED_TYPES: "zip,tar.gz,tar.bz2,tar.xz,tar.zst"
+      signing:
+        FORMAT: ssh
+        SIGNING_KEY: /data/ssh-signing-key
+        SIGNING_NAME: "schnelle forgejo instance"
+        SIGNING_EMAIL: admin@schnelle.dev
+        INITIAL_COMMIT: always
+        DEFAULT_TRUST_MODEL: collaborator
+        WIKI: never
+        CRUD_ACTIONS: pubkey
+        MERGES: pubkey, headsigned
+    database:
+      DB_TYPE: postgres
+      HOST: forgejo-prod-postgres
+      NAME: app
+      SSL_MODE: verify-full
+    indexer:
+      ISSUE_INDEXER_TYPE: db
+      REPO_INDEXER_ENABLED: false
+    server:
+      SSH_PORT: 9922
+      BUILTIN_SSH_SERVER_USER: git
+      ENABLE_PPROF: true
+      ROOT_URL: "https://git.schnelle.dev/"
+      LFS_START_SERVER: true
+    service:
+      DISABLE_REGISTRATION: true
+      ENABLE_NOTIFY_MAIL: true
+      ENABLE_BASIC_AUTHENTICATION: true
+      ENABLE_INTERNAL_SIGNIN: true
+      VALID_SITE_URL_SCHEMES: "https"
+      explore:
+        REQUIRE_SIGNIN_VIEW: true
+    ui:
+      SHOW_USER_EMAIL: false
+      meta:
+        AUTHOR: ""
+        DESCRIPTION: ""
+        KEYWORDS: ""
+    webhook:
+      ALLOWED_HOST_LIST: "*"
+    mirror:
+      DEFAULT_INTERVAL: 4h
+      MIN_INTERVAL: 30m
+    other:
+      SHOW_FOOTER_VERSION: false
+      SHOW_FOOTER_TEMPLATE_LOAD_TIME: false
+      SHOW_FOOTER_POWERED_BY: false
+    oauth:
+      ENABLE_AUTO_REGISTRATION: true
+    admin:
+      SEND_NOTIFICATION_EMAIL_ON_NEW_USER: true
+    security:
+      LOGIN_REMEMBER_DAYS: 2
+      REVERSE_PROXY_TRUSTED_PROXIES: "127.0.0.0/8,172.16.0.0/16"
+  additionalConfigFromEnvs:
+    - name: FORGEJO__database__PASSWD
+      valueFrom:
+        secretKeyRef:
+          name: &dbSecret app.forgejo-prod-postgres.credentials.postgresql.acid.zalan.do
+          key: password
+    - name: FORGEJO__database__USER
+      valueFrom:
+        secretKeyRef:
+          name: *dbSecret
+          key: username
+    - name: REDIS_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: forgejo-valkey
+          key: default
+    - name: FORGEJO__queue__CONN_STR
+      value: "redis://default:$(REDIS_PASSWORD)@forgejo-prod-valkey:6379/0?pool_size=100&idle_timeout=180s"
+    - name: FORGEJO__cache__HOST
+      value: "redis://default:$(REDIS_PASSWORD)@forgejo-prod-valkey:6379/1?pool_size=100&idle_timeout=180s"
+    - name: FORGEJO__session__PROVIDER_CONFIG
+      value: "redis://default:$(REDIS_PASSWORD)@forgejo-prod-valkey:6379/2?pool_size=100&idle_timeout=180s"
+  oauth:
+    - name: "Authentik"
+      provider: "openidConnect"
+      existingSecret: forgejo-authentik-oauth
+      autoDiscoverUrl: "https://auth.schnelle.dev/application/o/forgejo/.well-known/openid-configuration"
+      iconUrl: "https://auth.schnelle.dev/static/dist/assets/icons/icon.png"
+      scopes: "email profile"
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: true
+image:
+  registry: code.forgejo.org
+  repository: forgejo/forgejo
+  tag: 15.0.4-rootless
+  digest: sha256:6bb5bd43e58ae13a8bbfea29ad7f45a9074552ae87154a19d358a3aee96f803d
+service:
+  http:
+    extraPorts:
+      - name: anubis
+        port: 8080
+        targetPort: anubis
+  ssh:
+    annotations:
+      io.cilium/lb-ipam-ips: "10.20.200.140"
+    type: LoadBalancer

@@ -1,0 +1,32 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operators"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - repoURL: quay.io/jetstack/charts
+      chart: cert-manager
+      targetRevision: v1.21.0
+      helm:
+        valueFiles:
+          - $repo/talos/infra/cert-manager/values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/cert-manager/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

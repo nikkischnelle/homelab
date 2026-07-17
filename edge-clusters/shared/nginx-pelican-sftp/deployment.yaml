@@ -1,0 +1,86 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-pelican-sftp
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &labels
+      app: nginx-pelican-sftp
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: &group 100000
+        runAsUser: &user 100000
+        runAsGroup: *group
+      containers:
+        - name: nginx-pelican-sftp
+          image: nginx:1.31-trixie
+          ports:
+            - containerPort: &hc-port 8081
+            - containerPort: 2022
+              hostPort: 2022
+            - containerPort: 2023
+              hostPort: 2023
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: access-log
+              mountPath: /var/log/nginx
+            - name: nginx-run
+              mountPath: /var/run
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            limits:
+              memory: "128Mi"
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+          livenessProbe:
+            httpGet:
+              path: /up
+              port: *hc-port
+            initialDelaySeconds: 2
+            periodSeconds: 1
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /up
+              port: *hc-port
+            initialDelaySeconds: 2
+            periodSeconds: 1
+            failureThreshold: 3
+          securityContext:
+            runAsUser: *user
+            runAsGroup: *group
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: nginx-pelican-sftp-config
+            items:
+              - key: nginx.conf
+                path: nginx.conf
+        - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: access-log
+          emptyDir: {}

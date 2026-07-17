@@ -1,0 +1,27 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager-webhook-hetzner
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "base"
+spec:
+  syncPolicy:
+    automated: {}
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  source:
+    chart: cert-manager-webhook-hetzner
+    repoURL: https://charts.hetzner.cloud
+    targetRevision: 0.7.0
+    helm:
+      valuesObject:
+        resources:
+          requests:
+            cpu: 5m
+            memory: 40Mi
+          limits:
+            memory: 128Mi

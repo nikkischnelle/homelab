@@ -1,0 +1,182 @@
+---
+extraContainers:
+  - name: anubis
+    image: ghcr.io/techarohq/anubis:v1.25.0
+    imagePullPolicy: IfNotPresent
+    env:
+      - name: BIND
+        value: ":8080"
+      - name: METRICS_BIND
+        value: ":9090"
+      - name: "SERVE_ROBOTS_TXT"
+        value: "true"
+      - name: DIFFICULTY
+        value: "4"
+      - name: ED25519_PRIVATE_KEY_HEX_FILE
+        value: /secrets/hex/private.key
+      - name: TARGET
+        value: "http://localhost:80"
+    ports:
+      - containerPort: &anubisPort 8080
+        name: anubis
+        protocol: TCP
+    volumeMounts:
+      - name: anubis-key
+        mountPath: /secrets/hex
+        readOnly: true
+    securityContext:
+      runAsUser: 10000
+      runAsGroup: 10000
+      allowPrivilegeEscalation: false
+      runAsNonRoot: true
+      capabilities:
+        drop:
+          - ALL
+      seccompProfile:
+        type: RuntimeDefault
+service:
+  extraPorts:
+    - name: anubis
+      port: *anubisPort
+      targetPort: anubis
+      protocol: TCP
+image:
+  repository: ghcr.io/pelican-dev/panel
+  tag: "v1.0.0-beta35"
+podLabels:
+  dev.schnelle.kub/app: pelican
+replicas: 2
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 1
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: dev.schnelle.kub/app
+              operator: In
+              values:
+                - pelican
+        topologyKey: kubernetes.io/hostname
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+caddy:
+  maxBodySize: 5000M
+pelican:
+  appUrl: "https://panel.schnelle.dev/"
+  appName: "Schnelle"
+  trustedProxies: "172.16.0.0/16,127.0.0.1/32"
+  appKeyExistingSecret:
+    enabled: true
+    name: pelican-panel-secret
+    key: APP_KEY
+  externalDatabase:
+    enabled: true
+    waitForDatabase: false # broken with maxscale?
+    host: pelican-panel-mariadb
+    port: 3306
+    database: pelican
+    auth:
+      externalSecretName: &secret "pelican-panel-secret"
+      usernameKey: DB_USERNAME
+      passwordKey: DB_PASSWORD
+  redis:
+    enabled: true
+    host: pelican-redis
+    port: 6379
+    auth:
+      enabled: true
+      externalSecretName: *secret
+      passwordKey: REDIS_PASSWORD
+  dataPVC:
+    storageClassName: &storageClass ceph-filesystem-nvme
+    accessModes: &accessModes
+      - ReadWriteMany
+    size: 5Gi
+  logsPVC:
+    storageClassName: *storageClass
+    accessModes: *accessModes
+    size: 2Gi
+  backup:
+    s3:
+      enabled: true
+      usePathStyleEndpoint: false
+      region: eu-central
+      endpoint: https://fsn1.your-objectstorage.com
+      existingSecret:
+        name: pelican-panel-secret
+        regionKey: AWS_BACKUP_REGION
+        bucketKey: AWS_BACKUP_BUCKET
+        accessKeyIdKey: AWS_BACKUP_ACCESS_KEY_ID
+        secretAccessKeyKey: AWS_BACKUP_SECRET_ACCESS_KEY
+pluginDownloader:
+  enabled: false
+networkPolicy:
+  enabled: false
+ingress:
+  enabled: true
+  className: "traefik"
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+    nginx.ingress.kubernetes.io/affinity: "cookie"
+    nginx.ingress.kubernetes.io/session-cookie-name: "pelican_session"
+    nginx.ingress.kubernetes.io/session-cookie-expires: "3600"
+    nginx.ingress.kubernetes.io/session-cookie-max-age: "3600"
+    nginx.ingress.kubernetes.io/session-cookie-path: "/"
+  hosts:
+    - host: &host panel.schnelle.dev
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+          port:
+            name: anubis
+  tls:
+    - secretName: pelican-tls
+      hosts:
+        - *host
+httpRoute:
+  enabled: true
+  annotations: {}
+  parentRefs:
+    - name: cilium
+      sectionName: https-schnelle-dev
+      namespace: gateway
+  hostnames:
+    - panel.schnelle.dev
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+readinessProbe: &probe
+  httpGet:
+    port: http
+    path: /up
+  initialDelaySeconds: 3
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+livenessProbe: *probe
+volumes:
+  - name: mariadb-trustbundle
+    secret:
+      secretName: pelican-panel-mariadb-ca-bundle
+  - name: anubis-key
+    secret:
+      secretName: pelican-anubis-key
+volumeMounts:
+  - name: mariadb-trustbundle
+    mountPath: /etc/ssl/certs/mariadb-trustbundle
+    readOnly: true
+env:
+  - name: MYSQL_ATTR_SSL_CA
+    value: /etc/ssl/certs/mariadb-trustbundle/ca.crt

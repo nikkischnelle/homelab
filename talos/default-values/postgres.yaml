@@ -1,0 +1,25 @@
+---
+tls:
+  subject:
+    organization: "schnelle"
+volume:
+  storageClass: ceph-block-nvme
+backups:
+  s3:
+    bucket_name: "schnelle-zpsql-backups"
+    endpoint: "https://fsn1.your-objectstorage.com:443"
+    existingSecret:
+      secretName: "zpsql-backup-s3-credentials"
+      idKey: "id"
+      secretKey: "key"
+  logical:
+    enabled: true
+    schedule: "30 00 * * *"
+    retention_time: "14 days"
+    s3Prefix: "spilo-logical"
+  physical:
+    retain: 7
+    schedule: "00 01 * * *"
+    use_walg_backup: true
+    use_walg_restore: true
+    clone_using_walg_restore: true

@@ -1,0 +1,20 @@
+---
+repos:
+  - repo: local
+    hooks:
+      - id: yamlfmt
+        name: yamlfmt
+        entry: 'yamlfmt -lint'
+        language: system
+        types: [yaml]
+      - id: yamllint
+        name: yamllint
+        entry: 'yamllint -c .yamllint-config.yaml'
+        language: system
+        types: [yaml]
+      - id: check-k8s-secrets
+        name: Check for Kubernetes Secrets
+        entry: .hooks/k8s-kinds/lint.py
+        language: python
+        additional_dependencies: [pyyaml]
+        types: [yaml]

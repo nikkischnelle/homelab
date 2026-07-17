@@ -1,0 +1,19 @@
+---
+instances: 3
+volume:
+  size: "4Gi"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 1Gi
+allowPasswordAuthentication: true
+additionalKeys:
+  patroni:
+    synchronous_mode: true
+ciliumNetworkPolicy:
+  enabled: true
+  fromEndpoints:
+    - matchLabels:
+        app.kubernetes.io/name: forgejo

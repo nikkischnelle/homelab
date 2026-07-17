@@ -1,0 +1,18 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: maxmind-license
+  namespace: alloy
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: maxmind-license
+    creationPolicy: Owner
+  data:
+    - secretKey: license_key
+      remoteRef:
+        key: "8ba65d09-167a-418c-b19c-b47d0123f834"
