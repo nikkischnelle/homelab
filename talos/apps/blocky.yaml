@@ -27,7 +27,7 @@ spec:
           - $repo/talos/apps/blocky/values.yaml
     - chart: postgres
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.5.11
+      targetRevision: 0.5.12
       helm:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
