@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: cilium
       repoURL: https://helm.cilium.io/
-      targetRevision: 1.19.5
+      targetRevision: 1.19.6
       helm:
         valueFiles:
           - $repo/talos/infra/cilium/values.yaml
