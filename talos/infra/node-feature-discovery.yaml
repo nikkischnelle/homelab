@@ -21,7 +21,7 @@ spec:
       ref: repo
     - repoURL: registry.k8s.io/nfd/charts
       chart: node-feature-discovery
-      targetRevision: 0.18.3
+      targetRevision: 0.19.0
     - repoURL: https://github.com/intel/intel-device-plugins-for-kubernetes
       path: deployments/nfd/overlays/node-feature-rules
       targetRevision: v0.36.0
