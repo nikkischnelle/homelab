@@ -1,0 +1,64 @@
+name: Argo CD Diff Preview
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: docker
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: pull-request
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Generate Diff
+        run: |
+          docker run \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v $(pwd)/main:/base-branch \
+            -v $(pwd)/pull-request:/target-branch \
+            -v $(pwd)/output:/output \
+            -e TARGET_BRANCH=${{ forgejo.head_ref }} \
+            -e REPO=${{ forgejo.repository }} \
+            dagandersen/argocd-diff-preview:v0.2.11
+
+      - name: Post diff as comment
+        env:
+          API_URL: ${{ forgejo.api_url }}
+          REPO: ${{ forgejo.repository }}
+          PR_NUMBER: ${{ forgejo.event.pull_request.number }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          jq --null-input --rawfile msg output/diff.md '{body: $msg}' > pr_comment.json
+
+          COMMENT_ID=$(curl -s -H "Authorization: token $TOKEN" \
+            "$API_URL/repos/$REPO/issues/$PR_NUMBER/comments" | \
+            jq -r '.[] | select(.body | test("Argo CD Diff Preview")) | .id' | head -n 1)
+
+          if [ -n "$COMMENT_ID" ] && [ "$COMMENT_ID" != "null" ]; then
+            echo "Updating existing comment (ID: $COMMENT_ID)..."
+            curl -s -X PATCH -H "Authorization: token $TOKEN" \
+              -H "Content-Type: application/json" \
+              -d @pr_comment.json \
+              "$API_URL/repos/$REPO/issues/comments/$COMMENT_ID"
+          else
+            echo "Adding new comment..."
+            curl -s -X POST -H "Authorization: token $TOKEN" \
+              -H "Content-Type: application/json" \
+              -d @pr_comment.json \
+              "$API_URL/repos/$REPO/issues/$PR_NUMBER/comments"
+          fi
