@@ -230,6 +230,7 @@ gitea:
     admin:
       SEND_NOTIFICATION_EMAIL_ON_NEW_USER: true
     security:
+      INSTALL_LOCK: true
       LOGIN_REMEMBER_DAYS: 2
       REVERSE_PROXY_TRUSTED_PROXIES: "127.0.0.0/8,172.16.0.0/16"
   additionalConfigFromEnvs:
@@ -268,8 +269,8 @@ gitea:
 image:
   registry: code.forgejo.org
   repository: forgejo/forgejo
-  tag: 15.0.4-rootless
-  digest: sha256:6bb5bd43e58ae13a8bbfea29ad7f45a9074552ae87154a19d358a3aee96f803d
+  tag: 16.0.1-rootless
+  digest: sha256:9605062517fe7f9c5ebd345456fdaa2b13a5f58d0ea6860f3e887ef3878d6505
 service:
   http:
     extraPorts:
