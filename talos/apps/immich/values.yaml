@@ -11,7 +11,7 @@ controllers:
       main:
         image:
           # renovate: depName=ghcr.io/immich-app/immich-server
-          tag: v3.0.2
+          tag: v3.0.3
         env:
           A_DB_USERNAME: #A_ prefix because they are sorted alphabetically and this is a dependency of DB_URL. i wish i was kidding.
             valueFrom:
@@ -73,7 +73,7 @@ server:
         main:
           image:
             # renovate: depName=ghcr.io/immich-app/immich-server
-            tag: v3.0.2
+            tag: v3.0.3
   ingress:
     main:
       enabled: true
@@ -123,4 +123,4 @@ machine-learning:
         main:
           image:
             # renovate: depName=ghcr.io/immich-app/immich-server
-            tag: v3.0.2
+            tag: v3.0.3
