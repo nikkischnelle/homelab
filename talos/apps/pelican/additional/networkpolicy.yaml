@@ -46,6 +46,7 @@ spec:
             dns:
               - matchPattern: '**.cluster.local'
               - matchName: fsn1.your-objectstorage.com # for validating s3 backup configuration
+              - matchPattern: "**.fsn1.your-objectstorage.com"
               - matchPattern: "**.schnelle.dev" # for wings connections
               - matchName: smtp.mailbox.org # for emails
               - matchName: "discord.com" # discord oauth & webhook
@@ -74,6 +75,7 @@ spec:
               protocol: TCP
     - toFQDNs:
         - matchName: fsn1.your-objectstorage.com
+        - matchPattern: "**.fsn1.your-objectstorage.com"
         - matchPattern: "**.schnelle.dev"
         - matchName: "discord.com"
         - matchName: "hub.pelican.dev"
