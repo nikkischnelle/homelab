@@ -183,11 +183,11 @@ gitea:
       SIGNING_NAME: "schnelle forgejo instance"
       SIGNING_EMAIL: admin@schnelle.dev
       SIGNING_KEY: /data/ssh-signing/ssh.pub
-      INITIAL_COMMIT: pubkey, twofa
+      INITIAL_COMMIT: pubkey
       DEFAULT_TRUST_MODEL: collaborator
       WIKI: never
-      CRUD_ACTIONS: pubkey, twofa
-      MERGES: pubkey, twofa, headsigned
+      CRUD_ACTIONS: pubkey
+      MERGES: pubkey, headsigned
     database:
       DB_TYPE: postgres
       HOST: forgejo-prod-postgres
