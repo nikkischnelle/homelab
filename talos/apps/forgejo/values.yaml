@@ -1,84 +1,4 @@
 ---
-extraDeploy:
-  - apiVersion: traefik.io/v1alpha1
-    kind: Middleware
-    metadata:
-      name: block-metrics
-      namespace: forgejo
-    spec:
-      ipAllowList:
-        sourceRange:
-          - "0.0.0.0/32"
-  - apiVersion: networking.k8s.io/v1
-    kind: Ingress
-    metadata:
-      name: forgejo-block-metrics
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-        cert-manager.io/private-key-algorithm: ECDSA
-        cert-manager.io/private-key-size: "384"
-        traefik.ingress.kubernetes.io/router.middlewares: forgejo-block-metrics@kubernetescrd
-    spec:
-      ingressClassName: traefik
-      rules:
-        - host: git.schnelle.dev
-          http:
-            paths:
-              - path: /metrics
-                pathType: Exact
-                backend:
-                  service:
-                    name: forgejo-prod-http
-                    port:
-                      name: anubis
-      tls:
-        - secretName: git-tls
-          hosts:
-            - git.schnelle.dev
-extraContainers:
-  - name: anubis
-    image: ghcr.io/techarohq/anubis:v1.25.0
-    imagePullPolicy: IfNotPresent
-    env:
-      - name: BIND
-        value: ":8080"
-      - name: METRICS_BIND
-        value: ":9090"
-      - name: "SERVE_ROBOTS_TXT"
-        value: "true"
-      - name: DIFFICULTY
-        value: "4"
-      - name: TARGET
-        value: "http://localhost:3000"
-    ports:
-      - containerPort: 8080
-        name: anubis
-        protocol: TCP
-    resources:
-      requests:
-        cpu: 1m
-        memory: 20Mi
-      limits:
-        memory: 256Mi
-    securityContext:
-      runAsUser: 1000
-      runAsGroup: 1000
-      allowPrivilegeEscalation: false
-      readOnlyRootFilesystem: true
-      runAsNonRoot: true
-      capabilities:
-        drop:
-          - ALL
-      seccompProfile:
-        type: RuntimeDefault
-deployment:
-  env:
-    - name: PGSSLROOTCERT
-      value: "/data/git/.postgresql/root.crt"
-    - name: PGSSLCERT
-      value: "/data/git/.postgresql/postgresql.crt"
-    - name: PGSSLKEY
-      value: "/data/git/.postgresql/postgresql.key"
 resources:
   requests:
     memory: 256Mi
@@ -111,6 +31,14 @@ persistence:
   size: 25Gi
   labels:
     dev.schnelle.kub/backup: "hourly"
+deployment:
+  env:
+    - name: PGSSLROOTCERT
+      value: "/data/git/.postgresql/root.crt"
+    - name: PGSSLCERT
+      value: "/data/git/.postgresql/postgresql.crt"
+    - name: PGSSLKEY
+      value: "/data/git/.postgresql/postgresql.key"
 extraVolumes:
   - name: ssh-signing-key
     secret:
@@ -157,124 +85,12 @@ ingress:
     - secretName: git-tls
       hosts:
         - git.schnelle.dev
-gitea:
-  additionalConfigSources:
-    - secret:
-        secretName: forgejo-email-secret
-  config:
-    APP_NAME: "Forgejo"
-    queue:
-      TYPE: redis # CONNECTION URLS IN ENV CONFIG
-    cache:
-      ADAPTER: redis
-    session:
-      PROVIDER: redis
-    repository:
-      DISABLE_STARS: true
-      ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT: false
-    repository.pull-requests:
-      WORK_IN_PROGRESS_PREFIXES: "WIP:,[WIP],Draft:,[Draft]"
-      DEFAULT_MERGE_STYLE: fast-forward-only
-      DEFAULT_UPDATE_STYLE: rebase
-    repository.signing:
-      FORMAT: ssh
-      SIGNING_NAME: "schnelle forgejo instance"
-      SIGNING_EMAIL: admin@schnelle.dev
-      SIGNING_KEY: /data/ssh-signing/ssh.pub
-      INITIAL_COMMIT: pubkey
-      DEFAULT_TRUST_MODEL: collaborator
-      WIKI: never
-      CRUD_ACTIONS: pubkey
-      MERGES: pubkey, headsigned
-    database:
-      DB_TYPE: postgres
-      HOST: forgejo-prod-postgres
-      NAME: app
-      SSL_MODE: verify-full
-    indexer:
-      ISSUE_INDEXER_TYPE: db
-      REPO_INDEXER_ENABLED: false
-    server:
-      SSH_PORT: 9922
-      BUILTIN_SSH_SERVER_USER: git
-      ENABLE_PPROF: true
-      ROOT_URL: "https://git.schnelle.dev/"
-      LFS_START_SERVER: true
-    service:
-      DISABLE_REGISTRATION: true
-      ENABLE_NOTIFY_MAIL: true
-      ENABLE_BASIC_AUTHENTICATION: true
-      ENABLE_INTERNAL_SIGNIN: true
-      VALID_SITE_URL_SCHEMES: "https"
-    service.explore:
-      REQUIRE_SIGNIN_VIEW: true
-    ui:
-      SHOW_USER_EMAIL: false
-    ui.meta:
-      AUTHOR: ""
-      DESCRIPTION: ""
-      KEYWORDS: ""
-    webhook:
-      ALLOWED_HOST_LIST: "*"
-    mirror:
-      DEFAULT_INTERVAL: 4h
-      MIN_INTERVAL: 30m
-    other:
-      SHOW_FOOTER_VERSION: false
-      SHOW_FOOTER_TEMPLATE_LOAD_TIME: false
-      SHOW_FOOTER_POWERED_BY: false
-    oauth:
-      ENABLE_AUTO_REGISTRATION: true
-    admin:
-      SEND_NOTIFICATION_EMAIL_ON_NEW_USER: true
-    security:
-      INSTALL_LOCK: true
-      LOGIN_REMEMBER_DAYS: 2
-      REVERSE_PROXY_TRUSTED_PROXIES: "127.0.0.0/8,172.16.0.0/16"
-  additionalConfigFromEnvs:
-    - name: FORGEJO__database__PASSWD
-      valueFrom:
-        secretKeyRef:
-          name: &dbSecret app.forgejo-prod-postgres.credentials.postgresql.acid.zalan.do
-          key: password
-    - name: FORGEJO__database__USER
-      valueFrom:
-        secretKeyRef:
-          name: *dbSecret
-          key: username
-    - name: REDIS_PASSWORD
-      valueFrom:
-        secretKeyRef:
-          name: forgejo-valkey
-          key: default
-    - name: FORGEJO__queue__CONN_STR
-      value: "redis://default:$(REDIS_PASSWORD)@forgejo-prod-valkey:6379/0?pool_size=100&idle_timeout=180s"
-    - name: FORGEJO__cache__HOST
-      value: "redis://default:$(REDIS_PASSWORD)@forgejo-prod-valkey:6379/1?pool_size=100&idle_timeout=180s"
-    - name: FORGEJO__session__PROVIDER_CONFIG
-      value: "redis://default:$(REDIS_PASSWORD)@forgejo-prod-valkey:6379/2?pool_size=100&idle_timeout=180s"
-  oauth:
-    - name: "Authentik"
-      provider: "openidConnect"
-      existingSecret: forgejo-authentik-oauth
-      autoDiscoverUrl: "https://auth.schnelle.dev/application/o/forgejo/.well-known/openid-configuration"
-      iconUrl: "https://auth.schnelle.dev/static/dist/assets/icons/icon.png"
-      scopes: "email profile"
-  metrics:
-    enabled: true
-    serviceMonitor:
-      enabled: true
 image:
   registry: code.forgejo.org
   repository: forgejo/forgejo
   tag: 16.0.1-rootless
   digest: sha256:9605062517fe7f9c5ebd345456fdaa2b13a5f58d0ea6860f3e887ef3878d6505
 service:
-  http:
-    extraPorts:
-      - name: anubis
-        port: 8080
-        targetPort: anubis
   ssh:
     annotations:
       io.cilium/lb-ipam-ips: "10.20.200.140"
