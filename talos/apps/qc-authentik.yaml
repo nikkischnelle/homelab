@@ -28,7 +28,7 @@ spec:
           - $repo/talos/apps/qc-authentik/values.yaml
     - chart: postgres
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.5.13
+      targetRevision: 0.7.0
       helm:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
