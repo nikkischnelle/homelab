@@ -81,107 +81,15 @@ spec:
               - secretName: ceph-dashboard-tls
                 hosts:
                   - ceph.talos.schnelle.dev
-        cephBlockPools:
-          - name: ceph-blockpool-nvme
-            spec:
-              failureDomain: host
-              replicated:
-                size: 3
-              deviceClass: ssd
-            storageClass:
-              enabled: false
-              name: ceph-block-nvme
-              labels: "dev.schnelle.kub/disk-type: nvme"
-              isDefault: false
-              reclaimPolicy: Delete
-              allowVolumeExpansion: true
-              volumeBindingMode: "Immediate"
-              parameters:
-                imageFormat: "2"
-                imageFeatures: layering
-                csi.storage.k8s.io/provisioner-secret-name: rook-csi-rbd-provisioner
-                csi.storage.k8s.io/provisioner-secret-namespace: "{{ .Release.Namespace }}"
-                csi.storage.k8s.io/controller-expand-secret-name: rook-csi-rbd-provisioner
-                csi.storage.k8s.io/controller-expand-secret-namespace: "{{ .Release.Namespace }}"
-                csi.storage.k8s.io/node-stage-secret-name: rook-csi-rbd-node
-                csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
-                csi.storage.k8s.io/fstype: ext4
+        cephBlockPools: []
         cephBlockPoolsVolumeSnapshotClass:
           enabled: true
           name: ceph-block
           isDefault: false
           deletionPolicy: Delete
-        cephFileSystems:
-          - name: ceph-nvme
-            spec:
-              metadataPool:
-                replicated:
-                  size: 3
-                deviceClass: ssd
-              dataPools:
-                - failureDomain: host
-                  replicated:
-                    size: 3
-                  deviceClass: ssd
-                  name: data0
-              metadataServer:
-                activeCount: 1
-                activeStandby: true
-                resources:
-                  limits:
-                    cpu: "2"
-                    memory: "1Gi"
-                  requests:
-                    cpu: "250m"
-                    memory: "256Mi"
-                priorityClassName: system-cluster-critical
-            storageClass:
-              enabled: false
-              isDefault: false
-              name: ceph-filesystem-nvme
-              pool: data0
-              reclaimPolicy: Delete
-              allowVolumeExpansion: true
-              volumeBindingMode: "Immediate"
-              annotations: {}
-              labels:
-                dev.schnelle.kub/disk-type: nvme
-              mountOptions: []
-              parameters:
-                csi.storage.k8s.io/provisioner-secret-name: rook-csi-cephfs-provisioner
-                csi.storage.k8s.io/provisioner-secret-namespace: "{{ .Release.Namespace }}"
-                csi.storage.k8s.io/controller-expand-secret-name: rook-csi-cephfs-provisioner
-                csi.storage.k8s.io/controller-expand-secret-namespace: "{{ .Release.Namespace }}"
-                csi.storage.k8s.io/node-stage-secret-name: rook-csi-cephfs-node
-                csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
-                csi.storage.k8s.io/fstype: ext4
-          - name: ceph-hdd
-            spec:
-              metadataPool:
-                replicated:
-                  size: 3
-                deviceClass: ssd
-              dataPools:
-                - failureDomain: host
-                  replicated:
-                    size: 2
-                  deviceClass: hdd
-                  name: data0
-              metadataServer:
-                activeCount: 1
-                activeStandby: true
-                resources:
-                  limits:
-                    cpu: "2"
-                    memory: "512Mi"
-                  requests:
-                    cpu: "250m"
-                    memory: "128Mi"
-                priorityClassName: system-cluster-critical
-            storageClass:
-              enabled: false
+        cephFileSystems: []
         cephFileSystemVolumeSnapshotClass:
-          enabled: true
+          enabled: false
           name: ceph-filesystem-snapshot-class
           isDefault: true
           deletionPolicy: Delete
