@@ -1,6 +1,7 @@
 ---
 instances: 1
 volume:
+  storageClass: linstor-nvme
   size: "8Gi"
 users: []
 databases: []
