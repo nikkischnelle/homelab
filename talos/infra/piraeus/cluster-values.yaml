@@ -13,15 +13,15 @@ linstorCluster:
     - name: DrbdOptions/Disk/rs-discard-granularity
       value: "1048576"
 linstorSatelliteConfigurations:
-  # - name: talos00-nvme-config
-  #   nodeSelector:
-  #     kubernetes.io/hostname: "talos00"
-  #   storagePools:
-  #     - name: lvm-thin-nvme
-  #       lvmThinPool: {}
-  #       source:
-  #         hostDevices:
-  #           - /dev/disk/by-id/nvme-KINGSTON_OM8PGP41024N-A0_50026B7383A04051
+  - name: talos00-nvme-config
+    nodeSelector:
+      kubernetes.io/hostname: "talos00"
+    storagePools:
+      - name: lvm-thin-nvme
+        lvmThinPool: {}
+        source:
+          hostDevices:
+            - /dev/disk/by-id/nvme-KINGSTON_OM8PGP41024N-A0_50026B7383A04051
   - name: talos01-nvme-config
     nodeSelector:
       kubernetes.io/hostname: "talos01"
@@ -40,13 +40,15 @@ linstorSatelliteConfigurations:
         source:
           hostDevices:
             - /dev/disk/by-id/nvme-WD_BLACK_SN850_Heatsink_1TB_215174470809
-  # - name: talos00-hdd-config
-  #   nodeSelector:
-  #     kubernetes.io/hostname: "talos00"
-  #   lvmThinPool: {}
-  #   source:
-  #     hostDevices:
-  #       - /dev/disk/by-id/ata-ST16000NM001G-2KK103_ZL2KXAWT
+  - name: talos00-hdd-config
+    nodeSelector:
+      kubernetes.io/hostname: "talos00"
+    storagePools:
+      - name: lvm-thin-hdd
+        lvmThinPool: {}
+        source:
+          hostDevices:
+            - /dev/disk/by-id/ata-ST16000NM001G-2KK103_ZL2KXAWT
   - name: talos02-hdd-config
     nodeSelector:
       kubernetes.io/hostname: "talos02"
@@ -99,7 +101,7 @@ storageClasses:
       - noatime
       - nodiratime
     parameters:
-      linstor.csi.linbit.com/placementCount: "2"
+      linstor.csi.linbit.com/placementCount: "3"
       linstor.csi.linbit.com/storagePool: lvm-thin-nvme
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
@@ -116,7 +118,7 @@ storageClasses:
       - noatime
       - nodiratime
     parameters:
-      linstor.csi.linbit.com/placementCount: "1"
+      linstor.csi.linbit.com/placementCount: "2"
       linstor.csi.linbit.com/storagePool: lvm-thin-hdd
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
