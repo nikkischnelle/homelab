@@ -31,7 +31,7 @@ immich:
     enabled: true
   persistence:
     library:
-      existingClaim: immich-library
+      existingClaim: immich-photo-library
 server:
   persistence:
     tls:
