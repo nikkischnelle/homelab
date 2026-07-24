@@ -38,6 +38,10 @@ machine:
     modules:
       - name: thunderbolt
       - name: thunderbolt_net
+      - name: drbd
+        parameters:
+          - usermode_helper=disabled
+      - name: dm-thin-pool
 ---
 apiVersion: v1alpha1
 kind: Layer2VIPConfig

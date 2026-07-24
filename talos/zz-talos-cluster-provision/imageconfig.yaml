@@ -9,9 +9,10 @@ config: # everything past here is the normal config used by the image factory
     systemExtensions:
       officialExtensions:
         - siderolabs/gvisor
+        - siderolabs/kata-containers
         - siderolabs/i915
         - siderolabs/intel-ucode
-        - siderolabs/kata-containers
         - siderolabs/realtek-firmware
         - siderolabs/thunderbolt
         - siderolabs/util-linux-tools
+        - siderolabs/drbd
