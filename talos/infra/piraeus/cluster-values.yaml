@@ -4,8 +4,14 @@ createInternalTLS: "cert-manager"
 linstorCluster:
   linstorPassphraseSecret: encryption-password
   properties:
-    - name: DrbdOptions/Whitelist
-      value: "DrbdOptions/Net/max-buffers,DrbdOptions/Net/c-fill-target,DrbdOptions/Net/c-max-rate,DrbdOptions/Disk/rs-discard-granularity"
+    - name: DrbdOptions/Net/max-buffers
+      value: "40000"
+    - name: DrbdOptions/Net/c-fill-target
+      value: "1M"
+    - name: DrbdOptions/Net/c-max-rate
+      value: "2000M"
+    - name: DrbdOptions/Disk/rs-discard-granularity
+      value: "1048576"
 linstorSatelliteConfigurations:
   # - name: talos00-nvme-config
   #   nodeSelector:
@@ -97,10 +103,6 @@ storageClasses:
       linstor.csi.linbit.com/storagePool: lvm-thin-nvme
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
-      property.linstor.csi.linbit.com/DrbdOptions/Net/max-buffers: "40000"
-      property.linstor.csi.linbit.com/DrbdOptions/Net/c-fill-target: "1M"
-      property.linstor.csi.linbit.com/DrbdOptions/Net/c-max-rate: "2000M"
-      property.linstor.csi.linbit.com/DrbdOptions/Disk/rs-discard-granularity: "1048576"
       csi.storage.k8s.io/fstype: xfs
       linstor.csi.linbit.com/fsOpts: "-K"
       linstor.csi.linbit.com/disklessOnRemaining: "true"
@@ -118,7 +120,6 @@ storageClasses:
       linstor.csi.linbit.com/storagePool: lvm-thin-hdd
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
-      property.linstor.csi.linbit.com/DrbdOptions/Disk/rs-discard-granularity: "1048576"
       csi.storage.k8s.io/fstype: xfs
       linstor.csi.linbit.com/fsOpts: "-K"
       linstor.csi.linbit.com/disklessOnRemaining: "true"
