@@ -38,6 +38,7 @@ machine:
     modules:
       - name: thunderbolt
       - name: thunderbolt_net
+      - name: nfsd
       - name: drbd
         parameters:
           - usermode_helper=disabled
