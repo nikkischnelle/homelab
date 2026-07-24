@@ -43,10 +43,10 @@ adminToken:
   existingSecretKey: adminToken
 storage:
   data:
-    name: vaultwarden-data
+    name: vaultwarden-storage
     size: 10Gi
     keepPvc: true
-    class: ceph-filesystem-nvme
+    class: linstor-nvme
     accessMode: ReadWriteMany
 serviceAccount:
   create: false
