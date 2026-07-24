@@ -2,8 +2,6 @@
 replicaCount: &replicas 1
 podDistruptionBudget:
   minAvailable: *replicas
-image:
-  tag: 2.20.15
 ingress:
   enabled: true
   className: traefik
