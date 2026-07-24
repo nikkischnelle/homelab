@@ -1,0 +1,21 @@
+---
+apiVersion: garage.rajsingh.info/v1beta1
+kind: GarageKey
+metadata:
+  name: loki-bucket-key
+  namespace: monitoring
+spec:
+  clusterRef:
+    name: garage
+    namespace: garage
+  bucketPermissions:
+    - bucketRef:
+        name: loki
+      read: true
+      write: true
+  secretTemplate:
+    accessKeyIdKey: AWS_ACCESS_KEY_ID
+    secretAccessKeyKey: AWS_SECRET_ACCESS_KEY
+    endpointKey: BUCKET_ENDPOINT
+    regionKey: BUCKET_REGION
+    hostKey: BUCKET_HOST

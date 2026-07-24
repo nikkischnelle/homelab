@@ -21,9 +21,8 @@ spec:
       valuesObject:
         global:
           extraEnvFrom:
-            - secretRef: &ceph-bucket-refs
-                name: loki-bucket
-            - configMapRef: *ceph-bucket-refs
+            - secretRef:
+                name: loki-bucket-key
             - secretRef:
                 name: loki-tenants
           extraArgs:
@@ -70,13 +69,14 @@ spec:
           storage:
             use_thanos_objstore: true
             bucketNames:
-              chunks: "${BUCKET_NAME}"
-              ruler: "${BUCKET_NAME}"
-              admin: "${BUCKET_NAME}"
+              chunks: &bucket-name loki
+              ruler: *bucket-name
+              admin: *bucket-name
             object_store:
               s3:
-                bucket_name: ${BUCKET_NAME}
+                bucket_name: *bucket-name
                 endpoint: ${BUCKET_HOST}
+                region: ${BUCKET_REGION}
                 access_key_id: ${AWS_ACCESS_KEY_ID}
                 secret_access_key: ${AWS_SECRET_ACCESS_KEY}
                 bucket_lookup_type: path
