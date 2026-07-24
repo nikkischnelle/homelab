@@ -1,6 +1,7 @@
 ---
 instances: 3
 volume:
+  storageClass: linstor-nvme
   size: "10Gi"
 resources:
   requests:

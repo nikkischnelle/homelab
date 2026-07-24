@@ -5,7 +5,7 @@ metadata:
   name: authentik-files
   namespace: authentik
 spec:
-  storageClassName: ceph-filesystem-nvme
+  storageClassName: linstor-nvme
   accessModes:
     - ReadWriteMany
   resources:
