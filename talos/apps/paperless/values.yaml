@@ -2,6 +2,8 @@
 replicaCount: &replicas 1
 podDistruptionBudget:
   minAvailable: *replicas
+image:
+  tag: 2.20.15
 ingress:
   enabled: true
   className: traefik
@@ -79,4 +81,26 @@ resources:
     memory: 800Mi
   limits:
     cpu: ~
-    memory: 1280Gi
+    memory: 1280Mi
+volumes:
+  - name: data
+    claimName: paperless-ngx-data
+    mountPath: /usr/src/paperless/data
+    accessMode: ReadWriteMany
+    className: linstor-nvme
+    size: 5Gi
+  - name: media
+    claimName: paperless-ngx-media
+    mountPath: /usr/src/paperless/media
+    accessMode: ReadWriteMany
+    className: linstor-nvme
+    size: 5Gi
+  - name: export
+    claimName: paperless-ngx-export
+    mountPath: /usr/src/paperless/export
+    accessMode: ReadWriteMany
+    className: linstor-nvme
+    size: 5Gi
+  - name: consume
+    mountPath: /usr/src/paperless/consume
+    emptyDir: {}
