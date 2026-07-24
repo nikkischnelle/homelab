@@ -1,8 +1,0 @@
----
-monitoring:
-  enabled: true
-resources:
-  limits:
-    memory: "256Mi"
-  requests:
-    memory: "64Mi"
