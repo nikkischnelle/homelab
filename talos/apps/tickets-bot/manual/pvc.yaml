@@ -4,6 +4,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: tickets-bot-data
 spec:
+  storageClassName: linstor-nvme
   accessModes:
     - ReadWriteMany
   resources:
