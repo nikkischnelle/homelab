@@ -66,7 +66,8 @@ volumeMounts:
 persistence:
   config:
     enabled: true
-    size: 10Gi
+    size: 16Gi
+    storageClass: linstor-nvme
   media:
     enabled: false
 metrics:
