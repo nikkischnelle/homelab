@@ -43,7 +43,7 @@ prometheus:
     storageSpec:
       volumeClaimTemplate:
         spec:
-          storageClassName: ceph-block-nvme
+          storageClassName: linstor-nvme
           accessModes: ["ReadWriteOnce"]
           resources:
             requests:
