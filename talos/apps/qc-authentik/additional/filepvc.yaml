@@ -5,7 +5,7 @@ metadata:
   name: authentik-files
   namespace: queercrew
 spec:
-  storageClassName: ceph-filesystem-nvme
+  storageClassName: linstor-nvme
   accessModes:
     - ReadWriteMany
   resources:
