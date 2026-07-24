@@ -39,6 +39,7 @@ spec:
       root_url: https://grafana.schnelle.dev/
   persistentVolumeClaim:
     spec:
+      storageClassName: linstor-nvme
       accessModes:
         - ReadWriteOnce
       resources:
