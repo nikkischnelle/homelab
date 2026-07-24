@@ -89,7 +89,7 @@ spec:
                 size: 3
               deviceClass: ssd
             storageClass:
-              enabled: true
+              enabled: false
               name: ceph-block-nvme
               labels: "dev.schnelle.kub/disk-type: nvme"
               isDefault: false
@@ -136,8 +136,8 @@ spec:
                     memory: "256Mi"
                 priorityClassName: system-cluster-critical
             storageClass:
-              enabled: true
-              isDefault: true
+              enabled: false
+              isDefault: false
               name: ceph-filesystem-nvme
               pool: data0
               reclaimPolicy: Delete
