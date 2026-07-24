@@ -25,11 +25,7 @@ cluster:
 machine:
   features:
     kubernetesTalosAPIAccess:
-      enabled: true
-      allowedRoles:
-        - os:admin
-      allowedKubernetesNamespaces:
-        - talos-system
+      enabled: false
   install:
     diskSelector:
       size: '< 600GB'
