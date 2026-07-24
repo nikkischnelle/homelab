@@ -26,6 +26,7 @@ serviceAccount:
   automountServiceAccountToken: false
 persistence:
   enabled: true
+  storageClass: linstor-nvme
   claimName: forgejo-data
   accessModes: ["ReadWriteMany"]
   size: 25Gi
