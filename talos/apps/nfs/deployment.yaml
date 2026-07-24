@@ -1,0 +1,41 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nfs-server
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: &labels
+      app: nfs-server
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: nfs-server
+          image: erichough/nfs-server:latest
+          env:
+            - name: NFS_DISABLE_VERSION_3
+              value: "true"
+          ports:
+            - name: nfs
+              containerPort: 2049
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: config
+              mountPath: /etc/exports
+              subPath: exports
+            - name: hdd
+              mountPath: /media
+              subPath: media
+      volumes:
+        - name: hdd
+          persistentVolumeClaim:
+            claimName: nfs-hdd
+        - name: config
+          configMap:
+            name: nfs-export-config

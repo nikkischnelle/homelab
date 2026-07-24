@@ -1,0 +1,12 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-hdd
+spec:
+  storageClassName: linstor-hdd
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 14Ti
