@@ -46,7 +46,7 @@ ingress:
       secretName: gatus-tls-secret
 persistence:
   enabled: true
-  storageClass: ceph-filesystem-nvme
+  storageClass: linstor-nvme
   accessModes:
     - ReadWriteMany
   size: 5Gi
