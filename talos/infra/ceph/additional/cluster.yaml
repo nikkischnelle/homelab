@@ -93,48 +93,4 @@ spec:
           name: ceph-filesystem-snapshot-class
           isDefault: true
           deletionPolicy: Delete
-        cephObjectStores:
-          - name: ceph-ssd-objectstore
-            spec:
-              metadataPool:
-                failureDomain: host
-                deviceClass: ssd
-                replicated:
-                  size: 3
-              dataPool:
-                failureDomain: host
-                deviceClass: ssd
-                replicated:
-                  size: 3
-              preservePoolsOnDelete: true
-              gateway:
-                port: 80
-                resources:
-                  limits:
-                    cpu: "2"
-                    memory: "512Mi"
-                  requests:
-                    cpu: "250m"
-                    memory: "256Mi"
-                instances: 2
-                priorityClassName: system-cluster-critical
-            storageClass:
-              enabled: false
-            ingress:
-              enabled: true
-              port: 80
-              annotations:
-                cert-manager.io/cluster-issuer: homelab
-                cert-manager.io/private-key-algorithm: ECDSA
-                cert-manager.io/private-key-size: "521"
-                traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
-                traefik.ingress.kubernetes.io/router.entrypoints: internal
-              host:
-                name: objectstore.talos.schnelle.dev
-                path: /
-                pathType: Prefix
-              tls:
-                - hosts:
-                    - objectstore.talos.schnelle.dev
-                  secretName: ceph-objectstore-tls
-              ingressClassName: traefik
+        cephObjectStores: []
