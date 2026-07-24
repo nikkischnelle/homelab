@@ -22,15 +22,15 @@ linstorSatelliteConfigurations:
   #       source:
   #         hostDevices:
   #           - /dev/disk/by-id/nvme-KINGSTON_OM8PGP41024N-A0_50026B7383A04051
-  # - name: talos01-nvme-config
-  #   nodeSelector:
-  #     kubernetes.io/hostname: "talos01"
-  #   storagePools:
-  #     - name: lvm-thin-nvme
-  #       lvmThinPool: {}
-  #       source:
-  #         hostDevices:
-  #           - /dev/disk/by-id/nvme-KINGSTON_OM8TAP41024K1-A00_50026B7384341702
+  - name: talos01-nvme-config
+    nodeSelector:
+      kubernetes.io/hostname: "talos01"
+    storagePools:
+      - name: lvm-thin-nvme
+        lvmThinPool: {}
+        source:
+          hostDevices:
+            - /dev/disk/by-id/nvme-KINGSTON_OM8TAP41024K1-A00_50026B7384341702
   - name: talos02-nvme-config
     nodeSelector:
       kubernetes.io/hostname: "talos02"
@@ -99,7 +99,7 @@ storageClasses:
       - noatime
       - nodiratime
     parameters:
-      linstor.csi.linbit.com/placementCount: "1"
+      linstor.csi.linbit.com/placementCount: "2"
       linstor.csi.linbit.com/storagePool: lvm-thin-nvme
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
