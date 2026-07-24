@@ -7,3 +7,4 @@ data:
   exports: |
     /media 172.16.0.0/16(rw,sync,no_subtree_check,no_root_squash)
     /media 10.20.33.10/32(rw,sync,no_subtree_check,root_squash)
+    /media 10.20.10.5/32(rw,sync,no_subtree_check,root_squash)
