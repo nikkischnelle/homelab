@@ -32,6 +32,13 @@ spec:
             - name: hdd
               mountPath: /media
               subPath: media
+          readinessProbe: &probe
+            tcpSocket:
+              port: 2049
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            failureThreshold: 5
+          livenessProbe: *probe
       volumes:
         - name: hdd
           persistentVolumeClaim:
