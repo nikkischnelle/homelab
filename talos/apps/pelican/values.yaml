@@ -96,7 +96,7 @@ pelican:
       externalSecretName: *secret
       passwordKey: REDIS_PASSWORD
   dataPVC:
-    storageClassName: &storageClass ceph-filesystem-nvme
+    storageClassName: &storageClass linstor-nvme
     accessModes: &accessModes
       - ReadWriteMany
     size: 5Gi
