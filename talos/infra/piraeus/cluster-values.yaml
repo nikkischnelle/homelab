@@ -3,6 +3,9 @@ createApiTLS: "cert-manager"
 createInternalTLS: "cert-manager"
 linstorCluster:
   linstorPassphraseSecret: encryption-password
+  properties:
+    - name: DrbdOptions/Whitelist
+      value: "DrbdOptions/Net/max-buffers,DrbdOptions/Net/c-fill-target,DrbdOptions/Net/c-max-rate,DrbdOptions/Disk/rs-discard-granularity"
 linstorSatelliteConfigurations:
   # - name: talos00-nvme-config
   #   nodeSelector:
