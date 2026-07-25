@@ -36,7 +36,7 @@ spec:
           - $repo/talos/apps/forgejo/postgres-values.yaml
     - chart: valkey
       repoURL: https://valkey.io/valkey-helm/
-      targetRevision: 0.10.0
+      targetRevision: 0.11.0
       helm:
         valueFiles:
           - $repo/talos/default-values/valkey.yaml
