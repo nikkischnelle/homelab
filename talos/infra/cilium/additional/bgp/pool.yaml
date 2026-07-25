@@ -12,7 +12,6 @@ spec:
         operator: NotIn
         values:
           - "not-default-pool"
-          - "bgp"
 ---
 apiVersion: cilium.io/v2
 kind: CiliumLoadBalancerIPPool
@@ -24,6 +23,6 @@ spec:
   serviceSelector:
     matchExpressions:
       - key: "kub.schnelle.dev/lb"
-        operator: In
+        operator: NotIn
         values:
-          - "bgp"
+          - "not-default-pool"
