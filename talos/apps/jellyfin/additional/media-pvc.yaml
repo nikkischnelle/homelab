@@ -20,8 +20,8 @@ spec:
     driver: nfs.csi.k8s.io
     volumeHandle: talos-jellyfin-media-share-id
     volumeAttributes:
-      server: 10.20.200.11
-      share: /jellyfin
+      server: 10.20.0.20
+      share: /backup/media/jellyfin/25a930af-fc8f-421c-8cd1-ac1a2eac5d54
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
