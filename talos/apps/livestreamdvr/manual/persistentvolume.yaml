@@ -13,6 +13,6 @@ spec:
   mountOptions:
     - nfsvers=4.1
   nfs:
-    server: 10.20.200.11
-    path: /streamdvr
+    server: 10.20.0.20
+    path: /backup/media/livestreamdvr/30526a4b-be8d-4804-86b7-ab190a953cf8
   storageClassName: ""
