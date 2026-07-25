@@ -175,23 +175,6 @@ services:
     networks:
       servarrnetwork:
         ipv4_address: 172.39.0.4
-  lidarr:
-    container_name: lidarr
-    image: lscr.io/linuxserver/lidarr:3.1.0@sha256:1caffbd1e5ad5fe3cf6f63de4aa6941e9d31625b0d7e08b60c6eeb6cf09e3a91
-    restart: unless-stopped
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /docker/lidarr:/config
-      - /data:/data
-    environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
-      - TZ=${TZ}
-    ports:
-      - 8686:8686
-    networks:
-      servarrnetwork:
-        ipv4_address: 172.39.0.5
   flaresolverr:
     image: ghcr.io/thephaseless/byparr:2.1.0
     container_name: flaresolverr
@@ -223,13 +206,3 @@ services:
     networks:
       servarrnetwork:
         ipv4_address: 172.39.0.20
-  tunarr:
-    image: chrisbenincasa/tunarr:latest
-    container_name: tunarr
-    ports:
-      - 8000:8000
-    environment:
-      - LOG_LEVEL=${TUNARR_LOG_LEVEL:-INFO}
-      - TZ=${TZ}
-    volumes:
-      - /docker/tunarr:/config/tunarr
