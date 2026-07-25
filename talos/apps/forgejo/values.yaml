@@ -29,7 +29,7 @@ persistence:
   storageClass: linstor-nvme
   claimName: forgejo-data
   accessModes: ["ReadWriteMany"]
-  size: 25Gi
+  size: 50Gi
   labels:
     dev.schnelle.kub/backup: "hourly"
 deployment:
