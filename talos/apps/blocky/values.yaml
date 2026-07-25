@@ -117,21 +117,16 @@ blocky:
 dns:
   tcpService:
     enabled: true
-    annotations:
+    annotations: &svc-annotations
       lbipam.cilium.io/sharing-key: "dns"
-      io.cilium/lb-ipam-ips: "10.20.200.53"
-    labels:
-      bgp.cilium.io/ip-pool: default
-      bgp.cilium.io/advertise-service: default
+      io.cilium/lb-ipam-ips: "10.200.0.53"
+    labels: &svc-labels
+      kub.schnelle.dev/lb: bgp
     type: LoadBalancer
   udpService:
     enabled: true
-    annotations:
-      lbipam.cilium.io/sharing-key: "dns"
-      io.cilium/lb-ipam-ips: "10.20.200.53"
-    labels:
-      bgp.cilium.io/ip-pool: default
-      bgp.cilium.io/advertise-service: default
+    annotations: *svc-annotations
+    labels: *svc-labels
     type: LoadBalancer
 monitoring:
   enablePodMonitors: true
