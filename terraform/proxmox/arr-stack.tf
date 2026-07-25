@@ -48,7 +48,7 @@ module "arr_stack" {
   ssh_authorized_keys = [for f in fileset("${path.module}/ssh", "**.pub") : file("${path.module}/ssh/${f}")]
 
   nfs_mounts = [{
-    network_path = "10.20.200.11:/media/jellyfin/25a930af-fc8f-421c-8cd1-ac1a2eac5d54"
+    network_path = "10.20.0.20:/backup/media/jellyfin/25a930af-fc8f-421c-8cd1-ac1a2eac5d54"
     mount_path = "/data"
   }]
 
