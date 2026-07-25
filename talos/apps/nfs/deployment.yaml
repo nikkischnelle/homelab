@@ -14,24 +14,40 @@ spec:
     metadata:
       labels: *labels
     spec:
+      automountServiceAccountToken: false
+      # runtimeClassName: kata
+      securityContext:
+        fsGroup: 3003
+        # seccompProfile:
+        #   type: RuntimeDefault
       containers:
-        - name: nfs-server
-          image: erichough/nfs-server:latest
-          env:
-            - name: NFS_DISABLE_VERSION_3
-              value: "true"
+        - name: ganesha
+          image: ghcr.io/kubernetes-sigs/nfs-ganesha:v6.5
+          command:
+            - "/bin/sh"
+            - "-c"
+            - |
+              mkdir -p /run/dbus /usr/local/var/run/ganesha
+              rpcbind
+              dbus-daemon --system || true
+              exec /usr/local/bin/ganesha.nfsd -F -L /dev/stdout -f /etc/ganesha/ganesha.conf
           ports:
-            - name: nfs
+            - name: nfs-tcp
               containerPort: 2049
+              protocol: TCP
           securityContext:
-            privileged: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - SYS_ADMIN
+              add:
+                - DAC_READ_SEARCH
+                - SYS_RESOURCE
           volumeMounts:
             - name: config
-              mountPath: /etc/exports
-              subPath: exports
+              mountPath: /etc/ganesha
             - name: hdd
-              mountPath: /media
-              subPath: media
+              mountPath: /hdd
           readinessProbe: &probe
             tcpSocket:
               port: 2049
