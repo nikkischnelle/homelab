@@ -17,6 +17,10 @@ cluster:
     extraArgs:
       bind-address: 0.0.0.0
   apiServer:
+    resources:
+      requests:
+        memory: 4Gi
+        cpu: 400m
     extraArgs:
       oidc-issuer-url: https://auth.schnelle.dev/application/o/cluster-auth/
       oidc-client-id: talos-cluster-auth
