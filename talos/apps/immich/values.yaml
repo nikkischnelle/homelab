@@ -39,20 +39,6 @@ server:
       defaultMode: 0600
       name: immich-postgres-immich-owner-user-cert
   defaultPodOptions:
-    affinity:
-      podAntiAffinity:
-        requiredDuringSchedulingIgnoredDuringExecution:
-          - labelSelector:
-              matchLabels:
-                app.kubernetes.io/instance: immich
-                app.kubernetes.io/name: server
-            topologyKey: "kubernetes.io/hostname"
-    resources:
-      requests:
-        memory: 512Mi
-        cpu: 250m
-      limits:
-        memory: 4Gi
     securityContext:
       runAsUser: 100000
       runAsGroup: 100000
@@ -63,6 +49,13 @@ server:
   controllers:
     main:
       replicas: 1
+      pod:
+        resources:
+          requests:
+            memory: 1Gi
+            cpu: 250m
+          limits:
+            memory: 4Gi
       defaultContainerOptions:
         securityContext:
           allowPrivilegeEscalation: false
@@ -97,13 +90,6 @@ server:
 machine-learning:
   enabled: true
   defaultPodOptions:
-    resources:
-      requests:
-        memory: 256Mi
-        cpu: 250m
-      limits:
-        memory: 2Gi
-        cpu: 2
     securityContext:
       runAsUser: 100000
       runAsGroup: 100000
@@ -113,6 +99,14 @@ machine-learning:
         type: RuntimeDefault
   controllers:
     main:
+      pod:
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 250m
+          limits:
+            memory: 2Gi
+            cpu: 2
       defaultContainerOptions:
         securityContext:
           allowPrivilegeEscalation: false
