@@ -15,6 +15,7 @@ databases:
   vaultwarden: vaultwarden
 tls:
   users: [vaultwarden]
+  encoding: PKCS8
 additionalKeys:
   patroni:
     synchronous_mode: true

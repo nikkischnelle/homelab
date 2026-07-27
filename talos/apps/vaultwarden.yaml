@@ -27,7 +27,7 @@ spec:
           - $repo/talos/apps/vaultwarden/values.yaml
     - chart: postgres
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.7.0
+      targetRevision: 0.7.1
       helm:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
