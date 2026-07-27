@@ -21,7 +21,7 @@ image:
 extraVolumes:
   - name: client-tls
     secret:
-      secretName: vaultwarden-postgres-logicalbackup-cert
+      secretName: vaultwarden-postgres-vaultwarden-cert
       defaultMode: 0600
 extraVolumeMounts:
   - name: client-tls
