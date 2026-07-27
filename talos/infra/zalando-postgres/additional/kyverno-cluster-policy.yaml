@@ -35,32 +35,32 @@ spec:
                     type: RuntimeDefault
             securityContext:
               runAsNonRoot: true
-    - name: mutate-postgresql-statefulset
-      skipBackgroundRequests: true
-      match:
-        any:
-          - resources:
-              kinds:
-                - StatefulSet
-              selector:
-                matchLabels:
-                  application: spilo
-      mutate:
-        patchStrategicMerge:
-          spec:
-            template:
-              spec:
-                containers:
-                  - (name): "*"
-                    securityContext:
-                      allowPrivilegeEscalation: false
-                      capabilities:
-                        drop:
-                          - ALL
-                      seccompProfile:
-                        type: RuntimeDefault
-                securityContext:
-                  runAsNonRoot: true
+              # - name: mutate-postgresql-statefulset
+              #   skipBackgroundRequests: true
+              #   match:
+              #     any:
+              #       - resources:
+              #           kinds:
+              #             - StatefulSet
+              #           selector:
+              #             matchLabels:
+              #               application: spilo
+              #   mutate:
+              #     patchStrategicMerge:
+              #       spec:
+              #         template:
+              #           spec:
+              #             containers:
+              #               - (name): "*"
+              #                 securityContext:
+              #                   allowPrivilegeEscalation: false
+              #                   capabilities:
+              #                     drop:
+              #                       - ALL
+              #                   seccompProfile:
+              #                     type: RuntimeDefault
+              #             securityContext:
+              #               runAsNonRoot: true
 ---
 apiVersion: kyverno.io/v1
 kind: ClusterPolicy
