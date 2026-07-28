@@ -55,7 +55,7 @@ gitea:
       ENABLE_INTERNAL_SIGNIN: true
       VALID_SITE_URL_SCHEMES: "https"
     service.explore:
-      REQUIRE_SIGNIN_VIEW: true
+      REQUIRE_SIGNIN_VIEW: false
     ui:
       SHOW_USER_EMAIL: false
     ui.meta:
