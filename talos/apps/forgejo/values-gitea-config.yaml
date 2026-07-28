@@ -79,6 +79,8 @@ gitea:
       INSTALL_LOCK: true
       LOGIN_REMEMBER_DAYS: 2
       REVERSE_PROXY_TRUSTED_PROXIES: "127.0.0.0/8,172.16.0.0/16"
+    git.config:
+      pack.threads: "1" # workaround for nfs bug where during mirroring nfs denies reading a file with permissions 0444
   additionalConfigFromEnvs:
     - name: FORGEJO__database__PASSWD
       valueFrom:
