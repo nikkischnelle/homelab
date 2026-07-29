@@ -180,3 +180,5 @@ volumeMounts:
 env:
   - name: MYSQL_ATTR_SSL_CA
     value: /etc/ssl/certs/mariadb-trustbundle/ca.crt
+podSecurityContext:
+  supplementalGroups: [82]
