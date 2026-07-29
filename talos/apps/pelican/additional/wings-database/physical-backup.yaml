@@ -1,0 +1,28 @@
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: PhysicalBackup
+metadata:
+  name: pelican-wings-mariadb-backup
+  namespace: pelican
+spec:
+  mariaDbRef:
+    name: pelican-wings-mariadb
+  schedule:
+    cron: "*/30 * * * *"
+    suspend: false
+    immediate: true
+  compression: gzip
+  maxRetention: 720h
+  storage:
+    s3:
+      bucket: schnelle-talos-db-backups
+      prefix: "mariadb/pelican-wings"
+      endpoint: fsn1.your-objectstorage.com
+      accessKeyIdSecretKeyRef:
+        name: mariadb-s3-secret
+        key: accessKeyId
+      secretAccessKeySecretKeyRef:
+        name: mariadb-s3-secret
+        key: secretAccessKey
+      tls:
+        enabled: true
