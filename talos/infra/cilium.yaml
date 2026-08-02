@@ -27,6 +27,9 @@ spec:
           - $repo/talos/infra/cilium/values.yaml
           - $repo/talos/infra/cilium/once-setup-values.yaml
     - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/cilium/gateway-api
+      targetRevision: HEAD
+    - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/infra/cilium/additional
       targetRevision: HEAD
       directory:
