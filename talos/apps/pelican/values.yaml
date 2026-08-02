@@ -69,10 +69,11 @@ resources:
     memory: 1Gi
 caddy:
   maxBodySize: 5000M
+  trustedProxies: 172.16.0.0/16 127.0.0.1/32 ::1
 pelican:
   appUrl: "https://panel.schnelle.dev/"
   appName: "Schnelle"
-  trustedProxies: "172.16.0.0/16,127.0.0.1/32"
+  trustedProxies: "172.16.0.0/16,127.0.0.1/32,::1"
   appKeyExistingSecret:
     enabled: true
     name: pelican-panel-secret
