@@ -34,7 +34,7 @@ gatewayAPI:
   enableAlpn: true
   enableAppProtocol: true
   gatewayClass:
-    create: true
+    create: false
 k8sClientRateLimit:
   qps: 50
   burst: 100
