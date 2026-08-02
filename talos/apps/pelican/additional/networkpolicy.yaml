@@ -27,6 +27,9 @@ spec:
     ingress: true
   ingress:
     - fromEndpoints:
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
         - matchLabels:
             io.kubernetes.pod.namespace: traefik
       toPorts:

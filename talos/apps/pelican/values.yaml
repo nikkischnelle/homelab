@@ -146,9 +146,10 @@ ingress:
 httpRoute:
   enabled: true
   annotations: {}
+  portOverride: *anubisPort
   parentRefs:
     - name: cilium
-      sectionName: https-schnelle-dev
+      sectionName: wildcard
       namespace: gateway
   hostnames:
     - panel.schnelle.dev
@@ -157,6 +158,12 @@ httpRoute:
         - path:
             type: PathPrefix
             value: /
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            add:
+              - name: x-real-ip
+                value: '%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%'
 readinessProbe: &probe
   httpGet:
     port: http
