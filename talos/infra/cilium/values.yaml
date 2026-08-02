@@ -30,9 +30,11 @@ cgroup:
     enabled: false
   hostRoot: /sys/fs/cgroup
 gatewayAPI:
-  enabled: false
+  enabled: true
   enableAlpn: true
   enableAppProtocol: true
+  gatewayClass:
+    create: true
 k8sClientRateLimit:
   qps: 50
   burst: 100
