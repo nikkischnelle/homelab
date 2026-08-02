@@ -27,9 +27,9 @@ serviceAccount:
 persistence:
   enabled: true
   storageClass: linstor-nvme
-  claimName: forgejo-data
-  accessModes: ["ReadWriteMany"]
-  size: 50Gi
+  claimName: forgejo-datastore
+  accessModes: ["ReadWriteOnce"]
+  size: 10Gi
   labels:
     dev.schnelle.kub/backup: "hourly"
 deployment:
