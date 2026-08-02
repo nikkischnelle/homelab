@@ -9,6 +9,9 @@ database:
   existingSecretUserKey: username
   existingSecretPasswordKey: password
 image:
+  registry: ghcr.io
+  repository: dani-garcia/vaultwarden
+  tag: "1.37.1-alpine"
   extraVars:
     - key: PGSSLMODE
       value: verify-full
