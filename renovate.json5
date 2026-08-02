@@ -50,18 +50,21 @@
     },
     {
       // image:
-      //   repository: "ghcr.io/siderolabs/talos"
-      //   pullPolicy: IfNotPresent
-      //   tag: "v1.13.5"
+      //   registry: ghcr.io # OPTIONAL
+      //   repository: "dani-garcia/vaultwarden"
+      //   tag: "1.37.1-alpine"
       customType: 'regex',
-      description: 'Update when both image.repository and image.tag are present (works in valuesObject or values: |)',
+      description: 'Update when image.repository and image.tag are present (supports optional image.registry)',
       managerFilePatterns: [
         '/\\.ya?ml$/',
       ],
       datasourceTemplate: 'docker',
       versioningTemplate: 'docker',
+      depNameTemplate: '{{#if registry}}{{{registry}}}/{{/if}}{{{depName}}}',
       matchStrings: [
-        "image:\\s*[\\s\\S]*?repository:[ \\t]+\"?(?<depName>[^\\s\"'#:]+)\"?[\\s\\S]*?tag:[ \\t]+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
+        "image:\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
+        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
+        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?"
       ],
     },
     {
