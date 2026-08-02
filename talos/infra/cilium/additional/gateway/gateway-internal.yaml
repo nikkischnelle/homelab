@@ -21,10 +21,10 @@ spec:
       hostname: "*.talos.schnelle.dev"
       port: 443
       protocol: HTTPS
-      allowedRoutes:
+      allowedRoutes: &routes
         namespaces:
           from: All
-      tls:
+      tls: &tls
         mode: Terminate
         certificateRefs:
           - name: wildcard-talos-schnelle-dev-tls
@@ -32,21 +32,11 @@ spec:
       hostname: "*.local.schnelle.dev"
       port: 443
       protocol: HTTPS
-      allowedRoutes:
-        namespaces:
-          from: All
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: wildcard-talos-schnelle-dev-tls
+      allowedRoutes: *routes
+      tls: *tls
     - name: https-talos-schnelle-dev
       hostname: "talos.schnelle.dev"
       port: 443
       protocol: HTTPS
-      allowedRoutes:
-        namespaces:
-          from: All
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: wildcard-talos-schnelle-dev-tls
+      allowedRoutes: *routes
+      tls: *tls

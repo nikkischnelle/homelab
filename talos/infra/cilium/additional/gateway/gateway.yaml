@@ -1,0 +1,36 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: cilium
+  namespace: gateway
+  annotations:
+    cert-manager.io/cluster-issuer: hetzner-acme
+    cert-manager.io/private-key-algorithm: ECDSA
+    cert-manager.io/private-key-size: "384"
+spec:
+  infrastructure:
+    annotations:
+      io.cilium/lb-ipam-ips: &ip "10.200.255.2"
+  addresses: # This will be ignored
+    - type: IPAddress
+      value: *ip
+  gatewayClassName: cilium
+  listeners:
+    - name: wildcard
+      hostname: "*.schnelle.dev"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: &routes
+        namespaces:
+          from: All
+      tls: &tls
+        mode: Terminate
+        certificateRefs:
+          - name: wildcard-schnelle-dev-tls
+    - name: domain
+      hostname: "schnelle.dev"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls: *tls
