@@ -58,20 +58,16 @@ prometheus:
     type: ClusterIP
     sessionAffinity: ClientIP
   ingress:
-    enabled: true
-    annotations:
-      kubernetes.io/ingress.class: traefik
-      traefik.ingress.kubernetes.io/router.entrypoints: internal
-      traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
-      cert-manager.io/cluster-issuer: homelab
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "521"
-    hosts:
-      - prometheus.talos.schnelle.dev
-    tls:
-      - secretName: prometheus-tls
-        hosts:
-          - prometheus.talos.schnelle.dev
+    enabled: false
+  route:
+    main:
+      enabled: true
+      parentRefs:
+        - name: cilium-internal
+          namespace: gateway
+          sectionName: https-wildcard-talos-schnelle-dev
+      hostnames:
+        - prometheus.talos.schnelle.dev
 grafana:
   enabled: false
   forceDeployDashboards: true
@@ -91,19 +87,15 @@ alertmanager:
       limits:
         memory: "256Mi"
   ingress:
-    enabled: true
-    ingressClassName: traefik
-    annotations:
-      cert-manager.io/cluster-issuer: homelab
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "521"
-      traefik.ingress.kubernetes.io/router.entrypoints: internal
-      traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd
-    hosts:
-      - alertmanager.talos.schnelle.dev
-    tls:
-      - secretName: alertmanager-tls
-        hosts:
-          - alertmanager.talos.schnelle.dev
+    enabled: false
+  route:
+    main:
+      enabled: true
+      parentRefs:
+        - name: cilium-internal
+          namespace: gateway
+          sectionName: https-wildcard-talos-schnelle-dev
+      hostnames:
+        - alertmanager.talos.schnelle.dev
   service:
     type: ClusterIP
