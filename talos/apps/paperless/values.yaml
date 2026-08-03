@@ -24,6 +24,14 @@ ingress:
     - secretName: paperless-tls
       hosts:
         - paperless.talos.schnelle.dev
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: cilium-internal
+      namespace: gateway
+      sectionName: https-wildcard-talos-schnelle-dev
+  hostnames:
+    - paperless.talos.schnelle.dev
 networkPolicy:
   enabled: false
   egress:
