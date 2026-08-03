@@ -34,3 +34,6 @@ spec:
       protocol: HTTPS
       allowedRoutes: *routes
       tls: *tls
+    - name: http
+      protocol: HTTP
+      port: 80

@@ -1,0 +1,19 @@
+---
+kind: HTTPRoute
+apiVersion: gateway.networking.k8s.io/v1beta1
+metadata:
+  name: redirect-http-to-https
+  namespace: gateway
+spec:
+  parentRefs:
+    - namespace: gateway
+      name: cilium
+      sectionName: http
+    - namespace: gateway
+      name: cilium-internal
+      sectionName: http
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
