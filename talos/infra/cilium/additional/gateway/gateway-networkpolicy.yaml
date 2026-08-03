@@ -1,0 +1,18 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: gateway-cilium-public
+  namespace: gateway
+spec:
+  endpointSelector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: cilium
+      io.cilium.gateway/owning-gateway: cilium
+  enableDefaultDeny:
+    ingress: true
+  ingress:
+    - fromCIDR:
+        - 167.233.25.60/32
+        - 178.105.40.49/32
+        - 10.0.0.0/24

@@ -33,6 +33,8 @@ gatewayAPI:
   enabled: true
   enableAlpn: true
   enableAppProtocol: true
+  enableProxyProtocol: true
+  externalTrafficPolicy: Local
   gatewayClass:
     create: false
 k8sClientRateLimit:
