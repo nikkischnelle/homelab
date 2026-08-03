@@ -87,6 +87,16 @@ server:
         - secretName: immich-tls-secret
           hosts:
             - photos.schnelle.dev
+  route:
+    main:
+      enabled: true
+      kind: HTTPRoute
+      hostnames:
+        - photos.schnelle.dev
+      parentRefs:
+        - name: cilium
+          namespace: gateway
+          sectionName: wildcard
 machine-learning:
   enabled: true
   defaultPodOptions:
