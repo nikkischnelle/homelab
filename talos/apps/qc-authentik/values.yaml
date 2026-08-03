@@ -84,5 +84,20 @@ server:
       - secretName: authentik-tls
         hosts:
           - auth.queercrew.de
+  route:
+    main:
+      enabled: true
+      hostnames:
+        - auth.queercrew.de
+      parentRefs:
+        - name: cilium
+          namespace: gateway
+          sectionName: auth-queercrew
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            add:
+              - name: X-Robots-Tag
+                value: "none"
 worker:
   replicas: 1

@@ -66,6 +66,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: qc-nextcloud-tls
+    - name: auth-queercrew
+      hostname: "auth.queercrew.de"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: qc-authentik-tls
     - name: http
       protocol: HTTP
       port: 80
