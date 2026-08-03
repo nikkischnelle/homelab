@@ -28,3 +28,11 @@ server:
       - secretName: argocd-tls
         hosts:
           - argocd.talos.schnelle.dev
+  httproute:
+    enabled: true
+    parentRefs:
+      - name: cilium-internal
+        namespace: gateway
+        sectionName: https-wildcard-talos-schnelle-dev
+    hostnames:
+      - argocd.talos.schnelle.dev
