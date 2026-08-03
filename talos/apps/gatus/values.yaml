@@ -53,6 +53,15 @@ gateway:
         sectionName: wildcard
     hosts:
       - gatus.schnelle.dev
+    additionalRules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /outpost.goauthentik.io
+        backendRefs:
+          - name: ak-outpost-talos-cluster
+            namespace: authentik
+            port: 9000
     filters:
       - type: ExternalAuth
         externalAuth:
@@ -62,7 +71,7 @@ gateway:
             namespace: authentik
             port: 9000
           http:
-            path: /outpost.goauthentik.io/auth/traefik
+            path: /outpost.goauthentik.io/auth/envoy
             allowedHeaders:
               - Host
               - Cookie
@@ -72,6 +81,8 @@ gateway:
               - X-Forwarded-Uri
               - X-Forwarded-For
               - X-Forwarded-Proto
+              - X-Envoy-Original-Path
+              - X-Envoy-Original-Method
             allowedResponseHeaders:
               - X-authentik-username
               - X-authentik-groups
