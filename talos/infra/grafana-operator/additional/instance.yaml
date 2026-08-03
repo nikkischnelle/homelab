@@ -66,6 +66,14 @@ spec:
             - *grafanaUrl1
             - *grafanaUrl2
           secretName: grafana-tls
+  httpRoute:
+    spec:
+      parentRefs:
+        - name: cilium
+          namespace: gateway
+          sectionName: wildcard
+      hostnames:
+        - grafana.schnelle.dev
   deployment:
     spec:
       template:
