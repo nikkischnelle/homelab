@@ -4,10 +4,6 @@ kind: Gateway
 metadata:
   name: cilium
   namespace: gateway
-  annotations:
-    cert-manager.io/cluster-issuer: hetzner-acme
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
 spec:
   infrastructure:
     annotations:
@@ -43,6 +39,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: corewar-tls
+    - name: tickets-bot
+      hostname: "tickets.discord.queercrew.de"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tickets-bot-tls
     - name: http
       protocol: HTTP
       port: 80

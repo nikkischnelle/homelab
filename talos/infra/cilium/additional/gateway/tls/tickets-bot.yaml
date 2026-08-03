@@ -1,0 +1,13 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: tickets-bot-tls
+  namespace: gateway
+spec:
+  secretName: tickets-bot-tls
+  issuerRef:
+    name: letsencrypt-prod-issuer
+    kind: ClusterIssuer
+  dnsNames:
+    - tickets.discord.queercrew.de
