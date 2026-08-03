@@ -9,6 +9,9 @@ spec:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
       namespace: gatus
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: livestreamdvr
   to:
     - group: ""
       kind: Service
