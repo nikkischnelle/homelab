@@ -55,6 +55,14 @@ ingress:
     - secretName: jellyfin-tls
       hosts:
         - jelly.schnelle.dev
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: cilium
+      namespace: gateway
+      sectionName: wildcard
+  hostnames:
+    - jelly.schnelle.dev
 volumes:
   - name: my-media
     persistentVolumeClaim:
