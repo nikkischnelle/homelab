@@ -123,20 +123,7 @@ spec:
           service:
             type: ClusterIP
           ingress:
-            enabled: true
-            annotations:
-              cert-manager.io/cluster-issuer: hetzner-acme
-              traefik.ingress.kubernetes.io/router.entrypoints: internal
-            ingressClassName: traefik
-            hosts:
-              - host: loki.talos.schnelle.dev
-                paths:
-                  - path: /
-                    pathType: Prefix
-            tls:
-              - secretName: loki-gateway-tls
-                hosts:
-                  - loki.talos.schnelle.dev
+            enabled: false
         chunksCache:
           enabled: true
           allocatedMemory: 2048
