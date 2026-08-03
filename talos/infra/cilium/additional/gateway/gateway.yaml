@@ -57,6 +57,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: vaultwarden-tls
+    - name: qc-nextcloud
+      hostname: "cloud.queercrew.de"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: qc-nextcloud-tls
     - name: http
       protocol: HTTP
       port: 80

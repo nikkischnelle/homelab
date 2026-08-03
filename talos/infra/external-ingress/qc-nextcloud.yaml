@@ -62,3 +62,25 @@ spec:
     - hosts:
         - cloud.queercrew.de
       secretName: qc-nextcloud-tls-secret
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: qc-nextcloud
+  namespace: default
+spec:
+  hostnames:
+    - cloud.queercrew.de
+  parentRefs:
+    - name: cilium
+      namespace: gateway
+      sectionName: qc-nextcloud
+  rules:
+    - backendRefs:
+        - kind: Service
+          name: qc-nextcloud
+          port: 11000
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
