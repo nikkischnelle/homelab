@@ -34,6 +34,19 @@ backend:
       - secretName: "corewar-tls"
         hosts:
           - corewar.shonk.software
+  httpRoute:
+    enabled: true
+    hostnames:
+      - corewar.shonk.software
+    parentRefs:
+      - name: cilium
+        namespace: gateway
+        sectionName: corewar
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /api
 frontend:
   enabled: true
   image:
@@ -68,3 +81,16 @@ frontend:
       - secretName: "corewar-tls"
         hosts:
           - corewar.shonk.software
+  httpRoute:
+    enabled: true
+    hostnames:
+      - corewar.shonk.software
+    parentRefs:
+      - name: cilium
+        namespace: gateway
+        sectionName: corewar
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /

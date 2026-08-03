@@ -34,6 +34,15 @@ spec:
       protocol: HTTPS
       allowedRoutes: *routes
       tls: *tls
+    - name: corewar
+      hostname: "corewar.shonk.software"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: corewar-tls
     - name: http
       protocol: HTTP
       port: 80

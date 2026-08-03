@@ -28,6 +28,9 @@ spec:
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: traefik
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
       toPorts:
         - ports:
             - port: "8080"
@@ -50,6 +53,9 @@ spec:
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: traefik
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
       toPorts:
         - ports:
             - port: "80"
