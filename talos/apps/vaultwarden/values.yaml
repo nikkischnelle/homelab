@@ -67,6 +67,17 @@ ingress:
   tlsSecret: vaultwarden-tls
   hostname: vault.queercrew.de
   allowList: "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+httpRoute:
+  main:
+    enabled: true
+    parentRefs:
+      - name: cilium
+        namespace: gateway
+        sectionName: vaultwarden
+    hostnames:
+      - vault.queercrew.de
+  redirect:
+    enabled: false
 podSecurityContext:
   fsGroup: &gid 1000001
   runAsUser: &uid 1000002

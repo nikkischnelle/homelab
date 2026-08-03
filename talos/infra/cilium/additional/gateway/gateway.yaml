@@ -48,6 +48,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: tickets-bot-tls
+    - name: vaultwarden
+      hostname: "vault.queercrew.de"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: vaultwarden-tls
     - name: http
       protocol: HTTP
       port: 80
