@@ -1,5 +1,30 @@
 ---
 extraDeploy:
+  - apiVersion: networking.k8s.io/v1 #because this chart makes httpRoute and Ingress mutually exclusive for NO REASON WHATSOEVER
+    kind: Ingress
+    metadata:
+      name: forgejo-prod
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
+        cert-manager.io/private-key-algorithm: ECDSA
+        cert-manager.io/private-key-size: "384"
+    spec:
+      ingressClassName: traefik
+      rules:
+        - host: git.schnelle.dev
+          http:
+            paths:
+              - path: /
+                pathType: Prefix
+                backend:
+                  service:
+                    name: forgejo-prod-http
+                    port:
+                      name: anubis
+      tls:
+        - secretName: git-tls
+          hosts:
+            - git.schnelle.dev
   - apiVersion: traefik.io/v1alpha1
     kind: Middleware
     metadata:
@@ -51,7 +76,7 @@ extraContainers:
       - name: TARGET
         value: "http://localhost:3000"
     ports:
-      - containerPort: 8080
+      - containerPort: &anubisPort 8080
         name: anubis
         protocol: TCP
     resources:
@@ -75,5 +100,13 @@ service:
   http:
     extraPorts:
       - name: anubis
-        port: 8080
+        port: *anubisPort
         targetPort: anubis
+httpRoute:
+  port: *anubisPort
+  filters:
+    - type: RequestHeaderModifier
+      requestHeaderModifier:
+        add:
+          - name: x-real-ip
+            value: '%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%'

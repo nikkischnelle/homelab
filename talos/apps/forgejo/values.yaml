@@ -70,22 +70,15 @@ extraContainerVolumeMounts: &extraVolumeMounts
     readOnly: true
 extraInitVolumeMounts: *extraVolumeMounts
 ingress:
+  enabled: false
+httpRoute:
   enabled: true
-  className: traefik
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-  hosts:
-    - host: git.schnelle.dev
-      paths:
-        - path: /
-          pathType: Prefix
-          port: anubis
-  tls:
-    - secretName: git-tls
-      hosts:
-        - git.schnelle.dev
+  hostnames:
+    - git.schnelle.dev
+  parentRefs:
+    - name: cilium
+      namespace: gateway
+      sectionName: wildcard
 image:
   registry: code.forgejo.org
   repository: forgejo/forgejo
