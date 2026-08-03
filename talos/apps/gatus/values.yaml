@@ -44,6 +44,47 @@ ingress:
     - hosts:
         - gatus.schnelle.dev
       secretName: gatus-tls-secret
+gateway:
+  route:
+    enabled: true
+    parentRefs:
+      - name: cilium
+        namespace: gateway
+        sectionName: wildcard
+    hosts:
+      - gatus.schnelle.dev
+    filters:
+      - type: ExternalAuth
+        externalAuth:
+          protocol: HTTP
+          backendRef:
+            name: ak-outpost-talos-cluster
+            namespace: authentik
+            port: 9000
+          http:
+            path: /outpost.goauthentik.io/auth/traefik
+            allowedHeaders:
+              - Host
+              - Cookie
+              - Accept
+              - Authorization
+              - X-Forwarded-Host
+              - X-Forwarded-Uri
+              - X-Forwarded-For
+              - X-Forwarded-Proto
+            allowedResponseHeaders:
+              - X-authentik-username
+              - X-authentik-groups
+              - X-authentik-entitlements
+              - X-authentik-email
+              - X-authentik-name
+              - X-authentik-uid
+              - X-authentik-jwt
+              - X-authentik-meta-jwks
+              - X-authentik-meta-outpost
+              - X-authentik-meta-provider
+              - X-authentik-meta-app
+              - X-authentik-meta-version
 persistence:
   enabled: true
   storageClass: linstor-nvme
