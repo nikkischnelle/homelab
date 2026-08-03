@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: blocky
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.4.1
+      targetRevision: 0.5.0
       helm:
         valueFiles:
           - $repo/talos/apps/blocky/values.yaml
