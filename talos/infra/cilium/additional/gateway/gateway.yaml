@@ -7,10 +7,12 @@ metadata:
 spec:
   infrastructure:
     annotations:
-      io.cilium/lb-ipam-ips: &ip "10.200.255.2"
+      io.cilium/lb-ipam-ips: "10.200.255.2,10.20.200.20"
   addresses: # This will be ignored
     - type: IPAddress
-      value: *ip
+      value: 10.200.255.2
+    - type: IPAddress
+      value: 10.20.200.20
   gatewayClassName: cilium
   listeners:
     - name: wildcard
