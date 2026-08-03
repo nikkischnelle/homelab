@@ -88,6 +88,21 @@ server:
       - secretName: authentik-tls
         hosts:
           - auth.schnelle.dev
+  route:
+    main:
+      enabled: true
+      hostnames:
+        - auth.schnelle.dev
+      parentRefs:
+        - name: cilium
+          namespace: gateway
+          sectionName: wildcard
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            add:
+              - name: X-Robots-Tag
+                value: "none"
 worker:
   replicas: 2
   metrics:
