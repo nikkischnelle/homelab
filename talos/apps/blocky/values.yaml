@@ -89,9 +89,9 @@ blocky:
     customDNS:
       customTTL: 1h
       mapping:
-        talos.schnelle.dev: 10.20.200.3
-        local.schnelle.dev: 10.20.200.3
-        .: 10.20.200.2 # all unqualified hostnames
+        talos.schnelle.dev: 10.200.255.3
+        local.schnelle.dev: 10.200.255.3
+        .: 10.200.255.3 # all unqualified hostnames
     fqdnOnly:
       enable: true
     blocking:
