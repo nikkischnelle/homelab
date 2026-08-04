@@ -3,6 +3,8 @@ enableJsonLogging: true
 configGeneral:
   kubernetes_use_configmaps: true
 configKubernetes:
+  inherited_labels:
+    - dev.schnelle.kub/allow-readwrite-root
   enable_owner_references: true
   enable_cross_namespace_secret: true
   spilo_runasuser: 101
