@@ -1,4 +1,6 @@
 ---
+labels:
+  dev.schnelle.kub/allow-readwrite-root: "true"
 tls:
   subject:
     organization: "schnelle"
