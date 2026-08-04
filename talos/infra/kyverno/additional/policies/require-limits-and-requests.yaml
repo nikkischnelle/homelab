@@ -24,9 +24,6 @@ spec:
               operations:
                 - CREATE
                 - UPDATE
-              selector:
-                matchLabels:
-                  dev.schnelle.kub/kyverno: check
       exclude:
         any:
           - resources:

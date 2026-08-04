@@ -29,8 +29,8 @@ spec:
                       - Pod
                     namespaces:
                       - kube-system
-                      - nfs
                       - nfd
+                      - piraeus-datastore
                       - alloy
             disallow-host-ports: *defaultExclude
             disallow-host-path: *defaultExclude

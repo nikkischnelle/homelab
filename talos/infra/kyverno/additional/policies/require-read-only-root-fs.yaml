@@ -24,9 +24,14 @@ spec:
               operations:
                 - CREATE
                 - UPDATE
+      exclude:
+        any:
+          - resources:
+              kinds:
+                - Pod
               selector:
                 matchLabels:
-                  dev.schnelle.kub/kyverno: check
+                  dev.schnelle.kub/allow-readwrite-root: "true"
       validate:
         cel:
           expressions:
