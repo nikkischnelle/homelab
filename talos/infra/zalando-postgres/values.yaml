@@ -1,5 +1,8 @@
 ---
 enableJsonLogging: true
+configGeneral:
+  min_instances: 1
+  max_instances: 1
 configKubernetes:
   enable_owner_references: true
   enable_cross_namespace_secret: true
