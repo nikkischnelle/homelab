@@ -1,8 +1,6 @@
 ---
 enableJsonLogging: true
 configGeneral:
-  min_instances: 1
-  max_instances: 1
   kubernetes_use_configmaps: true
 configKubernetes:
   enable_owner_references: true
