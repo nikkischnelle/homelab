@@ -3,6 +3,8 @@ instances: 1
 volume:
   storageClass: linstor-nvme
   size: "8Gi"
+postgresql:
+  version: "18"
 users: []
 databases: []
 resources:
