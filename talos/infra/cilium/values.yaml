@@ -33,7 +33,7 @@ gatewayAPI:
   enabled: true
   enableAlpn: true
   enableAppProtocol: true
-  enableProxyProtocol: true
+  enableProxyProtocol: false
   externalTrafficPolicy: Local
   gatewayClass:
     create: false
