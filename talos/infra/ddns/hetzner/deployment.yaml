@@ -1,0 +1,67 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hetzner-ddns
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &labels
+      app.kubernetes.io/instance: hetzner-ddns
+      app.kubernetes.io/name: hetzner-ddns
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      restartPolicy: Always
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10000
+        fsGroupChangePolicy: Always
+      containers:
+        - name: hetzner-ddns
+          image: filiparag/hetzner_ddns:1.1.0@sha256:c67330cc9bc7f2ca2042f1a15528e49fb320de4651f41f72a5715ed2a67a0f5c
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: 64Mi
+              cpu: 10m
+            limits:
+              memory: 512Mi
+          securityContext:
+            runAsUser: 10000
+            runAsGroup: 10000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: config
+              mountPath: /etc/hetzner_ddns.json
+              subPath: config.json
+              readOnly: true
+            - name: api-key
+              mountPath: /etc/hetzner_api_key
+              subPath: api-key
+              readOnly: true
+            - name: temp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: hetzner-ddns-config
+        - name: api-key
+          secret:
+            secretName: hetzner-api-key
+            defaultMode: 0600
+        - name: temp
+          emptyDir: {}
