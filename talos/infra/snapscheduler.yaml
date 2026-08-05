@@ -24,7 +24,7 @@ spec:
       repoURL: https://backube.github.io/helm-charts/
       targetRevision: 3.5.0
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: talos/infra/snapscheduler/additional
+      path: talos/infra/snapscheduler/schedules
       targetRevision: HEAD
       directory:
         recurse: true
