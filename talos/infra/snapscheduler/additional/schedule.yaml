@@ -1,0 +1,34 @@
+---
+apiVersion: snapscheduler.backube/v1
+kind: SnapshotSchedule
+metadata:
+  name: hourly
+spec:
+  retention:
+    expires: "28h"
+  schedule: "0 * * * *"
+  claimSelector:
+    matchLabels:
+      dev.schnelle.kub/snapshot-hourly: "true"
+  snapshotTemplate:
+    labels:
+      dev.schnelle.kub/snapshot-type: "cron"
+      dev.schnelle.kub/snapshot-schedule: "hourly"
+    snapshotClassName: linstor-snapshot-s3
+---
+apiVersion: snapscheduler.backube/v1
+kind: SnapshotSchedule
+metadata:
+  name: daily
+spec:
+  retention:
+    expires: "336h" # 14 days
+  schedule: "30 0 * * *"
+  claimSelector:
+    matchLabels:
+      dev.schnelle.kub/snapshot-daily: "true"
+  snapshotTemplate:
+    labels:
+      dev.schnelle.kub/snapshot-type: "cron"
+      dev.schnelle.kub/snapshot-schedule: "daily"
+    snapshotClassName: linstor-snapshot-s3
