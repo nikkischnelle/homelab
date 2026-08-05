@@ -2,7 +2,7 @@
 services:
   wings:
     container_name: wings
-    image: ghcr.io/pelican-dev/wings:v1.0.0-beta26
+    image: ghcr.io/pelican-dev/wings:v1.0.0-beta27
     restart: always
     networks:
       - wings0
