@@ -8,12 +8,12 @@ Kubernetes Cluster deployed through Talos Linux on three Minisforum MS-01s.
 - External secrets using Bitwardens new Secrets Manager
 - Monitoring with Prometheus, Loki, Grafana Alloy and Grafana
 - Cilium CNI with BGP LoadBalancing
-- Traefik Ingress
+- Gateway API with Cilium Gateway
 - Databases through Zalando's Postgres-Operator and MariaDB Operator
 - kube-apiserver Authentication via Authentik OIDC
 - (Mostly) following security best practices in workload configurations.
   - PSAs and Kyverno for validation and mutation
-- Storage via Rook Ceph
+- Storage via Linstor through Piraeus-Operator
 
 ## Installation
 
