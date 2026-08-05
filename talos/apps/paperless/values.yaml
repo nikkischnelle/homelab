@@ -95,11 +95,21 @@ volumes:
     accessMode: ReadWriteMany
     className: linstor-nvme
     size: 5Gi
+    labels:
+      dev.schnelle.kub/snapshot-hourly: "true"
+      dev.schnelle.kub/snapshot-daily: "true"
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+      dev.schnelle.kub/snapshot-incluster-hourly: "false"
   - name: media
     claimName: paperless-ngx-media
     mountPath: /usr/src/paperless/media
     accessMode: ReadWriteMany
     className: linstor-nvme
+    labels:
+      dev.schnelle.kub/snapshot-hourly: "true"
+      dev.schnelle.kub/snapshot-daily: "true"
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+      dev.schnelle.kub/snapshot-incluster-hourly: "false"
     size: 5Gi
   - name: export
     claimName: paperless-ngx-export
@@ -107,6 +117,16 @@ volumes:
     accessMode: ReadWriteMany
     className: linstor-nvme
     size: 5Gi
+    labels:
+      dev.schnelle.kub/snapshot-hourly: "false"
+      dev.schnelle.kub/snapshot-daily: "true"
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "false"
+      dev.schnelle.kub/snapshot-incluster-hourly: "true"
   - name: consume
     mountPath: /usr/src/paperless/consume
     emptyDir: {}
+    labels:
+      dev.schnelle.kub/snapshot-hourly: "false"
+      dev.schnelle.kub/snapshot-daily: "false"
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "false"
+      dev.schnelle.kub/snapshot-incluster-hourly: "false"

@@ -4,6 +4,9 @@ kind: PersistentVolumeClaim
 metadata:
   name: authentik-files
   namespace: queercrew
+  labels:
+    dev.schnelle.kub/snapshot-daily: "true"
+    dev.schnelle.kub/snapshot-incluster-hourly: "true"
 spec:
   storageClassName: linstor-nvme
   accessModes:

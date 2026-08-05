@@ -98,10 +98,20 @@ pelican:
     accessModes: &accessModes
       - ReadWriteMany
     size: 5Gi
+    labels:
+      dev.schnelle.kub/snapshot-hourly: "true"
+      dev.schnelle.kub/snapshot-daily: "true"
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+      dev.schnelle.kub/snapshot-incluster-hourly: "false"
   logsPVC:
     storageClassName: *storageClass
     accessModes: *accessModes
     size: 2Gi
+    labels:
+      dev.schnelle.kub/snapshot-hourly: "false"
+      dev.schnelle.kub/snapshot-daily: "false"
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "false"
+      dev.schnelle.kub/snapshot-incluster-hourly: "false"
   backup:
     s3:
       enabled: true

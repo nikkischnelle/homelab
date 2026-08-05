@@ -12,8 +12,18 @@ spec:
     replicas: 3
     metadata:
       size: 10Gi
+      labels:
+        dev.schnelle.kub/snapshot-hourly: "true"
+        dev.schnelle.kub/snapshot-daily: "true"
+        dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+        dev.schnelle.kub/snapshot-incluster-hourly: "false"
     data:
       size: 100Gi
+      labels:
+        dev.schnelle.kub/snapshot-hourly: "true"
+        dev.schnelle.kub/snapshot-daily: "true"
+        dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+        dev.schnelle.kub/snapshot-incluster-hourly: "false"
   gateway:
     replicas: 2
   network:

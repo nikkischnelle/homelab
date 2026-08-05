@@ -31,7 +31,10 @@ persistence:
   accessModes: ["ReadWriteOnce"]
   size: 10Gi
   labels:
-    dev.schnelle.kub/backup: "hourly"
+    dev.schnelle.kub/snapshot-hourly: "true"
+    dev.schnelle.kub/snapshot-daily: "true"
+    dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+    dev.schnelle.kub/snapshot-incluster-hourly: "true"
 deployment:
   env:
     - name: PGSSLROOTCERT

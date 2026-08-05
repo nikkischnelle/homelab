@@ -32,3 +32,37 @@ spec:
       dev.schnelle.kub/snapshot-type: "cron"
       dev.schnelle.kub/snapshot-schedule: "daily"
     snapshotClassName: linstor-snapshot-s3
+---
+apiVersion: snapscheduler.backube/v1
+kind: SnapshotSchedule
+metadata:
+  name: in-cluster-10-minutes
+spec:
+  retention:
+    expires: "24h"
+  schedule: "*/10 * * * *"
+  claimSelector:
+    matchLabels:
+      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+  snapshotTemplate:
+    labels:
+      dev.schnelle.kub/snapshot-type: "cron-incluster"
+      dev.schnelle.kub/snapshot-schedule: "10-minutes"
+    snapshotClassName: linstor-snapshot-incluster
+---
+apiVersion: snapscheduler.backube/v1
+kind: SnapshotSchedule
+metadata:
+  name: in-cluster-hourly
+spec:
+  retention:
+    expires: "168h"
+  schedule: "15 * * * *"
+  claimSelector:
+    matchLabels:
+      dev.schnelle.kub/snapshot-incluster-hourly: "true"
+  snapshotTemplate:
+    labels:
+      dev.schnelle.kub/snapshot-type: "cron-incluster"
+      dev.schnelle.kub/snapshot-schedule: "hourly"
+    snapshotClassName: linstor-snapshot-incluster

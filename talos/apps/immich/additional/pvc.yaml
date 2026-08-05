@@ -4,6 +4,11 @@ kind: PersistentVolumeClaim
 metadata:
   name: immich-photo-library
   namespace: immich
+  labels:
+    dev.schnelle.kub/snapshot-hourly: "true"
+    dev.schnelle.kub/snapshot-daily: "true"
+    dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
+    dev.schnelle.kub/snapshot-incluster-hourly: "true"
 spec:
   storageClassName: linstor-nvme
   accessModes:

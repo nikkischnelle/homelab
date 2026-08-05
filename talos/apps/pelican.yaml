@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: pelican-panel
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.5.3
+      targetRevision: 0.5.4
       helm:
         valueFiles:
           - $repo/talos/apps/pelican/values.yaml
