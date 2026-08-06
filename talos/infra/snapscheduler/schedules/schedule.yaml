@@ -39,7 +39,7 @@ metadata:
   name: in-cluster-10-minutes
 spec:
   retention:
-    expires: "24h"
+    expires: "90m"
   schedule: "*/10 * * * *"
   claimSelector:
     matchLabels:
@@ -56,7 +56,7 @@ metadata:
   name: in-cluster-hourly
 spec:
   retention:
-    expires: "168h"
+    expires: "48h"
   schedule: "15 * * * *"
   claimSelector:
     matchLabels:
