@@ -36,23 +36,6 @@ spec:
 apiVersion: snapscheduler.backube/v1
 kind: SnapshotSchedule
 metadata:
-  name: in-cluster-10-minutes
-spec:
-  retention:
-    expires: "90m"
-  schedule: "*/10 * * * *"
-  claimSelector:
-    matchLabels:
-      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
-  snapshotTemplate:
-    labels:
-      dev.schnelle.kub/snapshot-type: "cron-incluster"
-      dev.schnelle.kub/snapshot-schedule: "10-minutes"
-    snapshotClassName: linstor-snapshot-incluster
----
-apiVersion: snapscheduler.backube/v1
-kind: SnapshotSchedule
-metadata:
   name: in-cluster-hourly
 spec:
   retention:
