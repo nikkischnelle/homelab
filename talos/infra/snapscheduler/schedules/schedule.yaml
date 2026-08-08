@@ -5,7 +5,7 @@ metadata:
   name: hourly
 spec:
   retention:
-    expires: "28h"
+    expires: "28h45m"
   schedule: "0 * * * *"
   claimSelector:
     matchLabels:
@@ -22,7 +22,7 @@ metadata:
   name: daily
 spec:
   retention:
-    expires: "336h" # 14 days
+    expires: "336h45m" # 14 days
   schedule: "30 0 * * *"
   claimSelector:
     matchLabels:
@@ -39,8 +39,8 @@ metadata:
   name: in-cluster-hourly
 spec:
   retention:
-    expires: "48h"
-  schedule: "15 * * * *"
+    expires: "48h45m"
+  schedule: "30 * * * *"
   claimSelector:
     matchLabels:
       dev.schnelle.kub/snapshot-incluster-hourly: "true"
