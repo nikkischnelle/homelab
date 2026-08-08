@@ -187,7 +187,7 @@ services:
     network_mode: service:gluetun
   seerr:
     container_name: seerr
-    image: ghcr.io/seerr-team/seerr:v3.3.0
+    image: ghcr.io/seerr-team/seerr:v3.4.1
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
