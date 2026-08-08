@@ -7,6 +7,7 @@ spec:
   retention:
     expires: "28h45m"
   schedule: "0 * * * *"
+  disabled: true
   claimSelector:
     matchLabels:
       dev.schnelle.kub/snapshot-hourly: "true"
@@ -24,6 +25,7 @@ spec:
   retention:
     expires: "336h45m" # 14 days
   schedule: "30 0 * * *"
+  disabled: true
   claimSelector:
     matchLabels:
       dev.schnelle.kub/snapshot-daily: "true"
@@ -41,6 +43,7 @@ spec:
   retention:
     expires: "48h45m"
   schedule: "30 * * * *"
+  disabled: true
   claimSelector:
     matchLabels:
       dev.schnelle.kub/snapshot-incluster-hourly: "true"
