@@ -175,6 +175,22 @@ services:
     networks:
       servarrnetwork:
         ipv4_address: 172.39.0.4
+  questarr:
+    image: ghcr.io/doezer/questarr:v1.4.1
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /docker/questarr:/app/data
+      - /data:/data
+    environment:
+      - SQLITE_DB_PATH=/app/data/sqlite.db
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    ports:
+      - "5000:5000"
+    networks:
+      servarrnetwork:
+        ipv4_address: 172.39.0.5
   flaresolverr:
     image: ghcr.io/thephaseless/byparr:2.1.0
     container_name: flaresolverr
