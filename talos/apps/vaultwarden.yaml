@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: vaultwarden
       repoURL: https://guerzon.github.io/vaultwarden
-      targetRevision: 0.44.0
+      targetRevision: 0.46.0
       helm:
         valueFiles:
           - $repo/talos/apps/vaultwarden/values.yaml
