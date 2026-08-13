@@ -2,7 +2,7 @@
 apiVersion: policies.kyverno.io/v1
 kind: GeneratingPolicy
 metadata:
-  name: clone-all-snapshot-schedules
+  name: propagate-snapshot-schedules
 spec:
   evaluation:
     generateExisting:
@@ -11,17 +11,22 @@ spec:
       enabled: true
   matchConstraints:
     resourceRules:
-      - apiGroups: ['']
-        apiVersions: ['v1']
-        operations: ['CREATE', 'UPDATE']
-        resources: ['namespaces'] # for every namespace
+      - apiGroups:
+          - snapscheduler.backube
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - snapshotschedules
   matchConditions:
-    - name: exclude-system-namespaces
-      expression: "!(object.metadata.name in ['kube-system', 'cilium-secrets'])" # except these
+    - name: restrict-to-source-namespace
+      expression: 'object.metadata.namespace == "backube-snapscheduler"'
   variables:
-    - name: nsName
-      expression: 'object.metadata.name'
-    - name: sourceSchedules
-      expression: resource.List("snapscheduler.backube/v1", "snapshotschedules", "backube-snapscheduler") # get all snapschedules in backube-snapscheduler
+    - name: targetNamespaces
+      expression: >-
+        dyn(resource.List("v1", "namespaces", "").items).filter(ns, !(ns.metadata.name in ['kube-system', 'cilium-secrets', 'backube-snapscheduler']))
   generate:
-    - expression: generator.Apply(variables.nsName, [variables.sourceSchedules]) # and copy them into all selected namespaces
+    - expression: >-
+        variables.targetNamespaces.all(ns, generator.Apply(ns.metadata.name, [object]))
