@@ -26,7 +26,7 @@ spec:
         fsGroupChangePolicy: Always
       containers:
         - name: tickets-bot
-          image: ghcr.io/discord-tickets/bot:4.0.50@sha256:4d0c463217412dcf9e3d020e01e87b2fdfd435e5a6bb0c3f7035ef0d06496c89
+          image: ghcr.io/discord-tickets/bot:4.0.51@sha256:9326eaa122ee95065294abd779a4089bf593de1ee88f012c4645d959d2f647f7
           imagePullPolicy: IfNotPresent
           resources:
             requests:
