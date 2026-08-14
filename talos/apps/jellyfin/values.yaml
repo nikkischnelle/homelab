@@ -67,9 +67,13 @@ volumes:
   - name: my-media
     persistentVolumeClaim:
       claimName: jellyfin-media
+  - name: tmp
+    emptyDir: {}
 volumeMounts:
   - name: my-media
     mountPath: /mnt
+  - name: tmp
+    mountPath: /tmp
 persistence:
   config:
     enabled: true
