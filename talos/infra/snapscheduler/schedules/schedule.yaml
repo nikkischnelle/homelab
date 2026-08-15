@@ -25,7 +25,7 @@ spec:
   retention:
     expires: "168h" # 7 days
   schedule: "30 0 * * *"
-  disabled: false
+  disabled: true
   claimSelector:
     matchLabels:
       dev.schnelle.kub/snapshot-daily: "true"
