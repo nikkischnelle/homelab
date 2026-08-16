@@ -101,7 +101,7 @@ storageClasses:
       - noatime
       - nodiratime
     parameters:
-      linstor.csi.linbit.com/placementCount: "3"
+      linstor.csi.linbit.com/placementCount: "1"
       linstor.csi.linbit.com/storagePool: lvm-thin-nvme
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
@@ -118,7 +118,7 @@ storageClasses:
       - noatime
       - nodiratime
     parameters:
-      linstor.csi.linbit.com/placementCount: "2"
+      linstor.csi.linbit.com/placementCount: "1"
       linstor.csi.linbit.com/storagePool: lvm-thin-hdd
       linstor.csi.linbit.com/layerList: "drbd luks storage"
       linstor.csi.linbit.com/encryption: "true"
