@@ -2,7 +2,6 @@
 dataStorage:
   enabled: true
   requestedSize: 5Gi
-  className: linstor-nvme
 auth:
   enabled: true
   usersExistingSecret: "forgejo-valkey"

@@ -5,7 +5,7 @@ tls:
   subject:
     organization: "schnelle"
 volume:
-  storageClass: ceph-block-nvme
+  storageClass: longhorn
 backups:
   s3:
     bucket_name: "schnelle-zpsql-backups"

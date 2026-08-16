@@ -16,7 +16,6 @@ spec:
     required: true
   port: 3306
   storage:
-    storageClassName: linstor-nvme
     size: 5Gi
   resources:
     requests:

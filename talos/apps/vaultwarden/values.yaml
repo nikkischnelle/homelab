@@ -49,7 +49,6 @@ storage:
     name: vaultwarden-storage
     size: 10Gi
     keepPvc: true
-    class: linstor-nvme
     accessMode: ReadWriteMany
 serviceAccount:
   create: false

@@ -101,7 +101,6 @@ pelican:
       externalSecretName: *secret
       passwordKey: REDIS_PASSWORD
   dataPVC:
-    storageClassName: &storageClass linstor-nvme
     accessModes: &accessModes
       - ReadWriteMany
     size: 5Gi
@@ -111,7 +110,6 @@ pelican:
       dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
       dev.schnelle.kub/snapshot-incluster-hourly: "false"
   logsPVC:
-    storageClassName: *storageClass
     accessModes: *accessModes
     size: 2Gi
     labels:

@@ -78,7 +78,6 @@ persistence:
   config:
     enabled: true
     size: 16Gi
-    storageClass: linstor-nvme
     labels:
       dev.schnelle.kub/snapshot-hourly: "true"
       dev.schnelle.kub/snapshot-daily: "true"

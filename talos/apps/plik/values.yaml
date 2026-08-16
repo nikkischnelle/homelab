@@ -2,11 +2,9 @@
 kind: StatefulSet
 persistence:
   enabled: true
-  storageClassName: linstor-nvme
   size: 50Gi
 dbPersistence:
   enabled: true
-  storageClassName: linstor-nvme
 ingress:
   enabled: true
   className: traefik

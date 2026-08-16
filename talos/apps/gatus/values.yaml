@@ -98,7 +98,6 @@ gateway:
               - X-authentik-meta-version
 persistence:
   enabled: true
-  storageClass: linstor-nvme
   accessModes:
     - ReadWriteMany
   size: 5Gi

@@ -9,7 +9,6 @@ metadata:
     dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
     dev.schnelle.kub/snapshot-incluster-hourly: "false"
 spec:
-  storageClassName: linstor-nvme
   accessModes:
     - ReadWriteMany
   resources:

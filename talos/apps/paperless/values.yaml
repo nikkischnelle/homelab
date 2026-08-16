@@ -93,7 +93,6 @@ volumes:
     claimName: paperless-ngx-data
     mountPath: /usr/src/paperless/data
     accessMode: ReadWriteMany
-    className: linstor-nvme
     size: 5Gi
     labels:
       dev.schnelle.kub/snapshot-hourly: "true"
@@ -104,7 +103,6 @@ volumes:
     claimName: paperless-ngx-media
     mountPath: /usr/src/paperless/media
     accessMode: ReadWriteMany
-    className: linstor-nvme
     labels:
       dev.schnelle.kub/snapshot-hourly: "true"
       dev.schnelle.kub/snapshot-daily: "true"
@@ -115,7 +113,6 @@ volumes:
     claimName: paperless-ngx-export
     mountPath: /usr/src/paperless/export
     accessMode: ReadWriteMany
-    className: linstor-nvme
     size: 5Gi
     labels:
       dev.schnelle.kub/snapshot-hourly: "false"
