@@ -73,8 +73,6 @@ monitoring:
     enabled: true
 storageClasses:
   - name: linstor-nvme
-    annotations:
-      storageclass.kubernetes.io/is-default-class: "true"
     reclaimPolicy: Delete
     allowVolumeExpansion: true
     volumeBindingMode: WaitForFirstConsumer
