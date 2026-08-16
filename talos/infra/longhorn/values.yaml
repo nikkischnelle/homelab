@@ -1,0 +1,22 @@
+---
+networkPolicies:
+  enabled: true
+  restrictInternalTraffic: true
+persistence:
+  defaultClassReplicaCount: 1
+  dataEngine: v2
+defaultSettings:
+  createDefaultDiskLabeledNodes: true
+  v1DataEngine: false
+  v2DataEngine: true
+httproute:
+  enabled: true
+  parentRefs:
+    - name: cilium-internal
+      namespace: gateway
+      sectionName: https-wildcard-talos-schnelle-dev
+  hostnames:
+    - longhorn.talos.schnelle.dev
+metrics:
+  serviceMonitor:
+    enabled: true

@@ -16,4 +16,4 @@ config: # everything past here is the normal config used by the image factory
         - siderolabs/thunderbolt
         - siderolabs/util-linux-tools
         - siderolabs/drbd
-        - siderolabs/nfsd
+        - siderolabs/iscsi-tools

@@ -1,0 +1,33 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: longhorn
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operators"
+spec:
+  project: default
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: longhorn-system
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - repoURL: https://charts.longhorn.io
+      chart: longhorn
+      targetRevision: 1.12.1
+      helm:
+        valueFiles:
+          - $repo/talos/infra/longhorn/values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/longhorn/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

@@ -31,15 +31,6 @@ linstorSatelliteConfigurations:
         source:
           hostDevices:
             - /dev/disk/by-id/nvme-KINGSTON_OM8TAP41024K1-A00_50026B7384341702
-  - name: talos02-nvme-config
-    nodeSelector:
-      kubernetes.io/hostname: "talos02"
-    storagePools:
-      - name: lvm-thin-nvme
-        lvmThinPool: {}
-        source:
-          hostDevices:
-            - /dev/disk/by-id/nvme-WD_BLACK_SN850_Heatsink_1TB_215174470809
   - name: talos00-hdd-config
     nodeSelector:
       kubernetes.io/hostname: "talos00"
@@ -49,15 +40,6 @@ linstorSatelliteConfigurations:
         source:
           hostDevices:
             - /dev/disk/by-id/ata-ST16000NM001G-2KK103_ZL2KXAWT
-  - name: talos02-hdd-config
-    nodeSelector:
-      kubernetes.io/hostname: "talos02"
-    storagePools:
-      - name: lvm-thin-hdd
-        lvmThinPool: {}
-        source:
-          hostDevices:
-            - /dev/disk/by-id/ata-ST16000NM001G-2KK103_ZL2KS6WY
   - name: talos-loader-override # https://piraeus.io/docs/stable/how-to/talos/#configure-the-drbd-module-loader
     podTemplate:
       spec:

@@ -50,3 +50,12 @@ addresses:
 routes:
   - destination: 10.20.20.101/32
     metric: 10
+---
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: longhorn
+provisioning:
+  diskSelector:
+    match: disk.transport == 'nvme' && !system_disk
+  minSize: 500GB
+  maxSize: 4TB

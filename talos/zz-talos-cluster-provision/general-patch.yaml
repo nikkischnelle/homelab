@@ -38,15 +38,20 @@ machine:
   udev:
     rules:
       - SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="44", MODE="0660"
+  sysctls:
+    vm.nr_hugepages: "1024"
   kernel:
     modules:
       - name: thunderbolt
       - name: thunderbolt_net
-      - name: nfsd
       - name: drbd
         parameters:
           - usermode_helper=disabled
       - name: dm-thin-pool
+      - name: nvme_tcp
+      - name: vfio_pci
+      - name: uio_pci_generic
+      - name: ublk_drv
 ---
 apiVersion: v1alpha1
 kind: Layer2VIPConfig

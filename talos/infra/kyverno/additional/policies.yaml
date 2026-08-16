@@ -32,6 +32,7 @@ spec:
                       - nfd
                       - piraeus-datastore
                       - alloy
+                      - longhorn-system
             disallow-host-ports: *defaultExclude
             disallow-host-path: *defaultExclude
             disallow-privileged-containers: *defaultExclude
