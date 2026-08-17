@@ -2,7 +2,6 @@
 enableJsonLogging: true
 configGeneral:
   kubernetes_use_configmaps: true
-  min_instances: 2
 configKubernetes:
   inherited_labels:
     - dev.schnelle.kub/allow-readwrite-root
