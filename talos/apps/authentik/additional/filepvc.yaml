@@ -4,9 +4,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: authentik-files
   namespace: authentik
-  labels:
-    dev.schnelle.kub/snapshot-daily: "true"
-    dev.schnelle.kub/snapshot-incluster-hourly: "true"
 spec:
   accessModes:
     - ReadWriteMany

@@ -30,7 +30,6 @@ spec:
                     namespaces:
                       - kube-system
                       - nfd
-                      - piraeus-datastore
                       - alloy
                       - longhorn-system
             disallow-host-ports: *defaultExclude

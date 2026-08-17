@@ -94,36 +94,16 @@ volumes:
     mountPath: /usr/src/paperless/data
     accessMode: ReadWriteMany
     size: 5Gi
-    labels:
-      dev.schnelle.kub/snapshot-hourly: "true"
-      dev.schnelle.kub/snapshot-daily: "true"
-      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
-      dev.schnelle.kub/snapshot-incluster-hourly: "false"
   - name: media
     claimName: paperless-media
     mountPath: /usr/src/paperless/media
     accessMode: ReadWriteMany
-    labels:
-      dev.schnelle.kub/snapshot-hourly: "true"
-      dev.schnelle.kub/snapshot-daily: "true"
-      dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
-      dev.schnelle.kub/snapshot-incluster-hourly: "false"
     size: 5Gi
   - name: export
     claimName: paperless-ngx-export
     mountPath: /usr/src/paperless/export
     accessMode: ReadWriteMany
     size: 5Gi
-    labels:
-      dev.schnelle.kub/snapshot-hourly: "false"
-      dev.schnelle.kub/snapshot-daily: "true"
-      dev.schnelle.kub/snapshot-incluster-10-minutes: "false"
-      dev.schnelle.kub/snapshot-incluster-hourly: "true"
   - name: consume
     mountPath: /usr/src/paperless/consume
     emptyDir: {}
-    labels:
-      dev.schnelle.kub/snapshot-hourly: "false"
-      dev.schnelle.kub/snapshot-daily: "false"
-      dev.schnelle.kub/snapshot-incluster-10-minutes: "false"
-      dev.schnelle.kub/snapshot-incluster-hourly: "false"
