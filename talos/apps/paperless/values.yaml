@@ -90,7 +90,7 @@ resources:
     memory: 1280Mi
 volumes:
   - name: data
-    claimName: paperless-ngx-data
+    claimName: paperless-data
     mountPath: /usr/src/paperless/data
     accessMode: ReadWriteMany
     size: 5Gi
@@ -100,7 +100,7 @@ volumes:
       dev.schnelle.kub/snapshot-incluster-10-minutes: "true"
       dev.schnelle.kub/snapshot-incluster-hourly: "false"
   - name: media
-    claimName: paperless-ngx-media
+    claimName: paperless-media
     mountPath: /usr/src/paperless/media
     accessMode: ReadWriteMany
     labels:
