@@ -46,7 +46,7 @@ adminToken:
   existingSecretKey: adminToken
 storage:
   data:
-    name: vaultwarden-storage
+    name: storage
     size: 10Gi
     keepPvc: true
     accessMode: ReadWriteMany
