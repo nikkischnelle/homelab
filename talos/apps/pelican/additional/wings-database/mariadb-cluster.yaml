@@ -8,10 +8,10 @@ spec:
   inheritMetadata:
     annotations:
       io.cilium/lb-ipam-ips: "10.200.255.65"
-  bootstrapFrom:
-    backupRef:
-      name: pelican-wings-mariadb-backup
-      kind: PhysicalBackup
+  # bootstrapFrom:
+  #   backupRef:
+  #     name: pelican-wings-mariadb-backup
+  #     kind: PhysicalBackup
   rootPasswordSecretKeyRef:
     name: pelican-wings-mariadb-secret
     key: root-password

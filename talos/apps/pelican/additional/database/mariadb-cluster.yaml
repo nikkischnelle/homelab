@@ -4,10 +4,10 @@ kind: MariaDB
 metadata:
   name: pelican-panel-mariadb
 spec:
-  bootstrapFrom:
-    backupRef:
-      name: pelican-panel-mariadb-backup
-      kind: PhysicalBackup
+  # bootstrapFrom:
+  #   backupRef:
+  #     name: pelican-panel-mariadb-backup
+  #     kind: PhysicalBackup
   rootPasswordSecretKeyRef:
     name: pelican-panel-mariadb-secret
     key: root-password
