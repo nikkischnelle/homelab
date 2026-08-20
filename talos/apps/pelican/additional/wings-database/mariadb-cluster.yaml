@@ -82,6 +82,6 @@ spec:
     rollingUpdate:
       maxUnavailable: 1
   metrics:
-    enabled: true
+    enabled: false
     exporter:
       securityContext: *secContext
