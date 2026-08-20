@@ -104,9 +104,11 @@ pelican:
     accessModes: &accessModes
       - ReadWriteMany
     size: 5Gi
+    storageClassName: longhorn
   logsPVC:
     accessModes: *accessModes
     size: 2Gi
+    storageClassName: longhorn
   backup:
     s3:
       enabled: true
