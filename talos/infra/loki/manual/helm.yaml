@@ -50,6 +50,10 @@ spec:
                   period: 24h
           ingester:
             chunk_encoding: snappy
+            max_chunk_age: 30m
+            chunk_idle_period: 30m
+            wal:
+              checkpoint_duration: 30m
           querier:
             max_concurrent: 6
           pattern_ingester:
