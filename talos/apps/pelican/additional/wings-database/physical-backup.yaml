@@ -26,3 +26,18 @@ spec:
         key: secretAccessKey
       tls:
         enabled: true
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 100m
+    limits:
+      memory: 512Mi
+  securityContext:
+    capabilities:
+      drop: [ALL]
+    privileged: false
+    allowPrivilegeEscalation: false
+    runAsUser: 100000
+    runAsGroup: 100000
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
