@@ -83,3 +83,12 @@ encryption:
   keys:
     - tpm: {}
       slot: 0
+---
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: longhorn
+provisioning:
+  diskSelector:
+    match: disk.transport == 'nvme' && !system_disk
+  minSize: 500GB
+  maxSize: 4TB
