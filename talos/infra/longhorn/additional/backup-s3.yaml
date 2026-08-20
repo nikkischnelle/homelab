@@ -1,0 +1,16 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: hetzner-s3-backup
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: hetzner-s3-backup
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: "432dc34e-3ea8-48e8-a264-b4ac011a6add"

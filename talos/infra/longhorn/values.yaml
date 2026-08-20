@@ -9,6 +9,9 @@ defaultSettings:
   createDefaultDiskLabeledNodes: true
   v1DataEngine: false
   v2DataEngine: true
+defaultBackupStore:
+  backupTarget: s3://schnelle-longhorn@eu-central/
+  backupTargetCredentialSecret: hetzner-s3-backup
 httproute:
   enabled: true
   parentRefs:
