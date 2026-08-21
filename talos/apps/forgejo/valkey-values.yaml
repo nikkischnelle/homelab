@@ -8,3 +8,7 @@ auth:
   aclUsers:
     default:
       permissions: "~* &* +@all"
+resources:
+  requests:
+    cpu: 5m
+    memory: 10Mi

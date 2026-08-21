@@ -1,3 +1,9 @@
 ---
 redisStandalone:
   name: "immich-redis"
+  resources:
+    requests:
+      memory: 10Mi
+      cpu: 10m
+    limits:
+      memory: 512Mi

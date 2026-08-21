@@ -41,12 +41,12 @@ spec:
                   name: jellyfin-exporter-token
                   key: token
           resources:
+            requests:
+              cpu: "1m"
+              memory: "15Mi"
             limits:
               cpu: "100m"
               memory: "128Mi"
-            requests:
-              cpu: "50m"
-              memory: "64Mi"
           securityContext:
             runAsUser: 1000000000
             runAsGroup: 1000000000

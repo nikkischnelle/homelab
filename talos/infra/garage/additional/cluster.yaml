@@ -14,8 +14,20 @@ spec:
       size: 10Gi
     data:
       size: 100Gi
+    resources:
+      requests:
+        cpu: 5m
+        memory: 7Mi
+      limits:
+        memory: 512Mi
   gateway:
     replicas: 2
+    resources:
+      requests:
+        cpu: 30m
+        memory: 6Mi
+      limits:
+        memory: 256Mi
   network:
     rpcBindPort: 3901
     service:

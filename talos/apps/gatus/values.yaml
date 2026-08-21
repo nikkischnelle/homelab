@@ -103,10 +103,10 @@ persistence:
   size: 5Gi
 resources:
   requests:
-    memory: 40Mi
-    cpu: 100m
+    memory: 45Mi
+    cpu: 2m
   limits:
-    memory: 128Mi
+    memory: 256Mi
 podSecurityContext:
   fsGroup: 65534
 securityContext:

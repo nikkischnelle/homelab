@@ -29,10 +29,10 @@ spec:
           imagePullPolicy: IfNotPresent
           resources:
             requests:
-              memory: 64Mi
-              cpu: 10m
+              memory: 3Mi
+              cpu: 2m
             limits:
-              memory: 512Mi
+              memory: 128Mi
           securityContext:
             runAsUser: 10000
             runAsGroup: 10000

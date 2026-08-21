@@ -16,7 +16,25 @@ bitwarden-sdk-server:
       type: RuntimeDefault
   resources:
     requests:
-      cpu: 100m
-      memory: 128Mi
+      cpu: 5m
+      memory: 20Mi
     limits:
-      memory: 256Mi
+      memory: 128Mi
+resources:
+  requests:
+    cpu: 5m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+webhook:
+  requests:
+    cpu: 1m
+    memory: 36Mi
+  limits:
+    memory: 128Mi
+certController:
+  requests:
+    cpu: 1m
+    memory: 48Mi
+  limits:
+    memory: 256Mi

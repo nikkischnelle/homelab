@@ -5,11 +5,11 @@ backend:
     tag: "feature-container-build"
   resources:
     requests:
-      memory: "128Mi"
-      cpu: "100m"
+      memory: "90Mi"
+      cpu: "10m"
     limits:
       memory: "512Mi"
-      cpu: "500m"
+      cpu: 1
   serviceAccount:
     create: false
     automount: false
@@ -53,9 +53,11 @@ frontend:
     tag: "feature-container-build"
   resources:
     requests:
-      memory: 20Mi
+      memory: 15Mi
+      cpu: 1m
     limits:
       memory: 128Mi
+      cpu: 1
   serviceAccount:
     create: false
     automount: false

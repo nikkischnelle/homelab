@@ -8,9 +8,10 @@ users: []
 databases: []
 resources:
   requests:
-    cpu: 100m
-    memory: 64Mi
+    cpu: 20m
+    memory: 50Mi
   limits:
+    cpu: ~
     memory: 256Mi
 preparedDatabases:
   app:

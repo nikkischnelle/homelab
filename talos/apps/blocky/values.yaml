@@ -145,7 +145,7 @@ affinity:
         topologyKey: kubernetes.io/hostname
 resources:
   requests:
-    cpu: 200m
+    cpu: 50m
     memory: 64Mi
   limits:
     memory: 128Mi

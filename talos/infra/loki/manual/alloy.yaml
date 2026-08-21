@@ -123,7 +123,7 @@ spec:
         alloy:
           resources:
             requests:
-              memory: 256Mi
+              memory: 400Mi
               cpu: 50m
             limits:
               memory: 1Gi

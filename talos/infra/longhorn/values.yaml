@@ -9,6 +9,37 @@ defaultSettings:
   createDefaultDiskLabeledNodes: true
   v1DataEngine: false
   v2DataEngine: true
+  systemManagedCSIComponentsResourceLimits: |
+    {
+      "csi-attacher": {
+        "requests": {"cpu": "1m", "memory": "45Mi"},
+        "limits": {"memory": "256Mi"}
+      },
+      "csi-provisioner": {
+        "requests": {"cpu": "1m", "memory": "45Mi"},
+        "limits": {"memory": "256Mi"}
+      },
+      "csi-resizer": {
+        "requests": {"cpu": "1m", "memory": "45Mi"},
+        "limits": {"memory": "128Mi"}
+      },
+      "csi-snapshotter": {
+        "requests": {"cpu": "1m", "memory": "45Mi"},
+        "limits": {"memory": "128Mi"}
+      },
+      "longhorn-csi-plugin": {
+        "requests": {"cpu": "1m", "memory": "35Mi"},
+        "limits": {"memory": "256Mi"}
+      },
+      "node-driver-registrar": {
+        "requests": {"cpu": "1m", "memory": "64Mi"},
+        "limits": {"memory": "128Mi"}
+      },
+      "longhorn-liveness-probe": {
+        "requests": {"cpu": "1m", "memory": "64Mi"},
+        "limits": {"memory": "128Mi"}
+      }
+    }
 defaultBackupStore:
   backupTarget: s3://schnelle-longhorn@eu-central/
   backupTargetCredentialSecret: hetzner-s3-backup
@@ -23,3 +54,8 @@ httproute:
 metrics:
   serviceMonitor:
     enabled: true
+longhornManager:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 270Mi

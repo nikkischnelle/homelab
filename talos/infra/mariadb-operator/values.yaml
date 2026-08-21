@@ -14,9 +14,27 @@ securityContext: &secContext
   allowPrivilegeEscalation: false
   seccompProfile:
     type: RuntimeDefault
+resources:
+  requests:
+    cpu: 10m
+    memory: 320Mi
+  limits:
+    memory: 1Gi
 webhook:
   podSecurityContext: *podSecContext
   securityContext: *secContext
+  resources:
+    requests:
+      cpu: 1m
+      memory: 25Mi
+    limits:
+      memory: 256Mi
 certController:
   podSecurityContext: *podSecContext
   securityContext: *secContext
+  resources:
+    requests:
+      cpu: 1m
+      memory: 40Mi
+    limits:
+      memory: 256Mi
