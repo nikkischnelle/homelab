@@ -4,6 +4,7 @@ volume:
   size: "8Gi"
 postgresql:
   version: "18"
+allowPasswordAuthentication: true
 users: []
 databases: []
 resources:
