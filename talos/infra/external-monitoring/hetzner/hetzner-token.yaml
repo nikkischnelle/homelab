@@ -3,7 +3,7 @@ apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: hetzner-grafana-secret
-  namespace: monitoring
+  namespace: grafana
 spec:
   refreshInterval: 30m0s
   secretStoreRef:

@@ -15,7 +15,7 @@ spec:
   project: default
   destination:
     server: https://kubernetes.default.svc
-    namespace: monitoring
+    namespace: grafana
   sources:
     - repoURL: "https://github.com/nikkischnelle/homelab"
       targetRevision: HEAD

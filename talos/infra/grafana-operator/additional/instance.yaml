@@ -3,17 +3,11 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: Grafana
 metadata:
   name: grafana
-  namespace: monitoring
   labels:
     dashboards: "grafana"
-    dev.schnelle.kub/backup: "hourly"
-  annotations:
-    cert-manager.io/cluster-issuer: hetzner-acme
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
 spec:
-  # renovate: depName=docker.io/grafana/grafana
-  version: 12.3.2
+  # renovate: datasource=docker depName=ghcr.io/grafana/grafana
+  version: 13.2.0
   disableDefaultAdminSecret: false
   config:
     log:
@@ -44,27 +38,6 @@ spec:
       resources:
         requests:
           storage: 5Gi
-  ingress:
-    spec:
-      ingressClassName: traefik
-      rules:
-        - host: &grafanaUrl1 grafana.talos.schnelle.dev
-          http: &grafana-http
-            paths:
-              - backend:
-                  service:
-                    name: grafana-service
-                    port:
-                      number: 3000
-                path: /
-                pathType: Prefix
-        - host: &grafanaUrl2 grafana.schnelle.dev
-          http: *grafana-http
-      tls:
-        - hosts:
-            - *grafanaUrl1
-            - *grafanaUrl2
-          secretName: grafana-tls
   httpRoute:
     spec:
       parentRefs:

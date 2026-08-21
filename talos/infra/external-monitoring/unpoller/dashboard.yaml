@@ -3,7 +3,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaFolder
 metadata:
   name: unifi
-  namespace: monitoring
+  namespace: grafana
 spec:
   instanceSelector:
     matchLabels:
@@ -14,7 +14,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: unpoller-client-dpi
-  namespace: monitoring
+  namespace: grafana
 spec:
   folderRef: unifi
   instanceSelector:
@@ -29,7 +29,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: unpoller-sites
-  namespace: monitoring
+  namespace: grafana
 spec:
   folderRef: unifi
   instanceSelector:
@@ -44,7 +44,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: unpoller-usw
-  namespace: monitoring
+  namespace: grafana
 spec:
   folderRef: unifi
   instanceSelector:
@@ -59,7 +59,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: unpoller-usg
-  namespace: monitoring
+  namespace: grafana
 spec:
   folderRef: unifi
   instanceSelector:
@@ -74,7 +74,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: unpoller-uap
-  namespace: monitoring
+  namespace: grafana
 spec:
   folderRef: unifi
   instanceSelector:
@@ -89,7 +89,7 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: unpoller-clients
-  namespace: monitoring
+  namespace: grafana
 spec:
   folderRef: unifi
   instanceSelector:
