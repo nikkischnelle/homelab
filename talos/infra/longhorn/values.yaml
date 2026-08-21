@@ -3,7 +3,7 @@ networkPolicies:
   enabled: true
   restrictInternalTraffic: true
 persistence:
-  defaultClassReplicaCount: 1
+  createStorageClass: false
   dataEngine: v2
 defaultSettings:
   createDefaultDiskLabeledNodes: true

@@ -44,14 +44,12 @@ machine:
     modules:
       - name: thunderbolt
       - name: thunderbolt_net
-      - name: drbd
-        parameters:
-          - usermode_helper=disabled
       - name: dm-thin-pool
       - name: nvme_tcp
       - name: vfio_pci
       - name: uio_pci_generic
       - name: ublk_drv
+      - name: dm_crypt
 ---
 apiVersion: v1alpha1
 kind: Layer2VIPConfig
