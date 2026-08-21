@@ -31,6 +31,9 @@ prometheusOperator:
       memory: "32Mi"
     limits:
       memory: "128Mi"
+  networkPolicy:
+    enabled: true
+    flavor: cilium
 prometheus:
   prometheusSpec:
     podMonitorSelectorNilUsesHelmValues: false
