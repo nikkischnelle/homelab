@@ -41,7 +41,9 @@ spec:
   httpRoute:
     spec:
       parentRefs:
-        - name: cilium
+        - group: gateway.networking.k8s.io
+          kind: Gateway
+          name: cilium
           namespace: gateway
           sectionName: wildcard
       hostnames:
