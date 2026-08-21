@@ -19,6 +19,16 @@ spec:
     targetRevision: 7.3.0
     helm:
       valuesObject:
+        networkPolicy:
+          enabled: true
+          flavor: cilium
+          metrics:
+            namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: monitoring
+            podSelector:
+              matchLabels:
+                instance: prometheus-kube-prometheus-prometheus
         global:
           extraEnvFrom:
             - secretRef:

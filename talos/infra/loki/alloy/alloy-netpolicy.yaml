@@ -47,7 +47,7 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: monitoring
+            k8s:io.kubernetes.pod.namespace: loki
             app.kubernetes.io/instance: loki
             app.kubernetes.io/name: loki
             app.kubernetes.io/component: gateway
