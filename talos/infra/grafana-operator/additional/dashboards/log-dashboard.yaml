@@ -132,7 +132,7 @@ spec:
               "sort": "none"
             }
           },
-          "pluginVersion": "12.3.0",
+          "pluginVersion": "12.3.2",
           "targets": [
             {
               "datasource": {
@@ -188,7 +188,7 @@ spec:
             "sortOrder": "Descending",
             "wrapLogMessage": true
           },
-          "pluginVersion": "12.3.0",
+          "pluginVersion": "12.3.2",
           "targets": [
             {
               "datasource": {
@@ -233,65 +233,7 @@ spec:
             "sortOrder": "Descending",
             "wrapLogMessage": true
           },
-          "pluginVersion": "12.3.0",
-          "targets": [
-            {
-              "datasource": {
-                "type": "loki",
-                "uid": "${Datasource}"
-              },
-              "direction": "backward",
-              "editorMode": "code",
-              "expr": "{cluster=~\"$cluster\", namespace=~\"$namespace\", service_name=~\"$service_name\"} != `Error configuring TLS` or `[watchdog.executeEndpoint] Monitored group=` != `GET /loki/api/v1` | logfmt | __error__=`` | detected_level !~ `(info|unknown|debug)`",
-              "queryType": "range",
-              "refId": "A"
-            }
-          ],
-          "title": "Errors and Warnings",
-          "type": "logs"
-        },
-        {
-          "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 22
-          },
-          "id": 6,
-          "panels": [],
-          "title": "Aimsub",
-          "type": "row"
-        },
-        {
-          "datasource": {
-            "type": "loki",
-            "uid": "${Datasource}"
-          },
-          "fieldConfig": {
-            "defaults": {},
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 12,
-            "w": 17,
-            "x": 7,
-            "y": 23
-          },
-          "id": 4,
-          "options": {
-            "dedupStrategy": "exact",
-            "enableInfiniteScrolling": false,
-            "enableLogDetails": true,
-            "prettifyLogMessage": false,
-            "showCommonLabels": false,
-            "showControls": false,
-            "showLabels": false,
-            "showTime": true,
-            "sortOrder": "Descending",
-            "wrapLogMessage": true
-          },
-          "pluginVersion": "12.3.0",
+          "pluginVersion": "12.3.2",
           "targets": [
             {
               "datasource": {
@@ -424,5 +366,5 @@ spec:
       "timezone": "browser",
       "title": "Log-Analytics",
       "uid": "cab8c744-2165-4771-89e7-947522f9e10d",
-      "version": 4
+      "version": 2
     }
