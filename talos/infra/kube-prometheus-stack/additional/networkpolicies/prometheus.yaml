@@ -1,0 +1,55 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: prometheus
+spec:
+  endpointSelector:
+    matchLabels: &labels
+      app.kubernetes.io/instance: prometheus-kube-prometheus-prometheus
+      app.kubernetes.io/name: prometheus
+  ingress:
+    - fromEntities:
+        - remote-node
+        - host
+      toPorts:
+        - ports:
+            - port: "9090"
+              protocol: "TCP"
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: grafana
+            app: grafana
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "9090"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels: *labels
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egress:
+    - toEntities:
+        - kube-apiserver
+        - cluster
+        - host
+        - remote-node
+    - toCIDR:
+        - 10.20.33.13/32
+      toPorts:
+        - ports:
+            - port: "9130"
+              protocol: "TCP"
+    - toCIDR:
+        - 10.20.10.6/32
+      toPorts:
+        - ports:
+            - port: "9221"
+              protocol: "TCP"
