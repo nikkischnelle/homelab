@@ -29,7 +29,7 @@ defaultSettings:
       },
       "longhorn-csi-plugin": {
         "requests": {"cpu": "1m", "memory": "35Mi"},
-        "limits": {"memory": "256Mi"}
+        "limits": {"memory": "2Gi"}
       },
       "node-driver-registrar": {
         "requests": {"cpu": "1m", "memory": "64Mi"},
