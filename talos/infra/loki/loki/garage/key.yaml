@@ -3,7 +3,6 @@ apiVersion: garage.rajsingh.info/v1beta1
 kind: GarageKey
 metadata:
   name: loki-bucket-key
-  namespace: monitoring
 spec:
   clusterRef:
     name: garage

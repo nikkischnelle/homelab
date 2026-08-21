@@ -7,9 +7,9 @@ metadata:
 spec:
   from:
     - kind: GarageKey
-      namespace: monitoring
+      namespace: loki
     - kind: GarageBucket
-      namespace: monitoring
+      namespace: loki
   to:
     - kind: GarageCluster
       name: garage

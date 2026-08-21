@@ -10,14 +10,14 @@ spec:
   project: default
   destination:
     server: https://kubernetes.default.svc
-    namespace: default
+    namespace: loki
   syncPolicy:
     automated: {}
     syncOptions:
       - CreateNamespace=true
   sources:
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: talos/infra/loki/manual
+      path: talos/infra/loki
       targetRevision: HEAD
       directory:
         recurse: true

@@ -37,13 +37,9 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchName: "maxmind.com"
               - matchPattern: "**.cluster.local"
-              - matchPattern: "**.maxmind.com"
               - matchPattern: "**.cloudflarestorage.com"
     - toFQDNs:
-        - matchName: "maxmind.com"
-        - matchPattern: "**.maxmind.com"
         - matchPattern: "**.cloudflarestorage.com"
       toPorts:
         - ports:

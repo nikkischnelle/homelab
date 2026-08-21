@@ -3,8 +3,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaFolder
 metadata:
   name: loki
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   instanceSelector:
     matchLabels:
       dashboards: "grafana"
@@ -14,8 +14,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-chunks-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -28,8 +28,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-deletion-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -42,8 +42,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-logs-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -56,8 +56,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-mixin-recording-rules-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -70,8 +70,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-operational-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -84,8 +84,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-reads-resources-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -98,8 +98,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-reads-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -112,8 +112,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-retention-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -126,8 +126,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-writes-resources-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
@@ -140,8 +140,8 @@ apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
 metadata:
   name: loki-writes-dashboard
-  namespace: monitoring
 spec:
+  allowCrossNamespaceImport: true
   folderRef: loki
   instanceSelector:
     matchLabels:
