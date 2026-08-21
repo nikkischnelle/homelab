@@ -75,6 +75,14 @@ grafana:
     matchLabels:
       dashboards: "grafana"
 alertmanager:
+  networkPolicy:
+    enabled: true
+    policyTypes:
+      - Ingress
+      - Egress
+    egress:
+      enabled: true
+    enableClusterRules: true
   alertmanagerSpec:
     useExistingSecret: true
     configSecret: alertmanager-configuration
