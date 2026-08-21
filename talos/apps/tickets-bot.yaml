@@ -26,7 +26,7 @@ spec:
         recurse: true
     - chart: postgres
       repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
-      targetRevision: 0.7.2
+      targetRevision: 0.7.4
       helm:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
