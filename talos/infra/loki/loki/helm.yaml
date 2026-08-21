@@ -140,4 +140,4 @@ spec:
             enabled: false
         chunksCache:
           enabled: true
-          allocatedMemory: 2048
+          allocatedMemory: 4096
