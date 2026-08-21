@@ -1,0 +1,132 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaAlertRuleGroup
+metadata:
+  name: nvme-temperature
+spec:
+  folderRef: alerts
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  interval: 1m
+  rules:
+    - uid: afvr7x2oa2ku8d
+      title: CPU Temperature
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: prometheus
+          model:
+            datasource:
+              type: prometheus
+              uid: prometheus
+            editorMode: code
+            expr: |-
+              max by (nodename) ((node_hwmon_temp_celsius{chip="platform_coretemp_0"} > 0)
+                * on(instance) group_left(nodename) node_uname_info{})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 95
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      dashboardUid: nivqc7p
+      panelId: 8
+      noDataState: NoData
+      execErrState: Error
+      for: 5m
+      labels:
+        receiver: Discord
+      annotations:
+        description: One or more node(s) have a high CPU temperature!
+        summary: High CPU Temperature
+      isPaused: false
+    - uid: efvr845r8sf7kd
+      title: Nvme Max Temperature
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: prometheus
+          model:
+            datasource:
+              type: prometheus
+              uid: prometheus
+            editorMode: code
+            expr: |-
+              max by (nodename) ((node_hwmon_temp_celsius{chip=~"nvme.*"} > 0)
+                * on(instance) group_left(nodename) node_uname_info{})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 90
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      dashboardUid: nivqc7p
+      panelId: 9
+      noDataState: NoData
+      execErrState: Error
+      for: 5m
+      annotations:
+        description: One of the nodes' nvme drives are at a high temperature!
+        summary: High NVMe Temperature
+      labels:
+        receiver: Discord
+      isPaused: false
