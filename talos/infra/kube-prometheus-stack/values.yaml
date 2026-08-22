@@ -91,6 +91,13 @@ alertmanager:
     useExistingSecret: true
     configSecret: alertmanager-configuration
     replicas: 3
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: longhorn-fewer-replicas-no-backup
+          resources:
+            requests:
+              storage: 1Gi
     resources:
       requests:
         cpu: "50m"
