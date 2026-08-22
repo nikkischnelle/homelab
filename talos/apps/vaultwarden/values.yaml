@@ -46,7 +46,7 @@ adminToken:
   existingSecretKey: adminToken
 storage:
   data:
-    name: storage
+    name: vault-storage
     size: 1Gi
     keepPvc: true
     accessMode: ReadWriteMany
