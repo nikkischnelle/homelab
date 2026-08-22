@@ -10,8 +10,6 @@ global:
     - name: client-cert
       mountPath: /pgcerts
       readOnly: true
-    - name: files
-      mountPath: /data
     - name: email-secrets
       mountPath: /secrets/email
       readOnly: true
@@ -26,9 +24,6 @@ global:
       secret:
         secretName: qc-authentik-postgres-authentik-cert
         defaultMode: 0600
-    - name: files
-      persistentVolumeClaim:
-        claimName: authentik-files
     - name: email-secrets
       secret:
         secretName: authentik-email-secret
