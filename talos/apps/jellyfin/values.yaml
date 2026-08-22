@@ -77,10 +77,14 @@ volumeMounts:
 persistence:
   config:
     enabled: true
-    size: 16Gi
+    size: 10Gi
     storageClass: longhorn
   media:
     enabled: false
+  cache:
+    enabled: true
+    size: 20Gi
+    storageClass: longhorn-fewer-replicas
 metrics:
   enabled: false
   serviceMonitor:
