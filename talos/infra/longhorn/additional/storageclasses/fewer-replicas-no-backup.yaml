@@ -11,6 +11,7 @@ parameters:
   backupTargetName: none
   dataEngine: v2
   dataLocality: disabled
+  recurringJobSelector: '[{"name":"no-backup", "isGroup":true}]'
   fromBackup: ""
   fsType: ext4
   numberOfReplicas: "2"
