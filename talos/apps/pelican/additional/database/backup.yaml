@@ -1,6 +1,6 @@
 ---
 apiVersion: k8s.mariadb.com/v1alpha1
-kind: PhysicalBackup
+kind: Backup
 metadata:
   name: pelican-panel-mariadb-backup
   labels:
@@ -15,7 +15,6 @@ spec:
   schedule:
     cron: "*/30 * * * *"
     suspend: false
-    immediate: true
   compression: gzip
   maxRetention: 720h
   storage:
@@ -31,12 +30,25 @@ spec:
         key: secretAccessKey
       tls:
         enabled: true
+  stagingStorage:
+    persistentVolumeClaim:
+      storageClassName: longhorn-fewer-replicas-no-backup
+      resources:
+        requests:
+          storage: 5Gi
+      accessModes:
+        - ReadWriteOnce
   resources:
     requests:
       memory: 128Mi
       cpu: 100m
     limits:
       memory: 512Mi
+  args:
+    - --single-transaction
+    - --all-databases
+    - --verbose
+  logLevel: debug
   securityContext:
     capabilities:
       drop: [ALL]
