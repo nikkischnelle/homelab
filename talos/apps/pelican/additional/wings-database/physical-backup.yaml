@@ -37,7 +37,7 @@ spec:
       drop: [ALL]
     privileged: false
     allowPrivilegeEscalation: false
-    runAsUser: 100000
-    runAsGroup: 100000
+    runAsUser: 2000001
+    runAsGroup: 2000001
     runAsNonRoot: true
-    readOnlyRootFilesystem: true
+    readOnlyRootFilesystem: false
