@@ -1,0 +1,14 @@
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: daily-backup
+spec:
+  cron: "10 2 * * *"
+  task: "backup"
+  groups:
+    - backup
+  retain: 7
+  concurrency: 2
+  parameters:
+    full-backup-interval: "3"

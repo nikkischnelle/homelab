@@ -1,0 +1,12 @@
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: daily-system-backup
+spec:
+  cron: "35 4 * * *"
+  task: "system-backup"
+  concurrency: 2
+  retain: 14
+  parameters:
+    volume-backup-policy: if-not-present
