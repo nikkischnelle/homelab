@@ -72,9 +72,6 @@ spec:
         - matchLabels:
             dev.schnelle.kub/type: database
             dev.schnelle.kub/part-of: pelican
-        - matchLabels:
-            dev.schnelle.kub/type: wings-database
-            dev.schnelle.kub/part-of: pelican
       toPorts:
         - ports:
             - port: "3306"
@@ -157,7 +154,7 @@ spec:
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
-  name: pelican-mariadb-physical-backup
+  name: pelican-mariadb-backup
   namespace: pelican
 spec:
   endpointSelector:
@@ -231,59 +228,3 @@ spec:
   egress:
     - toEndpoints:
         - matchLabels: *instance
----
-apiVersion: "cilium.io/v2"
-kind: CiliumNetworkPolicy
-metadata:
-  name: pelican-mariadb-wings
-  namespace: pelican
-spec:
-  endpointSelector:
-    matchLabels: &dbInstance
-      dev.schnelle.kub/type: wings-database
-      dev.schnelle.kub/part-of: pelican
-  enableDefaultDeny:
-    egress: true
-    ingress: true
-  ingress:
-    - fromEndpoints:
-        - matchLabels: &operator
-            k8s:io.kubernetes.pod.namespace: mariadb-operator
-            app.kubernetes.io/instance: mariadb-operator
-            app.kubernetes.io/name: mariadb-operator
-        - matchLabels:
-            dev.schnelle.kub/part-of: pelican
-            dev.schnelle.kub/type: database-backup
-        - matchLabels:
-            app.kubernetes.io/name: pelican-panel
-            app.kubernetes.io/instance: pelican-panel
-        - matchLabels: *dbInstance
-      toPorts: &dbConnection
-        - ports:
-            - port: "3306"
-              protocol: TCP
-    - fromEntities:
-        - world
-      toPorts: *dbConnection
-  egress:
-    - toEndpoints:
-        - matchLabels: *dbInstance
-      toPorts: *dbConnection
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: kube-system
-            k8s:k8s-app: kube-dns
-      toPorts:
-        - ports:
-            - port: "53"
-              protocol: ANY
-          rules:
-            dns:
-              - matchPattern: "**.pelican.svc.cluster.local"
-              - matchName: fsn1.your-objectstorage.com
-    - toFQDNs:
-        - matchName: fsn1.your-objectstorage.com
-      toPorts:
-        - ports:
-            - port: "443"
-              protocol: TCP

@@ -38,6 +38,7 @@ spec:
     runAsUser: *id
     runAsGroup: *id
     fsGroup: *id
+    fsGroupChangePolicy: Always
     runAsNonRoot: true
   volumeMounts:
     - name: tmp

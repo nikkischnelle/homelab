@@ -6,6 +6,7 @@ metadata:
 spec:
   length: 64
   allowRepeat: true
+  symbolCharacters: "~!#%^&*()_+-={}|[]:<>?,./"
   secretKeys:
     - root-password
 ---
