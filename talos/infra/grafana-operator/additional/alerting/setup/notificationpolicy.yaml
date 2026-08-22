@@ -18,6 +18,6 @@ spec:
     routes:
       - receiver: "Discord"
         object_matchers:
-          - receiver
-          - "="
-          - Discord
+          - - receiver
+            - "="
+            - Discord
