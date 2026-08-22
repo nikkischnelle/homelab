@@ -16,7 +16,7 @@ spec:
     required: true
   port: 3306
   storage:
-    size: 5Gi
+    size: 1Gi
   resources:
     requests:
       memory: 150Mi

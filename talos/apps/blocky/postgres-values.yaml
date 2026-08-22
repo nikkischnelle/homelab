@@ -1,7 +1,7 @@
 ---
 instances: 1
 volume:
-  size: "8Gi"
+  size: "500Mi"
 postgresql:
   version: "18"
 allowPasswordAuthentication: true

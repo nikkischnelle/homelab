@@ -1,7 +1,7 @@
 ---
 instances: 3
 volume:
-  size: "4Gi"
+  size: "1Gi"
 resources:
   requests:
     cpu: 10m

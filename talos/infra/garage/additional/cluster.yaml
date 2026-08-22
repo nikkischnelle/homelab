@@ -12,8 +12,10 @@ spec:
     replicas: 3
     metadata:
       size: 10Gi
+      storageClassName: longhorn-fewer-replicas-no-backup
     data:
       size: 100Gi
+      storageClassName: longhorn-fewer-replicas-no-backup
     resources:
       requests:
         cpu: 5m

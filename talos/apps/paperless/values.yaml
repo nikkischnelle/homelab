@@ -90,20 +90,20 @@ resources:
     memory: 1280Mi
 volumes:
   - name: data
-    claimName: paperless-data
+    claimName: paperless-ngx-data
     mountPath: /usr/src/paperless/data
     accessMode: ReadWriteMany
-    size: 5Gi
+    size: 1Gi
   - name: media
-    claimName: paperless-media
+    claimName: paperless-ngx-media
     mountPath: /usr/src/paperless/media
     accessMode: ReadWriteMany
-    size: 5Gi
+    size: 3Gi
   - name: export
     claimName: paperless-ngx-export
     mountPath: /usr/src/paperless/export
     accessMode: ReadWriteMany
-    size: 5Gi
+    size: 3Gi
   - name: consume
     mountPath: /usr/src/paperless/consume
     emptyDir: {}

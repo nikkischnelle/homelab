@@ -35,6 +35,7 @@ redisExporter:
 storageSpec:
   volumeClaimTemplate:
     spec:
+      storageClassName: longhorn-fewer-replicas-no-backup
       accessModes: ["ReadWriteOnce"]
       resources:
         requests:

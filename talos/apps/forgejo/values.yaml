@@ -26,7 +26,7 @@ serviceAccount:
   automountServiceAccountToken: false
 persistence:
   enabled: true
-  claimName: forgejo-data
+  claimName: forgejo-datastore
   accessModes: ["ReadWriteOnce"]
   size: 10Gi
 deployment:

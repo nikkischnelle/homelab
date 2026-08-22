@@ -2,7 +2,7 @@
 kind: StatefulSet
 persistence:
   enabled: true
-  size: 50Gi
+  size: 10Gi
 dbPersistence:
   enabled: true
 ingress:
