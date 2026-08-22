@@ -17,6 +17,9 @@ spec:
       mutate:
         patchStrategicMerge:
           spec:
+            securityContext:
+              seccompProfile:
+                type: RuntimeDefault
             containers:
               - (name): "?*"
                 securityContext:
