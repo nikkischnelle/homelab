@@ -1,0 +1,17 @@
+---
+dataStorage:
+  enabled: true
+  requestedSize: 4Gi
+  className: longhorn-fewer-replicas-no-backup
+auth:
+  enabled: true
+  usersExistingSecret: "romm-valkey"
+  aclUsers:
+    default:
+      permissions: "~* &* +@all"
+resources:
+  requests:
+    cpu: 5m
+    memory: 10Mi
+service:
+  clusterIP: 172.17.11.67

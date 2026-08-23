@@ -31,6 +31,13 @@ spec:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
           - $repo/talos/apps/romm/postgres-values.yaml
+    - chart: valkey
+      repoURL: https://valkey.io/valkey-helm/
+      targetRevision: 0.11.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/valkey.yaml
+          - $repo/talos/apps/romm/valkey-values.yaml
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/apps/romm/additional
       targetRevision: HEAD

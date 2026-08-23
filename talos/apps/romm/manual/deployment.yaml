@@ -30,7 +30,6 @@ spec:
               cpu: 250m
             limits:
               memory: 1Gi
-              cpu: 500m
           securityContext:
             runAsUser: 37865
             runAsGroup: 37865
@@ -49,11 +48,19 @@ spec:
               path: /status
               port: 8080
             initialDelaySeconds: 30
+            periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /status
               port: 8080
             initialDelaySeconds: 30
+            periodSeconds: 10
+          startupProbe:
+            httpGet:
+              path: /status
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
           envFrom:
             - secretRef:
                 name: romm-secrets
@@ -85,7 +92,7 @@ spec:
             - name: OIDC_ENABLED
               value: "true"
             - name: OIDC_PROVIDER
-              value: "authentik"
+              value: "Authentik"
             - name: OIDC_REDIRECT_URI
               value: "https://romm.schnelle.dev/api/oauth/openid"
             - name: OIDC_SERVER_APPLICATION_URL
@@ -100,6 +107,15 @@ spec:
               value: "false"
             - name: ROMM_PORT
               value: "8080"
+            - name: REDIS_HOST
+              value: "romm-valkey"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: romm-valkey
+                  key: default
           volumeMounts:
             - name: nfs
               subPath: resources
