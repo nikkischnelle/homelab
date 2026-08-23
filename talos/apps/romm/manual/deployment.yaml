@@ -1,0 +1,153 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: romm
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &labels
+      app.kubernetes.io/instance: romm
+      app.kubernetes.io/name: romm
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      restartPolicy: Always
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 37865
+        fsGroupChangePolicy: Always
+      containers:
+        - name: romm
+          image: ghcr.io/rommapp/romm:5.2
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 250m
+            limits:
+              memory: 1Gi
+              cpu: 500m
+          securityContext:
+            runAsUser: 37865
+            runAsGroup: 37865
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false # GOD DAMN THIS APP
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /status
+              port: 8080
+            initialDelaySeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /status
+              port: 8080
+            initialDelaySeconds: 30
+          envFrom:
+            - secretRef:
+                name: romm-secrets
+            - secretRef:
+                name: romm-authentik-oauth
+          env:
+            - name: ROMM_DB_DRIVER
+              value: postgresql
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_HOST
+              value: romm-postgres
+            - name: DB_NAME
+              value: app
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: &dbsecret app.romm-postgres.credentials.postgresql.acid.zalan.do
+                  key: username
+            - name: DB_PASSWD
+              valueFrom:
+                secretKeyRef:
+                  name: *dbsecret
+                  key: password
+            - name: DB_QUERY_JSON
+              value: '{"sslmode":"verify-full","sslrootcert":"/tls/ca.crt","sslcert":"/tls/tls.crt","sslkey":"/tls/tls.key"}'
+            - name: HASHEOUS_API_ENABLED
+              value: "true"
+            - name: OIDC_ENABLED
+              value: "true"
+            - name: OIDC_PROVIDER
+              value: "authentik"
+            - name: OIDC_REDIRECT_URI
+              value: "https://romm.schnelle.dev/api/oauth/openid"
+            - name: OIDC_SERVER_APPLICATION_URL
+              value: "https://auth.schnelle.dev/application/o/romm"
+            - name: ROMM_BASE_URL
+              value: "https://romm.schnelle.dev"
+            - name: SESSION_MAX_AGE_SECONDS
+              value: "43200"
+            - name: ROMM_AUTH_SECRET_KEY_FILE
+              value: "/run/secrets/romm_auth_secret_key/key"
+            - name: DISABLE_USERPASS_LOGIN
+              value: "false"
+            - name: ROMM_PORT
+              value: "8080"
+          volumeMounts:
+            - name: nfs
+              subPath: resources
+              mountPath: /romm/resources
+            - name: nfs
+              subPath: library
+              mountPath: /romm/library
+            - name: nfs
+              subPath: assets
+              mountPath: /romm/assets
+            - name: nfs
+              subPath: romm-config
+              mountPath: /romm/config
+            - name: tmp
+              mountPath: /tmp
+            - name: redis
+              mountPath: /redis-data
+            - name: gunicorn-tmp
+              mountPath: /.gunicorn
+            - name: nginx-run
+              mountPath: /var/run
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: auth-secret
+              mountPath: /run/secrets/romm_auth_secret_key
+              readOnly: true
+            - name: psql-client-cert
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: nfs
+          persistentVolumeClaim:
+            claimName: romm-nfs-pvc
+        - name: tmp
+          emptyDir: {}
+        - name: redis
+          emptyDir: {}
+        - name: gunicorn-tmp
+          emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
+        - name: auth-secret
+          secret:
+            secretName: romm-auth-secret-key
+            defaultMode: 0600
+        - name: psql-client-cert
+          secret:
+            secretName: romm-postgres-app-cert
+            defaultMode: 0600

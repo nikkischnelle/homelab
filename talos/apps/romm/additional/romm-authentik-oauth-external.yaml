@@ -1,0 +1,22 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: romm-authentik-oauth
+spec:
+  refreshInterval: 10m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: authentik
+  target:
+    name: romm-authentik-oauth
+    creationPolicy: Owner
+  data:
+    - secretKey: OIDC_CLIENT_ID
+      remoteRef:
+        key: &client "151"
+        property: client_id
+    - secretKey: OIDC_CLIENT_SECRET
+      remoteRef:
+        key: *client
+        property: client_secret

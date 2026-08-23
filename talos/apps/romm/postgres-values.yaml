@@ -1,0 +1,21 @@
+---
+instances: 1
+volume:
+  size: "2Gi"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+allowPasswordAuthentication: true
+users:
+  app: []
+databases:
+  app: app
+ciliumNetworkPolicy:
+  enabled: true
+  fromEndpoints:
+    - matchLabels:
+        app.kubernetes.io/instance: romm
+        app.kubernetes.io/name: romm
