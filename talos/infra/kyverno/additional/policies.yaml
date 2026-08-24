@@ -21,21 +21,32 @@ spec:
       targetRevision: 3.9.0
       helm:
         valuesObject:
-          policyExclude:
-            disallow-host-namespaces: &defaultExclude
-              all:
-                - resources:
-                    kinds:
-                      - Pod
-                    namespaces:
-                      - kube-system
-                      - nfd
-                      - alloy
-                      - monitoring
-                      - longhorn-system
-            disallow-host-ports: *defaultExclude
-            disallow-host-path: *defaultExclude
-            disallow-privileged-containers: *defaultExclude
-            disallow-capabilities: *defaultExclude
-            disallow-selinux: *defaultExclude
-            restrict-seccomp: *defaultExclude
+          vpolExcludeByPolicy:
+            disallow-host-namespaces:
+              excludeNamespaces: &namespaces
+                - kube-system
+                - nfd
+                - alloy
+                - monitoring
+                - longhorn-system
+            disallow-host-ports:
+              excludeNamespaces: *namespaces
+            disallow-host-path:
+              excludeNamespaces: *namespaces
+              matchConditions:
+                - name: exclude-by-pod-label
+                  expression: "!(has(object.metadata.labels) && 'dev.schnelle.kub/allow-hostpath' in object.metadata.labels)"
+            disallow-privileged-containers:
+              excludeNamespaces: *namespaces
+              matchConditions:
+                - name: exclude-by-pod-label
+                  expression: "!(has(object.metadata.labels) && 'dev.schnelle.kub/allow-privileged' in object.metadata.labels)"
+            disallow-capabilities:
+              excludeNamespaces: *namespaces
+              matchConditions:
+                - name: exclude-by-pod-label
+                  expression: "!(has(object.metadata.labels) && 'dev.schnelle.kub/allow-capabilities' in object.metadata.labels)"
+            disallow-selinux:
+              excludeNamespaces: *namespaces
+            restrict-seccomp:
+              excludeNamespaces: *namespaces

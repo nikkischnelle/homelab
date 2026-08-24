@@ -63,6 +63,8 @@ spec:
               resources: ["replicasets"]
               verbs: ["get", "list", "watch"]
         controller:
+          podLabels:
+            dev.schnelle.kub/allow-hostpath: "true"
           volumes:
             extra:
               - name: tmp
