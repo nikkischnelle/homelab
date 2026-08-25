@@ -11,7 +11,7 @@ database:
 image:
   registry: ghcr.io
   repository: dani-garcia/vaultwarden
-  tag: "1.37.1-alpine"
+  tag: "1.37.2-alpine"
   extraVars:
     - key: PGSSLMODE
       value: verify-full
