@@ -1,0 +1,26 @@
+---
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: redis-auth
+spec:
+  length: 64
+  allowRepeat: true
+  symbols: 0
+  secretKeys:
+    - auth
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: redis-auth
+spec:
+  refreshInterval: "0"
+  target:
+    name: redis-auth
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Password
+          name: redis-auth

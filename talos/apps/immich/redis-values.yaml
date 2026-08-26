@@ -1,9 +1,20 @@
 ---
-redisStandalone:
-  name: "immich-redis"
-  resources:
-    requests:
-      memory: 10Mi
-      cpu: 10m
-    limits:
-      memory: 512Mi
+labels:
+  dev.schnelle.kub/app: immich-redis
+  dev.schnelle.kub/type: cache
+  dev.schnelle.kub/part-of: immich
+redis:
+  masterGroupName: "immich"
+existingSecret: redis-auth
+haproxy:
+  labels:
+    dev.schnelle.kub/app: immich-redis-haproxy
+    dev.schnelle.kub/type: cache
+    dev.schnelle.kub/part-of: immich
+  networkPolicy:
+    ingressRules:
+      - selectors:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/controller: main
+                app.kubernetes.io/instance: immich

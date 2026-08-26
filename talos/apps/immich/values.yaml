@@ -24,8 +24,12 @@ controllers:
                 name: *immich-db-secret
                 key: password
           DB_URL: "postgresql://$(A_DB_USERNAME):$(A_DB_PASSWORD)@immich-postgres/immich?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
-          REDIS_HOSTNAME:
-            value: immich-redis
+          REDIS_HOSTNAME: immich-redis-ha-haproxy
+          REDIS_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: redis-auth
+                key: auth
 immich:
   metrics:
     enabled: true

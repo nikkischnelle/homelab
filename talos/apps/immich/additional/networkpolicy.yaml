@@ -64,7 +64,9 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            app.kubernetes.io/name: immich-redis
+            dev.schnelle.kub/app: immich-redis-haproxy
+            dev.schnelle.kub/type: cache
+            dev.schnelle.kub/part-of: immich
       toPorts:
         - ports:
             - port: "6379"
@@ -146,39 +148,3 @@ spec:
         - ports:
             - port: "443"
               protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: immich-redis
-  namespace: immich
-spec:
-  endpointSelector:
-    matchLabels: &redisLabels
-      app.kubernetes.io/name: immich-redis
-  ingress:
-    - fromEndpoints:
-        - matchLabels:
-            app.kubernetes.io/instance: immich
-            app.kubernetes.io/name: server
-    - fromEndpoints:
-        - matchLabels: *redisLabels
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/name: prometheus
-      toPorts:
-        - ports:
-            - port: "9121"
-              protocol: TCP
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: ot-operators
-            name: redis-operator
-      toPorts:
-        - ports:
-            - port: "6379"
-              protocol: TCP
-  egress:
-    - toEndpoints:
-        - matchLabels: *redisLabels
