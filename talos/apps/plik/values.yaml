@@ -54,7 +54,7 @@ securityContext:
   runAsGroup: *uid
   runAsNonRoot: true
   allowPrivilegeEscalation: false
-  readOnlyRootFilesystem: false
+  readOnlyRootFilesystem: true
   capabilities:
     drop: [ALL]
   seccompProfile:
