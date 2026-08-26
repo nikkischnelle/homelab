@@ -1,0 +1,64 @@
+---
+auth: true
+existingSecret: redis-auth
+hardAntiAffinity: true
+image:
+  repository: public.ecr.aws/docker/library/redis
+  tag: 8.10.1-alpine
+persistentVolume:
+  enabled: false
+haproxy:
+  enabled: true
+  hardAntiAffinity: true
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 50%
+      maxUnavailable: 50%
+  resources:
+    requests:
+      memory: 100Mi
+      cpu: 3m
+    limits:
+      memory: 256Mi
+  containerSecurityContext: &containerSecContext
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
+  networkPolicy:
+    enabled: true
+redis:
+  masterGroupName: "redis"
+  resources:
+    requests:
+      memory: 50Mi
+      cpu: 50m
+    limits:
+      memory: 256Mi
+      cpu: ~
+  containerSecurityContext: *containerSecContext
+sentinel:
+  resources:
+    requests:
+      cpu: 1
+      memory: 6Mi
+    limits:
+      cpu: 4
+      memory: 64Mi
+  containerSecurityContext: *containerSecContext
+splitBrainDetection:
+  resources:
+    requests:
+      cpu: 1m
+      memory: 1Mi
+    limits:
+      cpu: 1
+      memory: 16Mi
+  containerSecurityContext: *containerSecContext
+networkPolicy:
+  enabled: true

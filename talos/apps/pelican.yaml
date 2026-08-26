@@ -33,6 +33,14 @@ spec:
         valueFiles:
           - $repo/talos/default-values/redis.yaml
           - $repo/talos/apps/pelican/redis-values.yaml
+    # NEW REDIS
+    - chart: redis-ha
+      repoURL: https://dandydeveloper.github.io/charts
+      targetRevision: 4.39.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/new-redis.yaml
+          - $repo/talos/apps/pelican/new-redis-values.yaml
     # ADDITIONAL
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/apps/pelican/additional
