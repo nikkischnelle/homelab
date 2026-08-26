@@ -1,6 +1,13 @@
 ---
 global:
   domain: argocd.talos.schnelle.dev
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 999
+    runAsGroup: 999
+    fsGroup: 999
+    seccompProfile:
+      type: RuntimeDefault
 configs:
   cm:
     statusbadge.enabled: true
@@ -12,13 +19,22 @@ controller:
     enabled: true
     serviceMonitor:
       enabled: true
+  replicas: 1
   resources:
     requests:
       memory: 1Gi
       cpu: 25m
     limits:
       memory: 4Gi
-  replicas: 1
+  containerSecurityContext: &containerSecContext
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
 server:
   metrics: *metrics
   replicas: 2
@@ -28,6 +44,7 @@ server:
       cpu: 100m
     limits:
       memory: 256Mi
+  containerSecurityContext: *containerSecContext
 notifications:
   enabled: true
   metrics: *metrics
@@ -37,6 +54,7 @@ notifications:
       cpu: 1m
     limits:
       memory: 128Mi
+  containerSecurityContext: *containerSecContext
 dex:
   enabled: false
 redis-ha:
@@ -52,6 +70,7 @@ redis-ha:
       limits:
         memory: 256Mi
         cpu: ~
+    containerSecurityContext: *containerSecContext
   sentinel:
     resources:
       requests:
@@ -60,6 +79,7 @@ redis-ha:
       limits:
         cpu: 4
         memory: 64Mi
+    containerSecurityContext: *containerSecContext
   splitBrainDetection:
     resources:
       requests:
@@ -68,6 +88,7 @@ redis-ha:
       limits:
         cpu: 1
         memory: 16Mi
+    containerSecurityContext: *containerSecContext
   haproxy:
     deploymentStrategy:
       type: RollingUpdate
@@ -80,6 +101,7 @@ redis-ha:
         cpu: 3m
       limits:
         memory: 256Mi
+    containerSecurityContext: *containerSecContext
 repoServer:
   metrics: *metrics
   resources:
@@ -89,6 +111,7 @@ repoServer:
     limits:
       memory: 1Gi
   replicas: 2
+  containerSecurityContext: *containerSecContext
 applicationSet:
   metrics: *metrics
   resources:
@@ -98,6 +121,7 @@ applicationSet:
     limits:
       memory: 256Mi
   replicas: 2
+  containerSecurityContext: *containerSecContext
 redisSecretInit:
   resources:
     requests:
@@ -105,3 +129,4 @@ redisSecretInit:
       memory: 64Mi
     limits:
       memory: 128Mi
+  containerSecurityContext: *containerSecContext
