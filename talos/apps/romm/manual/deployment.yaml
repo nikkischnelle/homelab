@@ -35,7 +35,7 @@ spec:
             runAsGroup: 37865
             runAsNonRoot: true
             allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: false # GOD DAMN THIS APP
+            readOnlyRootFilesystem: true
             capabilities:
               drop:
                 - ALL
@@ -139,6 +139,8 @@ spec:
               mountPath: /var/run
             - name: nginx-cache
               mountPath: /var/cache/nginx
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d/
             - name: auth-secret
               mountPath: /run/secrets/romm_auth_secret_key
               readOnly: true
@@ -158,6 +160,8 @@ spec:
         - name: nginx-run
           emptyDir: {}
         - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-conf
           emptyDir: {}
         - name: auth-secret
           secret:
