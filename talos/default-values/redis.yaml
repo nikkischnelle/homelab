@@ -1,42 +1,63 @@
 ---
-redisStandalone:
+auth: true
+existingSecret: redis-auth
+hardAntiAffinity: true
+image:
+  repository: public.ecr.aws/docker/library/redis
+  tag: 8.10.1-alpine
+persistentVolume:
+  enabled: false
+haproxy:
+  enabled: true
+  hardAntiAffinity: true
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 50%
+      maxUnavailable: 50%
   resources:
     requests:
+      memory: 100Mi
+      cpu: 3m
+    limits:
       memory: 256Mi
-      cpu: 100m
-    limits:
-      memory: 512Mi
-podSecurityContext:
-  fsGroup: 1000
-  fsGroupChangePolicy: Always
-securityContext: &secContext
-  runAsUser: 1000
-  runAsGroup: 1000
-  runAsNonRoot: true
-  allowPrivilegeEscalation: false
-  readOnlyRootFilesystem: false
-  seccompProfile:
-    type: RuntimeDefault
-  capabilities:
-    drop:
-      - ALL
-serviceMonitor:
-  enabled: false
-redisExporter:
-  enabled: false
+  containerSecurityContext: &containerSecContext
+    runAsNonRoot: true
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
+  networkPolicy:
+    enabled: true
+redis:
+  masterGroupName: "redis"
   resources:
     requests:
-      cpu: 100m
-      memory: 128Mi
+      memory: 50Mi
+      cpu: 50m
     limits:
-      cpu: 100m
-      memory: 128Mi
-  securityContext: *secContext
-storageSpec:
-  volumeClaimTemplate:
-    spec:
-      storageClassName: longhorn-fewer-replicas-no-backup
-      accessModes: ["ReadWriteOnce"]
-      resources:
-        requests:
-          storage: 2Gi
+      memory: 256Mi
+  containerSecurityContext: *containerSecContext
+sentinel:
+  resources:
+    requests:
+      cpu: 1
+      memory: 6Mi
+    limits:
+      cpu: 4
+      memory: 64Mi
+  containerSecurityContext: *containerSecContext
+splitBrainDetection:
+  resources:
+    requests:
+      cpu: 1m
+      memory: 1Mi
+    limits:
+      cpu: 1
+      memory: 16Mi
+  containerSecurityContext: *containerSecContext
+networkPolicy:
+  enabled: true

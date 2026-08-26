@@ -38,7 +38,7 @@ spec:
       targetRevision: 4.39.0
       helm:
         valueFiles:
-          - $repo/talos/default-values/new-redis.yaml
+          - $repo/talos/default-values/redis.yaml
           - $repo/talos/apps/immich/redis-values.yaml
     # Additional
     - repoURL: https://github.com/nikkischnelle/homelab.git
