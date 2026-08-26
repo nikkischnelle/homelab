@@ -27,14 +27,16 @@ resources:
   limits:
     memory: 256Mi
 webhook:
-  requests:
-    cpu: 1m
-    memory: 36Mi
-  limits:
-    memory: 128Mi
+  resources:
+    requests:
+      cpu: 1m
+      memory: 36Mi
+    limits:
+      memory: 128Mi
 certController:
-  requests:
-    cpu: 1m
-    memory: 48Mi
-  limits:
-    memory: 256Mi
+  resources:
+    requests:
+      cpu: 1m
+      memory: 48Mi
+    limits:
+      memory: 256Mi
