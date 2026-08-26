@@ -12,9 +12,8 @@ spec:
       name: letsencrypt-prod-issuer-account-key
     solvers:
       - http01:
-          ingress:
-            serviceType: ClusterIP
           gatewayHTTPRoute:
+            serviceType: ClusterIP
             parentRefs:
               - name: cilium
                 namespace: gateway
