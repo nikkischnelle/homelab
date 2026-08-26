@@ -14,7 +14,7 @@ parameters:
   recurringJobSelector: '[{"name":"backup", "isGroup":true}]'
   fromBackup: ""
   fsType: ext4
-  numberOfReplicas: "2"
+  numberOfReplicas: "3"
   staleReplicaTimeout: "240"
   unmapMarkSnapChainRemoved: ignored
   encrypted: "true"
