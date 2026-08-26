@@ -9,6 +9,7 @@ spec:
     matchLabels: &labels
       app.kubernetes.io/instance: tickets-bot
       app.kubernetes.io/name: tickets-bot
+      dev.schnelle.kub/allow-readwrite-root: "true"
   strategy:
     type: RollingUpdate
     rollingUpdate:
