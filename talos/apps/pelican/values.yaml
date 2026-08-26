@@ -94,12 +94,12 @@ pelican:
       passwordKey: DB_PASSWORD
   redis:
     enabled: true
-    host: pelican-redis
+    host: pelican-panel-redis-ha-haproxy
     port: 6379
     auth:
       enabled: true
-      externalSecretName: *secret
-      passwordKey: REDIS_PASSWORD
+      externalSecretName: redis-auth
+      passwordKey: auth
   dataPVC:
     accessModes: &accessModes
       - ReadWriteMany

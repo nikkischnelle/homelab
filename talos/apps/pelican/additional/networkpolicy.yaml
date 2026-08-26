@@ -65,9 +65,9 @@ spec:
             dev.schnelle.kub/type: cache
             dev.schnelle.kub/part-of: pelican
         - matchLabels:
-            app: redis-ha
-            dev.schnelle.kub/app: pelican-redis
+            dev.schnelle.kub/app: pelican-redis-haproxy
             dev.schnelle.kub/type: cache
+            dev.schnelle.kub/part-of: pelican
       toPorts:
         - ports:
             - port: "6379"
