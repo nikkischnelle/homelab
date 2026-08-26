@@ -3,6 +3,7 @@ labels:
   dev.schnelle.kub/app: pelican-redis
   dev.schnelle.kub/type: cache
   dev.schnelle.kub/part-of: pelican
+  dev.schnelle.kub/allow-readwrite-root: "asdf"
 redis:
   masterGroupName: "pelican"
 existingSecret: redis-auth

@@ -3,6 +3,7 @@ labels:
   dev.schnelle.kub/app: immich-redis
   dev.schnelle.kub/type: cache
   dev.schnelle.kub/part-of: immich
+  dev.schnelle.kub/allow-readwrite-root: "asdf"
 redis:
   masterGroupName: "immich"
 existingSecret: redis-auth
