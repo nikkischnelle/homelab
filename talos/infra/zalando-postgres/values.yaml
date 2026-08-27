@@ -11,6 +11,7 @@ configKubernetes:
   spilo_runasgroup: 103
   spilo_fsgroup: 103
   spilo_allow_privilege_escalation: false
+  enable_pod_antiaffinity: true
 resources:
   limits:
     memory: 512Mi
