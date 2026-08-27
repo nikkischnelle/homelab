@@ -9,7 +9,7 @@ CLUSTER_NAME=homelab
 CONTROL_PLANE_IP=10.20.20.150
 
 IMAGECONFIG="imageconfig.yaml"
-OUTPUT_DIR="talosgen"
+OUTPUT_DIR="/Volumes/config/temp/talosgen"
 
 mkdir -p $OUTPUT_DIR
 
@@ -44,5 +44,5 @@ else
 fi
 
 echo "Generating config into $OUTPUT_LOCATION"
-talosctl gen config --with-secrets $SECRETS_LOCATION $CLUSTER_NAME https://$CONTROL_PLANE_IP:6443 -o talosgen/controlplane.yaml -t controlplane --install-image $IMAGE_PREFIX/$SCHEMATIC_ID:$TALOS_VERSION
+talosctl gen config --with-secrets $SECRETS_LOCATION $CLUSTER_NAME https://$CONTROL_PLANE_IP:6443 -o $OUTPUT_LOCATION -t controlplane --install-image $IMAGE_PREFIX/$SCHEMATIC_ID:$TALOS_VERSION
 
