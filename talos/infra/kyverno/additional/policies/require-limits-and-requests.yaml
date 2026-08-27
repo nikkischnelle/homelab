@@ -29,6 +29,7 @@ spec:
           - resources:
               namespaces:
                 - kube-system
+                - longhorn-system
       validate:
         cel:
           expressions:
