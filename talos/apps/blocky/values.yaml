@@ -130,7 +130,7 @@ dns:
     type: LoadBalancer
 monitoring:
   enablePodMonitors: true
-replicaCount: 2
+replicaCount: 3
 podDistruptionBudget:
   minAvailable: 1
 affinity:
