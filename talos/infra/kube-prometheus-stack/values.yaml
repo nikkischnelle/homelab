@@ -34,6 +34,21 @@ prometheusOperator:
   networkPolicy:
     enabled: true
     flavor: cilium
+  prometheusConfigReloader:
+    resources:
+      requests:
+        memory: "20Mi"
+        cpu: 1m
+      limits:
+        memory: "256Mi"
+  admissionWebhooks:
+    patch:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          memory: 1Gi
 prometheus:
   prometheusSpec:
     podMonitorSelectorNilUsesHelmValues: false
@@ -117,10 +132,3 @@ alertmanager:
         - alertmanager.talos.schnelle.dev
   service:
     type: ClusterIP
-patch:
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
-    limits:
-      memory: 1Gi
