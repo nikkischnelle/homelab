@@ -30,11 +30,11 @@ runnerConfig: |
     capacity: 3
     labels:
       - ubuntu-latest:k8s:/config/podspec-default.yaml
-      - default:k8s:/config/podspec-default.yaml
-      - max:k8s:/config/podspec-max.yaml
-      - docker:k8s:/config/podspec-dind.yaml
       - ubuntu-22.04:k8s:/config/podspec-default.yaml
       - ubuntu-24.04:k8s:/config/podspec-default.yaml
+      - default:k8s:/config/podspec-default.yaml
+      - max:k8s:/config/podspec-max.yaml
+      - docker:k8s:/config/podspec-kata-dind.yaml
     timeout: 3h
     shutdown_timeout: 3m
 podSpecs:
@@ -178,10 +178,12 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
-  podspec-dind.yaml: |-
+  podspec-kata-dind.yaml: |-
+    runtimeClassName: kata
     initContainers:
       - name: dind
         image: docker:29-dind
+        args: ["--storage-driver=vfs"]
         securityContext:
           privileged: true
         restartPolicy: Always
@@ -203,11 +205,8 @@ podSpecs:
           - name: shared
             mountPath: /shared
         readinessProbe:
-          exec:
-            command:
-              - sh
-              - -c
-              - test -f /certs/client/ca.pem && test -f /certs/client/cert.pem && test -f /certs/client/key.pem
+          tcpSocket:
+            port: 2376
           initialDelaySeconds: 2
           periodSeconds: 1
     containers:
