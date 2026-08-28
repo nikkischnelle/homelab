@@ -20,13 +20,13 @@ spec:
       targetRevision: HEAD
       ref: repo
     - chart: paperless
-      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      repoURL: codeberg.org/nikkischnelle
       targetRevision: 0.7.8
       helm:
         valueFiles:
           - $repo/talos/apps/paperless/values.yaml
     - chart: postgres
-      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      repoURL: codeberg.org/nikkischnelle
       targetRevision: 0.7.4
       helm:
         valueFiles:

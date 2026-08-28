@@ -28,7 +28,7 @@ spec:
           - $repo/talos/apps/forgejo/values-anubis.yaml
           - $repo/talos/apps/forgejo/values-gitea-config.yaml
     - chart: postgres
-      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      repoURL: codeberg.org/nikkischnelle
       targetRevision: 0.7.4
       helm:
         valueFiles:

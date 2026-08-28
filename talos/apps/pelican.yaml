@@ -20,7 +20,7 @@ spec:
       targetRevision: HEAD
       ref: repo
     - chart: pelican-panel
-      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      repoURL: codeberg.org/nikkischnelle
       targetRevision: 0.5.7
       helm:
         valueFiles:

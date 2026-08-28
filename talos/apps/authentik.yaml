@@ -27,7 +27,7 @@ spec:
           - $repo/talos/default-values/apps/authentik.yaml
           - $repo/talos/apps/authentik/values.yaml
     - chart: postgres
-      repoURL: https://codeberg.org/api/packages/nikkischnelle/helm
+      repoURL: codeberg.org/nikkischnelle
       targetRevision: 0.7.4
       helm:
         valueFiles:
