@@ -17,3 +17,18 @@ config: # everything past here is the normal config used by the image factory
         - siderolabs/util-linux-tools
         - siderolabs/drbd
         - siderolabs/iscsi-tools
+proxmoxConfig: # fdb648220d7f4a9f5cfde897e4540c9c1dc754646bba6526f465e69b15e9b73b
+  customization:
+    extraKernelArgs:
+      - net.ifnames=0
+    systemExtensions:
+      officialExtensions:
+        - siderolabs/amd-ucode
+        - siderolabs/drbd
+        - siderolabs/gvisor
+        - siderolabs/iscsi-tools
+        - siderolabs/kata-containers
+        - siderolabs/realtek-firmware
+        - siderolabs/qemu-guest-agent
+        - siderolabs/util-linux-tools
+    bootloader: dual-boot

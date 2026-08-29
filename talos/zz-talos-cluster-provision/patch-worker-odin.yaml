@@ -1,0 +1,43 @@
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: talos-worker-odin
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: eth0
+up: true
+addresses: []
+routes: []
+---
+apiVersion: v1alpha1
+kind: BondConfig
+name: bond007
+links:
+  - eth0
+bondMode: active-backup
+miimon: 100
+updelay: 200
+downdelay: 200
+up: true
+addresses:
+  - address: 10.20.20.200/16
+routes:
+  - gateway: 10.20.0.1
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  topology.kubernetes.io/zone: "pve00"
+  dedicated: odin
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  node.kubernetes.io/assignment: "odin:NoSchedule"
+---
+machine:
+  install:
+    diskSelector:
+      size: '< 600GB'

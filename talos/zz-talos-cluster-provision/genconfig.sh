@@ -14,7 +14,6 @@ OUTPUT_DIR="/Volumes/config/temp/talosgen"
 mkdir -p $OUTPUT_DIR
 
 SECRETS_LOCATION="$OUTPUT_DIR/secrets.yaml"
-OUTPUT_LOCATION="$OUTPUT_DIR/controlplane.yaml"
 
 echo "Decrypting secrets"
 rm $SECRETS_LOCATION 2> /dev/null || true
@@ -43,6 +42,6 @@ else
     IMAGE_PREFIX=factory.talos.dev/metal-installer
 fi
 
-echo "Generating config into $OUTPUT_LOCATION"
-talosctl gen config --with-secrets $SECRETS_LOCATION $CLUSTER_NAME https://$CONTROL_PLANE_IP:6443 -o $OUTPUT_LOCATION -t controlplane --install-image $IMAGE_PREFIX/$SCHEMATIC_ID:$TALOS_VERSION
+echo "Generating config into $OUTPUT_DIR"
+talosctl gen config --with-secrets $SECRETS_LOCATION $CLUSTER_NAME https://$CONTROL_PLANE_IP:6443 -o $OUTPUT_DIR -t controlplane,worker --install-image $IMAGE_PREFIX/$SCHEMATIC_ID:$TALOS_VERSION
 

@@ -30,14 +30,6 @@ machine:
   features:
     kubernetesTalosAPIAccess:
       enabled: false
-  install:
-    diskSelector:
-      size: '< 600GB'
-      model: "Patriot*"
-      type: nvme
-  udev:
-    rules:
-      - SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="44", MODE="0660"
   sysctls:
     vm.nr_hugepages: "1024"
   kernel:
@@ -53,41 +45,9 @@ machine:
       - name: aesni_intel
 ---
 apiVersion: v1alpha1
-kind: Layer2VIPConfig
-name: 10.20.20.150
-link: bond007
----
-apiVersion: v1alpha1
 kind: ResolverConfig
 nameservers:
   - address: 1.1.1.1
   - address: 149.112.112.112
 searchDomains:
   domains: []
----
-apiVersion: v1alpha1
-kind: VolumeConfig
-name: STATE
-encryption:
-  provider: luks2
-  keys:
-    - tpm: {}
-      slot: 0
----
-apiVersion: v1alpha1
-kind: VolumeConfig
-name: EPHEMERAL
-encryption:
-  provider: luks2
-  keys:
-    - tpm: {}
-      slot: 0
----
-apiVersion: v1alpha1
-kind: RawVolumeConfig
-name: longhorn
-provisioning:
-  diskSelector:
-    match: disk.transport == 'nvme' && !system_disk
-  minSize: 500GB
-  maxSize: 4TB
