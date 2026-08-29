@@ -1,4 +1,10 @@
 ---
+global:
+  tolerations:
+    - key: "node.kubernetes.io/assignment"
+      operator: "Equal"
+      value: "odin"
+      effect: "NoSchedule"
 networkPolicies:
   enabled: true
   restrictInternalTraffic: true
@@ -6,6 +12,7 @@ persistence:
   createStorageClass: false
   dataEngine: v2
 defaultSettings:
+  taintToleration: "node.kubernetes.io/assignment=odin:NoSchedule"
   createDefaultDiskLabeledNodes: true
   v1DataEngine: false
   v2DataEngine: true
