@@ -140,4 +140,11 @@ spec:
             enabled: false
         chunksCache:
           enabled: true
-          allocatedMemory: 4096
+          allocatedMemory: 8192
+          nodeSelector:
+            dedicated: odin
+          tolerations:
+            - key: "node.kubernetes.io/assignment"
+              operator: "Equal"
+              value: "odin"
+              effect: "NoSchedule"
