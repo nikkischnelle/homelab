@@ -265,7 +265,7 @@ podSpecs:
                 type: docker-storage-volume
             spec:
               accessModes: ["ReadWriteOnce"]
-              storageClassName: "longhorn-one-replica"
+              storageClassName: "longhorn-one-replica-unencrypted"
               volumeMode: Block
               resources:
                 requests:
@@ -360,7 +360,7 @@ podSpecs:
                 type: docker-storage-volume
             spec:
               accessModes: ["ReadWriteOnce"]
-              storageClassName: "longhorn-one-replica"
+              storageClassName: "longhorn-one-replica-unencrypted"
               volumeMode: Block
               resources:
                 requests:
