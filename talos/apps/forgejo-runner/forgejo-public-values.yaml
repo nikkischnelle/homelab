@@ -196,6 +196,14 @@ podSpecs:
     initContainers:
       - name: dind
         image: docker:29-dind
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            apk add --no-cache e2fsprogs >/dev/null 2>&1
+            mkfs.ext4 -F /dev/docker-block
+            mkdir -p /var/lib/docker
+            mount /dev/docker-block /var/lib/docker
+            exec dockerd-entrypoint.sh
         securityContext:
           privileged: true
         restartPolicy: Always
@@ -208,9 +216,10 @@ podSpecs:
             memory: 256Mi
           limits:
             memory: 4Gi
-        volumeMounts:
+        volumeDevices:
           - name: docker-storage
-            mountPath: /var/lib/docker
+            devicePath: /dev/docker-block
+        volumeMounts:
           - name: docker-certs
             mountPath: /certs
           - name: shared
@@ -257,9 +266,10 @@ podSpecs:
             spec:
               accessModes: ["ReadWriteOnce"]
               storageClassName: "longhorn-one-replica"
+              volumeMode: Block
               resources:
                 requests:
-                  storage: 30Gi
+                  storage: 15Gi
       - name: docker-certs
         emptyDir: {}
       - name: shared
