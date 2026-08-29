@@ -283,13 +283,9 @@ podSpecs:
         value: "odin"
         effect: "NoSchedule"
   podspec-kata-privileged.yaml: |-
-    securityContext:
-      fsGroup: 1000
-      runAsUser: 1000
-      runAsGroup: 1000
     automountServiceAccountToken: false
     initContainers:
-      - name: inject-passwd
+      - name: inject-passwd-and-format
         image: alpine:latest
         command:
           - sh
@@ -297,6 +293,8 @@ podSpecs:
           - |
             cat /etc/passwd > /shared/passwd
             echo 'runner:x:1000:1000:runner:/tmp:/bin/sh' >> /shared/passwd
+            apk add --no-cache e2fsprogs
+            mkfs.ext4 -F /dev/containers-block
         resources:
           limits:
             memory: 128Mi
@@ -306,15 +304,12 @@ podSpecs:
         volumeMounts:
           - name: shared
             mountPath: /shared
+        volumeDevices:
+          - name: docker-storage
+            devicePath: /dev/containers-block
         securityContext:
-          runAsUser: 1000
-          runAsGroup: 1000
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
-          runAsNonRoot: true
-          capabilities:
-            drop:
-              - ALL
+          privileged: true
+          readOnlyRootFilesystem: false
           seccompProfile:
             type: RuntimeDefault
     containers:
@@ -322,6 +317,15 @@ podSpecs:
           - name: DEBIAN_FRONTEND
             value: noninteractive
         image: git.schnelle.dev/nikkischnelle/runner-base@sha256:1fa60981c9882943aa5325eba6dbd9e66c3bc8a4d608e079ab5108ae3c166878
+        lifecycle:
+          postStart:
+            exec:
+              command:
+                - sh
+                - -c
+                - |
+                  mkdir -p /var/lib/containers
+                  mount /dev/containers-block /var/lib/containers
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -330,6 +334,9 @@ podSpecs:
           requests:
             cpu: 100m
             memory: 256Mi
+        volumeDevices:
+          - name: docker-storage
+            devicePath: /dev/containers-block
         volumeMounts:
           - name: shared
             mountPath: /shared
@@ -345,6 +352,19 @@ podSpecs:
           seccompProfile:
             type: RuntimeDefault
     volumes:
+      - name: docker-storage
+        ephemeral:
+          volumeClaimTemplate:
+            metadata:
+              labels:
+                type: docker-storage-volume
+            spec:
+              accessModes: ["ReadWriteOnce"]
+              storageClassName: "longhorn-one-replica"
+              volumeMode: Block
+              resources:
+                requests:
+                  storage: 15Gi
       - name: shared
         emptyDir: {}
     restartPolicy: Never
