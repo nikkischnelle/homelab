@@ -25,17 +25,18 @@ addresses:
   - address: 10.20.20.200/16
 routes:
   - gateway: 10.20.0.1
----
-apiVersion: v1alpha1
-kind: KubeNodeConfig
-labels:
-  topology.kubernetes.io/zone: "pve00"
-  dedicated: odin
----
-apiVersion: v1alpha1
-kind: KubeNodeConfig
-taints:
-  node.kubernetes.io/assignment: "odin:NoSchedule"
+
+# --- # from v1.14
+# apiVersion: v1alpha1
+# kind: KubeNodeConfig
+# labels:
+#   topology.kubernetes.io/zone: "pve00"
+#   dedicated: odin
+# ---
+# apiVersion: v1alpha1
+# kind: KubeNodeConfig
+# taints:
+#   node.kubernetes.io/assignment: "odin:NoSchedule"
 ---
 machine:
   install:

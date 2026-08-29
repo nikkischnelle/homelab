@@ -32,6 +32,7 @@ machine:
       enabled: false
   sysctls:
     vm.nr_hugepages: "1024"
+    user.max_user_namespaces: "11255"
   kernel:
     modules:
       - name: thunderbolt
@@ -51,3 +52,9 @@ nameservers:
   - address: 149.112.112.112
 searchDomains:
   domains: []
+# --- # from v1.14
+# apiVersion: v1alpha1
+# kind: SysctlConfig
+# params:
+#   vm.nr_hugepages: "1024"
+#   user.max_user_namespaces: "11255"
