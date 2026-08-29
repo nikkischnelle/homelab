@@ -35,6 +35,7 @@ runnerConfig: |
       - default:k8s:/config/podspec-default.yaml
       - max:k8s:/config/podspec-max.yaml
       - docker:k8s:/config/podspec-kata-dind.yaml
+      - podman:k8s:/config/podspec-kata-privileged.yaml
     timeout: 3h
     shutdown_timeout: 3m
 podSpecs:
@@ -256,6 +257,81 @@ podSpecs:
     restartPolicy: Never
     nodeSelector:
       dedicated: odin
+    tolerations:
+      - key: "node.kubernetes.io/assignment"
+        operator: "Equal"
+        value: "odin"
+        effect: "NoSchedule"
+  podspec-kata-privileged.yaml: |-
+    securityContext:
+      fsGroup: 1000
+      runAsUser: 1000
+      runAsGroup: 1000
+    automountServiceAccountToken: false
+    initContainers:
+      - name: inject-passwd
+        image: alpine:latest
+        command:
+          - sh
+          - -c
+          - |
+            cat /etc/passwd > /shared/passwd
+            echo 'runner:x:1000:1000:runner:/tmp:/bin/sh' >> /shared/passwd
+        resources:
+          limits:
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        volumeMounts:
+          - name: shared
+            mountPath: /shared
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
+    containers:
+      - env:
+          - name: DEBIAN_FRONTEND
+            value: noninteractive
+        image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+        imagePullPolicy: IfNotPresent
+        name: main
+        resources:
+          limits:
+            memory: 2Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        volumeMounts:
+          - name: shared
+            mountPath: /shared
+          - name: shared
+            mountPath: /etc/passwd
+            subPath: passwd
+            readOnly: true
+        securityContext:
+          runAsUser: 1000
+          runAsGroup: 1000
+          privileged: true
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
+    volumes:
+      - name: shared
+        emptyDir: {}
+    restartPolicy: Never
     tolerations:
       - key: "node.kubernetes.io/assignment"
         operator: "Equal"
