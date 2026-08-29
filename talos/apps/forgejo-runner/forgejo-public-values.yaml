@@ -78,7 +78,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -153,7 +153,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -239,7 +239,7 @@ podSpecs:
             value: "1"
           - name: DOCKER_CERT_PATH
             value: /certs/client
-        image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
         imagePullPolicy: IfNotPresent
         name: main
         securityContext:
@@ -316,7 +316,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: git.schnelle.dev/nikkischnelle/runner-base@sha256:1fa60981c9882943aa5325eba6dbd9e66c3bc8a4d608e079ab5108ae3c166878
+        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
         lifecycle:
           postStart:
             exec:
