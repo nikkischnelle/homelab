@@ -196,7 +196,6 @@ podSpecs:
     initContainers:
       - name: dind
         image: docker:29-dind
-        args: ["--storage-driver=vfs"]
         securityContext:
           privileged: true
         restartPolicy: Always
@@ -250,7 +249,17 @@ podSpecs:
             mountPath: /shared
     volumes:
       - name: docker-storage
-        emptyDir: {}
+        ephemeral:
+          volumeClaimTemplate:
+            metadata:
+              labels:
+                type: docker-storage-volume
+            spec:
+              accessModes: ["ReadWriteOnce"]
+              storageClassName: "longhorn-one-replica"
+              resources:
+                requests:
+                  storage: 30Gi
       - name: docker-certs
         emptyDir: {}
       - name: shared
