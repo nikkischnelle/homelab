@@ -321,7 +321,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
+        image: git.schnelle.dev/nikkischnelle/runner-base@sha256:1fa60981c9882943aa5325eba6dbd9e66c3bc8a4d608e079ab5108ae3c166878
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -338,14 +338,10 @@ podSpecs:
             subPath: passwd
             readOnly: true
         securityContext:
-          runAsUser: 1000
-          runAsGroup: 1000
+          runAsUser: 0
+          runAsGroup: 0
           privileged: true
           readOnlyRootFilesystem: false
-          runAsNonRoot: true
-          capabilities:
-            drop:
-              - ALL
           seccompProfile:
             type: RuntimeDefault
     volumes:
