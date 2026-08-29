@@ -28,7 +28,7 @@ persistence:
   enabled: true
   claimName: forgejo-datastore
   accessModes: ["ReadWriteOnce"]
-  size: 10Gi
+  size: 30Gi
 deployment:
   env:
     - name: PGSSLROOTCERT
