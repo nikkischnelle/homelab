@@ -27,7 +27,7 @@ runnerConfig: |
           limits:
             memory: 512Mi
   runner:
-    capacity: 3
+    capacity: 20
     labels:
       - ubuntu-latest:k8s:/config/podspec-default.yaml
       - ubuntu-22.04:k8s:/config/podspec-default.yaml
@@ -108,6 +108,11 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
+    tolerations:
+      - key: "node.kubernetes.io/assignment"
+        operator: "Equal"
+        value: "odin"
+        effect: "NoSchedule"
   podspec-max.yaml: |-
     securityContext:
       fsGroup: 1000
@@ -178,6 +183,13 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
+    nodeSelector:
+      dedicated: odin
+    tolerations:
+      - key: "node.kubernetes.io/assignment"
+        operator: "Equal"
+        value: "odin"
+        effect: "NoSchedule"
   podspec-kata-dind.yaml: |-
     runtimeClassName: kata
     initContainers:
@@ -242,3 +254,10 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
+    nodeSelector:
+      dedicated: odin
+    tolerations:
+      - key: "node.kubernetes.io/assignment"
+        operator: "Equal"
+        value: "odin"
+        effect: "NoSchedule"
