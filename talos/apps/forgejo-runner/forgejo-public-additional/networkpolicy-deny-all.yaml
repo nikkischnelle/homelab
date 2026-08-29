@@ -6,9 +6,8 @@ metadata:
   namespace: runner
 spec:
   endpointSelector: {}
-  enableDefaultDeny:
-    egress: true
-    ingress: true
+  ingress:
+    - {}
   egress:
     - toEndpoints:
         - matchLabels:
