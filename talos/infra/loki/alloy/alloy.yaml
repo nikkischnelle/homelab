@@ -63,6 +63,11 @@ spec:
               resources: ["replicasets"]
               verbs: ["get", "list", "watch"]
         controller:
+          tolerations:
+            - key: "node.kubernetes.io/assignment"
+              operator: "Equal"
+              value: "odin"
+              effect: "NoSchedule"
           podLabels:
             dev.schnelle.kub/allow-hostpath: "true"
           volumes:
