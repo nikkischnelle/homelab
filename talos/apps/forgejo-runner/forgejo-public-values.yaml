@@ -208,7 +208,6 @@ podSpecs:
             cpu: 100m
             memory: 256Mi
           limits:
-            cpu: 500m
             memory: 4Gi
         volumeMounts:
           - name: docker-storage
@@ -235,11 +234,13 @@ podSpecs:
         image: ghcr.io/bjw-s-labs/forgejo-runner:ubuntu-24.04@sha256:e8ac9381ca9509727cc367eefba3b1ecb10a24bc5ee0e41109da2dffc4bec448
         imagePullPolicy: IfNotPresent
         name: main
+        securityContext:
+          privileged: true
         resources:
           limits:
-            memory: 2Gi
+            memory: 4Gi
           requests:
-            cpu: 100m
+            cpu: 2m
             memory: 256Mi
         volumeMounts:
           - name: docker-certs
