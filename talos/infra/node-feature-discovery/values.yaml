@@ -1,0 +1,7 @@
+---
+worker:
+  tolerations:
+    - key: "node.kubernetes.io/assignment"
+      operator: "Equal"
+      value: "odin"
+      effect: "NoSchedule"
