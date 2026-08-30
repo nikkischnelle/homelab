@@ -120,40 +120,11 @@ podSpecs:
       runAsUser: 1000
       runAsGroup: 1000
     automountServiceAccountToken: false
-    initContainers:
-      - name: inject-passwd
-        image: alpine:latest
-        command:
-          - sh
-          - -c
-          - |
-            cat /etc/passwd > /shared/passwd
-            echo 'runner:x:1000:1000:runner:/tmp:/bin/sh' >> /shared/passwd
-        resources:
-          limits:
-            memory: 128Mi
-          requests:
-            cpu: 100m
-            memory: 32Mi
-        volumeMounts:
-          - name: shared
-            mountPath: /shared
-        securityContext:
-          runAsUser: 1000
-          runAsGroup: 1000
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
-          runAsNonRoot: true
-          capabilities:
-            drop:
-              - ALL
-          seccompProfile:
-            type: RuntimeDefault
     containers:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
+        image: codeberg.org/nikkischnelle/runner-base@sha256:548e447b4da16fdd8337d0fd0e02e9432df509dd8e4e534880e31a5f1e46fd77
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -165,15 +136,11 @@ podSpecs:
         volumeMounts:
           - name: shared
             mountPath: /shared
-          - name: shared
-            mountPath: /etc/passwd
-            subPath: passwd
-            readOnly: true
         securityContext:
           runAsUser: 1000
           runAsGroup: 1000
           allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: false # TODO
+          readOnlyRootFilesystem: false
           runAsNonRoot: true
           capabilities:
             drop:
