@@ -12,7 +12,7 @@ persistence:
   createStorageClass: false
   dataEngine: v2
 defaultSettings:
-  taintToleration: "node.kubernetes.io/assignment=odin:NoSchedule"
+  taintToleration: "node.kubernetes.io/assignment=odin:NoSchedule;node.kubernetes.io/assignment=default:NoSchedule"
   createDefaultDiskLabeledNodes: true
   v1DataEngine: false
   v2DataEngine: true
