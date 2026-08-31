@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: paperless
       repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.9.1
+      targetRevision: 0.9.2
       helm:
         valueFiles:
           - $repo/talos/apps/paperless/values.yaml
