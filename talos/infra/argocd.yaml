@@ -22,7 +22,7 @@ spec:
       ref: repo
     - repoURL: https://argoproj.github.io/argo-helm
       chart: argo-cd
-      targetRevision: 10.4.1
+      targetRevision: 10.5.0
       helm:
         valueFiles:
           - $repo/talos/infra/argocd/values.yaml
