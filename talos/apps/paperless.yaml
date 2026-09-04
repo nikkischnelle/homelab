@@ -34,7 +34,7 @@ spec:
           - $repo/talos/apps/paperless/postgres-values.yaml
     - chart: valkey
       repoURL: https://valkey.io/valkey-helm/
-      targetRevision: 0.11.0
+      targetRevision: 0.12.0
       helm:
         valueFiles:
           - $repo/talos/default-values/valkey.yaml
