@@ -19,7 +19,7 @@ spec:
   sources:
     - repoURL: ghcr.io/rajsinghtech/charts
       chart: garage-operator
-      targetRevision: 0.7.6
+      targetRevision: 0.7.9
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/infra/garage/additional
       targetRevision: HEAD
