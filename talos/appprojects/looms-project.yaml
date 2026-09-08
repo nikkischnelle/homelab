@@ -1,0 +1,15 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: looms
+  namespace: argocd
+spec:
+  description: Project for looms gitops
+  sourceNamespaces:
+    - looms
+  sourceRepos:
+    - 'https://git.shonk.software/looms/gitops.git'
+  destinations:
+    - namespace: looms
+      server: https://kubernetes.default.svc

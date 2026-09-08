@@ -1,0 +1,23 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: looms-aoa
+  namespace: looms
+  labels:
+    dev.schnelle.kub/type: base-dir
+spec:
+  project: looms
+  source:
+    repoURL: 'https://git.shonk.software/looms/gitops.git'
+    targetRevision: HEAD
+    path: 'argocd'
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: looms
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -56,9 +56,9 @@ def check_argocd_app_rules(doc: dict[str, Any]) -> Result:
             f"Application {name} needs to have the `dev.schnelle.kub/type` label set."
         )
 
-    if not namespace or namespace != "argocd":
+    if not namespace or namespace not in ["argocd", "looms"]:
         return Result.invalid_result(
-            f"Application {name} must be in the 'argocd' namespace."
+            f"Application {name} must be in the 'argocd' or 'looms' namespace."
         )
 
     return Result.valid_result()
