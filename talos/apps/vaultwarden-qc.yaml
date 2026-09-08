@@ -24,17 +24,17 @@ spec:
       targetRevision: 0.46.1
       helm:
         valueFiles:
-          - $repo/talos/apps/vaultwarden/values.yaml
+          - $repo/talos/apps/vaultwarden-qc/values.yaml
     - chart: postgres
       repoURL: codeberg.org/nikkischnelle
       targetRevision: 0.7.4
       helm:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
-          - $repo/talos/apps/vaultwarden/postgres-values.yaml
+          - $repo/talos/apps/vaultwarden-qc/postgres-values.yaml
     # ADDITIONAL
     - repoURL: https://github.com/nikkischnelle/homelab.git
-      path: talos/apps/vaultwarden/additional
+      path: talos/apps/vaultwarden-qc/additional
       targetRevision: HEAD
       directory:
         recurse: true
