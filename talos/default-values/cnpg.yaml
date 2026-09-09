@@ -11,8 +11,8 @@ recovery:
     region: "eu-central"
     bucket: "schnelle-cnpg"
     path: "/"
-    accessKey: "id"
-    secretKey: "key"
+    accessKey: "ACCESS_KEY_ID"
+    secretKey: "ACCESS_SECRET_KEY"
 cluster:
   instances: 1
   imageCatalogRef:
