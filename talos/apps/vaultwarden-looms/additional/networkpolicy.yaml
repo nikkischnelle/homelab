@@ -53,11 +53,17 @@ spec:
               protocol: ANY
           rules:
             dns:
-              - matchPattern: "**.cluster.local"
-              - matchName: "w018d455.kasserver.com"
+              - matchPattern: "**"
     - toFQDNs:
         - matchName: "w018d455.kasserver.com"
       toPorts:
         - ports:
             - port: "465"
               protocol: ANY
+    - toCIDRSet:
+        - cidr: 0.0.0.0/0
+          except:
+            - 10.0.0.0/8
+            - 172.16.0.0/12
+            - 192.168.0.0/16
+            - 100.64.0.0/10 # cg-nat; tailscale
