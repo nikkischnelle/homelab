@@ -85,3 +85,6 @@ volumes:
   - name: consume
     mountPath: /usr/src/paperless/consume
     emptyDir: {}
+extraEnv:
+  - name: PAPERLESS_TASK_WORKERS
+    value: "1"
