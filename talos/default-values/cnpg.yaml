@@ -67,3 +67,7 @@ backups:
   secret:
     create: false
     name: cnpg-s3-backup
+  wal:
+    encryption: ~
+  data:
+    encryption: ~
