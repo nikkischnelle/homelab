@@ -1,0 +1,66 @@
+---
+type: postgresql
+mode: standalone
+version:
+  postgresql: "18"
+recovery:
+  clusterName: "cluster-name-to-recover-from"
+  method: object_store
+  provider: s3
+  s3: &s3
+    region: "eu-central"
+    bucket: "schnelle-cnpg"
+    path: "/"
+    accessKey: "id"
+    secretKey: "key"
+cluster:
+  instances: 1
+  imageCatalogRef:
+    kind: ClusterImageCatalog
+    name: postgresql-minimal-trixie
+  affinity:
+    podAntiAffinityType: required
+  monitoring:
+    enabled: true
+  storage:
+    size: 4Gi
+    storageClass: longhorn-one-replica-local
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 250m
+    limits:
+      memory: 1Gi
+  enableSuperuserAccess: false
+  # plugins:
+  #   - name: barman-cloud.cloutnative-pg.io
+  #     enabled: true
+  #     isWALArchiver: true
+  podSecurityContext:
+    privileged: false
+    fsGroup: 26
+    runAsUser: 26
+    runAsGroup: 26
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    capabilities:
+      drop: [ALL]
+    seccompProfile:
+      type: RuntimeDefault
+backups:
+  enabled: true
+  method: barmanObjectStore
+  endpointURL: "https://fsn1.your-objectstorage.com"
+  provider: s3
+  s3: *s3
+  secret:
+    create: false
+    name: cnpg-s3-backup
+  scheduledBackups:
+    - name: daily-backup
+      schedule: "0 0 0 * * *"
+      backupOwnerReference: self
+      method: barmanObjectStore
+  retentionPolicy: "30d"

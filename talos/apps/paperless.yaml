@@ -32,6 +32,13 @@ spec:
         valueFiles:
           - $repo/talos/default-values/postgres.yaml
           - $repo/talos/apps/paperless/postgres-values.yaml
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: v0.8.1
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/paperless/cnpg-values.yaml
     - chart: valkey
       repoURL: https://valkey.io/valkey-helm/
       targetRevision: 0.12.0

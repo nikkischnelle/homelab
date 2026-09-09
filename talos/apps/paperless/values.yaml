@@ -2,28 +2,6 @@
 replicaCount: &replicas 1
 podDistruptionBudget:
   minAvailable: *replicas
-ingress:
-  enabled: true
-  className: traefik
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: internal
-    cert-manager.io/cluster-issuer: homelab
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "521"
-  hosts:
-    - host: paperless.talos.schnelle.dev
-      paths:
-        - path: /
-          pathType: Prefix
-          backend:
-            service:
-              name: paperless
-              port:
-                number: 8000
-  tls:
-    - secretName: paperless-tls
-      hosts:
-        - paperless.talos.schnelle.dev
 httpRoute:
   enabled: true
   parentRefs:
@@ -41,14 +19,14 @@ paperless:
   url: https://paperless.talos.schnelle.dev
   ocrLanguage: deu
   database:
-    host: paperless-postgres
+    host: paperless-postgres-cluster-rw
     name: app
     ssl:
       mode: verify-full
-      caSecret: &certSecret paperless-postgres-app-cert
-      certSecret: *certSecret
+      caSecret: paperless-postgres-cluster-ca
+      certSecret: paperless-app-role-client-cert
     existingSecret:
-      name: app.paperless-postgres.credentials.postgresql.acid.zalan.do
+      name: paperless-postgres-cluster-app
       dbUserKey: username
       dbPasswordKey: password
   redis:

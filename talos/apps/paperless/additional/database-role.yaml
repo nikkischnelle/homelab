@@ -1,0 +1,13 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: paperless-app-role
+spec:
+  cluster:
+    name: paperless-postgres-cluster
+  name: app
+  login: true
+  clientCertificate:
+    enabled: true
+  databaseRoleReclaimPolicy: delete
