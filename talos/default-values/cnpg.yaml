@@ -51,16 +51,19 @@ cluster:
       type: RuntimeDefault
 backups:
   enabled: true
-  method: barmanObjectStore
+  method: plugin
+  pluginConfiguration: &pluginConf
+    name: barman-cloud.cloudnative-pg.io
+  scheduledBackups:
+    - name: hourly-backup
+      schedule: "0 0 * * * *"
+      backupOwnerReference: self
+      method: plugin
+      pluginConfiguration: *pluginConf
+  retentionPolicy: "30d"
   endpointURL: "https://fsn1.your-objectstorage.com"
   provider: s3
   s3: *s3
   secret:
     create: false
     name: cnpg-s3-backup
-  scheduledBackups:
-    - name: hourly-backup
-      schedule: "20 * * * * *"
-      backupOwnerReference: self
-      method: barmanObjectStore
-  retentionPolicy: "30d"
