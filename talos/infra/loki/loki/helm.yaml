@@ -32,7 +32,7 @@ spec:
         global:
           extraEnvFrom:
             - secretRef:
-                name: loki-bucket-key
+                name: loki-bucket
             - secretRef:
                 name: loki-tenants
           extraArgs:
@@ -83,18 +83,18 @@ spec:
           storage:
             use_thanos_objstore: true
             bucketNames:
-              chunks: &bucket-name loki
+              chunks: &bucket-name loki-schnelle
               ruler: *bucket-name
               admin: *bucket-name
             object_store:
               s3:
                 bucket_name: *bucket-name
-                endpoint: ${BUCKET_HOST}
-                region: ${BUCKET_REGION}
-                access_key_id: ${AWS_ACCESS_KEY_ID}
-                secret_access_key: ${AWS_SECRET_ACCESS_KEY}
+                endpoint: ${ENDPOINT}
+                region: ${ZONE}
+                access_key_id: ${ACCESS_KEY}
+                secret_access_key: ${SECRET_KEY}
                 bucket_lookup_type: path
-                insecure: true
+                insecure: false
               storage_prefix: loki
         deploymentMode: Distributed
         ingester:

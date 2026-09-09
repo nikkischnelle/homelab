@@ -26,11 +26,12 @@ spec:
         - ports:
             - port: "53"
               protocol: ANY
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: garage
-            garage.rajsingh.info/cluster: garage
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toFQDNs:
+        - matchName: "fsn1.your-objectstorage.com"
       toPorts:
         - ports:
-            - port: "3900"
+            - port: "443"
               protocol: TCP
