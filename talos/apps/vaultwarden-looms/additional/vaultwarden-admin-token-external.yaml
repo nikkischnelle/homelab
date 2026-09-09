@@ -1,0 +1,17 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: vaultwarden-secret
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: vaultwarden-secret
+    creationPolicy: Owner
+  data:
+    - secretKey: adminToken
+      remoteRef:
+        key: "85ece13a-7eda-49e6-8fcf-b47d00c97552"

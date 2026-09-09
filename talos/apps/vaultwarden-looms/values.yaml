@@ -1,0 +1,117 @@
+---
+database:
+  type: postgresql
+  host: vaultwarden-looms-postgres
+  dbName: vaultwarden
+  port: 5432
+  existingSecret: vaultwarden.vaultwarden-looms-postgres.credentials.postgresql.acid.zalan.do
+  existingSecretKey: ""
+  existingSecretUserKey: username
+  existingSecretPasswordKey: password
+image:
+  registry: ghcr.io
+  repository: dani-garcia/vaultwarden
+  extraVars:
+    - key: PGSSLMODE
+      value: verify-full
+    - key: PGSSLCERT
+      value: /tls/tls.crt
+    - key: PGSSLKEY
+      value: /tls/tls.key
+    - key: PGSSLROOTCERT
+      value: /tls/ca.crt
+extraVolumes:
+  - name: client-tls
+    secret:
+      secretName: vaultwarden-looms-postgres-vaultwarden-cert
+      defaultMode: 0600
+extraVolumeMounts:
+  - name: client-tls
+    mountPath: /tls
+resources:
+  requests:
+    memory: 80Mi
+    cpu: 100m
+  limits:
+    memory: 512Mi
+replicas: 3
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+service:
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
+adminToken:
+  existingSecret: vaultwarden-secret
+  existingSecretKey: adminToken
+storage:
+  data:
+    name: vault-storage
+    size: 5Gi
+    keepPvc: true
+    accessMode: ReadWriteMany
+serviceAccount:
+  create: false
+  mount: false
+domain: https://vault.looms.school
+httpRoute:
+  main:
+    enabled: true
+    parentRefs:
+      - name: cilium
+        namespace: gateway
+        sectionName: vaultwarden-looms
+    hostnames:
+      - vault.looms.school
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
+        backendRefs:
+          - name: vaultwarden-looms
+            port: 80
+        filters:
+          - type: RequestHeaderModifier
+            requestHeaderModifier:
+              add:
+                - name: x-real-ip
+                  value: '%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%'
+  redirect:
+    enabled: false
+podSecurityContext:
+  fsGroup: &gid 1000001
+  runAsUser: &uid 1000002
+  runAsGroup: *gid
+securityContext:
+  allowPrivilegeEscalation: false
+  privileged: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsGroup: *gid
+  runAsUser: *uid
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+orgGroupsEnabled: "true"
+signupsAllowed: true
+signupDomains: "looms.school"
+orgEventsEnabled: "true"
+orgCreationUsers: "none"
+invitationOrgName: "Vaultwarden Looms"
+invitationExpirationHours: "24"
+smtp:
+  existingSecret: vaultwarden-smtp
+  host: "w018d455.kasserver.com" # TODO
+  security: "force_tls"
+  port: 465
+  from: "vaultwarden@looms.school"
+  fromName: "Vaultwarden Looms School"
+  username:
+    existingSecretKey: username
+  password:
+    existingSecretKey: password

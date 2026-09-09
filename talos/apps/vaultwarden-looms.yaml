@@ -1,0 +1,40 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vaultwarden-looms
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vaultwarden-looms
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: vaultwarden
+      repoURL: https://guerzon.github.io/vaultwarden
+      targetRevision: 0.46.1
+      helm:
+        valueFiles:
+          - $repo/talos/apps/vaultwarden-looms/values.yaml
+    - chart: postgres
+      repoURL: codeberg.org/nikkischnelle
+      targetRevision: 0.7.4
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/postgres.yaml
+          - $repo/talos/apps/vaultwarden-looms/postgres-values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/vaultwarden-looms/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

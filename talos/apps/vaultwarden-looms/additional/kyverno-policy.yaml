@@ -1,0 +1,25 @@
+---
+apiVersion: policies.kyverno.io/v1
+kind: NamespacedMutatingPolicy
+metadata:
+  name: vaultwarden-pod-policy
+spec:
+  evaluation:
+    admission:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ['']
+        apiVersions: ['v1']
+        operations: ['CREATE', 'UPDATE']
+        resources: ['deployments']
+  matchConditions:
+    - name: match-labels
+      expression: >-
+        has(object.metadata.labels) &&
+        'app.kubernetes.io/component' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/component'] == 'vaultwarden' &&
+        'app.kubernetes.io/name' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/name'] == 'vaultwarden'
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: "[\n  JSONPatch{ op: \"add\", path: \"/spec/template/spec/automountServiceAccountToken\", value: false }\n] + \n(has(object.spec.template.spec.serviceAccountName) ? [ JSONPatch{ op: \"remove\", path: \"/spec/template/spec/serviceAccountName\" } ] : [])"
