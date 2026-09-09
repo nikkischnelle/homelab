@@ -101,7 +101,6 @@ orgGroupsEnabled: "true"
 signupsAllowed: true
 signupDomains: "looms.school"
 orgEventsEnabled: "true"
-orgCreationUsers: "none"
 invitationOrgName: "Vaultwarden Looms"
 invitationExpirationHours: "24"
 smtp:
