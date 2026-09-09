@@ -20,6 +20,7 @@ cluster:
     name: postgresql-minimal-trixie
   affinity:
     podAntiAffinityType: required
+    topologyKey: "kubernetes.io/hostname"
   monitoring:
     enabled: true
   storage:
@@ -37,7 +38,6 @@ cluster:
   #     enabled: true
   #     isWALArchiver: true
   podSecurityContext:
-    privileged: false
     fsGroup: 26
     runAsUser: 26
     runAsGroup: 26
@@ -59,8 +59,8 @@ backups:
     create: false
     name: cnpg-s3-backup
   scheduledBackups:
-    - name: daily-backup
-      schedule: "0 0 0 * * *"
+    - name: hourly-backup
+      schedule: "20 * * * * *"
       backupOwnerReference: self
       method: barmanObjectStore
   retentionPolicy: "30d"
