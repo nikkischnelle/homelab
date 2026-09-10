@@ -79,8 +79,8 @@ httpRoute:
 image:
   registry: code.forgejo.org
   repository: forgejo/forgejo
-  tag: 16.0.3-rootless
-  digest: sha256:727608279c44f32a18fdc3dc8050f55367f2708cf9edfee8cc61e05b2a6e034e
+  tag: 16.0.4-rootless
+  digest: sha256:c257b8318bc23cd0d51dada399687ea85ab1d23338455a20b22ab97e260326ee
 service:
   ssh:
     annotations:
