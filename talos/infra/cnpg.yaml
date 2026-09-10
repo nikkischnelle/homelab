@@ -28,7 +28,7 @@ spec:
           - $repo/talos/infra/cnpg/values.yaml
     - chart: plugin-barman-cloud
       repoURL: https://cloudnative-pg.github.io/charts
-      targetRevision: 0.7.1
+      targetRevision: 0.8.0
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/infra/cnpg/additional
       targetRevision: HEAD
