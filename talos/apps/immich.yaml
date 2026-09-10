@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: immich
       repoURL: ghcr.io/immich-app/immich-charts
-      targetRevision: 0.13.1
+      targetRevision: 0.13.2
       helm:
         valueFiles:
           - $repo/talos/apps/immich/values.yaml
