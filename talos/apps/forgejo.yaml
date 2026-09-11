@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: forgejo
       repoURL: code.forgejo.org/forgejo-helm
-      targetRevision: 17.1.5
+      targetRevision: 17.1.6
       helm:
         valueFiles:
           - $repo/talos/apps/forgejo/values.yaml
