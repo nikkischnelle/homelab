@@ -9,5 +9,5 @@ spec:
   groups:
     - backup
     - default
-  retain: 7
+  retain: 14
   concurrency: 2

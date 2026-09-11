@@ -9,4 +9,4 @@ spec:
   concurrency: 2
   retain: 14
   parameters:
-    volume-backup-policy: if-not-present
+    volume-backup-policy: disabled
