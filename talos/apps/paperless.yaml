@@ -25,13 +25,6 @@ spec:
       helm:
         valueFiles:
           - $repo/talos/apps/paperless/values.yaml
-    - chart: postgres
-      repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.7.4
-      helm:
-        valueFiles:
-          - $repo/talos/default-values/postgres.yaml
-          - $repo/talos/apps/paperless/postgres-values.yaml
     - chart: cluster
       repoURL: https://cloudnative-pg.github.io/charts
       targetRevision: v0.8.1
