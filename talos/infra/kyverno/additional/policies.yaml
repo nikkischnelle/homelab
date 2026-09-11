@@ -29,6 +29,7 @@ spec:
                 - alloy
                 - monitoring
                 - longhorn-system
+                - cilium-test-1
             disallow-host-ports:
               excludeNamespaces: *namespaces
             disallow-host-path:
