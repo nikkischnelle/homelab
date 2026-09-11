@@ -7,7 +7,7 @@ metadata:
     dashboards: "grafana"
 spec:
   # renovate: datasource=docker depName=ghcr.io/grafana/grafana
-  version: 13.2.0
+  version: 13.2.1
   disableDefaultAdminSecret: false
   config:
     log:
