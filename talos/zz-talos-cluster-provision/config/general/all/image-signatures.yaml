@@ -1,0 +1,38 @@
+---
+apiVersion: v1alpha1
+kind: ImageVerificationConfig
+rules:
+  - image: registry.k8s.io/*
+    keyless:
+      issuer: https://accounts.google.com
+      subject: krel-trust@k8s-releng-prod.iam.gserviceaccount.com
+  - image: ghcr.io/siderolabs/*
+    keyless:
+      issuer: https://accounts.google.com
+      subjectRegex: '(@siderolabs\.com$|^releasemgr-svc@talos-production\.iam\.gserviceaccount\.com$)'
+  - image: factory.talos.dev/*
+    keyless:
+      issuer: https://accounts.google.com
+      subject: image-factory-signing@talos-production.iam.gserviceaccount.com
+  - image: git.schnelle.dev/nikkischnelle/*
+    publicKey:
+      certificate: &myCosignKey |-
+        -----BEGIN PUBLIC KEY-----
+        MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAg9ab9dVWwMDLnkKgo0cYcoa9xbd
+        sIw/tG+/b4QFQLXGVAziQhvzXWy4DhpOfQnfTfyv5g19LSZifyysur3WPg==
+        -----END PUBLIC KEY-----
+  - image: codeberg.org/nikkischnelle/*
+    publicKey:
+      certificate: *myCosignKey
+  - image: quay.io/cilium/*
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: '^https://github.com/cilium/cilium/'
+  - image: ghcr.io/cloudnative-pg/cloudnative-pg
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: '^https://github.com/cloudnative-pg/cloudnative-pg/'
+  - image: ghcr.io/cloudnative-pg/postgresql
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github.com/cloudnative-pg/postgres-containers/"
