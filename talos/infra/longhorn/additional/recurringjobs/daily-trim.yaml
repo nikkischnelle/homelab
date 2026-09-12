@@ -2,7 +2,7 @@
 apiVersion: longhorn.io/v1beta2
 kind: RecurringJob
 metadata:
-  name: daily-snapshots
+  name: daily-trim
 spec:
   cron: "33 0 * * *"
   task: "filesystem-trim"
