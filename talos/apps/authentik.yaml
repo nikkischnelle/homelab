@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: authentik
       repoURL: https://charts.goauthentik.io/
-      targetRevision: 2026.8.1
+      targetRevision: 2026.8.2
       helm:
         valueFiles:
           - $repo/talos/default-values/apps/authentik.yaml
