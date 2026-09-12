@@ -2,11 +2,5 @@
 forgejo:
   url: http://forgejo-prod-http.forgejo.svc:3000
   existingSecret: forgejo-runner-secret
-image:
-  repository: git.erwanleboucher.dev/eleboucher/runner
-  tag: 12.13.0
-plugin:
-  image:
-    repository: registry.erwanleboucher.dev/eleboucher/runner-k8s-plugin
 podLabels:
   app.kubernetes.io/component: forgejo-runner
