@@ -17,31 +17,7 @@ selector:
   match: mac(link.permanent_addr) == "58:47:ca:7f:6e:47"
 ---
 apiVersion: v1alpha1
-kind: LinkConfig
-name: net0
-up: true
-addresses: []
-routes: []
----
-apiVersion: v1alpha1
-kind: LinkConfig
-name: net1
-up: true
-addresses: []
-routes: []
----
-apiVersion: v1alpha1
 kind: BondConfig
 name: bond007
-links:
-  - net0
-  - net1
-bondMode: active-backup
-miimon: 100
-updelay: 200
-downdelay: 200
-up: true
 addresses:
   - address: 10.20.20.102/16
-routes:
-  - gateway: 10.20.0.1

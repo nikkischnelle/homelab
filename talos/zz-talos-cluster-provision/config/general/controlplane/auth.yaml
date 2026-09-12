@@ -1,0 +1,22 @@
+---
+apiVersion: v1alpha1
+kind: KubeAuthenticationConfig
+configuration:
+  anonymous:
+    conditions:
+      - path: /livez
+      - path: /readyz
+      - path: /healthz
+    enabled: true
+  jwt:
+    - issuer:
+        url: https://auth.schnelle.dev/application/o/cluster-auth/
+        audiences:
+          - talos-cluster-auth
+      claimMappings:
+        username:
+          claim: "email"
+          prefix: ""
+        groups:
+          claim: "groups"
+          prefix: ""

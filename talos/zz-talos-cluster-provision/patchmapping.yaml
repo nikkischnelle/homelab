@@ -1,0 +1,21 @@
+---
+baseConfigs:
+  controlplane: /Volumes/config/temp/talosgen/controlplane.yaml
+  worker: /Volumes/config/temp/talosgen/worker.yaml
+nodes:
+  talos00:
+    ip: 10.20.20.100
+    type: controlplane
+    machineconfig: talos00.yaml
+  talos01:
+    ip: 10.20.20.101
+    type: controlplane
+    machineconfig: talos01.yaml
+  talos02:
+    ip: 10.20.20.102
+    type: controlplane
+    machineconfig: talos02.yaml
+  odin:
+    ip: 10.20.20.200
+    type: worker
+    machineconfig: talos-worker-odin.yaml

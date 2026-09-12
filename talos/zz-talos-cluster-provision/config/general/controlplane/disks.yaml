@@ -6,11 +6,6 @@ provisioning:
     match: disk.size < 600u * GB && disk.model.contains("Patriot") && disk.transport == "nvme"
 ---
 apiVersion: v1alpha1
-kind: Layer2VIPConfig
-name: 10.20.20.150
-link: bond007
----
-apiVersion: v1alpha1
 kind: VolumeConfig
 name: STATE
 encryption:
@@ -29,12 +24,3 @@ encryption:
   keys:
     - tpm: {}
       slot: 0
----
-apiVersion: v1alpha1
-kind: RawVolumeConfig
-name: longhorn
-provisioning:
-  diskSelector:
-    match: disk.transport == 'nvme' && !system_disk
-  minSize: 500GB
-  maxSize: 4TB

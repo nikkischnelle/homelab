@@ -1,0 +1,31 @@
+---
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+dnsDomain: cluster.local
+podSubnets:
+  - 172.16.0.0/16
+serviceSubnets:
+  - 172.17.0.0/16
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 1.1.1.1
+  - address: 149.112.112.112
+searchDomains:
+  domains: []
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+---
+apiVersion: v1alpha1
+kind: BondConfig
+name: bond007
+bondMode: active-backup
+miimon: 100
+updelay: 200
+downdelay: 200
+up: true
+routes:
+  - gateway: 10.20.0.1

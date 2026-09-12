@@ -1,0 +1,19 @@
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: off
+hostname: talos-worker-odin
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  topology.kubernetes.io/zone: "pve00"
+  dedicated: odin
+taints:
+  node.kubernetes.io/assignment: "odin:NoSchedule"
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.size < 600u * GB
