@@ -5,8 +5,27 @@ auto: off
 hostname: talos01
 ---
 apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: net0
+selector:
+  match: mac(link.permanent_addr) == "38:05:25:35:27:be"
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: net1
+selector:
+  match: mac(link.permanent_addr) == "38:05:25:35:27:bf"
+---
+apiVersion: v1alpha1
 kind: LinkConfig
-name: eth0
+name: net0
+up: true
+addresses: []
+routes: []
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: net1
 up: true
 addresses: []
 routes: []
@@ -15,8 +34,8 @@ apiVersion: v1alpha1
 kind: BondConfig
 name: bond007
 links:
-  - eth0
-  - eth1
+  - net0
+  - net1
 bondMode: active-backup
 miimon: 100
 updelay: 200
@@ -28,8 +47,20 @@ routes:
   - gateway: 10.20.0.1
 ---
 apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: th0
+selector:
+  match: link.bus_path == "0-1.0"
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: th1
+selector:
+  match: link.bus_path == "1-1.0"
+---
+apiVersion: v1alpha1
 kind: LinkConfig
-name: thunderbolt0
+name: th0
 mtu: 65520
 up: true
 addresses:
@@ -41,7 +72,7 @@ routes:
 ---
 apiVersion: v1alpha1
 kind: LinkConfig
-name: thunderbolt1
+name: th1
 mtu: 65520
 up: true
 addresses:
