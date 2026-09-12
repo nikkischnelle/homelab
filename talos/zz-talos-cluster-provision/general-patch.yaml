@@ -1,49 +1,109 @@
 ---
-cluster:
-  allowSchedulingOnControlPlanes: true
-  network:
-    podSubnets:
-      - 172.16.0.0/16
-    serviceSubnets:
-      - 172.17.0.0/16
-    cni:
-      name: none
-  proxy:
-    disabled: true
-  controllerManager:
-    extraArgs:
-      bind-address: 0.0.0.0
-  scheduler:
-    extraArgs:
-      bind-address: 0.0.0.0
-  apiServer:
-    resources:
-      requests:
-        memory: 4Gi
-        cpu: 400m
-    extraArgs:
-      oidc-issuer-url: https://auth.schnelle.dev/application/o/cluster-auth/
-      oidc-client-id: talos-cluster-auth
-      oidc-username-claim: email
-      oidc-groups-claim: groups
-machine:
-  features:
-    kubernetesTalosAPIAccess:
-      enabled: false
-  sysctls:
-    vm.nr_hugepages: "1024"
-    user.max_user_namespaces: "11255"
-  kernel:
-    modules:
-      - name: thunderbolt
-      - name: thunderbolt_net
-      - name: dm-thin-pool
-      - name: nvme_tcp
-      - name: vfio_pci
-      - name: uio_pci_generic
-      - name: ublk_drv
-      - name: dm_crypt
-      - name: aesni_intel
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+resources:
+  requests:
+    memory: 4Gi
+    cpu: 400m
+---
+apiVersion: v1alpha1
+kind: KubeAuthenticationConfig
+configuration:
+  anonymous:
+    conditions:
+      - path: /livez
+      - path: /readyz
+      - path: /healthz
+    enabled: true
+  jwt:
+    - issuer:
+        url: https://auth.schnelle.dev/application/o/cluster-auth/
+        audiences:
+          - talos-cluster-auth
+      claimMappings:
+        username:
+          claim: "email"
+          prefix: ""
+        groups:
+          claim: "groups"
+          prefix: ""
+---
+apiVersion: v1alpha1
+kind: KubeControllerManagerConfig
+extraArgs:
+  bind-address: 0.0.0.0
+---
+apiVersion: v1alpha1
+kind: KubeSchedulerConfig
+extraArgs:
+  bind-address: 0.0.0.0
+---
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  node-role.kubernetes.io/control-plane:
+    $patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: thunderbolt
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: thunderbolt_net
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: dm-thin-pool
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: dm-thin-pool
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: nvme_tcp
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: vfio_pci
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: uio_pci_generic
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: ublk_drv
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: dm_crypt
+---
+apiVersion: v1alpha1
+kind: KernelModuleConfig
+name: aesni_intel
+---
+apiVersion: v1alpha1
+kind: KubeNetworkConfig
+dnsDomain: cluster.local
+podSubnets:
+  - 172.16.0.0/16
+serviceSubnets:
+  - 172.17.0.0/16
+---
+apiVersion: v1alpha1
+kind: UdevRulesConfig
+rules:
+  - SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="44", MODE="0660"
 ---
 apiVersion: v1alpha1
 kind: ResolverConfig
@@ -52,9 +112,13 @@ nameservers:
   - address: 149.112.112.112
 searchDomains:
   domains: []
-# --- # from v1.14
-# apiVersion: v1alpha1
-# kind: SysctlConfig
-# params:
-#   vm.nr_hugepages: "1024"
-#   user.max_user_namespaces: "11255"
+---
+apiVersion: v1alpha1
+kind: SecurityProfileConfig
+workloadIsolation: true
+---
+apiVersion: v1alpha1
+kind: SysctlConfig
+params:
+  vm.nr_hugepages: "1024"
+  user.max_user_namespaces: "11255"

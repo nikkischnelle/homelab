@@ -25,20 +25,17 @@ addresses:
   - address: 10.20.20.200/16
 routes:
   - gateway: 10.20.0.1
-
-# --- # from v1.14
-# apiVersion: v1alpha1
-# kind: KubeNodeConfig
-# labels:
-#   topology.kubernetes.io/zone: "pve00"
-#   dedicated: odin
-# ---
-# apiVersion: v1alpha1
-# kind: KubeNodeConfig
-# taints:
-#   node.kubernetes.io/assignment: "odin:NoSchedule"
 ---
-machine:
-  install:
-    diskSelector:
-      size: '< 600GB'
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+labels:
+  topology.kubernetes.io/zone: "pve00"
+  dedicated: odin
+taints:
+  node.kubernetes.io/assignment: "odin:NoSchedule"
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.size < 600u * GB && disk.transport == "nvme"
