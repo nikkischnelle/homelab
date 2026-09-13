@@ -73,20 +73,6 @@ global:
       value: *ssl-key
 server:
   replicas: 2
-  ingress:
-    enabled: true
-    annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-frame-deny-headers@kubernetescrd
-      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "384"
-    hosts:
-      - auth.queercrew.de
-    tls:
-      - secretName: authentik-tls
-        hosts:
-          - auth.queercrew.de
   route:
     main:
       enabled: true

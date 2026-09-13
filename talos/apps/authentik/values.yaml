@@ -77,20 +77,6 @@ server:
     enabled: true
     serviceMonitor:
       enabled: true
-  ingress:
-    enabled: true
-    annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
-      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "384"
-    hosts:
-      - auth.schnelle.dev
-    tls:
-      - secretName: authentik-tls
-        hosts:
-          - auth.schnelle.dev
   route:
     main:
       enabled: true
