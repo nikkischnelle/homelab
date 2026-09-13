@@ -23,6 +23,9 @@ cluster:
     topologyKey: "kubernetes.io/hostname"
   monitoring:
     enabled: true
+    prometheusRule:
+      excludeRules:
+        - CNPGClusterZoneSpreadWarning
   storage:
     size: 4Gi
     storageClass: longhorn-one-replica-local
@@ -33,10 +36,6 @@ cluster:
     limits:
       memory: 1Gi
   enableSuperuserAccess: false
-  # plugins:
-  #   - name: barman-cloud.cloutnative-pg.io
-  #     enabled: true
-  #     isWALArchiver: true
   podSecurityContext:
     fsGroup: 26
     runAsUser: 26
