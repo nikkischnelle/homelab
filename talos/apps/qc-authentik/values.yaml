@@ -1,14 +1,18 @@
 ---
 authentik:
   postgresql:
-    host: "qc-authentik-postgres"
-    name: &db-name "authentik"
+    host: "qc-authentik-postgres-cluster-rw"
+    name: &db-name "app"
     user: &db-user "file:///secrets/postgres/username"
     password: &db-passwordfile "file:///secrets/postgres/password"
 global:
   volumeMounts:
+    - name: pg-ca
+      mountPath: /pgcerts/server/ca.crt
+      readOnly: true
+      subPath: ca.crt
     - name: client-cert
-      mountPath: /pgcerts
+      mountPath: /pgcerts/client
       readOnly: true
     - name: email-secrets
       mountPath: /secrets/email
@@ -22,7 +26,11 @@ global:
   volumes:
     - name: client-cert
       secret:
-        secretName: qc-authentik-postgres-authentik-cert
+        secretName: qc-authentik-app-role-client-cert
+        defaultMode: 0600
+    - name: pg-ca
+      secret:
+        secretName: qc-authentik-postgres-cluster-ca
         defaultMode: 0600
     - name: email-secrets
       secret:
@@ -30,7 +38,7 @@ global:
         defaultMode: 0600
     - name: pg-secrets
       secret:
-        secretName: authentik.qc-authentik-postgres.credentials.postgresql.acid.zalan.do
+        secretName: qc-authentik-postgres-cluster-app
         defaultMode: 0600
     - name: secret-key
       secret:
@@ -42,13 +50,13 @@ global:
     - name: AUTHENTIK_POSTGRESQL__SSLMODE
       value: &ssl-mode "verify-full"
     - name: AUTHENTIK_POSTGRESQL__SSLROOTCERT
-      value: &ssl-ca "/pgcerts/ca.crt"
+      value: &ssl-ca "/pgcerts/server/ca.crt"
     - name: AUTHENTIK_POSTGRESQL__SSLCERT
-      value: &ssl-cert "/pgcerts/tls.crt"
+      value: &ssl-cert "/pgcerts/client/tls.crt"
     - name: AUTHENTIK_POSTGRESQL__SSLKEY
-      value: &ssl-key "/pgcerts/tls.key"
+      value: &ssl-key "/pgcerts/client/tls.key"
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__HOST
-      value: qc-authentik-postgres-repl
+      value: qc-authentik-postgres-cluster-ro
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__NAME
       value: *db-name
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__USER
@@ -64,7 +72,7 @@ global:
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__SSLKEY
       value: *ssl-key
 server:
-  replicas: 1
+  replicas: 2
   ingress:
     enabled: true
     annotations:
@@ -95,4 +103,4 @@ server:
               - name: X-Robots-Tag
                 value: "none"
 worker:
-  replicas: 1
+  replicas: 2

@@ -1,0 +1,11 @@
+---
+fullnameOverride: &name "qc-authentik-postgres-cluster"
+recovery:
+  clusterName: *name
+cluster:
+  instances: 3
+  storage:
+    size: 4Gi
+  postgresql:
+    pg_hba:
+      - hostssl all app all scram-sha-256 clientcert=verify-full

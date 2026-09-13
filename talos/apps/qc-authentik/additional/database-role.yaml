@@ -1,0 +1,13 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: qc-authentik-app-role
+spec:
+  cluster:
+    name: qc-authentik-postgres-cluster
+  name: app
+  login: true
+  clientCertificate:
+    enabled: true
+  databaseRoleReclaimPolicy: delete
