@@ -72,7 +72,7 @@ httpRoute:
     parentRefs:
       - name: cilium
         namespace: gateway
-        sectionName: vaultwarden
+        sectionName: qc-vaultwarden
     hostnames:
       - vault.queercrew.de
   redirect:

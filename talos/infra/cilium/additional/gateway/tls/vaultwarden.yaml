@@ -2,10 +2,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: vaultwarden-tls
+  name: qc-vaultwarden-tls
   namespace: gateway
 spec:
-  secretName: vaultwarden-tls
+  secretName: qc-vaultwarden-tls
   issuerRef:
     name: letsencrypt-prod-issuer
     kind: ClusterIssuer

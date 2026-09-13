@@ -50,7 +50,7 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: tickets-bot-tls
-    - name: vaultwarden
+    - name: qc-vaultwarden
       hostname: "vault.queercrew.de"
       port: 443
       protocol: HTTPS
@@ -58,7 +58,7 @@ spec:
       tls:
         mode: Terminate
         certificateRefs:
-          - name: vaultwarden-tls
+          - name: qc-vaultwarden-tls
     - name: qc-nextcloud
       hostname: "cloud.queercrew.de"
       port: 443
