@@ -25,7 +25,7 @@ preparedDatabases:
         defaultUsers: false
 additionalKeys:
   # renovate datasource=docker
-  dockerImage: git.schnelle.dev/nikkischnelle/spilo-vchord:17-4.0-p3-1.1.1@sha256:4a4ea22662bd830a3bcf9872ed66c0aa5f96a22243da98a8db3ed23329d0c997
+  dockerImage: git.schnelle.dev/nikkischnelle/spilo-vchord:17-4.0-p3-1.1.1@sha256:2df90c17241160fcd36899934faa76cd0b40e39e47317ae595646365a1014c5b
   patroni:
     synchronous_mode: true
   postgresql:
