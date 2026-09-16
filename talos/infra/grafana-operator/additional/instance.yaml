@@ -31,6 +31,8 @@ spec:
       role_attribute_path: "contains(groups[*], 'grafana-admins') && 'Admin' || contains(groups[*], 'grafana-editors') && 'Editor' || contains(groups[*], 'grafana-viewer') && 'Viewer'"
     server:
       root_url: https://grafana.schnelle.dev/
+    plugins:
+      preinstall_auto_update: "false"
   persistentVolumeClaim:
     spec:
       accessModes:
