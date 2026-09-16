@@ -24,7 +24,7 @@ rules:
   - image: codeberg.org/nikkischnelle/*
     publicKey:
       certificate: *myCosignKey
-  - image: quay.io/cilium/*
+  - image: quay.io/cilium/cilium
     keyless:
       issuer: https://token.actions.githubusercontent.com
       subjectRegex: '^https://github.com/cilium/cilium/'
