@@ -15,7 +15,6 @@ config: # everything past here is the normal config used by the image factory
         - siderolabs/realtek-firmware
         - siderolabs/thunderbolt
         - siderolabs/util-linux-tools
-        - siderolabs/drbd
         - siderolabs/iscsi-tools
 proxmoxConfig: # fdb648220d7f4a9f5cfde897e4540c9c1dc754646bba6526f465e69b15e9b73b
   customization:
