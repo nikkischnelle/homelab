@@ -22,7 +22,7 @@ spec:
         fsGroupChangePolicy: Always
       containers:
         - name: romm
-          image: ghcr.io/rommapp/romm:5.2
+          image: ghcr.io/rommapp/romm:5.3
           imagePullPolicy: IfNotPresent
           resources:
             requests:
