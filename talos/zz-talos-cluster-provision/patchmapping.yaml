@@ -19,3 +19,7 @@ nodes:
     ip: 10.20.20.200
     type: worker
     machineconfig: talos-worker-odin.yaml
+groups:
+  all: [talos00, talos01, talos02, odin]
+  controlplanes: ["talos00", "talos01", "talos02"]
+  worker: [odin]
