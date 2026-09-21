@@ -13,5 +13,7 @@ resources:
   requests:
     cpu: 5m
     memory: 10Mi
+  limits:
+    memory: 2Gi
 service:
   clusterIP: 172.17.11.67
