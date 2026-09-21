@@ -1,7 +1,7 @@
 ---
 image:
-  # renovate: depName=docker.io/jellyfin/jellyfin
-  tag: 10.11.11
+  # renovate: depName=ghcr.io/jellyfin/jellyfin
+  tag: 12.1
 podSecurityContext:
   fsGroup: 3003
   fsGroupChangePolicy: "OnRootMismatch"
