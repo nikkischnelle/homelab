@@ -19,7 +19,7 @@ ports:
   - name: prowlarr
     protocol: TCP
     port: 9696
-  - name: jellyseer
+  - name: seer
     protocol: TCP
     port: 5055
   - name: qbittorrent
@@ -55,100 +55,15 @@ spec:
     - name: prowlarr
       port: 9696
       targetPort: prowlarr
-    - name: jellyseer
+    - name: seer
       port: 5055
-      targetPort: jellyseer
+      targetPort: seer
     - name: qbittorrent
       port: 8080
       targetPort: qbittorrent
     - name: tunarr
       port: 8000
       targetPort: tunarr
----
-# ingress
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: arr-stack
-  namespace: default
-  labels:
-    app: arr-stack
-  annotations:
-    cert-manager.io/cluster-issuer: homelab
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "521"
-    traefik.ingress.kubernetes.io/router.entrypoints: internal
-spec:
-  rules:
-    - host: radarr.local.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: arr-stack
-                port:
-                  name: radarr
-    - host: sonarr.local.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: arr-stack
-                port:
-                  name: sonarr
-    - host: prowlarr.local.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: arr-stack
-                port:
-                  name: prowlarr
-    - host: qbittorrent.local.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: arr-stack
-                port:
-                  name: qbittorrent
-    - host: jellyseer.local.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: arr-stack
-                port:
-                  name: jellyseer
-    - host: tunarr.local.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: arr-stack
-                port:
-                  name: tunarr
-  tls:
-    - hosts:
-        - radarr.local.schnelle.dev
-        - sonarr.local.schnelle.dev
-        - prowlarr.local.schnelle.dev
-        - qbittorrent.local.schnelle.dev
-        - jellyseer.local.schnelle.dev
-        - tunarr.local.schnelle.dev
-      secretName: arr-stack-tls-secret
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -219,11 +134,11 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: seerr
+  name: seer
   namespace: default
 spec:
   hostnames:
-    - seerr.local.schnelle.dev
+    - seer.local.schnelle.dev
   parentRefs:
     - name: cilium-internal
       namespace: gateway
