@@ -53,6 +53,12 @@ spec:
         - ports:
             - port: "53"
               protocol: ANY
+    - toCIDR: # seer
+        - 10.20.33.10/32
+      toPorts:
+        - ports:
+            - port: "5055"
+              protocol: TCP
     - toCIDRSet:
         - cidr: 0.0.0.0/0
           except:
