@@ -33,7 +33,10 @@ spec:
       port: 443
       protocol: HTTPS
       allowedRoutes: *routes
-      tls: *tls
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: wildcard-local-schnelle-dev-tls
     - name: https-talos-schnelle-dev
       hostname: "talos.schnelle.dev"
       port: 443
