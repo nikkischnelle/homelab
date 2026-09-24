@@ -25,13 +25,13 @@ spec:
       helm:
         valueFiles:
           - $repo/talos/apps/immich/values.yaml
-    - chart: postgres
-      repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.7.4
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: v0.8.1
       helm:
         valueFiles:
-          - $repo/talos/default-values/postgres.yaml
-          - $repo/talos/apps/immich/postgres-values.yaml
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/immich/cnpg-values.yaml
     # REDIS
     - chart: redis-ha
       repoURL: https://dandydeveloper.github.io/charts

@@ -6,11 +6,10 @@ metadata:
   namespace: immich
 spec:
   endpointSelector: {}
-  enableDefaultDeny:
-    egress: true
-    ingress: true
-  ingress: []
-  egress: []
+  ingress:
+    - {}
+  egress:
+    - {}
 ---
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
@@ -57,7 +56,8 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            cluster-name: immich-postgres
+            app.kubernetes.io/name: postgresql
+            cnpg.io/cluster: immich-postgres-cluster
       toPorts:
         - ports:
             - port: "5432"
@@ -121,21 +121,53 @@ metadata:
   namespace: immich
 spec:
   endpointSelector:
-    matchLabels:
-      app.kubernetes.io/component: logical-backup
-      app.kubernetes.io/name: immich-postgres
-  enableDefaultDeny:
-    egress: true
-    ingress: true
-  ingress: []
-  egress:
-    - toEndpoints:
+    matchLabels: &pglabels
+      app.kubernetes.io/name: postgresql
+      cnpg.io/cluster: immich-postgres-cluster
+  ingress:
+    - fromEndpoints:
+        - matchLabels: *pglabels
+      toPorts: &pgports
+        - ports:
+            - port: "5432"
+              protocol: TCP
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
         - matchLabels:
-            cluster-name: immich-postgres
+            app.kubernetes.io/instance: immich
+            app.kubernetes.io/name: server
       toPorts:
         - ports:
             - port: "5432"
-              protocol: "TCP"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/instance: cnpg-operator
+            app.kubernetes.io/name: cloudnative-pg
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: "9187"
+              protocol: TCP
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels: *pglabels
+      toPorts: *pgports
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: kube-system
@@ -143,13 +175,14 @@ spec:
       toPorts:
         - ports:
             - port: "53"
-              protocol: ANY
+              protocol: UDP
           rules:
-            dns: &allowedDomains
-              - matchName: "your-objectstorage.com" # For backups
-              - matchPattern: "*.your-objectstorage.com"
-    - toFQDNs: *allowedDomains
+            dns:
+              - matchPattern: "**.cluster.local"
+              - matchName: "fsn1.your-objectstorage.com"
+    - toFQDNs:
+        - matchName: "fsn1.your-objectstorage.com"
       toPorts:
         - ports:
             - port: "443"
-              protocol: TCP
+              protocol: "TCP"

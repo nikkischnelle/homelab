@@ -1,0 +1,38 @@
+---
+fullnameOverride: &name "immich-postgres-cluster"
+recovery:
+  clusterName: *name
+cluster:
+  instances: 3
+  imageCatalogRef:
+    name: postgresql-vchord
+  storage:
+    size: 4Gi
+  postgresql:
+    pg_hba:
+      - hostssl all app all scram-sha-256 clientcert=verify-full
+    shared_preload_libraries:
+      - vchord.so
+      # shared_preload_libraries:  # chart doesn't support this yet
+      #   - vchord
+      #   - vector
+      # extensions:
+      #   - name: vchord
+      #     image:
+      #       reference: tensorchord/vchord-scratch:pg18-v1.1.1
+      #     extension_control_path:
+      #       - /usr/share/postgresql/18
+      #     dynamic_library_path:
+      #       - /usr/lib/postgresql/18/lib
+databases:
+  - name: immich
+    ensure: present
+    owner: app
+    extensions:
+      - name: vchord
+      - name: vector
+      - name: earthdistance
+      - name: cube
+      - name: unaccent
+      - name: uuid-ossp
+      - name: pg_trgm

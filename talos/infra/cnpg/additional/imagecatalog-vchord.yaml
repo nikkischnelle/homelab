@@ -1,0 +1,9 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql-vchord
+spec:
+  images:
+    - major: 18
+      image: ghcr.io/tensorchord/cloudnative-vectorchord:18.6@sha256:bff4fcc244543b856d59f70dc139a7c30ecedde6539400492bd0a3e8e9295a08

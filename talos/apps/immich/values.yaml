@@ -16,14 +16,14 @@ controllers:
           A_DB_USERNAME: #A_ prefix because they are sorted alphabetically and this is a dependency of DB_URL. i wish i was kidding.
             valueFrom:
               secretKeyRef:
-                name: &immich-db-secret immich-owner-user.immich-postgres.credentials.postgresql.acid.zalan.do
+                name: &immich-db-secret immich-postgres-cluster-app
                 key: username
           A_DB_PASSWORD:
             valueFrom:
               secretKeyRef:
                 name: *immich-db-secret
                 key: password
-          DB_URL: "postgresql://$(A_DB_USERNAME):$(A_DB_PASSWORD)@immich-postgres/immich?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
+          DB_URL: "postgresql://$(A_DB_USERNAME):$(A_DB_PASSWORD)@immich-postgres-cluster-rw/immich?sslmode=verify-full&sslrootcert=/ca/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
           REDIS_HOSTNAME: immich-redis-ha-haproxy
           REDIS_PASSWORD:
             valueFrom:
@@ -41,7 +41,14 @@ server:
     tls:
       type: secret
       defaultMode: 0600
-      name: immich-postgres-immich-owner-user-cert
+      name: immich-app-role-client-cert
+    ca:
+      type: secret
+      defaultMode: 0600
+      name: immich-postgres-cluster-ca
+      items:
+        - key: ca.crt
+          path: ca.crt
   defaultPodOptions:
     securityContext:
       runAsUser: 100000
