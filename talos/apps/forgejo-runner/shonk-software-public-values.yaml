@@ -58,6 +58,13 @@ podSpecs:
         volumeMounts:
           - name: shared
             mountPath: /shared
+        lifecycle:
+          postStart:
+            exec:
+              command:
+                - "/bin/sh"
+                - "-c"
+                - "mknod -m 666 /dev/fuse c 10 229 || true"
     volumes:
       - name: shared
         emptyDir: {}
