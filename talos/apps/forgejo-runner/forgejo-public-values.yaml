@@ -287,6 +287,7 @@ podSpecs:
         effect: "NoSchedule"
   podspec-kata-privileged.yaml: |-
     automountServiceAccountToken: false
+    runtimeClassName: kata
     initContainers:
       - name: inject-passwd-and-format
         image: alpine:latest
