@@ -86,6 +86,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: vaultwarden-looms-tls
+    - name: auth-looms
+      hostname: "auth.looms.school"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: auth-looms
     - name: http
       protocol: HTTP
       port: 80
