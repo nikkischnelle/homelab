@@ -77,6 +77,16 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: dedicated
+                  operator: In
+                  values:
+                    - odin
     tolerations:
       - key: "node.kubernetes.io/assignment"
         operator: "Equal"
@@ -119,8 +129,16 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
-    nodeSelector:
-      dedicated: odin
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: dedicated
+                  operator: In
+                  values:
+                    - odin
     tolerations:
       - key: "node.kubernetes.io/assignment"
         operator: "Equal"
@@ -150,8 +168,16 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
-    nodeSelector:
-      dedicated: odin
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: dedicated
+                  operator: In
+                  values:
+                    - odin
     tolerations:
       - key: "node.kubernetes.io/assignment"
         operator: "Equal"
@@ -241,8 +267,16 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
-    nodeSelector:
-      dedicated: odin
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: dedicated
+                  operator: In
+                  values:
+                    - odin
     tolerations:
       - key: "node.kubernetes.io/assignment"
         operator: "Equal"
@@ -334,6 +368,16 @@ podSpecs:
       - name: shared
         emptyDir: {}
     restartPolicy: Never
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: dedicated
+                  operator: In
+                  values:
+                    - odin
     tolerations:
       - key: "node.kubernetes.io/assignment"
         operator: "Equal"
