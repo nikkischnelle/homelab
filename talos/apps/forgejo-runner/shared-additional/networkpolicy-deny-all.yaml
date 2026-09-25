@@ -7,7 +7,9 @@ metadata:
 spec:
   endpointSelector: {}
   ingress:
-    - {}
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/managed-by: forgejo-runner
   egress:
     - toEndpoints:
         - matchLabels:
@@ -27,7 +29,6 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: runner
             app.kubernetes.io/name: forgejo-runner
     - toCIDRSet:
         - cidr: 0.0.0.0/0
