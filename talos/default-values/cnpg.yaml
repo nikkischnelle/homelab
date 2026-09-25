@@ -48,6 +48,9 @@ cluster:
       drop: [ALL]
     seccompProfile:
       type: RuntimeDefault
+  postgresql:
+    synchronous:
+      dataDurability: preferred
 backups:
   enabled: true
   method: plugin
