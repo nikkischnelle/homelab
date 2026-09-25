@@ -15,7 +15,7 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "/var/lib/docker/containers/:/var/lib/docker/containers/"
-      - "/tmp/pelican/:/tmp/pelican/"
+      - "/tmp/:/tmp/"
       - "/sops/config.yml:/etc/pelican/config.yml"
       - "/docker/etc/pelican/:/docker/etc/pelican/"
       - "/docker/var/lib/pelican/:/docker/var/lib/pelican/"
