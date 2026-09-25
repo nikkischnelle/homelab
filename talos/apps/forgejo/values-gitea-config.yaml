@@ -36,7 +36,7 @@ gitea:
       ALLOWED_TYPES: "*/*"
     database:
       DB_TYPE: postgres
-      HOST: forgejo-prod-postgres
+      HOST: forgejo-postgres-cluster-rw
       NAME: app
       SSL_MODE: verify-full
     indexer:
@@ -88,7 +88,7 @@ gitea:
     - name: FORGEJO__database__PASSWD
       valueFrom:
         secretKeyRef:
-          name: &dbSecret app.forgejo-prod-postgres.credentials.postgresql.acid.zalan.do
+          name: &dbSecret forgejo-postgres-cluster-app
           key: password
     - name: FORGEJO__database__USER
       valueFrom:

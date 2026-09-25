@@ -6,11 +6,10 @@ metadata:
   namespace: forgejo
 spec:
   endpointSelector: {}
-  enableDefaultDeny:
-    egress: true
-    ingress: true
-  ingress: []
-  egress: []
+  ingress:
+    - {}
+  egress:
+    - {}
 ---
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
@@ -21,9 +20,6 @@ spec:
   endpointSelector:
     matchLabels:
       app.kubernetes.io/name: forgejo
-  enableDefaultDeny:
-    egress: true
-    ingress: true
   ingress:
     - fromEndpoints:
         - matchLabels:
@@ -80,8 +76,80 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            cluster-name: forgejo-prod-postgres
+            cnpg.io/cluster: forgejo-postgres-cluster
       toPorts:
         - ports:
             - port: "5432"
               protocol: TCP
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: forgejo-postgres
+  namespace: forgejo
+spec:
+  endpointSelector:
+    matchLabels: &pglabels
+      app.kubernetes.io/name: postgresql
+      cnpg.io/cluster: forgejo-postgres-cluster
+  ingress:
+    - fromEndpoints:
+        - matchLabels: *pglabels
+      toPorts: &pgports
+        - ports:
+            - port: "5432"
+              protocol: TCP
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: forgejo
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/instance: cnpg-operator
+            app.kubernetes.io/name: cloudnative-pg
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: "9187"
+              protocol: TCP
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels: *pglabels
+      toPorts: *pgports
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "**.cluster.local"
+              - matchName: "fsn1.your-objectstorage.com"
+    - toFQDNs:
+        - matchName: "fsn1.your-objectstorage.com"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: "TCP"

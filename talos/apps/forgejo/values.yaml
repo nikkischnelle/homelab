@@ -48,16 +48,21 @@ extraVolumes:
         - key: ssh
           path: ssh
   - name: tls-config
-    secret:
-      secretName: forgejo-prod-postgres-app-cert
+    projected:
       defaultMode: 0440
-      items:
-        - key: tls.crt
-          path: postgresql.crt
-        - key: tls.key
-          path: postgresql.key
-        - key: ca.crt
-          path: root.crt
+      sources:
+        - secret:
+            name: forgejo-app-role-client-cert
+            items:
+              - key: tls.crt
+                path: postgresql.crt
+              - key: tls.key
+                path: postgresql.key
+        - secret:
+            name: forgejo-postgres-cluster-ca
+            items:
+              - key: ca.crt
+                path: root.crt
 extraContainerVolumeMounts: &extraVolumeMounts
   - name: ssh-signing-key
     mountPath: /data/ssh-signing
