@@ -106,10 +106,10 @@ invitationOrgName: "Vaultwarden Looms"
 invitationExpirationHours: "24"
 smtp:
   existingSecret: vaultwarden-smtp
-  host: "w018d455.kasserver.com" # TODO
+  host: "w018d455.kasserver.com"
   security: "force_tls"
   port: 465
-  from: "vaultwarden@looms.school"
+  from: "noreply@looms.school"
   fromName: "Vaultwarden Looms School"
   username:
     existingSecretKey: username
