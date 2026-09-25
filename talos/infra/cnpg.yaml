@@ -22,7 +22,7 @@ spec:
       ref: repo
     - chart: cloudnative-pg
       repoURL: https://cloudnative-pg.github.io/charts
-      targetRevision: 0.29.0
+      targetRevision: 0.29.1
       helm:
         valueFiles:
           - $repo/talos/infra/cnpg/values.yaml
