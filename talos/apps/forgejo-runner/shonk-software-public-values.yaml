@@ -1,0 +1,77 @@
+---
+forgejo:
+  url: https://git.shonk.software
+  existingSecret: shonk-software-runner-secret
+runnerConfig: |
+  cache:
+    enabled: true
+    dir: /data/cache
+  container:
+    docker_host: "-"
+    workdir_parent: shared/workdir
+  host:
+    workdir_parent: /data/act
+  kubernetes:
+    namespace: runner
+    poll_timeout: 10m
+  log:
+    level: info
+  plugins:
+    k8s:
+      address: "unix:///plugin/forgejo-runner-k8s.sock"
+      options:
+        namespace: runner
+        poll_timeout: 10m
+        labels: "app.kubernetes.io/name=forgejo-runner-instance,dev.schnelle.kub/allow-readwrite-root:asdf,dev.schnelle.kub/runner-target-instance=shonk-software"
+        resources: |
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            memory: 512Mi
+  runner:
+    capacity: 12
+    labels:
+      - docker:k8s:///config/podspec-kata.yaml
+    timeout: 3h
+    shutdown_timeout: 3m
+podSpecs:
+  podspec-kata.yaml: |-
+    runtimeClassName: kata
+    containers:
+      - env:
+          - name: DEBIAN_FRONTEND
+            value: noninteractive
+        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
+        imagePullPolicy: IfNotPresent
+        name: main
+        securityContext:
+          privileged: true
+        resources:
+          limits:
+            memory: 8Gi
+          requests:
+            cpu: 1
+            memory: 8Gi
+        volumeMounts:
+          - name: shared
+            mountPath: /shared
+    volumes:
+      - name: shared
+        emptyDir: {}
+    restartPolicy: Never
+    affinity:
+      nodeAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+                - key: dedicated
+                  operator: In
+                  values:
+                    - odin
+    tolerations:
+      - key: "node.kubernetes.io/assignment"
+        operator: "Equal"
+        value: "odin"
+        effect: "NoSchedule"

@@ -14,6 +14,10 @@ spec:
             valuesFile: forgejo-public-values.yaml
             additionalDirectory: forgejo-public-additional/
             namespace: runner
+          - appName: shonk-software-public-runner
+            valuesFile: shonk-software-public-values.yaml
+            additionalDirectory: shonk-software-public-additional/
+            namespace: runner
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   template:
@@ -40,6 +44,11 @@ spec:
             valueFiles:
               - $repo/talos/apps/forgejo-runner/shared-values.yaml
               - $repo/talos/apps/forgejo-runner/{{ .valuesFile }}
+        - repoURL: https://github.com/nikkischnelle/homelab.git
+          path: talos/apps/forgejo-runner/shared-additional
+          targetRevision: HEAD
+          directory:
+            recurse: true
         - repoURL: https://github.com/nikkischnelle/homelab.git
           path: talos/apps/forgejo-runner/{{.additionalDirectory}}
           targetRevision: HEAD

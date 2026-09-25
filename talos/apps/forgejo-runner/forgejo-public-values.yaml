@@ -1,4 +1,7 @@
 ---
+forgejo:
+  url: http://forgejo-prod-http.forgejo.svc:3000
+  existingSecret: forgejo-runner-secret
 runnerConfig: |
   cache:
     enabled: true
@@ -19,7 +22,7 @@ runnerConfig: |
       options:
         namespace: runner
         poll_timeout: 10m
-        labels: "app.kubernetes.io/name=forgejo-runner-instance,dev.schnelle.kub/allow-readwrite-root:asdf"
+        labels: "app.kubernetes.io/name=forgejo-runner-instance,dev.schnelle.kub/allow-readwrite-root:asdf,dev.schnelle.kub/runner-target-instance=forgejo"
         resources: |
           requests:
             cpu: 100m

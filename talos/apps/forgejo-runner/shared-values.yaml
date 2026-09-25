@@ -1,6 +1,3 @@
 ---
-forgejo:
-  url: http://forgejo-prod-http.forgejo.svc:3000
-  existingSecret: forgejo-runner-secret
 podLabels:
   app.kubernetes.io/component: forgejo-runner
