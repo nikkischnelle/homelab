@@ -21,10 +21,10 @@ spec:
       ref: repo
     - repoURL: https://helm.mariadb.com/mariadb-operator
       chart: mariadb-operator-crds
-      targetRevision: 26.6.0
+      targetRevision: 26.10.1
     - repoURL: https://helm.mariadb.com/mariadb-operator
       chart: mariadb-operator
-      targetRevision: 26.6.0
+      targetRevision: 26.10.1
       helm:
         valueFiles:
           - $repo/talos/infra/mariadb-operator/values.yaml
