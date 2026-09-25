@@ -36,20 +36,6 @@ server:
       memory: 700Mi
     limits:
       memory: 2Gi
-  ingress:
-    enabled: true
-    annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-frame-deny-headers@kubernetescrd
-      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "384"
-    hosts:
-      - auth.queercrew.de
-    tls:
-      - secretName: authentik-tls
-        hosts:
-          - auth.queercrew.de
 worker:
   replicas: 1
   containerSecurityContext:

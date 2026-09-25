@@ -10,4 +10,4 @@ spec:
     name: letsencrypt-prod-issuer
     kind: ClusterIssuer
   dnsNames:
-    - authn.looms.school
+    - auth.looms.school
