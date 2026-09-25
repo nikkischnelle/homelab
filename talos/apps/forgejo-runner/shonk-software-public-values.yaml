@@ -38,6 +38,8 @@ runnerConfig: |
 podSpecs:
   podspec-kata.yaml: |-
     runtimeClassName: kata
+    imagePullSecrets:
+      - name: shonk-software-image-pull
     containers:
       - env:
           - name: DEBIAN_FRONTEND
