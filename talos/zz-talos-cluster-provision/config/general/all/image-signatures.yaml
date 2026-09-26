@@ -31,19 +31,55 @@ rules:
         MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp0VlwR4DjOTfoFyAZHTO5lV7w1dR
         HivoegjdGmyheljeLfWtH/Lo5LhWRT2EPElvi+wUxIAhZdPGa8jg8Jwjfw==
         -----END PUBLIC KEY-----
-  - image: quay.io/cilium/cilium
+  - image: quay.io/cilium/cilium-envoy
     keyless:
       issuer: https://token.actions.githubusercontent.com
-      subjectRegex: '^https://github.com/cilium/cilium/'
+      subjectRegex: "^https://github\\.com/cilium/proxy/"
+  - image: quay.io/cilium/cilium
+    keyless: &ciliumDefault
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github\\.com/cilium/cilium/"
+  - image: quay.io/cilium/hubble-relay
+    keyless: *ciliumDefault
+  - image: quay.io/cilium/operator-generic
+    keyless: *ciliumDefault
   - image: ghcr.io/cloudnative-pg/cloudnative-pg
     keyless:
       issuer: https://token.actions.githubusercontent.com
-      subjectRegex: '^https://github.com/cloudnative-pg/cloudnative-pg/'
+      subjectRegex: "^https://github\\.com/cloudnative-pg/cloudnative-pg/"
   - image: ghcr.io/cloudnative-pg/postgresql
     keyless:
       issuer: https://token.actions.githubusercontent.com
-      subjectRegex: "^https://github.com/cloudnative-pg/postgres-containers/"
+      subjectRegex: "^https://github\\.com/cloudnative-pg/postgres-containers/"
   - image: ghcr.io/external-secrets/external-secrets
     keyless:
       issuer: https://token.actions.githubusercontent.com
-      subjectRegex: "^https://github.com/external-secrets/external-secrets/.github/workflows/release.yml@refs/heads/main$"
+      subjectRegex: "^https://github\\.com/external-secrets/external-secrets/\\.github/workflows/release\\.yml@refs/heads/main$"
+  - image: docker.io/intel/intel-gpu-plugin
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github\\.com/intel/intel-device-plugins-for-kubernetes/.*"
+  - image: ghcr.io/dani-garcia/vaultwarden
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github\\.com/dani-garcia/vaultwarden/\\.github/workflows/release.yml"
+  - image: ghcr.io/goauthentik/*
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github.com/goauthentik/authentik/.github/workflows/release-publish.yml"
+  - image: ghcr.io/techarohq/anubis
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github.com/TecharoHQ/anubis/.github/workflows/docker.yml"
+  - image: quay.io/argoproj/argocd
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github.com/argoproj/argo-cd/.github/workflows/image-reuse.yaml@refs/tags/v"
+  - image: quay.io/prometheus-operator/*
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github.com/prometheus-operator/prometheus-operator/.github/workflows/publish.yaml@refs/tags/v"
+  - image: ghcr.io/kyverno/kyverno
+    keyless:
+      issuer: https://token.actions.githubusercontent.com
+      subjectRegex: "^https://github.com/kyverno/kyverno/.github/workflows/release.yaml@refs/tags/*"
