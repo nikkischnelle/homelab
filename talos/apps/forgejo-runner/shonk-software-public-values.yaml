@@ -50,7 +50,7 @@ podSpecs:
           - -c
           - |
             apk add --no-cache e2fsprogs
-            mkfs.ext4 -F /dev/containers-block
+            mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
         resources:
           limits:
             memory: 128Mi
