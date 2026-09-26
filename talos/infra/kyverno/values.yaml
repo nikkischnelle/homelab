@@ -1,4 +1,6 @@
 ---
+image:
+  registry: ghcr.io
 admissionController:
   replicas: 3
 backgroundController:
