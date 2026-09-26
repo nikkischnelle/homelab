@@ -3,4 +3,5 @@ talosconfig
 alternative-kubeconfig
 controlplane.yaml
 worker.yaml
-
+config/general/secrets/**
+!config/general/secrets/.gitkeep

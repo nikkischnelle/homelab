@@ -15,10 +15,15 @@ if [ ! -d "$BASE_DIR" ]; then
 fi
 
 ALL_DIR="$BASE_DIR/general/all"
+ALL_SECRETS_DIR="$BASE_DIR/general/secrets"
 TYPE_DIR="$BASE_DIR/general/$TYPE"
 
 if [ ! -d "$ALL_DIR" ]; then
 	echo "Couldn't find the directory with patches for all machines at $ALL_DIR."
+	exit 1
+fi
+if [ ! -d "$ALL_SECRETS_DIR" ]; then
+	echo "Couldn't find the directory with secret patches for all machines at $ALL_SECRETS_DIR."
 	exit 1
 fi
 if [ ! -d "$TYPE_DIR" ]; then
@@ -35,4 +40,4 @@ function collect() {
 	echo $OUTPUT
 }
 
-echo "$(collect "$TYPE_DIR") $(collect "$ALL_DIR")"
+echo "$(collect "$TYPE_DIR") $(collect "$ALL_DIR")" $(collect "$ALL_SECRETS_DIR")
