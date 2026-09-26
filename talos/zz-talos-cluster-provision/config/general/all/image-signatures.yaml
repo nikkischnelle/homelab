@@ -24,6 +24,13 @@ rules:
   - image: codeberg.org/nikkischnelle/*
     publicKey:
       certificate: *myCosignKey
+  - image: git.shonk.software/looms/*
+    publicKey:
+      certificate: |
+        -----BEGIN PUBLIC KEY-----
+        MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp0VlwR4DjOTfoFyAZHTO5lV7w1dR
+        HivoegjdGmyheljeLfWtH/Lo5LhWRT2EPElvi+wUxIAhZdPGa8jg8Jwjfw==
+        -----END PUBLIC KEY-----
   - image: quay.io/cilium/cilium
     keyless:
       issuer: https://token.actions.githubusercontent.com
