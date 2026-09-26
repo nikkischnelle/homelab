@@ -10,7 +10,8 @@ volumeBindingMode: Immediate
 parameters:
   backupTargetName: default
   dataEngine: v2
-  dataLocality: disabled
+  dataLocality: strict-local
+  diskSelector: "nvme"
   fromBackup: ""
   fsType: ext4
   numberOfReplicas: "1"

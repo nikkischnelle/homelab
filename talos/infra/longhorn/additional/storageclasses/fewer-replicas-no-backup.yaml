@@ -11,6 +11,7 @@ parameters:
   backupTargetName: default
   dataEngine: v2
   dataLocality: disabled
+  diskSelector: "tier-standard"
   recurringJobSelector: '[{"name":"no-backup", "isGroup":true}]'
   fromBackup: ""
   fsType: ext4

@@ -11,6 +11,7 @@ parameters:
   backupTargetName: default
   dataEngine: v2
   dataLocality: strict-local
+  diskSelector: "tier-standard"
   strictTopology: "true"
   recurringJobSelector: '[{"name":"backup", "isGroup":true}]'
   fromBackup: ""
