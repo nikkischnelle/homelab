@@ -30,7 +30,7 @@ runnerConfig: |
           limits:
             memory: 512Mi
   runner:
-    capacity: 20
+    capacity: 10
     labels:
       - ubuntu-latest:k8s:///config/podspec-default.yaml
       - ubuntu-22.04:k8s:///config/podspec-default.yaml
@@ -38,7 +38,7 @@ runnerConfig: |
       - default:k8s:///config/podspec-default.yaml
       - max:k8s:///config/podspec-max.yaml
       - docker:k8s:///config/podspec-kata-dind.yaml
-      - podman:k8s:///config/podspec-kata-privileged.yaml
+      - podman:k8s:///config/podspec-kata.yaml
       - privileged:k8s:///config/podspec-kata.yaml
     timeout: 3h
     shutdown_timeout: 3m
@@ -147,45 +147,6 @@ podSpecs:
         operator: "Equal"
         value: "odin"
         effect: "NoSchedule"
-  podspec-kata.yaml: |-
-    runtimeClassName: kata
-    containers:
-      - env:
-          - name: DEBIAN_FRONTEND
-            value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:9e04ff1904e680ce8a1fd7839bed3b9ad37732295997405e9009fc2d3c5d7288
-        imagePullPolicy: IfNotPresent
-        name: main
-        securityContext:
-          privileged: true
-        resources:
-          limits:
-            memory: 6Gi
-          requests:
-            cpu: 2m
-            memory: 256Mi
-        volumeMounts:
-          - name: shared
-            mountPath: /shared
-    volumes:
-      - name: shared
-        emptyDir: {}
-    restartPolicy: Never
-    affinity:
-      nodeAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
-                - key: dedicated
-                  operator: In
-                  values:
-                    - odin
-    tolerations:
-      - key: "node.kubernetes.io/assignment"
-        operator: "Equal"
-        value: "odin"
-        effect: "NoSchedule"
   podspec-kata-dind.yaml: |-
     runtimeClassName: kata
     initContainers:
@@ -195,7 +156,7 @@ podSpecs:
         args:
           - |
             apk add --no-cache e2fsprogs >/dev/null 2>&1
-            mkfs.ext4 -F /dev/docker-block
+            mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/docker-block
             mkdir -p /var/lib/docker
             mount /dev/docker-block /var/lib/docker
             exec dockerd-entrypoint.sh
@@ -285,20 +246,20 @@ podSpecs:
         operator: "Equal"
         value: "odin"
         effect: "NoSchedule"
-  podspec-kata-privileged.yaml: |-
+  podspec-kata.yaml: |-
     automountServiceAccountToken: false
     runtimeClassName: kata
+    imagePullSecrets:
+      - name: shonk-software-image-pull
     initContainers:
-      - name: inject-passwd-and-format
+      - name: prepare
         image: alpine:latest
         command:
           - sh
           - -c
           - |
-            cat /etc/passwd > /shared/passwd
-            echo 'runner:x:1000:1000:runner:/tmp:/bin/sh' >> /shared/passwd
             apk add --no-cache e2fsprogs
-            mkfs.ext4 -F /dev/containers-block
+            mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
         resources:
           limits:
             memory: 128Mi
@@ -330,24 +291,24 @@ podSpecs:
                 - |
                   mkdir -p /var/lib/containers
                   mount /dev/containers-block /var/lib/containers
+                  mknod -m 666 /dev/fuse c 10 229 || true
         imagePullPolicy: IfNotPresent
         name: main
+        securityContext:
+          privileged: true
         resources:
           limits:
-            memory: 2Gi
+            cpu: 6
+            memory: 8Gi
           requests:
-            cpu: 100m
-            memory: 256Mi
+            cpu: 1
+            memory: 8Gi
         volumeDevices:
           - name: docker-storage
             devicePath: /dev/containers-block
         volumeMounts:
           - name: shared
             mountPath: /shared
-          - name: shared
-            mountPath: /etc/passwd
-            subPath: passwd
-            readOnly: true
         securityContext:
           runAsUser: 0
           runAsGroup: 0
