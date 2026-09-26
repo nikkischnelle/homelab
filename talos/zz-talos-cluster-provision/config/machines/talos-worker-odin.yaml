@@ -17,3 +17,12 @@ kind: UnattendedInstallConfig
 provisioning:
   diskSelector:
     match: disk.size < 600u * GB
+---
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: longhorn-ephemeral
+provisioning:
+  diskSelector:
+    match: disk.transport == 'nvme' && !system_disk
+  minSize: 500GB
+  maxSize: 4TB
