@@ -53,10 +53,11 @@ podSpecs:
             mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
         resources:
           limits:
-            memory: 128Mi
+            cpu: 10
+            memory: 4Gi
           requests:
-            cpu: 100m
-            memory: 32Mi
+            cpu: 1
+            memory: 4Gi
         volumeMounts:
           - name: shared
             mountPath: /shared
@@ -89,7 +90,7 @@ podSpecs:
           privileged: true
         resources:
           limits:
-            cpu: 6
+            cpu: 20
             memory: 8Gi
           requests:
             cpu: 1
@@ -123,6 +124,9 @@ podSpecs:
                   storage: 15Gi
       - name: shared
         emptyDir: {}
+      - name: tmp
+        emptyDir:
+          medium: Memory
     restartPolicy: Never
     affinity:
       nodeAffinity:
