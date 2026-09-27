@@ -8,8 +8,9 @@ recovery:
   method: object_store
   provider: s3
   s3: &s3
+    endpointURL: "https://de-fra.i3storage.com"
     region: "eu-central"
-    bucket: "schnelle-cnpg"
+    bucket: "cnpg-backups"
     path: "/"
     accessKey: "ACCESS_KEY_ID"
     secretKey: "ACCESS_SECRET_KEY"
@@ -63,7 +64,7 @@ backups:
       method: plugin
       pluginConfiguration: *pluginConf
   retentionPolicy: "30d"
-  endpointURL: "https://fsn1.your-objectstorage.com"
+  endpointURL: "https://de-fra.i3storage.com"
   provider: s3
   s3: *s3
   secret:
