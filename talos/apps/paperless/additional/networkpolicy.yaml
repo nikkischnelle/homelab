@@ -157,9 +157,9 @@ spec:
           rules:
             dns:
               - matchPattern: "**.cluster.local"
-              - matchName: "fsn1.your-objectstorage.com"
+              - matchName: "cnpg-backups.de-fra.i3storage.com"
     - toFQDNs:
-        - matchName: "fsn1.your-objectstorage.com"
+        - matchName: "cnpg-backups.de-fra.i3storage.com"
       toPorts:
         - ports:
             - port: "443"
