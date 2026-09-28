@@ -15,7 +15,8 @@ configs:
     resource.customizations.health.networking.k8s.io_Ingress: "hs = {}\nif obj.metadata.annotations ~= nil and \n   obj.metadata.annotations[\"dev.schnelle.kub/skip-lb-check\"] == \"true\" then\n  hs.status = \"Healthy\"\n  hs.message = \"LoadBalancer check skipped\"\n  return hs\nend\nif obj.status ~= nil and obj.status.loadBalancer ~= nil \n   and obj.status.loadBalancer.ingress ~= nil then\n  hs.status = \"Healthy\"\n  hs.message = \"Ingress is healthy\"\nelse\n  hs.status = \"Progressing\"\n  hs.message = \"Waiting for LoadBalancer\"\nend\nreturn hs\n"
   params:
     application.namespaces: looms
-    applicationset.namespaces: looms
+    applicationsetcontroller.namespaces: looms
+    applicationsetcontroller.allowed.scm.providers: https://git.shonk.software/
     server.insecure: true
 controller:
   metrics: &metrics
@@ -72,7 +73,7 @@ redis-ha:
         cpu: 50m
       limits:
         memory: 256Mi
-        cpu: ~
+        cpu: 4
     containerSecurityContext: *containerSecContext
   sentinel:
     resources:
