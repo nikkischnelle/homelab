@@ -29,7 +29,6 @@ server:
     capabilities:
       drop:
         - ALL
-  automountServiceAccountToken: false
   resources:
     requests:
       cpu: 50m
@@ -47,7 +46,6 @@ worker:
     capabilities:
       drop:
         - ALL
-  automountServiceAccountToken: false
   resources:
     requests:
       cpu: 80m
