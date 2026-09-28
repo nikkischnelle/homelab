@@ -10,6 +10,8 @@ spec:
     - looms
   sourceRepos:
     - 'https://git.shonk.software/looms/gitops.git'
+    - git.shonk.software/looms/helm
+    - https://cloudnative-pg.github.io/charts
   destinations:
     - namespace: looms
       server: https://kubernetes.default.svc
