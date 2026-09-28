@@ -59,6 +59,69 @@ notifications:
     limits:
       memory: 128Mi
   containerSecurityContext: *containerSecContext
+  secret:
+    create: false
+  notifiers:
+    service.webhook.forgejo: |
+      url: https://git.shonk.software
+      headers:
+        - name: Authorization
+          value: token $forgejo-token
+        - name: Content-Type
+          value: application/json
+  templates:
+    template.forgejo-commit-status: |
+      webhook:
+        forgejo:
+          method: POST
+          path: /api/v1/repos/{{ .app.metadata.annotations.repo }}/statuses/{{ .app.metadata.annotations.sha }}
+          body: |
+            {
+              "state": "success",
+              "context": "argocd/deployment",
+              "description": "Environment is fully synced and healthy!",
+              "target_url": "{{ .app.metadata.annotations.deployment_url }}"
+            }
+    template.forgejo-commit-status-pending: |
+      webhook:
+        forgejo:
+          method: POST
+          path: /api/v1/repos/{{ .app.metadata.annotations.repo }}/statuses/{{ .app.metadata.annotations.sha }}
+          body: |
+            {
+              "state": "pending",
+              "context": "argocd/deployment",
+              "description": "Argo CD is currently syncing the deployment...",
+              "target_url": "$ARGOCD_SERVER_URL/applications/{{ .app.metadata.name }}"
+            }
+    template.forgejo-pr-comment: |
+      webhook:
+        forgejo:
+          method: POST
+          path: /api/v1/repos/{{ .app.metadata.annotations.repo }}/issues/{{ .app.metadata.annotations.pr }}/comments
+          body: |
+            {
+              "body": "**Deployment ready!**\n\nDeployment is live and healthy at {{ .app.metadata.annotations.deployment_url }}"
+            }
+  triggers:
+    trigger.on-deployed: |
+      - description: Application is synced and healthy. Triggered once per commit.
+        oncePer: app.status.operationState.finishedAt
+        send:
+          - forgejo-commit-status
+        when: app.status.operationState != nil and app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy' and app.status.sync.status == 'Synced'
+    trigger.on-sync-running: |
+      - description: Application sync has started. Triggered once per commit.
+        oncePer: app.status.operationState.startedAt
+        send:
+          - forgejo-commit-status-pending
+        when: app.status.sync.status != 'Synced' or app.status.health.status != 'Healthy'
+    trigger.on-deployed-comment: |
+      - description: Post a PR comment on first successful deployment. Triggered once per branch.
+        oncePer: app.metadata.annotations['branch']
+        send:
+          - forgejo-pr-comment
+        when: app.status.sync.status == 'Synced' and app.status.health.status == 'Healthy'
 dex:
   enabled: false
 redis-ha:
