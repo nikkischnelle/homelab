@@ -75,8 +75,6 @@ prometheus:
   service:
     type: ClusterIP
     sessionAffinity: ClientIP
-  ingress:
-    enabled: false
   route:
     main:
       enabled: true
@@ -119,8 +117,6 @@ alertmanager:
         memory: "64Mi"
       limits:
         memory: "256Mi"
-  ingress:
-    enabled: false
   route:
     main:
       enabled: true

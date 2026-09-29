@@ -5,29 +5,6 @@ persistence:
   size: 10Gi
 dbPersistence:
   enabled: true
-ingress:
-  enabled: true
-  className: traefik
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-    traefik.ingress.kubernetes.io/router.middlewares: traefik-no-index-header@kubernetescrd
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-  hosts:
-    - host: &url1 plik.schnelle.dev
-      paths: &path
-        - path: /
-          pathType: Prefix
-    - host: &url2 plik.aimsey.gay
-      paths: *path
-  tls:
-    - hosts:
-        - *url1
-      secretName: plik-tls-schnelle-dev
-    - hosts:
-        - *url2
-      secretName: plik-tls-aimsey-gay
 plikd:
   FeatureAuthentication: "forced"
   MaxFileSizeStr: "50GB"

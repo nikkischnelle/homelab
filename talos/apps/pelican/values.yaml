@@ -125,29 +125,6 @@ pluginDownloader:
   enabled: false
 networkPolicy:
   enabled: false
-ingress:
-  enabled: true
-  className: "traefik"
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-    nginx.ingress.kubernetes.io/affinity: "cookie"
-    nginx.ingress.kubernetes.io/session-cookie-name: "pelican_session"
-    nginx.ingress.kubernetes.io/session-cookie-expires: "3600"
-    nginx.ingress.kubernetes.io/session-cookie-max-age: "3600"
-    nginx.ingress.kubernetes.io/session-cookie-path: "/"
-  hosts:
-    - host: &host panel.schnelle.dev
-      paths:
-        - path: /
-          pathType: ImplementationSpecific
-          port:
-            name: anubis
-  tls:
-    - secretName: pelican-tls
-      hosts:
-        - *host
 httpRoute:
   enabled: true
   annotations: {}

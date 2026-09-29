@@ -35,27 +35,6 @@ volumes:
     secret:
       secretName: wikijs-postgres-app-cert
       defaultMode: 0600
-ingress:
-  enabled: true
-  ingressClassName: traefik
-  hosts:
-    - host: wiki.schnelle.dev
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: wiki.talos.schnelle.dev
-      paths:
-        - path: /
-          pathType: Prefix
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-  tls:
-    - secretName: wikijs-tls
-      hosts:
-        - wiki.schnelle.dev
 nodeExtraCaCerts: "/tls/ca.crt"
 postgresql:
   enabled: false

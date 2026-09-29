@@ -28,22 +28,6 @@ extraVolumeMounts:
 serviceAccount:
   create: true
   name: gatus
-ingress:
-  enabled: true
-  ingressClassName: traefik
-  name: gatus
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-    traefik.ingress.kubernetes.io/router.middlewares: authentik-auth@kubernetescrd,traefik-no-index-header@kubernetescrd
-  hosts:
-    - gatus.schnelle.dev
-  tls:
-    - hosts:
-        - gatus.schnelle.dev
-      secretName: gatus-tls-secret
 gateway:
   route:
     enabled: true

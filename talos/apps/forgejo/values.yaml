@@ -71,8 +71,6 @@ extraContainerVolumeMounts: &extraVolumeMounts
     mountPath: /data/git/.postgresql
     readOnly: true
 extraInitVolumeMounts: *extraVolumeMounts
-ingress:
-  enabled: false
 httpRoute:
   enabled: true
   hostnames:

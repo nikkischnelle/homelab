@@ -54,18 +54,6 @@ serviceAccount:
   create: false
   mount: false
 domain: https://vault.queercrew.de
-ingress:
-  enabled: true
-  class: traefik
-  nginxIngressAnnotations: false
-  additionalAnnotations:
-    traefik.ingress.kubernetes.io/router.middlewares: traefik-frame-deny-headers@kubernetescrd
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-  tlsSecret: vaultwarden-tls
-  hostname: vault.queercrew.de
-  allowList: "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
 httpRoute:
   main:
     enabled: true

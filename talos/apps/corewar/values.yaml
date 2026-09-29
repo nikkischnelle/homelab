@@ -13,27 +13,6 @@ backend:
   serviceAccount:
     create: false
     automount: false
-  ingress:
-    enabled: true
-    prefix: ~
-    className: "traefik"
-    annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "384"
-    hosts:
-      - host: corewar.shonk.software
-        paths:
-          - path: "/api"
-            pathType: Prefix
-            backend:
-              serviceName: "backend"
-              servicePort: 8080
-    tls:
-      - secretName: "corewar-tls"
-        hosts:
-          - corewar.shonk.software
   httpRoute:
     enabled: true
     hostnames:
@@ -62,27 +41,6 @@ frontend:
     create: false
     automount: false
   api_url: "/api"
-  ingress:
-    enabled: true
-    prefix: ~
-    className: "traefik"
-    annotations:
-      traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
-      cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-      cert-manager.io/private-key-algorithm: ECDSA
-      cert-manager.io/private-key-size: "384"
-    hosts:
-      - host: corewar.shonk.software
-        paths:
-          - path: "/"
-            pathType: Prefix
-            backend:
-              serviceName: "frontend"
-              servicePort: 80
-    tls:
-      - secretName: "corewar-tls"
-        hosts:
-          - corewar.shonk.software
   httpRoute:
     enabled: true
     hostnames:

@@ -35,34 +35,6 @@ spec:
       port: 8123
       targetPort: http
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: homeassistant
-  namespace: default
-  labels:
-    app: homeassistant
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-spec:
-  rules:
-    - host: ha.schnelle.dev
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: homeassistant
-                port:
-                  name: http
-  tls:
-    - hosts:
-        - ha.schnelle.dev
-      secretName: homeassistant-tls-secret
----
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

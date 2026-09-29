@@ -35,34 +35,6 @@ spec:
       port: 11000
       targetPort: http
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: qc-nextcloud
-  namespace: default
-  labels:
-    app: qc-nextcloud
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod-issuer
-    cert-manager.io/private-key-algorithm: ECDSA
-    cert-manager.io/private-key-size: "384"
-spec:
-  rules:
-    - host: cloud.queercrew.de
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: qc-nextcloud
-                port:
-                  name: http
-  tls:
-    - hosts:
-        - cloud.queercrew.de
-      secretName: qc-nextcloud-tls-secret
----
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
