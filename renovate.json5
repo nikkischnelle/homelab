@@ -13,8 +13,8 @@
   separateMultipleMajor: true,
   prHourlyLimit: 10,
   prConcurrentLimit: 15,
-  minimumReleaseAge: "2 days",
-  minimumReleaseAgeBehaviour: "timestamp-optional",
+  minimumReleaseAge: '2 days',
+  minimumReleaseAgeBehaviour: 'timestamp-optional',
   argocd: {
     managerFilePatterns: [
       '/\\.ya?ml$/',
@@ -32,10 +32,6 @@
   },
   customManagers: [
     {
-      // # renovate: datasource=docker depName=nginx
-      // tag: "1.25.3"
-      // OR
-      // tag: "1.25.3" # renovate: datasource=docker depName=nginx
       customType: 'regex',
       description: 'Update tag using a renovate comment near the tag (works inside values: | and valuesObject)',
       managerFilePatterns: [
@@ -50,10 +46,6 @@
       ],
     },
     {
-      // image:
-      //   registry: ghcr.io # OPTIONAL
-      //   repository: "dani-garcia/vaultwarden"
-      //   tag: "1.37.1-alpine"
       customType: 'regex',
       description: 'Update when image.repository and image.tag are present (supports optional image.registry)',
       managerFilePatterns: [
@@ -63,15 +55,12 @@
       versioningTemplate: 'docker',
       depNameTemplate: '{{#if registry}}{{{registry}}}/{{/if}}{{{depName}}}',
       matchStrings: [
-        "image:\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
-        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
-        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?"
+        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
       ],
     },
     {
-      // forgejo/forgejo
-      //   tag: 1.21.0-0
-      //   digest: sha256:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
       customType: 'regex',
       description: 'Apply an explicit forgejo digest field match',
       managerFilePatterns: [
@@ -85,8 +74,6 @@
       autoReplaceStringTemplate: '{{depName}}\n{{indentation}}tag: {{newValue}}\n{{indentation}}digest: {{#if newDigest}}{{{newDigest}}}{{else}}{{{currentDigest}}}{{/if}}',
     },
     {
-      // # renovate depName=ghcr.io/siderolabs/talos
-      // TALOS_VERSION=v1.13.5
       customType: 'regex',
       description: 'Update versions in shell scripts using a renovate comment',
       managerFilePatterns: [
@@ -100,11 +87,13 @@
     },
     {
       customType: 'regex',
-      fileMatch: ['(^|/)kustomization\\.ya?ml$'],
+      managerFilePatterns: [
+        '/(^|/)kustomization\\.ya?ml$/',
+      ],
       matchStrings: [
-        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+- https://raw\\.githubusercontent\\.com/(?:[^/]+)/(?:[^/]+)/(?<currentValue>[^/]+)/'
-      ]
-    }
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+- https://raw\\.githubusercontent\\.com/(?:[^/]+)/(?:[^/]+)/(?<currentValue>[^/]+)/',
+      ],
+    },
   ],
   packageRules: [
     {
@@ -139,7 +128,7 @@
         'This needs to be applied manually!',
       ],
       pinDigests: false,
-      minimumReleaseAge: "3 days",
+      minimumReleaseAge: '3 days',
     },
   ],
   enabledManagers: [
