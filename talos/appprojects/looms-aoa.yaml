@@ -21,3 +21,9 @@ spec:
     automated:
       prune: true
       selfHeal: true
+  ignoreDifferences:
+    - group: argoproj.io
+      kind: Application
+      name: looms-dev
+      jsonPointers:
+        - /spec/sources/1/helm/parameters # allows argocd-image-updater to override them without argocd syncing back

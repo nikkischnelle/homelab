@@ -98,6 +98,13 @@
         '#\\s*renovate:?\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[a-zA-Z0-9_]+=\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
       ],
     },
+    {
+      customType: 'regex',
+      fileMatch: ['(^|/)kustomization\\.ya?ml$'],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+- https://raw\\.githubusercontent\\.com/(?:[^/]+)/(?:[^/]+)/(?<currentValue>[^/]+)/'
+      ]
+    }
   ],
   packageRules: [
     {
