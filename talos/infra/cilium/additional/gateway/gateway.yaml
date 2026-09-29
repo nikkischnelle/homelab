@@ -77,6 +77,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: qc-authentik-tls
+    - name: dev-looms-school
+      hostname: "dev.looms.school"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: wildcard-dev-looms-school
     - name: wildcard-dev-looms-school
       hostname: "*.dev.looms.school"
       port: 443
