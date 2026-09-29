@@ -180,6 +180,7 @@ spec:
             dns:
               - matchPattern: "**.cluster.local"
               - matchPattern: "**.i3storage.com"
+              - matchName: "de-fra.i3storage.com"
               - matchName: "cnpg-backups.de-fra.i3storage.com"
     - toFQDNs:
         - matchName: "de-fra.i3storage.com"
