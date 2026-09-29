@@ -14,6 +14,7 @@ cluster:
     synchronous:
       method: any
       number: 1
+      dataDurability: preferred
     shared_preload_libraries:
       - vchord.so
       # shared_preload_libraries:  # chart doesn't support this yet

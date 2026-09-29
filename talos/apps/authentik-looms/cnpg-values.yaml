@@ -12,3 +12,4 @@ cluster:
     synchronous:
       method: any
       number: 1
+      dataDurability: preferred
