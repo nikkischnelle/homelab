@@ -15,17 +15,6 @@ spec:
       value: 10.20.200.20
   gatewayClassName: cilium
   listeners:
-    - name: wildcard-looms
-      hostname: "*.looms.schnelle.dev"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes:
-        namespaces:
-          from: All
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: wildcard-looms-schnelle-dev-tls
     - name: wildcard
       hostname: "*.schnelle.dev"
       port: 443
