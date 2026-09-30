@@ -20,31 +20,31 @@ defaultSettings:
     {
       "csi-attacher": {
         "requests": {"cpu": "1m", "memory": "45Mi"},
-        "limits": {"memory": "256Mi"}
+        "limits": {"memory": "4Gi"}
       },
       "csi-provisioner": {
         "requests": {"cpu": "1m", "memory": "45Mi"},
-        "limits": {"memory": "256Mi"}
+        "limits": {"memory": "4Gi"}
       },
       "csi-resizer": {
         "requests": {"cpu": "1m", "memory": "45Mi"},
-        "limits": {"memory": "128Mi"}
+        "limits": {"memory": "4Gi"}
       },
       "csi-snapshotter": {
         "requests": {"cpu": "1m", "memory": "45Mi"},
-        "limits": {"memory": "128Mi"}
+        "limits": {"memory": "4Gi"}
       },
       "longhorn-csi-plugin": {
         "requests": {"cpu": "1m", "memory": "35Mi"},
-        "limits": {"memory": "8Gi"}
+        "limits": {"memory": "16Gi"}
       },
       "node-driver-registrar": {
         "requests": {"cpu": "1m", "memory": "64Mi"},
-        "limits": {"memory": "128Mi"}
+        "limits": {"memory": "8Gi"}
       },
       "longhorn-liveness-probe": {
         "requests": {"cpu": "1m", "memory": "64Mi"},
-        "limits": {"memory": "128Mi"}
+        "limits": {"memory": "2Gi"}
       }
     }
 defaultBackupStore:
