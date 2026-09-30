@@ -1,0 +1,13 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: vaultwarden-app-role
+spec:
+  cluster:
+    name: vaultwarden-postgres-cluster
+  name: app
+  login: true
+  clientCertificate:
+    enabled: true
+  databaseRoleReclaimPolicy: delete

@@ -1,10 +1,10 @@
 ---
 database:
   type: postgresql
-  host: vaultwarden-postgres
-  dbName: vaultwarden
+  host: vaultwarden-postgres-cluster-rw
+  dbName: app
   port: 5432
-  existingSecret: vaultwarden.vaultwarden-postgres.credentials.postgresql.acid.zalan.do
+  existingSecret: vaultwarden-postgres-cluster-app
   existingSecretKey: ""
   existingSecretUserKey: username
   existingSecretPasswordKey: password
@@ -16,19 +16,33 @@ image:
     - key: PGSSLMODE
       value: verify-full
     - key: PGSSLCERT
-      value: /tls/tls.crt
+      value: /tls/client/tls.crt
     - key: PGSSLKEY
-      value: /tls/tls.key
+      value: /tls/client/tls.key
     - key: PGSSLROOTCERT
-      value: /tls/ca.crt
+      value: /tls/ca/ca.crt
 extraVolumes:
   - name: client-tls
     secret:
-      secretName: vaultwarden-postgres-vaultwarden-cert
+      secretName: vaultwarden-app-role-client-cert
       defaultMode: 0600
+      items:
+        - key: tls.crt
+          path: tls.crt
+        - key: tls.key
+          path: tls.key
+  - name: ca-tls
+    secret:
+      secretName: vaultwarden-postgres-cluster-ca
+      defaultMode: 0600
+      items:
+        - key: ca.crt
+          path: ca.crt
 extraVolumeMounts:
   - name: client-tls
-    mountPath: /tls
+    mountPath: /tls/client
+  - name: ca-tls
+    mountPath: /tls/ca
 resources:
   requests:
     memory: 80Mi
@@ -46,7 +60,7 @@ adminToken:
   existingSecretKey: adminToken
 storage:
   data:
-    name: vault-storage
+    name: storage
     size: 1Gi
     keepPvc: true
     accessMode: ReadWriteMany
