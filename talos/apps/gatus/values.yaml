@@ -10,24 +10,24 @@ envFrom:
 env:
   GATUS_LOG_LEVEL: WARN
   USER: gatus
-  POSTGRES_USER:
-    valueFrom:
-      secretKeyRef:
-        name: &pg-secret app.gatus-postgres.credentials.postgresql.acid.zalan.do
-        key: username
-  POSTGRES_PASSWORD:
-    valueFrom:
-      secretKeyRef:
-        name: *pg-secret
-        key: password
-extraVolumeMounts:
-  - name: tls
-    mountPath: /tls
-    readOnly: true
-    existingSecret: gatus-postgres-app-cert
+  # POSTGRES_ADDRESS:
+  #   valueFrom:
+  #     secretKeyRef:
+  #       name: gatus-postgres-cluster-app
+  #       key: uri
+  # extraVolumeMounts:
+  #   - name: tls-client
+  #     mountPath: /tls/client
+  #     readOnly: true
+  #     existingSecret: gatus-app-role-client-cert
+  # - name: tls-ca
+  #   mountPath: /tls/ca
+  #   readOnly: true
+  #   existingSecret: gatus-postgres-cluster-ca
 serviceAccount:
   create: true
   name: gatus
+  automount: true
 gateway:
   route:
     enabled: true
@@ -112,7 +112,7 @@ config:
         success-threshold: 2
   storage:
     type: postgres
-    path: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@gatus-postgres:5432/app?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
+    path: "${POSTGRES_URI}?sslmode=verify-full&sslrootcert=/tls/ca/ca.crt&sslcert=/tls/client/tls.crt&sslkey=/tls/client/tls.key"
     maximum-number-of-results: 10000
     maximum-number-of-events: 2500
   endpoints:

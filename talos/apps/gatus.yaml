@@ -25,13 +25,13 @@ spec:
       helm:
         valueFiles:
           - $repo/talos/apps/gatus/values.yaml
-    - chart: postgres
-      repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.7.4
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: v0.8.1
       helm:
         valueFiles:
-          - $repo/talos/default-values/postgres.yaml
-          - $repo/talos/apps/gatus/postgres-values.yaml
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/gatus/cnpg-values.yaml
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/apps/gatus/additional
       targetRevision: HEAD

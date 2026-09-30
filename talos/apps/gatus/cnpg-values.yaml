@@ -1,0 +1,13 @@
+---
+fullnameOverride: &name "gatus-postgres-cluster"
+recovery:
+  clusterName: *name
+cluster:
+  instances: 1
+  storage:
+    size: 1Gi
+  postgresql:
+    pg_hba:
+      - hostssl all app all scram-sha-256 clientcert=verify-full
+backups:
+  enabled: false
