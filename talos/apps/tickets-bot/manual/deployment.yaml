@@ -77,18 +77,13 @@ spec:
               value: "true"
             - name: DB_PROVIDER
               value: postgresql
-            - name: DB_PASSWORD
+            - name: DB_URI
               valueFrom:
                 secretKeyRef:
-                  name: &dbsecret app.tickets-bot-postgres.credentials.postgresql.acid.zalan.do
-                  key: password
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: *dbsecret
-                  key: username
+                  name: tickets-bot-postgres-cluster-app
+                  key: uri
             - name: DB_CONNECTION_URL
-              value: "postgresql://$(DB_USER):$(DB_PASSWORD)@tickets-bot-postgres:5432/app?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/tls.crt&sslkey=/tls/tls.key"
+              value: "$(DB_URI)"
           volumeMounts:
             - name: home
               mountPath: /home/container/user
@@ -98,7 +93,10 @@ spec:
               mountPath: /home/container/user/config.yml
               subPath: config.yml
             - name: psql-client-cert
-              mountPath: /tls
+              mountPath: /tls/client
+              readOnly: true
+            - name: psql-ca
+              mountPath: /tls/ca
               readOnly: true
       volumes:
         - name: home
@@ -111,5 +109,9 @@ spec:
             name: tickets-bot-config
         - name: psql-client-cert
           secret:
-            secretName: tickets-bot-postgres-app-cert
+            secretName: tickets-bot-app-role-client-cert
+            defaultMode: 0600
+        - name: psql-ca
+          secret:
+            secretName: tickets-bot-postgres-cluster-ca
             defaultMode: 0600

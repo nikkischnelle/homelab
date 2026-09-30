@@ -24,13 +24,13 @@ spec:
       targetRevision: HEAD
       directory:
         recurse: true
-    - chart: postgres
-      repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.7.4
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: v0.8.1
       helm:
         valueFiles:
-          - $repo/talos/default-values/postgres.yaml
-          - $repo/talos/apps/tickets-bot/postgres-values.yaml
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/tickets-bot/cnpg-values.yaml
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/apps/tickets-bot/additional
       targetRevision: HEAD
