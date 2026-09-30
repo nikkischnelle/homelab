@@ -50,6 +50,7 @@ podSpecs:
           - -c
           - |
             apk add --no-cache e2fsprogs
+            ip link set dev eth0 mtu 1450
             mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
         resources:
           limits:

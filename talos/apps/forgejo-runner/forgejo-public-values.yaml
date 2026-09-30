@@ -155,6 +155,7 @@ podSpecs:
         command: ["/bin/sh", "-c"]
         args:
           - |
+            ip link set dev eth0 mtu 1450
             apk add --no-cache e2fsprogs >/dev/null 2>&1
             mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/docker-block
             mkdir -p /var/lib/docker
@@ -258,6 +259,7 @@ podSpecs:
           - sh
           - -c
           - |
+            ip link set dev eth0 mtu 1450
             apk add --no-cache e2fsprogs
             mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
         resources:
