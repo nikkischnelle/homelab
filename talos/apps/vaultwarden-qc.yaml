@@ -27,7 +27,7 @@ spec:
           - $repo/talos/apps/vaultwarden-qc/values.yaml
     - chart: cluster
       repoURL: https://cloudnative-pg.github.io/charts
-      targetRevision: v0.8.1
+      targetRevision: 0.9.0
       helm:
         valueFiles:
           - $repo/talos/default-values/cnpg.yaml
