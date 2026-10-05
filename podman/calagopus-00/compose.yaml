@@ -1,0 +1,29 @@
+---
+services:
+  wings:
+    container_name: wings
+    image: ghcr.io/calagopus/wings:1.2.4
+    restart: always
+    networks:
+      - wings
+    ports:
+      - "8080:8080"
+      - "2032:2032"
+    tty: true
+    env_file:
+      - .env
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/var/lib/docker/containers/:/var/lib/docker/containers/"
+      - "/tmp/:/tmp/"
+      - "/sops/config.yml:/etc/calagopus-wings/config.yml"
+      - "/var/lib/calagopus-wings/:/var/lib/calagopus-wings/"
+networks:
+  wings:
+    name: wings
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "172.21.0.0/16"
+    driver_opts:
+      com.docker.network.bridge.name: wings
