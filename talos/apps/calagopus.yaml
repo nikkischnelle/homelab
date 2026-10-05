@@ -1,0 +1,40 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: calagopus
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: calagopus
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: calagopus-panel
+      repoURL: codeberg.org/nikkischnelle
+      targetRevision: 0.1.3
+      helm:
+        valueFiles:
+          - $repo/talos/apps/calagopus/values.yaml
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: 0.9.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/calagopus/cnpg-values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/calagopus/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

@@ -1,0 +1,53 @@
+---
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+            - key: dev.schnelle.kub/app
+              operator: In
+              values:
+                - calagopus
+        topologyKey: kubernetes.io/hostname
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+calagopus:
+  replicas: 1
+  encryptionKeyFrom:
+    secretKeyRef:
+      name: calagopus-secrets
+      key: encryption-key
+  cache:
+    enabled: false # TODO
+  database:
+    urlFrom:
+      secretKeyRef:
+        name: calagopus-postgres-cluster-app
+        key: uri
+  trustedProxies: "172.16.0.0/16,127.0.0.0/8,::1/128"
+  logs:
+    persistence:
+      enabled: true # to emptyDir
+  data:
+    volumeClaimTemplate:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 5Gi
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: cilium
+      sectionName: wildcard
+      namespace: gateway
+  hostnames:
+    - cala.schnelle.dev
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
