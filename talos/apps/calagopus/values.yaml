@@ -27,14 +27,16 @@ calagopus:
         secretKeyRef:
           name: calagopus-valkey
           key: default
+    - name: PG_URL_BASE
+      valueFrom:
+        secretKeyRef:
+          name: calagopus-postgres-cluster-app
+          key: uri
   cache:
     enabled: true
     url: "redis://:$(CACHE_PASSWORD)@calagopus-valkey:6379/0"
   database:
-    urlFrom:
-      secretKeyRef:
-        name: calagopus-postgres-cluster-app
-        key: uri
+    url: "$(PG_URL_BASE)?sslmode=verify-full&sslrootcert=/tls/ca.crt&sslcert=/tls/client/tls.crt&sslkey=/tls/client/tls.key"
   trustedProxies: "172.16.0.0/16,127.0.0.0/8,::1/128"
   data:
     persistence:
@@ -55,3 +57,20 @@ httpRoute:
         - path:
             type: PathPrefix
             value: /
+volumeMounts:
+  - name: pg-client
+    mountPath: /tls/client
+    readOnly: true
+  - name: pg-ca
+    mountPath: /tls/ca.crt
+    readOnly: true
+    subPath: ca.crt
+volumes:
+  - name: pg-client
+    secret:
+      defaultMode: 0600
+      secretName: calagopus-app-role-client-cert
+  - name: pg-ca
+    secret:
+      defaultMode: 0600
+      secretName: calagopus-postgres-cluster-ca
