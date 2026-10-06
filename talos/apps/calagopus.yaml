@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: calagopus-panel
       repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.2.0
+      targetRevision: 0.2.1
       helm:
         valueFiles:
           - $repo/talos/apps/calagopus/values.yaml
@@ -32,6 +32,13 @@ spec:
         valueFiles:
           - $repo/talos/default-values/cnpg.yaml
           - $repo/talos/apps/calagopus/cnpg-values.yaml
+    - chart: valkey
+      repoURL: https://valkey.io/valkey-helm/
+      targetRevision: 0.12.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/valkey.yaml
+          - $repo/talos/apps/calagopus/valkey-values.yaml
     # ADDITIONAL
     - repoURL: https://github.com/nikkischnelle/homelab.git
       path: talos/apps/calagopus/additional

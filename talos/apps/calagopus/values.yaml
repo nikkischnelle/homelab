@@ -21,8 +21,15 @@ calagopus:
     secretKeyRef:
       name: calagopus-secrets
       key: encryption-key
+  additionalEnv:
+    - name: CACHE_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: calagopus-valkey
+          key: default
   cache:
-    enabled: false # TODO
+    enabled: true
+    url: "redis://:$(CACHE_PASSWORD)@calagopus-valkey:6379/0"
   database:
     urlFrom:
       secretKeyRef:

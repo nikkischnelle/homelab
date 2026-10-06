@@ -1,0 +1,7 @@
+---
+auth:
+  enabled: true
+  usersExistingSecret: "calagopus-valkey"
+  aclUsers:
+    default:
+      permissions: "~* &* +@all"
