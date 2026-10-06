@@ -40,6 +40,7 @@ variable "network" {
   type = object({
     ip_address = string
     cidr = number
+    vlan = optional(number, 0)
     gateway = string
     mac_address = optional(string, "")
     dns = optional(string, "1.1.1.1")

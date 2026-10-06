@@ -59,7 +59,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
       queues       = 0
       rate_limit   = 0
       trunks       = ""
-      vlan_id      = 0
+      vlan_id      = var.network.vlan
     },
   ]
   on_boot             = var.vm_meta.start_on_boot

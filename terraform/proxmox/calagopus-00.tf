@@ -23,12 +23,13 @@ module "calagopus_00" {
     ip_address = "10.20.100.70"
     cidr = local.network.cidr
     gateway = local.network.gateway
+    vlan = 20
   }
 
   cpu = {
     cores = 12
   }
-  memory = 16384
+  memory = 32768
 
   main_disk = {
     size_gb = 32

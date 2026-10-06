@@ -51,7 +51,7 @@ httpRoute:
       sectionName: wildcard
       namespace: gateway
   hostnames:
-    - cala.schnelle.dev
+    - panel.schnelle.dev
   rules:
     - matches:
         - path:
