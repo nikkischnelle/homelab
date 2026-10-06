@@ -7,3 +7,9 @@ cluster:
   storage:
     size: 2Gi
     storageClass: longhorn
+  monitoring:
+    prometheusRule:
+      excludeRules:
+        - CNPGClusterZoneSpreadWarning
+        - CNPGClusterHAWarning
+        - CNPGClusterHACritical
