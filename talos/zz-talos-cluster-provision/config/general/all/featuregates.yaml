@@ -1,0 +1,20 @@
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+extraArgs:
+  feature-gates: EmptyDirVolumeMode=true
+---
+apiVersion: v1alpha1
+kind: KubeletConfig
+extraArgs:
+  feature-gates: EmptyDirVolumeMode=true
+---
+apiVersion: v1alpha1
+kind: KubeControllerManagerConfig
+extraArgs:
+  feature-gates: EmptyDirVolumeMode=true
+---
+apiVersion: v1alpha1
+kind: KubeSchedulerConfig
+extraArgs:
+  feature-gates: EmptyDirVolumeMode=true
