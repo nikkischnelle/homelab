@@ -29,15 +29,12 @@ calagopus:
         name: calagopus-postgres-cluster-app
         key: uri
   trustedProxies: "172.16.0.0/16,127.0.0.0/8,::1/128"
-  logs:
-    persistence:
-      enabled: true # to emptyDir
   data:
-    volumeClaimTemplate:
-      accessModes: ["ReadWriteOnce"]
-      resources:
-        requests:
-          storage: 5Gi
+    persistence:
+      enabled: true
+      size: 10Gi
+      accessModes:
+        - ReadWriteMany
 httpRoute:
   enabled: true
   parentRefs:
