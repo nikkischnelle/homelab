@@ -16,7 +16,7 @@ resources:
   limits:
     memory: 1Gi
 calagopus:
-  replicas: 1
+  replicas: 2
   encryptionKeyFrom:
     secretKeyRef:
       name: calagopus-secrets
