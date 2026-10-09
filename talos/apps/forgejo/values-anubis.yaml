@@ -62,7 +62,7 @@ extraDeploy:
             - git.schnelle.dev
 extraContainers:
   - name: anubis
-    image: ghcr.io/techarohq/anubis:v1.28.0
+    image: ghcr.io/techarohq/anubis:v1.28.1
     imagePullPolicy: IfNotPresent
     env:
       - name: BIND
