@@ -16,6 +16,7 @@ defaultSettings:
   createDefaultDiskLabeledNodes: true
   v1DataEngine: false
   v2DataEngine: true
+  nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
   systemManagedCSIComponentsResourceLimits: |
     {
       "csi-attacher": {
