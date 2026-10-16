@@ -1,0 +1,171 @@
+---
+nameOverride: "vmks"
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: "10m"
+      memory: "32Mi"
+    limits:
+      memory: "128Mi"
+  metricLabelsAllowlist:
+    - nodes=[kubevirt.io/schedulable]
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "32Mi"
+    limits:
+      memory: "128Mi"
+kubeProxy:
+  enabled: false
+defaultRules:
+  groups:
+    kubeApiserverBurnrate:
+      create: false
+grafana:
+  enabled: false
+  forceDeployDatasource: true
+defaultDashboards:
+  grafanaOperator:
+    enabled: true
+    spec:
+      allowCrossNamespaceImport: true
+      instanceSelector:
+        matchLabels:
+          dashboards: "grafana"
+defaultDatasources:
+  grafanaOperator:
+    enabled: true
+    spec:
+      allowCrossNamespaceImport: true
+      instanceSelector:
+        matchLabels:
+          dashboards: "grafana"
+victoria-metrics-operator:
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "32Mi"
+    limits:
+      memory: "128Mi"
+  operator:
+    disable_prometheus_converter: false
+  env:
+    - name: VM_CONFIG_RELOADER_CPU_REQUEST
+      value: "1m"
+    - name: VM_CONFIG_RELOADER_MEMORY_REQUEST
+      value: "20Mi"
+    - name: VM_CONFIG_RELOADER_MEMORY_LIMIT
+      value: "256Mi"
+vmsingle:
+  enabled: false
+vmcluster:
+  enabled: true
+  spec:
+    retentionPeriod: "100d"
+    replicationFactor: 2
+    vmstorage:
+      extraArgs:
+        dedup.minScrapeInterval: "15s"
+      replicaCount: 3
+      storageDataPath: "/vm-data"
+      storage:
+        volumeClaimTemplate:
+          spec:
+            storageClassName: "longhorn-one-replica-local"
+            accessModes: ["ReadWriteOnce"]
+            resources:
+              requests:
+                storage: 40Gi
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "512Mi"
+        limits:
+          memory: "1.5Gi"
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: vmstorage
+              topologyKey: kubernetes.io/hostname
+    vmselect:
+      replicaCount: 2
+      extraArgs:
+        dedup.minScrapeInterval: "15s"
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "256Mi"
+        limits:
+          memory: "512Mi"
+    vminsert:
+      replicaCount: 2
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "128Mi"
+        limits:
+          memory: "256Mi"
+  route:
+    select:
+      enabled: true
+      parentRefs:
+        - name: cilium-internal
+          namespace: gateway
+          sectionName: https-wildcard-talos-schnelle-dev
+      hostnames:
+        - prometheus.talos.schnelle.dev
+vmagent:
+  enabled: true
+  spec:
+    replicaCount: 2
+    extraArgs:
+      remoteWrite.maxDiskUsagePerURL: "2GB"
+    selectAllByDefault: true
+    scrapeInterval: 15s
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "128Mi"
+      limits:
+        memory: "1Gi"
+vmalert:
+  enabled: true
+  spec:
+    evaluationInterval: 15s
+    selectAllByDefault: true
+    resources:
+      requests:
+        cpu: "20m"
+        memory: "64Mi"
+      limits:
+        memory: "256Mi"
+alertmanager:
+  enabled: true
+  spec:
+    selectAllByDefault: true
+    replicaCount: 3
+    configSecret: alertmanager-configuration
+    storage:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: "longhorn-one-replica-local"
+          resources:
+            requests:
+              storage: 1Gi
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "64Mi"
+      limits:
+        memory: "256Mi"
+  route:
+    enabled: true
+    parentRefs:
+      - name: cilium-internal
+        namespace: gateway
+        sectionName: https-wildcard-talos-schnelle-dev
+    hostnames:
+      - alertmanager.talos.schnelle.dev

@@ -45,7 +45,7 @@ spec:
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/name: prometheus
+            app.kubernetes.io/name: vmagent
       toPorts:
         - ports:
             - port: "3000"
@@ -120,7 +120,7 @@ spec:
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/name: prometheus
+            app.kubernetes.io/name: vmagent
       toPorts:
         - ports:
             - port: "9187"

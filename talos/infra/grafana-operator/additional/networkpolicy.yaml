@@ -31,10 +31,11 @@ spec:
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
-            app.kubernetes.io/instance: prometheus-kube-prometheus-prometheus
+            app.kubernetes.io/instance: victoria-metrics-vmks
+            app.kubernetes.io/name: vmselect
       toPorts:
         - ports:
-            - port: "9090"
+            - port: "8481"
               protocol: "TCP"
     - toEndpoints:
         - matchLabels:

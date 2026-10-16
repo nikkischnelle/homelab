@@ -1,0 +1,33 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: victoria-metrics
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "operators"
+spec:
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: victoria-metrics-k8s-stack
+      repoURL: ghcr.io/victoriametrics/helm-charts
+      targetRevision: 0.96.0
+      helm:
+        valueFiles:
+          - $repo/talos/infra/victoria-metrics/values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/victoria-metrics/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

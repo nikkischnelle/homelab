@@ -67,7 +67,7 @@ spec:
     - fromEndpoints:
         - matchLabels:
             # prometheus: prometheus-kube-prometheus-prometheus
-            app.kubernetes.io/name: prometheus
+            app.kubernetes.io/name: vmagent
       toPorts:
         - ports:
             - port: "10250" # kubelet
