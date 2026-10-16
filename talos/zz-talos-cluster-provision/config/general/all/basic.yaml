@@ -9,3 +9,8 @@ kind: SysctlConfig
 params:
   vm.nr_hugepages: "1024"
   user.max_user_namespaces: "11255"
+---
+apiVersion: v1alpha1
+kind: KubeletConfig
+config:
+  maxPods: 250
