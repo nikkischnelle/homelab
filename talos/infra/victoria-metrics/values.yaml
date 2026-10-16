@@ -16,6 +16,34 @@ prometheus-node-exporter:
       memory: "32Mi"
     limits:
       memory: "128Mi"
+kubeControllerManager:
+  vmScrape:
+    spec:
+      jobLabel: app.kubernetes.io/component
+      namespaceSelector:
+        matchNames: []
+      endpoints:
+        - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+          port: http-metrics
+          scheme: https
+          tlsConfig:
+            insecureSkipVerify: true
+            caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            serverName: localhost
+kubeScheduler:
+  vmScrape:
+    spec:
+      jobLabel: app.kubernetes.io/component
+      namespaceSelector:
+        matchNames: []
+      endpoints:
+        - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+          port: http-metrics
+          scheme: https
+          tlsConfig:
+            insecureSkipVerify: true
+            caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+            serverName: localhost
 kubeProxy:
   enabled: false
 defaultRules:
@@ -123,6 +151,7 @@ vmagent:
     replicaCount: 2
     extraArgs:
       remoteWrite.maxDiskUsagePerURL: "2GB"
+      promscrape.maxScrapeSize: "67108864"
     selectAllByDefault: true
     scrapeInterval: 15s
     resources:
