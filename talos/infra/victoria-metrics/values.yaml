@@ -16,6 +16,18 @@ prometheus-node-exporter:
       memory: "32Mi"
     limits:
       memory: "128Mi"
+kubelet:
+  vmScrape:
+    spec:
+      relabelConfigs:
+        - action: labelmap
+          regex: __meta_kubernetes_node_label_(.+)
+        - sourceLabels: [__metrics_path__]
+          targetLabel: metrics_path
+        - targetLabel: job
+          replacement: kubelet
+        - action: labeldrop
+          regex: "feature_node_kubernetes_io_.*|extensions_talos_dev_.*|gpu_intel_com_.*|intel_feature_node_kubernetes_io_.*|scheduling_node_kubevirt_io_.*|node_longhorn_io_.*|linbit_com_.*|piraeus_io_.*"
 kubeControllerManager:
   vmScrape:
     spec:
