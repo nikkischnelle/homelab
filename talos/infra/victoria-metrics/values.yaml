@@ -75,16 +75,16 @@ victoria-metrics-operator:
       cpu: "50m"
       memory: "32Mi"
     limits:
-      memory: "128Mi"
+      memory: "1Gi"
   operator:
     disable_prometheus_converter: false
   env:
     - name: VM_CONFIG_RELOADER_CPU_REQUEST
       value: "1m"
     - name: VM_CONFIG_RELOADER_MEMORY_REQUEST
-      value: "20Mi"
+      value: "128Mi"
     - name: VM_CONFIG_RELOADER_MEMORY_LIMIT
-      value: "256Mi"
+      value: "2Gi"
 vmsingle:
   enabled: false
 vmcluster:
@@ -109,8 +109,6 @@ vmcluster:
         requests:
           cpu: "100m"
           memory: "512Mi"
-        limits:
-          memory: "1.5Gi"
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -134,8 +132,6 @@ vmcluster:
         requests:
           cpu: "50m"
           memory: "128Mi"
-        limits:
-          memory: "1Gi"
   route:
     select:
       enabled: true
