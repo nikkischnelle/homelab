@@ -18,11 +18,11 @@ spec:
           relativeTimeRange:
             from: 300
             to: 0
-          datasourceUid: prometheus
+          datasourceUid: VictoriaMetrics
           model:
             datasource:
               type: prometheus
-              uid: prometheus
+              uid: VictoriaMetrics
             editorMode: code
             expr: |-
               max by (nodename) ((node_hwmon_temp_celsius{chip="platform_coretemp_0"} > 0)
@@ -78,11 +78,11 @@ spec:
           relativeTimeRange:
             from: 300
             to: 0
-          datasourceUid: prometheus
+          datasourceUid: VictoriaMetrics
           model:
             datasource:
               type: prometheus
-              uid: prometheus
+              uid: VictoriaMetrics
             editorMode: code
             expr: |-
               max by (nodename) ((node_hwmon_temp_celsius{chip=~"nvme.*"} > 0)
