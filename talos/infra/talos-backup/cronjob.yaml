@@ -1,0 +1,88 @@
+---
+apiVersion: talos.dev/v1alpha1
+kind: ServiceAccount
+metadata:
+  name: talos-backup-secrets
+spec:
+  roles:
+    - os:etcd:backup
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: talos-backup
+spec:
+  schedule: '0/15 * * * *'
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: talos-backup
+              image: ghcr.io/siderolabs/talos-backup:latest
+              workingDir: /tmp
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: &secret talos-backup-secret
+                      key: access-key-id
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: secret_access-key
+                - name: AWS_REGION
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: region
+                - name: CUSTOM_S3_ENDPOINT
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: endpoint
+                - name: USE_PATH_STYLE
+                  value: 'false'
+                - name: BUCKET
+                  valueFrom:
+                    secretKeyRef:
+                      name: *secret
+                      key: bucket
+                - name: CLUSTER_NAME
+                  value: 'homelab'
+                - name: S3_PREFIX
+                  value: ''
+                - name: AGE_RECIPIENT_PUBLIC_KEY
+                  value: 'age1g8xnp0tppan2f5zl967l56hq5zvmk2z3slzf87mgfzcjwaffccnsd7uv0y'
+                - name: ENABLE_COMPRESSION
+                  value: 'true'
+              securityContext:
+                runAsUser: 1000
+                runAsGroup: 1000
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+              command:
+                - /talos-backup
+              volumeMounts:
+                - mountPath: /tmp
+                  name: tmp
+                - mountPath: /.talos
+                  name: talos
+                - mountPath: /var/run/secrets/talos.dev
+                  name: talos-secrets
+          restartPolicy: OnFailure
+          volumes:
+            - emptyDir: {}
+              name: tmp
+            - emptyDir: {}
+              name: talos
+            - name: talos-secrets
+              secret:
+                secretName: talos-backup-secrets

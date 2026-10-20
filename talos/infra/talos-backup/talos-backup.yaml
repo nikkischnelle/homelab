@@ -1,0 +1,16 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: talos-backup-secret
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: talos-backup-secret
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: "5fa8bd28-0849-459e-b0f8-b4e9008f26c0"

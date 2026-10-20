@@ -6,6 +6,8 @@ rules:
     keyless:
       issuer: https://accounts.google.com
       subject: krel-trust@k8s-releng-prod.iam.gserviceaccount.com
+  - image: ghcr.io/siderolabs/talos-backup
+    skip: true
   - image: ghcr.io/siderolabs/*
     keyless:
       issuer: https://accounts.google.com
