@@ -1,0 +1,185 @@
+---
+global:
+  domain:
+    opencloud: cloud.schnelle.dev
+    oidc: auth.queercrew.de
+    collabora: collabora.schnelle.dev
+    companion: qc-cloud-companion.schnelle.dev
+  storage:
+    storageClass: longhorn
+oidc:
+  issuerUrl: "https://auth.queercrew.de/application/o/opencloud-web/"
+  clientId: "web"
+  accountUrl: "https://auth.queercrew.de/if/user/"
+  scope: "openid profile email groups offline_access"
+tika:
+  enabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 2
+      memory: 4Gi
+webExtensions:
+  enabled: true
+  extensions:
+    drawio:
+      enabled: true
+    externalsites:
+      enabled: true
+    importer:
+      enabled: true
+    jsonviewer:
+      enabled: true
+    progressbars:
+      enabled: true
+    unzip:
+      enabled: true
+    arcade:
+      enabled: false
+    calculator:
+      enabled: false
+    cast:
+      enabled: false
+    maps:
+      enabled: false
+    pastebin:
+      enabled: true
+yjs:
+  enabled: true
+  replicas: 1
+  resources:
+    requests:
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+collabora:
+  enabled: true
+  existingSecret: "opencloud-secret"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 4
+      memory: 10Gi
+opencloud:
+  ldap:
+    keepIdm: true
+  createDemoUsers: false
+  proxyAutoprovisionAccounts: true
+  proxyOidcRewriteWellknown: true
+  proxyAutoprovisionClaimUsername: "preferred_username"
+  proxyUserOidcClaim: "preferred_username"
+  proxyUserCs3Claim: "username"
+  oidc:
+    scope: "openid profile email groups offline_access"
+  proxyRoleAssignmentDriver: "oidc"
+  proxyRoleAssignmentOidcClaim: "groups"
+  config:
+    proxy: |-
+      role_assignment:
+        driver: oidc
+        oidc_role_mapper:
+          role_claim: groups
+          role_mapping:
+            - role_name: admin
+              claim_value: "opencloud-admin"
+            - role_name: spaceadmin
+              claim_value: "opencloud-spaceadmin"
+            - role_name: user
+              claim_value: "opencloud"
+      role_quotas:
+        'd7beeea8-8ff4-406b-8fb6-ab2dd81e6b11': 536870912
+  env:
+    - name: PROXY_AUTOPROVISION_CLAIM_GROUPS
+      value: "groups"
+    - name: WEBFINGER_WEB_OIDC_CLIENT_ID
+      value: "web"
+    - name: WEBFINGER_DESKTOP_OIDC_CLIENT_ID
+      value: "web"
+    - name: WEBFINGER_IOS_OIDC_CLIENT_ID
+      value: "web"
+    - name: WEBFINGER_ANDROID_OIDC_CLIENT_ID
+      value: "web"
+  replicas: 1
+  updateStrategy:
+    type: Recreate
+  existingSecret: "opencloud-secret"
+  initSecrets:
+    existingSecret: "opencloud-init-secret"
+  resources:
+    requests:
+      cpu: 128m
+      memory: 128Mi
+    limits:
+      cpu: 2
+      memory: 4Gi
+  persistence:
+    data:
+      enabled: true
+      size: 30Gi
+      accessMode: ReadWriteMany
+  nats:
+    internalEndpoint: "127.0.0.1:9233"
+    host: "0.0.0.0"
+    port: "9233"
+  smtp:
+    # Enable SMTP. This also starts the notifications service; host and port are required.
+    enabled: false
+    # SMTP host
+    host: ""
+    # SMTP port
+    port: "587"
+    # SMTP sender
+    sender: ""
+    # Use existing secret for opencloud smtp credentials (Note: secretKeyName must be smtpUser and smtpPassword)
+    existingSecret: ""
+    # SMTP username
+    # ignored if opencloud.smtp.existingSecret is set
+    username: ""
+    # SMTP password
+    # ignored if opencloud.smtp.existingSecret is set
+    password: ""
+    # SMTP insecure (allow self-signed certificates)
+    insecure: "false"
+    # SMTP authentication method
+    authentication: "plain"
+    # SMTP encryption method
+    encryption: "starttls"
+  storage:
+    systemDriver: "decomposed"
+    mode: decomposed
+    decomposed:
+      maxConcurrency: 100
+      rootPath: "/var/lib/opencloud/storage"
+      persistence:
+        enabled: true
+        size: 10Gi
+        accessMode: ReadWriteMany
+  antivirus:
+    # Enable antivirus scanning
+    enabled: false
+    # What to do with infected files: "abort" (default), "continue", or "delete"
+    infectedFileHandling: "abort"
+    # Scanner type: "clamav" (default) or "icap"
+    scannerType: "clamav"
+    # ClamAV socket endpoint (when scannerType is "clamav")
+    clamavSocket: "tcp://clamav.clamav.svc.cluster.local:3310"
+    # ICAP URL (when scannerType is "icap")
+    icapUrl: ""
+    # ICAP service name (when scannerType is "icap")
+    icapService: "avscan"
+httpRoute:
+  enabled: true
+  gateway:
+    create: false
+    name: cilium
+    className: cilium
+    namespace: "gateway"
+    exactSectionName: "wildcard"
+    httpSectionName: ""
+monitoring:
+  enabled: true
+  interval: "15s"

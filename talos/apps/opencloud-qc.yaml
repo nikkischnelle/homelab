@@ -1,0 +1,33 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: opencloud-qc
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: qc-opencloud
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: opencloud
+      repoURL: ghcr.io/tim-herbie/opencloud-helm
+      targetRevision: 3.2.0
+      helm:
+        valueFiles:
+          - $repo/talos/apps/opencloud-qc/values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/opencloud-qc/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true
