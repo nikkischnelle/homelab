@@ -1,142 +1,142 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests",
-    ":configMigration",
-    ":pinDevDependencies",
-    "abandonments:recommended",
-    ":reviewer(nikkischnelle)"
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    'helpers:pinGitHubActionDigests',
+    ':configMigration',
+    ':pinDevDependencies',
+    'abandonments:recommended',
+    ':reviewer(nikkischnelle)',
   ],
-  "separateMajorMinor": true,
-  "separateMinorPatch": true,
-  "separateMultipleMajor": true,
-  "prHourlyLimit": 10,
-  "prConcurrentLimit": 15,
-  "minimumReleaseAge": "2 days",
-  "minimumReleaseAgeBehaviour": "timestamp-optional",
-  "argocd": {
-    "fileMatch": [
-      "\\.ya?ml$"
-    ]
+  separateMajorMinor: true,
+  separateMinorPatch: true,
+  separateMultipleMajor: true,
+  prHourlyLimit: 10,
+  prConcurrentLimit: 15,
+  minimumReleaseAge: '2 days',
+  minimumReleaseAgeBehaviour: 'timestamp-optional',
+  argocd: {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
   },
-  "kubernetes": {
-    "fileMatch": [
-      "\\.ya?ml$"
-    ]
+  kubernetes: {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
   },
-  "helm-values": {
-    "fileMatch": [
-      "\\.ya?ml$"
-    ]
+  'helm-values': {
+    managerFilePatterns: [
+      '/\\.ya?ml$/',
+    ],
   },
-  "customManagers": [
+  customManagers: [
     {
-      "customType": "regex",
-      "description": "Update tag using a renovate comment near the tag (works inside values: | and valuesObject)",
-      "fileMatch": [
-        "\\.ya?ml$"
+      customType: 'regex',
+      description: 'Update tag using a renovate comment near the tag (works inside values: | and valuesObject)',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
       ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker",
-      "depNameTemplate": "{{{ depName }}}",
-      "matchStrings": [
-        "#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*\"?(?<currentValue>[^\\s\"'#]+)\"?",
-        "[\\t \\-:_a-zA-Z0-9.]*tag:\\s*\"?(?<currentValue>[^\\s\"'#]+)\"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)"
-      ]
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      depNameTemplate: '{{{ depName }}}',
+      matchStrings: [
+        '#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
+        '[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)',
+      ],
     },
     {
-      "customType": "regex",
-      "description": "Update when image.repository and image.tag are present (supports optional registry and digest in any order)",
-      "fileMatch": [
-        "\\.ya?ml$"
+      customType: 'regex',
+      description: 'Update when image.repository and image.tag are present (supports optional registry and digest in any order)',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
       ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker",
-      "depNameTemplate": "{{#if registry}}{{{registry}}}/{{/if}}{{{depName}}}",
-      "matchStrings": [
-        "image:\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?(?:\\s+digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?)?",
-        "image:\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?\\s+tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
-        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?(?:\\s+digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?)?",
-        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+registry:\\s+\"?(?<registry>[^\\s\"'#]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?\\s+tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?",
-        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?(?:\\s+digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?)?",
-        "image:\\s+repository:\\s+\"?(?<depName>[^\\s\"'#:]+)\"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?\\s+tag:\\s+\"?(?<currentValue>[^\\s\"'#:]+)\"?"
-      ]
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      depNameTemplate: '{{#if registry}}{{{registry}}}/{{/if}}{{{depName}}}',
+      matchStrings: [
+        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?',
+        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
+      ],
     },
     {
-      "customType": "regex",
-      "description": "Update versions in shell scripts using a renovate comment",
-      "fileMatch": [
-        "\\.sh$"
+      customType: 'regex',
+      description: 'Update versions in shell scripts using a renovate comment',
+      managerFilePatterns: [
+        '/\\.sh$/',
       ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker",
-      "matchStrings": [
-        "#\\s*renovate:?\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[a-zA-Z0-9_]+=\\s*\"?(?<currentValue>[^\\s\"'#]+)\"?"
-      ]
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'docker',
+      matchStrings: [
+        '#\\s*renovate:?\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[a-zA-Z0-9_]+=\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
+      ],
     },
     {
-      "customType": "regex",
-      "description": "Update raw githubusercontent versions in kustomization",
-      "fileMatch": [
-        "(^|/)kustomization\\.ya?ml$"
+      customType: 'regex',
+      description: 'Update raw githubusercontent versions in kustomization',
+      managerFilePatterns: [
+        '/(^|/)kustomization\\.ya?ml$/',
       ],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+- https://raw\\.githubusercontent\\.com/(?:[^/]+)/(?:[^/]+)/(?<currentValue>[^/]+)/"
-      ]
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+- https://raw\\.githubusercontent\\.com/(?:[^/]+)/(?:[^/]+)/(?<currentValue>[^/]+)/',
+      ],
     },
     {
-      "customType": "regex",
-      "description": "Update inline image definitions inside multi-line YAML strings",
-      "fileMatch": [
-        "\\.ya?ml$"
+      customType: 'regex',
+      description: 'Update inline image definitions inside multi-line YAML strings',
+      managerFilePatterns: [
+        '/\\.ya?ml$/',
       ],
-      "datasourceTemplate": "docker",
-      "matchStrings": [
-        "image:\\s*\"?(?<depName>[^\\s\"'@:]+)(?::(?<currentValue>[^\\s\"'@]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?\"?"
-      ]
-    }
+      datasourceTemplate: 'docker',
+      matchStrings: [
+        'image:\\s*"?(?<depName>[^\\s"\'@:]+)(?::(?<currentValue>[^\\s"\'@]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?"?',
+      ],
+    },
   ],
-  "packageRules": [
+  packageRules: [
     {
-      "matchCategories": [
-        "docker"
+      matchCategories: [
+        'docker',
       ],
-      "pinDigests": true
+      pinDigests: true,
     },
     {
-      "matchCategories": [
-        "docker"
+      matchCategories: [
+        'docker',
       ],
-      "matchFileNames": [
-        "podman/arr-stack/**"
+      matchFileNames: [
+        'podman/arr-stack/**',
       ],
-      "pinDigests": false
+      pinDigests: false,
     },
     {
-      "description": "Disable default tracking for talos factory",
-      "enabled": false,
-      "matchPackageNames": [
-        "/^factory\\.talos\\.dev//"
-      ]
+      description: 'Disable default tracking for talos factory',
+      enabled: false,
+      matchPackageNames: [
+        '/^factory\\.talos\\.dev//',
+      ],
     },
     {
-      "description": "Talos upgrade notes",
-      "matchPackageNames": [
-        "ghcr.io/siderolabs/talos"
+      description: 'Talos upgrade notes',
+      matchPackageNames: [
+        'ghcr.io/siderolabs/talos',
       ],
-      "prBodyNotes": [
-        "### ⚠️ Talos Factory Image Update",
-        "This needs to be applied manually!"
+      prBodyNotes: [
+        '### ⚠️ Talos Factory Image Update',
+        'This needs to be applied manually!',
       ],
-      "pinDigests": false,
-      "minimumReleaseAge": "3 days"
-    }
+      pinDigests: false,
+      minimumReleaseAge: '3 days',
+    },
   ],
-  "enabledManagers": [
-    "argocd",
-    "kubernetes",
-    "helm-values",
-    "custom.regex"
-  ]
+  enabledManagers: [
+    'argocd',
+    'kubernetes',
+    'helm-values',
+    'custom.regex',
+  ],
 }
