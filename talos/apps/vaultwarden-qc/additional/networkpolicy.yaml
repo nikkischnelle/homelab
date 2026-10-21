@@ -117,12 +117,11 @@ spec:
           rules:
             dns:
               - matchPattern: "**.cluster.local"
-              - matchPattern: "**.i3storage.com"
-              - matchName: "de-fra.i3storage.com"
-              - matchName: "cnpg-backups.de-fra.i3storage.com"
+              - matchName: "s3.de.io.cloud.ovh.net"
+              - matchName: "schnelle-cnpg-backups.s3.de.io.cloud.ovh.net"
     - toFQDNs:
-        - matchName: "de-fra.i3storage.com"
-        - matchName: "cnpg-backups.de-fra.i3storage.com"
+        - matchName: "s3.de.io.cloud.ovh.net"
+        - matchName: "schnelle-cnpg-backups.s3.de.io.cloud.ovh.net"
       toPorts:
         - ports:
             - port: "443"
