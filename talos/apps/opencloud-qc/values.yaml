@@ -88,7 +88,7 @@ opencloud:
               claim_value: "opencloud-admin"
             - role_name: spaceadmin
               claim_value: "opencloud-spaceadmin"
-            - role_name: user
+            - role_name: user-light
               claim_value: "opencloud"
       role_quotas:
         'd7beeea8-8ff4-406b-8fb6-ab2dd81e6b11': 536870912
