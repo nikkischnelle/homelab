@@ -21,7 +21,7 @@ spec:
       ref: repo
     - chart: plik
       repoURL: https://root-gg.github.io/plik
-      targetRevision: 1.4.2
+      targetRevision: 1.4.3
       helm:
         valueFiles:
           - $repo/talos/apps/plik/values.yaml
