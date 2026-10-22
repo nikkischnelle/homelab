@@ -103,6 +103,8 @@ opencloud:
       value: "web"
     - name: WEBFINGER_ANDROID_OIDC_CLIENT_ID
       value: "web"
+    - name: PROXY_AUTOPROVISION_CLAIM_DISPLAYNAME
+      value: "preferred_username"
   replicas: 1
   updateStrategy:
     type: Recreate
