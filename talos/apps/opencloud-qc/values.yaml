@@ -173,7 +173,7 @@ opencloud:
     # ICAP service name (when scannerType is "icap")
     icapService: "avscan"
 httpRoute:
-  enabled: true
+  enabled: false
   gateway:
     create: false
     name: cilium

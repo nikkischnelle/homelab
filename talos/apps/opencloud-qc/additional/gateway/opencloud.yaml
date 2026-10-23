@@ -1,0 +1,26 @@
+---
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: HTTPRoute
+metadata:
+  name: opencloud-qc-httproute
+  namespace: qc-opencloud
+spec:
+  hostnames:
+    - cloud.queercrew.de
+  parentRefs:
+    - name: cilium
+      namespace: gateway
+      sectionName: qc-nextcloud
+  rules:
+    - backendRefs:
+        - name: opencloud-qc-opencloud
+          port: 9200
+      filters:
+        - requestHeaderModifier:
+            remove:
+              - Permissions-Policy
+          type: RequestHeaderModifier
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
