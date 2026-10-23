@@ -1,10 +1,9 @@
 ---
 global:
   domain:
-    opencloud: cloud.schnelle.dev
+    opencloud: cloud.queercrew.de
     oidc: auth.queercrew.de
     collabora: collabora.schnelle.dev
-    companion: qc-cloud-companion.schnelle.dev
   storage:
     storageClass: longhorn
 oidc:
@@ -180,7 +179,7 @@ httpRoute:
     name: cilium
     className: cilium
     namespace: "gateway"
-    exactSectionName: "wildcard"
+    exactSectionName: qc-nextcloud
     httpSectionName: ""
 monitoring:
   enabled: true
