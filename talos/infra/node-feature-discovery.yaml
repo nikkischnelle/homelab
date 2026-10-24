@@ -31,7 +31,7 @@ spec:
       ref: repo
     - repoURL: registry.k8s.io/nfd/charts
       chart: node-feature-discovery
-      targetRevision: 0.20.0
+      targetRevision: 0.20.1
       helm:
         valueFiles:
           - $repo/talos/infra/node-feature-discovery/values.yaml
