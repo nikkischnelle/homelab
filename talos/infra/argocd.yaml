@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "internal"
+  annotations:
+    dev.schnelle.kub/languages: "golang,typescript"
+    dev.schnelle.kub/source-location: "https://github.com/argoproj/argo-cd"
+    dev.schnelle.kub/runbook: "https://argo-cd.readthedocs.io/en/stable/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "gitops"
 spec:
   project: default
   syncPolicy:

@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "experimental"
+    dev.schnelle.kub/exposure: "internal"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres,valkey"
+    dev.schnelle.kub/languages: "python"
+    dev.schnelle.kub/domain: "https://paperless.talos.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/paperless-ngx/paperless-ngx"
+    dev.schnelle.kub/runbook: "https://docs.paperless-ngx.com/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg,snapshot"
 spec:
   project: default
   destination:

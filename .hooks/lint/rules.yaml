@@ -1,0 +1,56 @@
+---
+prefix: dev.schnelle.kub
+rules:
+  "*":
+    "*":
+      skip:
+        - '"all" in annotations.override_lint'
+        - 'annotations.override_lint == "true"'
+      needs:
+        - expr: ' all(v == "" or re_match(r"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$", str(v)) for v in raw_labels.values()) '
+          msg: "One or more label values contain invalid Kubernetes characters (commas, spaces, parentheses, etc. must be in annotations)"
+  v1:
+    Secret:
+      skip:
+        - 'annotations.override_lint == "true"'
+        - '"secret" in annotations.skip_lint'
+      needs:
+        - expr: "False"
+          msg: "Disallowed kind: v1/Secret"
+    Endpoints:
+      skip:
+        - 'annotations.override_lint == "true"'
+        - '"endpoints" in annotations.skip_lint'
+      needs:
+        - expr: "False"
+          msg: "Disallowed kind: v1/Endpoints"
+  apps/v1:
+    Deployment:
+      skip:
+        - '"deployment" in annotations.skip_lint'
+        - 'annotations.override_lint == "true"'
+      needs:
+        - expr: "metadata.name != ''"
+          msg: "Deployment must have a metadata.name"
+  argoproj.io/v1alpha1:
+    Application: &argocd_rules
+      skip:
+        - 'annotations.skip_catalog == "true"'
+        - 'annotations.override_lint == "true"'
+      needs:
+        - expr: 'metadata.namespace in ["argocd", "looms"]'
+          msg: "Application must be in the 'argocd' or 'looms' namespace"
+        - expr: 'labels.type != ""'
+          msg: "Missing required label: dev.schnelle.kub/type"
+        - expr: 'labels.owner != ""'
+          msg: "Missing required label: dev.schnelle.kub/owner"
+        - expr: 'labels.tier in ["", "critical", "standard", "experimental"]'
+          msg: "Label dev.schnelle.kub/tier must be critical, standard, or experimental"
+        - expr: 'labels.exposure in ["", "internal", "external", "none"]'
+          msg: "Label dev.schnelle.kub/exposure must be internal, external, or none"
+        - expr: 'annotations.networkpolicy in ["true", "false"]'
+          msg: "Annotation dev.schnelle.kub/networkpolicy must be 'true' or 'false'"
+        - expr: 'annotations.psa in ["", "restricted", "baseline", "privileged"]'
+          msg: "Annotation dev.schnelle.kub/psa must be restricted, baseline, or privileged"
+    ApplicationSet:
+      !!merge <<: *argocd_rules

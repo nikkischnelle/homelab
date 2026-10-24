@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "monitoring"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://github.com/grafana/alloy/"
+    dev.schnelle.kub/runbook: "https://grafana.com/docs/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "privileged"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   syncPolicy:

@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "operators"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang,python"
+    dev.schnelle.kub/source-location: "https://github.com/zalando/postgres-operator"
+    dev.schnelle.kub/runbook: "https://postgres-operator.readthedocs.io/en/latest/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   destination:

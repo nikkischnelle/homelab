@@ -6,6 +6,17 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "internal"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres"
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://github.com/0xERR0R/blocky"
+    dev.schnelle.kub/runbook: "https://0xerr0r.github.io/blocky/latest/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   destination:

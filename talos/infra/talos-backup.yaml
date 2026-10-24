@@ -5,7 +5,17 @@ metadata:
   name: talos-backup
   namespace: argocd
   labels:
-    dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang,shell"
+    dev.schnelle.kub/source-location: "https://github.com/siderolabs/talos-backup"
+    dev.schnelle.kub/runbook: ""
+    dev.schnelle.kub/networkpolicy: "false"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   destination:

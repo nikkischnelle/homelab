@@ -14,7 +14,21 @@ repos:
         types: [yaml]
       - id: check-k8s-secrets
         name: Check for Kubernetes Secrets
-        entry: .hooks/k8s-kinds/lint.py
+        entry: .hooks/lint/lint.py -c .hooks/lint/rules.yaml
         language: python
         additional_dependencies: [pyyaml]
         types: [yaml]
+      - id: generate-argocd-catalog
+        name: Generate ArgoCD Catalog
+        entry: python3 .hooks/docs/app-label-markdown.py . --template .hooks/docs/templates/APPS.md.jinja2 --output docs/APPS.md --engine jinja2
+        language: python
+        files: \.(yaml|yml|gotmpl|jinja2)$
+        pass_filenames: false
+        additional_dependencies: [pyyaml, jinja2]
+      - id: generate-argocd-catalog-csv
+        name: Generate ArgoCD Catalog
+        entry: python3 .hooks/docs/app-label-markdown.py . --template .hooks/docs/templates/APPS.csv.jinja2 --output docs/APPS.csv --engine jinja2
+        language: python
+        files: \.(yaml|yml|gotmpl|jinja2)$
+        pass_filenames: false
+        additional_dependencies: [pyyaml, jinja2]

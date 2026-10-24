@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres,redis"
+    dev.schnelle.kub/languages: "typescript,dart"
+    dev.schnelle.kub/domain: "https://photos.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/immich-app/immich"
+    dev.schnelle.kub/runbook: "https://docs.immich.app/overview/quick-start/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg,snapshot"
 spec:
   project: default
   destination:

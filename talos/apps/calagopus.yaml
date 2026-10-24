@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres,valkey"
+    dev.schnelle.kub/languages: "rust,typescript"
+    dev.schnelle.kub/domain: "https://panel.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/calagopus/panel"
+    dev.schnelle.kub/runbook: "https://calagopus.com/docs/"
+    dev.schnelle.kub/networkpolicy: "false"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg,app-specific"
 spec:
   project: default
   destination:

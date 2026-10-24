@@ -5,7 +5,18 @@ metadata:
   name: forgejo-runner-appset
   namespace: argocd
   labels:
-    dev.schnelle.kub/type: "appset"
+    dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://code.forgejo.org/forgejo/runner"
+    dev.schnelle.kub/runbook: "https://forgejo.org/docs/latest/admin/actions/"
+    dev.schnelle.kub/additional-notes: "technically not PSA restricted, but kata is used for anything outside restricted standards"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   generators:
     - list:

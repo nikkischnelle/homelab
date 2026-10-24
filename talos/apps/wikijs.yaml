@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres"
+    dev.schnelle.kub/languages: "typescript"
+    dev.schnelle.kub/domain: "https://wiki.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/requarks/wiki"
+    dev.schnelle.kub/runbook: "https://docs.requarks.io/"
+    dev.schnelle.kub/networkpolicy: "false"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg,app-specific(git)"
 spec:
   project: default
   destination:

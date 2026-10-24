@@ -5,7 +5,17 @@ metadata:
   name: loki-dir
   namespace: argocd
   labels:
-    dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://github.com/grafana/loki/"
+    dev.schnelle.kub/runbook: "https://grafana.com/docs/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "privileged"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   destination:

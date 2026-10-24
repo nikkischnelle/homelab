@@ -1,0 +1,6 @@
+Application,Namespace,Exposure,Owner,Tier,NetPol,PSA,Services,Backup,Languages,Domain
+{%- for app in apps %}
+{%- set l = app.labels -%}
+{%- set a = app.annotations %}
+"{{ app.name }}","{{ app.namespace }}","{{ l.exposure }}","{{ l.owner }}","{{ l.tier }}","{{ a.networkpolicy | lower }}","{{ a.psa or 'baseline' }}","{{ a.additional_services }}","{{ a.backup }}","{{ a.languages }}","{{ a.domain }}"
+{%- endfor %}

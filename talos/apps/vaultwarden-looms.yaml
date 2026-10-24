@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "looms"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres"
+    dev.schnelle.kub/languages: "rust,typescript"
+    dev.schnelle.kub/domain: "https://vault.looms.school"
+    dev.schnelle.kub/source-location: "https://github.com/dani-garcia/vaultwarden"
+    dev.schnelle.kub/runbook: "https://github.com/dani-garcia/vaultwarden/wiki"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg,snapshot"
 spec:
   project: default
   destination:

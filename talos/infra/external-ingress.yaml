@@ -5,7 +5,9 @@ metadata:
   name: external-ingress
   namespace: argocd
   labels:
-    dev.schnelle.kub/type: "infra"
+    dev.schnelle.kub/type: "basics"
+  annotations:
+    dev.schnelle.kub/skip-catalog: "true"
 spec:
   syncPolicy:
     automated: {}

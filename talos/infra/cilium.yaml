@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang,c"
+    dev.schnelle.kub/source-location: "https://github.com/cilium/cilium/"
+    dev.schnelle.kub/runbook: "https://docs.cilium.io/en/stable/"
+    dev.schnelle.kub/networkpolicy: "false"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   syncPolicy:
     automated: {}

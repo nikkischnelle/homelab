@@ -6,6 +6,17 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "experimental"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/languages: "typescript"
+    dev.schnelle.kub/domain: "https://twitchdvr.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/MrBrax/LiveStreamDVR"
+    dev.schnelle.kub/runbook: ""
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "External"
 spec:
   project: default
   destination:

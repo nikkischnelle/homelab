@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "operators"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/languages: "typescript,golang"
+    dev.schnelle.kub/source-location: "https://github.com/grafana/grafana"
+    dev.schnelle.kub/runbook: "https://grafana.com/docs/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "snapshot"
 spec:
   syncPolicy:
     automated: {}

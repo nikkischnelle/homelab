@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "qc"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres"
+    dev.schnelle.kub/languages: "javascript"
+    dev.schnelle.kub/domain: "https://tickets.discord.queercrew.de"
+    dev.schnelle.kub/source-location: "https://github.com/discord-tickets/bot"
+    dev.schnelle.kub/runbook: "https://discordtickets.app/getting-started/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg"
 spec:
   project: default
   destination:

@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://github.com/argoproj-labs/argocd-image-updater"
+    dev.schnelle.kub/runbook: "https://argocd-image-updater.readthedocs.io/en/stable/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   syncPolicy:

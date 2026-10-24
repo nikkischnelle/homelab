@@ -6,6 +6,17 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "qc"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/domain: "https://cloud.queercrew.de"
+    dev.schnelle.kub/source-location: "https://github.com/opencloud-eu/opencloud"
+    dev.schnelle.kub/runbook: "https://docs.opencloud.eu/"
+    dev.schnelle.kub/networkpolicy: "false"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "snapshot"
 spec:
   project: default
   destination:

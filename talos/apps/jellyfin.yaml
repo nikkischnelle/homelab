@@ -6,6 +6,17 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/languages: "C#"
+    dev.schnelle.kub/domain: "https://jelly.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/jellyfin/jellyfin"
+    dev.schnelle.kub/runbook: "https://jellyfin.org/docs/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "snapshot"
 spec:
   project: default
   destination:

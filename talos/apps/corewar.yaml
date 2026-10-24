@@ -6,6 +6,16 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "shonk-software"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/languages: "kotlin,typescript"
+    dev.schnelle.kub/domain: "https://corewar.shonk.software"
+    dev.schnelle.kub/source-location: "https://github.com/shonk-software/corewar"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   project: default
   destination:

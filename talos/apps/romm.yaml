@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "experimental"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres,valkey"
+    dev.schnelle.kub/languages: "python,typescript"
+    dev.schnelle.kub/domain: "https://romm.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/rommapp/romm"
+    dev.schnelle.kub/runbook: "https://docs.romm.app/latest/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg"
 spec:
   project: default
   destination:

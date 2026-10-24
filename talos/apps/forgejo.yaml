@@ -6,6 +6,18 @@ metadata:
   namespace: argocd
   labels:
     dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres,valkey"
+    dev.schnelle.kub/languages: "golang,typescript"
+    dev.schnelle.kub/domain: "https://git.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://codeberg.org/forgejo/forgejo"
+    dev.schnelle.kub/runbook: "https://forgejo.org/docs/latest/admin/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg,snapshot"
 spec:
   project: default
   destination:

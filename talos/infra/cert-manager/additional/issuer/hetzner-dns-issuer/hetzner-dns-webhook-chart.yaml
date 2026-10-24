@@ -5,7 +5,17 @@ metadata:
   name: cert-manager-webhook-hetzner
   namespace: argocd
   labels:
-    dev.schnelle.kub/type: "base"
+    dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "critical"
+    dev.schnelle.kub/exposure: "none"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://github.com/hetzner/cert-manager-webhook-hetzner"
+    dev.schnelle.kub/runbook: ""
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
 spec:
   syncPolicy:
     automated: {}
