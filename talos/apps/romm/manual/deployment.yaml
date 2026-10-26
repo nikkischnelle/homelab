@@ -72,13 +72,13 @@ spec:
             - name: DB_PORT
               value: "5432"
             - name: DB_HOST
-              value: romm-postgres
+              value: romm-postgres-cluster-rw
             - name: DB_NAME
               value: app
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: &dbsecret app.romm-postgres.credentials.postgresql.acid.zalan.do
+                  name: &dbsecret romm-postgres-cluster-app
                   key: username
             - name: DB_PASSWD
               valueFrom:
@@ -86,7 +86,7 @@ spec:
                   name: *dbsecret
                   key: password
             - name: DB_QUERY_JSON
-              value: '{"sslmode":"verify-full","sslrootcert":"/tls/ca.crt","sslcert":"/tls/tls.crt","sslkey":"/tls/tls.key"}'
+              value: '{"sslmode":"verify-full","sslrootcert":"/tls/ca.crt","sslcert":"/tls/client/tls.crt","sslkey":"/tls/client/tls.key"}'
             - name: HASHEOUS_API_ENABLED
               value: "true"
             - name: OIDC_ENABLED
@@ -145,8 +145,12 @@ spec:
               mountPath: /run/secrets/romm_auth_secret_key
               readOnly: true
             - name: psql-client-cert
-              mountPath: /tls
+              mountPath: /tls/client
               readOnly: true
+            - name: psql-ca
+              mountPath: /tls/ca.crt
+              readOnly: true
+              subPath: ca.crt
       volumes:
         - name: nfs
           persistentVolumeClaim:
@@ -167,7 +171,11 @@ spec:
           secret:
             secretName: romm-auth-secret-key
             defaultMode: 0600
+        - name: psql-ca
+          secret:
+            secretName: romm-postgres-cluster-ca
+            defaultMode: 0600
         - name: psql-client-cert
           secret:
-            secretName: romm-postgres-app-cert
+            secretName: romm-app-role-client-cert
             defaultMode: 0600
