@@ -33,7 +33,7 @@ spec:
       ref: repo
     - chart: forgejo
       repoURL: code.forgejo.org/forgejo-helm
-      targetRevision: 17.3.1
+      targetRevision: 17.3.2
       helm:
         valueFiles:
           - $repo/talos/apps/forgejo/values.yaml
