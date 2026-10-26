@@ -3,7 +3,7 @@
 set -eo pipefail
 
 # renovate depName=ghcr.io/siderolabs/talos
-TALOS_VERSION=v1.14.4
+TALOS_VERSION=v1.14.5
 
 CLUSTER_NAME=homelab
 CONTROL_PLANE_IP=10.20.20.150
