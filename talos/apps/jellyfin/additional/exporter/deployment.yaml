@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: jellyfin-exporter
-          image: rebelcore/jellyfin-exporter:v1.5.3
+          image: rebelcore/jellyfin-exporter:v1.6.0
           imagePullPolicy: Always
           args:
             - "--jellyfin.address=http://jellyfin:8096"
