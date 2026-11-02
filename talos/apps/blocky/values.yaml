@@ -15,10 +15,27 @@ blocky:
     log:
       level: info
     upstreams:
+      strategy: strict
+      timeout: 2s
+      init:
+        strategy: blocking
       groups:
         default:
-          - https://1.1.1.1/dns-query
-          - tcp+udp:9.9.9.9
+          - https://dns.quad9.net/dns-query
+          - https://security.cloudflare-dns.com/dns-query
+    bootstrapDns:
+      - upstream: https://dns.quad9.net/dns-query
+        ips:
+          - 9.9.9.9
+          - 149.112.112.112
+      - upstream: https://security.cloudflare-dns.com/dns-query
+        ips:
+          - 1.1.1.2
+          - 1.0.0.2
+    connectIPVersion: v4
+    ecs:
+      useAsClient: false
+      forward: false
     customDNS:
       customTTL: 1h
       mapping:
@@ -27,6 +44,9 @@ blocky:
         .: 10.200.255.3 # all unqualified hostnames
     fqdnOnly:
       enable: true
+    specialUseDomains:
+      enable: true
+      rfc6762-appendixG: true
     blocking:
       allowlists:
         ads:
