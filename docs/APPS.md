@@ -21,7 +21,6 @@
 | **jellyfin** | `service` | `standard` | ✅ | `restricted` | - | snapshot | C# | https://jelly.schnelle.dev | https://github.com/jellyfin/jellyfin | https://jellyfin.org/docs/ | - |
 | **livestreamdvr** | `service` | `experimental` | ✅ | `restricted` | - | External | typescript | https://twitchdvr.schnelle.dev | https://github.com/MrBrax/LiveStreamDVR | - | - |
 | **romm** | `service` | `experimental` | ✅ | `restricted` | postgres, valkey | cnpg | python, typescript | https://romm.schnelle.dev | https://github.com/rommapp/romm | https://docs.romm.app/latest/ | - |
-| **wikijs** | `service` | `standard` | ❌ | `restricted` | postgres | cnpg, app-specific(git) | typescript | https://wiki.schnelle.dev | https://github.com/requarks/wiki | https://docs.requarks.io/ | - |
 | **corewar-main** | `shonk-software` | `standard` | ✅ | `restricted` | - | - | kotlin, typescript | https://corewar.shonk.software | https://github.com/shonk-software/corewar | - | - |
 
 ## Cluster-Only Applications

@@ -39,6 +39,5 @@ spec:
       filters:
         - type: RequestRedirect
           requestRedirect:
-            scheme: https
             hostname: docs.schnelle.dev
             statusCode: 301

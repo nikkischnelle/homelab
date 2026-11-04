@@ -36,5 +36,4 @@ Application,Namespace,Exposure,Owner,Tier,NetPol,PSA,Services,Backup,Languages,D
 "livestreamdvr","argocd","external","service","experimental","true","restricted","","External","typescript","https://twitchdvr.schnelle.dev"
 "paperless","argocd","internal","service","experimental","true","restricted","postgres,valkey","cnpg,snapshot","python","https://paperless.talos.schnelle.dev"
 "romm","argocd","external","service","experimental","true","restricted","postgres,valkey","cnpg","python,typescript","https://romm.schnelle.dev"
-"wikijs","argocd","external","service","standard","false","restricted","postgres","cnpg,app-specific(git)","typescript","https://wiki.schnelle.dev"
 "corewar-main","argocd","external","shonk-software","standard","true","restricted","","None","kotlin,typescript","https://corewar.shonk.software"
