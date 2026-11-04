@@ -55,6 +55,8 @@ spec:
           serviceMonitor:
             enabled: true
         loki:
+          analytics:
+            reporting_enabled: false
           auth_enabled: true
           tenants:
             - name: "${LOKI_TENANT_ID}"
