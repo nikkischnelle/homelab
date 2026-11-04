@@ -56,6 +56,8 @@ kubeScheduler:
             insecureSkipVerify: true
             caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
             serverName: localhost
+kubeEtcd:
+  enabled: false
 kubeProxy:
   enabled: false
 defaultRules:
