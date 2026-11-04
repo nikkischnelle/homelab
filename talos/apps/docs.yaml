@@ -1,0 +1,35 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: docs
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: ""
+    dev.schnelle.kub/languages: "golang (hugo)"
+    dev.schnelle.kub/domain: "https://docs.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://git.schnelle.dev/nikkischnelle/docs"
+    dev.schnelle.kub/runbook: "https://gohugo.io/documentation/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "git"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: docs
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+  sources:
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/docs/
+      targetRevision: HEAD
+      directory:
+        recurse: true

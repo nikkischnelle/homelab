@@ -1,0 +1,53 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docs
+spec:
+  replicas: 2
+  selector:
+    matchLabels: &labels
+      app.kubernetes.io/instance: docs
+      app.kubernetes.io/name: docs
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      restartPolicy: Always
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10000
+        fsGroupChangePolicy: Always
+      containers:
+        - name: docs
+          image: codeberg.org/nikkischnelle/docs/static@sha256:95927ab0a1a977fe056ba2803169eaf23d47d61a3b250ac211186549d168fc65
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 2Gi
+          securityContext:
+            runAsUser: 10000
+            runAsGroup: 10000
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 10

@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: docs
+  labels:
+    app.kubernetes.io/instance: docs
+    app.kubernetes.io/name: docs
+spec:
+  ports:
+    - port: 8080
+      name: http
+  selector:
+    app.kubernetes.io/instance: docs
+    app.kubernetes.io/name: docs

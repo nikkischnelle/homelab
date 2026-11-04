@@ -28,6 +28,7 @@ Application,Namespace,Exposure,Owner,Tier,NetPol,PSA,Services,Backup,Languages,D
 "authentik","argocd","external","service","critical","false","restricted","postgres","cnpg","python,typescript","https://auth.schnelle.dev"
 "blocky","argocd","internal","service","critical","true","restricted","postgres","None","golang",""
 "calagopus","argocd","external","service","standard","false","restricted","postgres,valkey","cnpg,app-specific","rust,typescript","https://panel.schnelle.dev"
+"docs","argocd","external","service","standard","true","restricted","","git","golang (hugo)","https://docs.schnelle.dev"
 "forgejo-prod","argocd","external","service","critical","true","restricted","postgres,valkey","cnpg,snapshot","golang,typescript","https://git.schnelle.dev"
 "forgejo-runner-appset","argocd","none","service","critical","true","restricted","","None","golang",""
 "immich","argocd","external","service","standard","true","restricted","postgres,redis","cnpg,snapshot","typescript,dart","https://photos.schnelle.dev"

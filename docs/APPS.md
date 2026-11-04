@@ -15,6 +15,7 @@
 | **vaultwarden** | `qc` | `critical` | ✅ | `restricted` | postgres | cnpg, snapshot | rust, typescript | https://vault.queercrew.de | https://github.com/dani-garcia/vaultwarden | https://github.com/dani-garcia/vaultwarden/wiki | - |
 | **authentik** | `service` | `critical` | ❌ | `restricted` | postgres | cnpg | python, typescript | https://auth.schnelle.dev | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
 | **calagopus** | `service` | `standard` | ❌ | `restricted` | postgres, valkey | cnpg, app-specific | rust, typescript | https://panel.schnelle.dev | https://github.com/calagopus/panel | https://calagopus.com/docs/ | - |
+| **docs** | `service` | `standard` | ✅ | `restricted` | - | git | golang (hugo) | https://docs.schnelle.dev | https://git.schnelle.dev/nikkischnelle/docs | https://gohugo.io/documentation/ | - |
 | **forgejo-prod** | `service` | `critical` | ✅ | `restricted` | postgres, valkey | cnpg, snapshot | golang, typescript | https://git.schnelle.dev | https://codeberg.org/forgejo/forgejo | https://forgejo.org/docs/latest/admin/ | - |
 | **immich** | `service` | `standard` | ✅ | `restricted` | postgres, redis | cnpg, snapshot | typescript, dart | https://photos.schnelle.dev | https://github.com/immich-app/immich | https://docs.immich.app/overview/quick-start/ | - |
 | **jellyfin** | `service` | `standard` | ✅ | `restricted` | - | snapshot | C# | https://jelly.schnelle.dev | https://github.com/jellyfin/jellyfin | https://jellyfin.org/docs/ | - |

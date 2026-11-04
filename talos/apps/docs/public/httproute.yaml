@@ -1,0 +1,44 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: docs
+spec:
+  hostnames:
+    - docs.schnelle.dev
+  parentRefs:
+    - name: cilium
+      namespace: gateway
+      sectionName: wildcard
+  rules:
+    - backendRefs:
+        - kind: Service
+          name: docs
+          port: 8080
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: docs-redir
+spec:
+  hostnames:
+    - wiki.schnelle.dev
+  parentRefs:
+    - name: cilium
+      namespace: gateway
+      sectionName: wildcard
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: docs.schnelle.dev
+            statusCode: 301
