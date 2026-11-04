@@ -1,0 +1,20 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: private-docs
+  namespace: docs
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: private-docs
+      app.kubernetes.io/name: docs
+  ingress:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
