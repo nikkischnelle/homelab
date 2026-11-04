@@ -6,10 +6,79 @@ cluster:
   instances: 3
   storage:
     size: 4Gi
+  certificates:
+    serverAltDNSNames:
+      - authentik-looms-postgres-cluster-pooler-rw
+      - authentik-looms-postgres-cluster-pooler-rw.authentik-looms.svc
+      - authentik-looms-postgres-cluster-pooler-rw.authentik-looms.svc.cluster.local
+      - authentik-looms-postgres-cluster-pooler-ro
+      - authentik-looms-postgres-cluster-pooler-ro.authentik-looms.svc
+      - authentik-looms-postgres-cluster-pooler-ro.authentik-looms.svc.cluster.local
   postgresql:
     pg_hba:
-      - hostssl all app all scram-sha-256 clientcert=verify-full
+      - hostssl all app all scram-sha-256 clientcert=verify-ca
     synchronous:
       method: any
       number: 1
       dataDurability: preferred
+poolers:
+  - name: rw
+    type: rw
+    poolMode: transaction
+    instances: 2
+    parameters:
+      max_client_conn: "500"
+      default_pool_size: "20"
+    monitoring:
+      enabled: true
+      podMonitor:
+        enabled: true
+    template:
+      spec:
+        containers:
+          - name: pgbouncer
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 256Mi
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      cnpg.io/poolerName: authentik-looms-postgres-cluster-pooler-rw
+  - name: ro
+    type: ro
+    poolMode: transaction
+    instances: 2
+    parameters:
+      max_client_conn: "500"
+      default_pool_size: "20"
+    monitoring:
+      enabled: true
+      podMonitor:
+        enabled: true
+    template:
+      spec:
+        containers:
+          - name: pgbouncer
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 256Mi
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      cnpg.io/poolerName: authentik-looms-postgres-cluster-pooler-ro

@@ -1,7 +1,7 @@
 ---
 authentik:
   postgresql:
-    host: "authentik-looms-postgres-cluster-rw"
+    host: "authentik-looms-postgres-cluster-pooler-rw"
     name: &db-name "app"
     user: &db-user "file:///secrets/postgres/username"
     password: &db-passwordfile "file:///secrets/postgres/password"
@@ -56,7 +56,9 @@ global:
     - name: AUTHENTIK_POSTGRESQL__SSLKEY
       value: &ssl-key "/pgcerts/client/tls.key"
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__HOST
-      value: authentik-looms-postgres-cluster-ro
+      value: authentik-looms-postgres-cluster-pooler-ro
+    - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__DISABLE_SERVER_SIDE_CURSORS
+      value: "true"
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__NAME
       value: *db-name
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__USER
@@ -71,6 +73,10 @@ global:
       value: *ssl-cert
     - name: AUTHENTIK_POSTGRESQL__READ_REPLICAS__0__SSLKEY
       value: *ssl-key
+    - name: AUTHENTIK_POSTGRESQL__DIRECT__HOST
+      value: "authentik-looms-postgres-cluster-rw"
+    - name: AUTHENTIK_POSTGRESQL__DISABLE_SERVER_SIDE_CURSORS
+      value: "true"
 server:
   replicas: 3
   route:
