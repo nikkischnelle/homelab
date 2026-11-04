@@ -112,7 +112,25 @@ spec:
         - ports:
             - port: "3003"
               protocol: TCP
-  egress: []
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "**.cluster.local"
+              - matchName: "mobile.events.data.microsoft.com."
+    - toFQDNs:
+        - matchName: "mobile.events.data.microsoft.com"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
 ---
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
