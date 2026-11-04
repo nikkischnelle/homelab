@@ -18,23 +18,62 @@ hubble:
             - hubble.talos.schnelle.dev
   metrics:
     enabled:
-      - dns:query;ignoreAAAA
-      - drop
-      - tcp
+      - "policy:sourceContext=app|workload-name|reserved-identity;destinationContext=app|workload-name|dns|reserved-identity;labelsContext=source_namespace,destination_namespace"
+      - "drop:sourceContext=workload-name|reserved-identity;destinationContext=workload-name|reserved-identity;labelsContext=source_namespace,destination_namespace"
       - flow
+      - dns:query;ignoreAAAA
+      - tcp
       - icmp
       - http
+    port: 9965
     serviceMonitor:
       enabled: true
-    prometheus:
-      enabled: true
-      metricsService: true
-      serviceMonitor:
-        enabled: true
+      interval: "30s"
+      relabelings:
+        - sourceLabels:
+            - __meta_kubernetes_pod_node_name
+          targetLabel: node
+          action: replace
+          replacement: ${1}
     dashboards:
       enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
       namespace: kube-system
-    envoy:
-      prometheus:
-        serviceMonitor:
-          enabled: true
+  redact:
+    enabled: true
+    http:
+      urlQuery: true
+      userInfo: true
+      headers:
+        allow:
+          - traceparent
+          - tracestate
+  export:
+    static:
+      enabled: true
+      filePath: stdout
+      allowList:
+        - '{"verdict":["DROPPED"],"event_type":[{"type":1}]}'
+      fieldMask:
+        - time
+        - node_name
+        - verdict
+        - drop_reason_desc
+        - traffic_direction
+        - IP
+        - l4
+        - source.namespace
+        - source.pod_name
+        - source.workloads
+        - source.labels
+        - source.identity
+        - destination.namespace
+        - destination.pod_name
+        - destination.workloads
+        - destination.labels
+        - destination.identity
+        - destination_names
+        - ingress_denied_by
+        - egress_denied_by
+        - l7.dns
