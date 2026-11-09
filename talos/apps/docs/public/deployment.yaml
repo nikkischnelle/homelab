@@ -20,7 +20,7 @@ spec:
         fsGroupChangePolicy: Always
       containers:
         - name: docs
-          image: codeberg.org/nikkischnelle/docs/static@sha256:95927ab0a1a977fe056ba2803169eaf23d47d61a3b250ac211186549d168fc65
+          image: codeberg.org/nikkischnelle/docs/static@sha256:6cf0bba245a8ab0119175f829ced60d32d08f20eb7ab01cbb928ff3f96be3e92
           imagePullPolicy: IfNotPresent
           resources:
             requests:
