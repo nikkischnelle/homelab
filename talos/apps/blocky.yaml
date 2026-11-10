@@ -32,7 +32,7 @@ spec:
       ref: repo
     - chart: blocky
       repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.6.0
+      targetRevision: 0.7.0
       helm:
         valueFiles:
           - $repo/talos/apps/blocky/values.yaml
