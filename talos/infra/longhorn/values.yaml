@@ -49,8 +49,8 @@ defaultSettings:
       }
     }
 defaultBackupStore:
-  backupTarget: s3://schnelle-longhorn@eu-central/
-  backupTargetCredentialSecret: hetzner-s3-backup
+  backupTarget: s3://schnelle-longhorn-backups@de/
+  backupTargetCredentialSecret: s3-backup
 httproute:
   enabled: true
   parentRefs:
