@@ -30,8 +30,9 @@ spec:
             dns:
               - matchPattern: "*"
     - toFQDNs:
-        - matchName: "fsn1.your-objectstorage.com"
+        - matchName: "s3.de.io.cloud.ovh.net"
+        - matchName: "schnelle-loki.s3.de.io.cloud.ovh.net"
       toPorts:
         - ports:
             - port: "443"
-              protocol: TCP
+              protocol: "TCP"

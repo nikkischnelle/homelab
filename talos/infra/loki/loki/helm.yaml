@@ -95,7 +95,7 @@ spec:
           storage:
             use_thanos_objstore: true
             bucketNames:
-              chunks: &bucket-name loki-schnelle
+              chunks: &bucket-name schnelle-loki
               ruler: *bucket-name
               admin: *bucket-name
             object_store:
