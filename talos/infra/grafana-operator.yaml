@@ -32,7 +32,7 @@ spec:
       ref: repo
     - chart: grafana-operator
       repoURL: ghcr.io/grafana/helm-charts
-      targetRevision: 5.25.0
+      targetRevision: 5.26.0
       helm:
         valueFiles:
           - $repo/talos/infra/grafana-operator/values.yaml
