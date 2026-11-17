@@ -33,7 +33,7 @@ spec:
       ref: repo
     - chart: calagopus-panel
       repoURL: codeberg.org/nikkischnelle
-      targetRevision: 0.2.7
+      targetRevision: 0.2.8
       helm:
         valueFiles:
           - $repo/talos/apps/calagopus/values.yaml
