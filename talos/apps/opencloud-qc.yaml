@@ -32,7 +32,7 @@ spec:
       ref: repo
     - chart: opencloud
       repoURL: ghcr.io/tim-herbie/opencloud-helm
-      targetRevision: 3.2.1
+      targetRevision: 3.2.2
       helm:
         valueFiles:
           - $repo/talos/apps/opencloud-qc/values.yaml
