@@ -131,6 +131,15 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: web-looms
+    - name: qa-looms
+      hostname: "qa.looms.school"
+      port: 443
+      protocol: HTTPS
+      allowedRoutes: *routes
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: qa-looms
     - name: http
       protocol: HTTP
       port: 80
