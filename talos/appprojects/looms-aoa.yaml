@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: 'https://git.shonk.software/looms/gitops.git'
     targetRevision: HEAD
-    path: 'argocd'
+    path: 'argocd/looms'
     directory:
       recurse: true
   destination:
