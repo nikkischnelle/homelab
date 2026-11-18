@@ -12,7 +12,7 @@ spec:
     - 'https://git.shonk.software/looms/gitops.git'
     - git.shonk.software/looms/helm
     - https://cloudnative-pg.github.io/charts
-    - 'https://github.com/nikkischnelle/homelab.git'
+    - 'https://codeberg.org/nikkischnelle/homelab.git'
   destinations:
     - namespace: looms
       server: https://kubernetes.default.svc
