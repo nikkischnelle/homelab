@@ -1,0 +1,16 @@
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: looms-runner-secret
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: looms-runner-secret
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: "e8cc04ff-e313-4850-99a9-b4d000bf7467"

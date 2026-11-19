@@ -25,6 +25,10 @@ spec:
             valuesFile: forgejo-public-values.yaml
             additionalDirectory: forgejo-public-additional/
             namespace: runner
+          - appName: looms-runner
+            valuesFile: looms-values.yaml
+            additionalDirectory: looms-additional/
+            namespace: runner
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   template:
