@@ -53,7 +53,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:f777453bbcb26da574a352f92ead432ae4f19ee59e87f091c71044d8a2cd42bf
+        image: codeberg.org/nikkischnelle/runner-base@sha256:04e3ab82ae0bf6068ad44387d0981fa3a6d463c9f667d1fcadc8b3ea1a5d6438
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -105,7 +105,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:f777453bbcb26da574a352f92ead432ae4f19ee59e87f091c71044d8a2cd42bf
+        image: codeberg.org/nikkischnelle/runner-base@sha256:04e3ab82ae0bf6068ad44387d0981fa3a6d463c9f667d1fcadc8b3ea1a5d6438
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -196,7 +196,7 @@ podSpecs:
             value: "1"
           - name: DOCKER_CERT_PATH
             value: /certs/client
-        image: codeberg.org/nikkischnelle/runner-base@sha256:f777453bbcb26da574a352f92ead432ae4f19ee59e87f091c71044d8a2cd42bf
+        image: codeberg.org/nikkischnelle/runner-base@sha256:04e3ab82ae0bf6068ad44387d0981fa3a6d463c9f667d1fcadc8b3ea1a5d6438
         imagePullPolicy: IfNotPresent
         name: main
         securityContext:
@@ -283,7 +283,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:f777453bbcb26da574a352f92ead432ae4f19ee59e87f091c71044d8a2cd42bf
+        image: codeberg.org/nikkischnelle/runner-base@sha256:04e3ab82ae0bf6068ad44387d0981fa3a6d463c9f667d1fcadc8b3ea1a5d6438
         lifecycle:
           postStart:
             exec:
