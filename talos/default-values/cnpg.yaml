@@ -29,7 +29,7 @@ cluster:
         - CNPGClusterZoneSpreadWarning
   storage:
     size: 4Gi
-    storageClass: longhorn-one-replica-local
+    storageClass: longhorn-one-replica-local-rare-backup
   resources:
     requests:
       memory: 256Mi
