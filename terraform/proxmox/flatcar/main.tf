@@ -11,6 +11,7 @@ data "ct_config" "ignition" {
     nfs_mounts = var.nfs_mounts
     sync = var.sync
     sync_file_content = file("${path.module}/resources/sync.sh")
+    known_hosts_content = file("${path.module}/resources/known_hosts")
 
     network = {
       gateway = var.network.gateway

@@ -121,6 +121,7 @@ variable "sync" {
     repo_url = optional(string)
     minutes = optional(number, 5)
     transfer_secrets = optional(bool, true)
+    image = optional(string)
   })
   default = {
     directory = null

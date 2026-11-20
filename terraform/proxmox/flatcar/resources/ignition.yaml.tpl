@@ -42,6 +42,11 @@ storage:
       contents:
         inline: |
           ${ indent(10, sync_file_content) }
+    - path: /opt/bin/sync/known_hosts
+      mode: 0644
+      contents:
+        inline: |
+          ${ indent(10, known_hosts_content) }
 %{ endif ~}
 %{ for file in files ~}
     - path: ${ file.name }
@@ -92,7 +97,11 @@ systemd:
           -e CONTAINER_ENGINE="docker" \
           -e REPO_URL="${sync.repo_url}" \
           -e SUB_DIR="${sync.directory}" \
+%{ if sync.image != null ~}
+          ${sync.image} bash /sync/sync.sh
+%{ else ~}
           alpine:latest /bin/sh -c "apk add --no-cache bash git sops docker-cli docker-cli-compose openssh-client && bash /sync/sync.sh"
+%{ endif ~}
     - name: sync.timer
       enabled: true
       contents: |

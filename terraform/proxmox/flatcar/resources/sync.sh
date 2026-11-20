@@ -20,7 +20,15 @@ if [[ ! -f "/secrets/age.txt" ]] || [[ ! -f "/secrets/deploy_key" ]]; then
     exit 0
 fi
 
-export GIT_SSH_COMMAND="ssh -i /secrets/deploy_key -o StrictHostKeyChecking=accept-new"
+KNOWN_HOSTS="/sync/known_hosts"
+
+if [[ -f "$KNOWN_HOSTS" ]]; then
+    export GIT_SSH_COMMAND="ssh -i /secrets/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$KNOWN_HOSTS"
+else
+    # VMs provisioned before known_hosts was added to ignition; this script updates itself from the repo
+    echo "No $KNOWN_HOSTS found. Falling back to trust on first use."
+    export GIT_SSH_COMMAND="ssh -i /secrets/deploy_key -o StrictHostKeyChecking=accept-new"
+fi
 export SOPS_AGE_KEY_FILE="/secrets/age.txt"
 
 if [ ! -d "$REPO_DIR/.git" ]; then
