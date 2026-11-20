@@ -6,13 +6,19 @@ metadata:
 rules:
   - apiGroups: ["argoproj.io"]
     resources:
+      - applications
+      - applications/status
+    verbs: ["get", "list", "watch", "update", "patch", "create", "delete"]
+  - apiGroups: ["argoproj.io"]
+    resources:
       - applicationsets
       - applicationsets/status
       - applicationsets/finalizers
-      - applications
-      - applications/status
+    verbs: ["get", "list", "watch", "update", "patch"]
+  - apiGroups: ["argoproj.io"]
+    resources:
       - appprojects
-    verbs: ["get", "list", "watch", "update", "patch", "create", "delete"]
+    verbs: ["get", "list", "watch"]
   - apiGroups: [""]
     resources:
       - secrets
