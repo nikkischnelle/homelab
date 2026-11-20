@@ -9,7 +9,7 @@ spec:
       enabled: true
   matchConstraints:
     resourceRules:
-      - apiGroups: ['']
+      - apiGroups: ['apps']
         apiVersions: ['v1']
         operations: ['CREATE', 'UPDATE']
         resources: ['deployments']
