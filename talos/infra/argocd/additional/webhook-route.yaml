@@ -16,6 +16,7 @@ spec:
           name: argocd-server
           port: 80
       matches:
-        - path:
-            type: Exact
-            value: /api/webhook
+        - path: {type: Exact, value: /api/webhook}
+          headers: [{name: X-Gogs-Event, value: push}]
+        - path: {type: Exact, value: /api/webhook}
+          headers: [{name: X-GitHub-Event, value: push}]
