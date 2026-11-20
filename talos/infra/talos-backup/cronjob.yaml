@@ -19,7 +19,7 @@ spec:
         spec:
           containers:
             - name: talos-backup
-              image: ghcr.io/siderolabs/talos-backup:latest
+              image: ghcr.io/siderolabs/talos-backup:v0.1.0-beta.3-14-gac4318d@sha256:32f38c50a3440dd0f01debb9fd75b2841c7b851ce1400102094ffbe6e8d815c4
               workingDir: /tmp
               imagePullPolicy: IfNotPresent
               env:
