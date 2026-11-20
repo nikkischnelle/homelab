@@ -1,8 +1,8 @@
 ---
-dataStorage:
+persistence:
   enabled: true
-  requestedSize: 4Gi
-  className: longhorn-fewer-replicas-no-backup
+  size: 4Gi
+  storageClass: longhorn-fewer-replicas-no-backup
 auth:
   enabled: true
   usersExistingSecret: "romm-valkey"

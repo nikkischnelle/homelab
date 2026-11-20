@@ -1,5 +1,5 @@
 ---
-dataStorage:
+persistence:
   enabled: false
 auth:
   enabled: true

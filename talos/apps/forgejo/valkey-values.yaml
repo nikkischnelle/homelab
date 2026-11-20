@@ -1,8 +1,8 @@
 ---
-dataStorage:
+persistence:
   enabled: true
-  requestedSize: 1Gi
-  className: longhorn-fewer-replicas-no-backup
+  size: 1Gi
+  storageClass: longhorn-fewer-replicas-no-backup
 auth:
   enabled: true
   usersExistingSecret: "forgejo-valkey"
