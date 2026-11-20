@@ -12,3 +12,17 @@ spec:
   concurrency: 2
   parameters:
     full-backup-interval: "2"
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: weekly-backup-on-rare
+spec:
+  cron: "40 6 * * 0"
+  task: "backup"
+  groups:
+    - rare-backup
+  retain: 12
+  concurrency: 2
+  parameters:
+    full-backup-interval: "2"

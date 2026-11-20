@@ -9,4 +9,5 @@ spec:
   groups:
     - backup
     - default
+    - rare-backup
   concurrency: 1

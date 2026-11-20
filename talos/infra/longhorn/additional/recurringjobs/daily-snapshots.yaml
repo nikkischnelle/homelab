@@ -22,3 +22,15 @@ spec:
     - default
   retain: 2
   concurrency: 2
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: daily-snapshots
+spec:
+  cron: "47 */3 * * *"
+  task: snapshot
+  groups:
+    - rare-backup
+  retain: 14
+  concurrency: 2
