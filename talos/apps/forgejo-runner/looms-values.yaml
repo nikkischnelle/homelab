@@ -94,6 +94,32 @@ podSpecs:
     runtimeClassName: kata
     imagePullSecrets:
       - name: shonk-software-image-pull
+    initContainers:
+      - name: prepare
+        image: codeberg.org/nikkischnelle/runner-base@sha256:8b3f7b645d62493760b82140d242d2028a993fc7b854bddab90acfee35878bb2
+        command:
+          - sh
+          - -c
+          - |
+            ip link set dev eth0 mtu 1450
+            mkfs.ext4 -O ^has_journal -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
+        resources:
+          limits:
+            memory: 8Gi
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        volumeMounts:
+          - name: shared
+            mountPath: /shared
+        volumeDevices:
+          - name: docker-storage
+            devicePath: /dev/containers-block
+        securityContext:
+          privileged: true
+          readOnlyRootFilesystem: false
+          seccompProfile:
+            type: RuntimeDefault
     containers:
       - env:
           - name: DEBIAN_FRONTEND
@@ -109,8 +135,6 @@ podSpecs:
                 - -c
                 - |
                   set -eu
-                  ip link set dev eth0 mtu 1450
-                  mkfs.ext4 -O ^has_journal -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
                   mkdir -p /var/lib/containers
                   mount -o noatime,barrier=0 /dev/containers-block /var/lib/containers
                   mknod -m 666 /dev/fuse c 10 229 || true
