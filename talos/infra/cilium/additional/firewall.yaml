@@ -19,35 +19,38 @@ spec:
               protocol: TCP
             - port: "80"
               protocol: TCP
-    - toPorts: # TODO: remove
-        - ports:
-            - port: "50001"
-              protocol: TCP
+    # admin network: talosctl and kubectl
     - fromCIDR:
         - "10.0.0.0/24"
       toPorts:
         - ports:
             - port: "50000"
               protocol: TCP
+            - port: "6443"
+              protocol: TCP
+    # joining nodes aren't remote-node yet: they need trustd and the api server to bootstrap
+    - fromCIDR:
+        - "10.20.20.0/24"
+      toPorts:
+        - ports:
             - port: "50001"
               protocol: TCP
             - port: "6443"
               protocol: TCP
+    # api server access for pods and nodes
     - fromEntities:
         - cluster
       toPorts:
         - ports:
             - port: "6443"
               protocol: TCP
+    # talos api access for etcd backups (KubeTalosAPIAccessConfig)
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: talos-backup
+      toPorts:
+        - ports:
             - port: "50000"
-              protocol: TCP
-            - port: "50001"
-              protocol: TCP
-            - port: "8472"
-              protocol: UDP
-            - port: "2379"
-              protocol: TCP
-            - port: "2380"
               protocol: TCP
     - fromEntities:
         - kube-apiserver
@@ -59,6 +62,7 @@ spec:
               protocol: "TCP"
     - fromEndpoints:
         - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
             k8s-app: hubble-relay
       toPorts:
         - ports:
@@ -66,7 +70,7 @@ spec:
               protocol: "TCP"
     - fromEndpoints:
         - matchLabels:
-            # prometheus: prometheus-kube-prometheus-prometheus
+            io.kubernetes.pod.namespace: monitoring
             app.kubernetes.io/name: vmagent
       toPorts:
         - ports:
@@ -78,6 +82,8 @@ spec:
               protocol: "TCP"
             - port: "9100" # node-exporter
               protocol: "TCP"
+            - port: "9965" # hubble metrics
+              protocol: "TCP"
     # cilium tunnel/health checks from other nodes
     - fromEntities:
         - remote-node
@@ -87,7 +93,7 @@ spec:
               protocol: "UDP"
             - port: "4240"
               protocol: "TCP"
-    # Allow access to etcd and api from other nodes.
+    # etcd, apid (proxied between nodes) and trustd from other nodes
     - fromEntities:
         - remote-node
       toPorts:
@@ -96,7 +102,7 @@ spec:
               protocol: "TCP"
             - port: "2380"
               protocol: "TCP"
-            - port: "51871"
-              protocol: "UDP"
+            - port: "50000"
+              protocol: "TCP"
             - port: "50001"
               protocol: "TCP"
