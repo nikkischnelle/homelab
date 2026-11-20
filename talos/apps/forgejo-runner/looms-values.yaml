@@ -33,62 +33,9 @@ runnerConfig: |
     capacity: 10
     labels:
       - docker:k8s:///config/podspec-kata.yaml
-      - docker-test2:k8s:///config/podspec-priv.yaml
     timeout: 3h
     shutdown_timeout: 3m
 podSpecs:
-  podspec-priv.yaml: |-
-    automountServiceAccountToken: false
-    imagePullSecrets:
-      - name: shonk-software-image-pull
-    containers:
-      - env:
-          - name: DEBIAN_FRONTEND
-            value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:8b3f7b645d62493760b82140d242d2028a993fc7b854bddab90acfee35878bb2
-        imagePullPolicy: IfNotPresent
-        name: main
-        resources:
-          limits:
-            cpu: 31
-            memory: 8Gi
-          requests:
-            cpu: 1
-            memory: 8Gi
-        volumeMounts:
-          - name: shared
-            mountPath: /shared
-          - name: tmp
-            mountPath: /tmp
-        securityContext:
-          runAsUser: 0
-          runAsGroup: 0
-          privileged: true
-          readOnlyRootFilesystem: false
-          seccompProfile:
-            type: RuntimeDefault
-    volumes:
-      - name: shared
-        emptyDir: {}
-      - name: tmp
-        emptyDir:
-          medium: Memory
-    restartPolicy: Never
-    affinity:
-      nodeAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
-                - key: dedicated
-                  operator: In
-                  values:
-                    - odin
-    tolerations:
-      - key: "node.kubernetes.io/assignment"
-        operator: "Equal"
-        value: "odin"
-        effect: "NoSchedule"
   podspec-kata.yaml: |-
     automountServiceAccountToken: false
     runtimeClassName: kata
