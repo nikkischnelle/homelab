@@ -16,6 +16,10 @@ configuration:
           resources: [selfsubjectaccessreviews, subjectaccessreviews]
         - group: authentication.k8s.io
           resources: [tokenreviews]
+    - level: Metadata
+      resources:
+        - group: ""
+          resources: [secrets]
     - level: None
       verbs: [get, list, watch]
     - level: Metadata
