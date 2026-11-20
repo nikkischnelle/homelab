@@ -18,3 +18,9 @@ spec:
             name: authentik-webhook-secret
             key: token
             namespace: external-secrets
+  conditions:
+    - namespaceSelector:
+        matchExpressions:
+          - key: kubernetes.io/metadata.name
+            operator: NotIn
+            values: [looms]
