@@ -9,6 +9,7 @@ configs:
       clientSecret: $authentik-secret:clientSecret
       requestedScopes: ["openid", "profile", "email", "groups"]
     webhook.github.secret: $github-webhook-secret:secret
+    webhook.gogs.secret: $github-webhook-secret:secret
   rbac:
     policy.csv: |
       g, argocd-admins, role:admin
