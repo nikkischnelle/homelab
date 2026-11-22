@@ -45,7 +45,7 @@ podSpecs:
       - name: shonk-software-image-pull
     initContainers:
       - name: prepare
-        image: codeberg.org/nikkischnelle/runner-base@sha256:8b3f7b645d62493760b82140d242d2028a993fc7b854bddab90acfee35878bb2
+        image: codeberg.org/nikkischnelle/runner-base@sha256:6a0ff4adbe9e700bed6b5de0a13bdef1378da702645244d5abc4b15137fbdd88
         command:
           - sh
           - -c
@@ -75,7 +75,7 @@ podSpecs:
             value: noninteractive
           - name: TMPDIR
             value: "/var/lib/containers/tmp"
-        image: codeberg.org/nikkischnelle/runner-base@sha256:8b3f7b645d62493760b82140d242d2028a993fc7b854bddab90acfee35878bb2
+        image: codeberg.org/nikkischnelle/runner-base@sha256:6a0ff4adbe9e700bed6b5de0a13bdef1378da702645244d5abc4b15137fbdd88
         lifecycle:
           postStart:
             exec:
