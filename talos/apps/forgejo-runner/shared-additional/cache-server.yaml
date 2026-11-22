@@ -10,6 +10,18 @@ spec:
     requests:
       storage: 50Gi
 ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: forgejo-runner-cache-config
+data:
+  config.yml: |
+    cache:
+      dir: /cache
+      host: 0.0.0.0
+      port: 4000
+      secret_url: file:/etc/forgejo-runner-secret/cache-secret
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -42,20 +54,21 @@ spec:
           image: data.forgejo.org/forgejo/runner:13.2.2
           command:
             - forgejo-runner
+            - --config=/etc/forgejo-runner/config.yml
             - cache-server
-            - --dir=/cache
-            - --host=0.0.0.0
-            - --port=4000
-            - --secret=$(CACHE_SECRET)
-          env:
-            - name: CACHE_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: forgejo-runner-secret
-                  key: cache-secret
           ports:
             - name: http
               containerPort: 4000
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            failureThreshold: 5
           resources:
             requests:
               cpu: 10m
@@ -71,10 +84,26 @@ spec:
           volumeMounts:
             - name: cache
               mountPath: /cache
+            - name: config
+              mountPath: /etc/forgejo-runner
+              readOnly: true
+            - name: secret
+              mountPath: /etc/forgejo-runner-secret
+              readOnly: true
       volumes:
         - name: cache
           persistentVolumeClaim:
             claimName: forgejo-runner-cache
+        - name: config
+          configMap:
+            name: forgejo-runner-cache-config
+        - name: secret
+          secret:
+            secretName: forgejo-runner-secret
+            defaultMode: 0440
+            items:
+              - key: cache-secret
+                path: cache-secret
 ---
 apiVersion: v1
 kind: Service

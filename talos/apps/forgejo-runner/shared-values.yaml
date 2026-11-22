@@ -1,3 +1,5 @@
 ---
 podLabels:
   app.kubernetes.io/component: forgejo-runner
+image:
+  tag: "13.2.2"
