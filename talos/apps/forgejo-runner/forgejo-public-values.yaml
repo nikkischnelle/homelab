@@ -23,7 +23,7 @@ runnerConfig: |
       options:
         namespace: runner-forgejo
         poll_timeout: 10m
-        labels: "app.kubernetes.io/name=forgejo-runner-instance,dev.schnelle.kub/allow-readwrite-root:asdf,dev.schnelle.kub/runner-target-instance=forgejo"
+        labels: "app.kubernetes.io/name=forgejo-runner-instance,dev.schnelle.kub/runner-target-instance=forgejo"
         resources: |
           requests:
             cpu: 100m

@@ -23,7 +23,7 @@ runnerConfig: |
       options:
         namespace: runner-looms
         poll_timeout: 10m
-        labels: "app.kubernetes.io/name=looms-runner-instance,dev.schnelle.kub/allow-readwrite-root:asdf,dev.schnelle.kub/runner-target-instance=shonk-software"
+        labels: "app.kubernetes.io/name=looms-runner-instance,dev.schnelle.kub/runner-target-instance=shonk-software"
         resources: |
           requests:
             cpu: 100m
