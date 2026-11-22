@@ -95,6 +95,9 @@ affinity:
               operator: In
               values:
                 - blocky
+        # only blocks deployments of the same replicaset so rolling updates aren't blocked
+        matchLabelKeys:
+          - pod-template-hash
         topologyKey: kubernetes.io/hostname
 resources:
   requests:
