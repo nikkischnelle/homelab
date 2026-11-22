@@ -88,3 +88,18 @@ volumes:
 extraEnv:
   - name: PAPERLESS_TASK_WORKERS
     value: "1"
+livenessProbe:
+  httpGet:
+    httpHeaders:
+      - name: Host
+        value: localhost
+readinessProbe:
+  httpGet:
+    httpHeaders:
+      - name: Host
+        value: localhost
+startupProbe:
+  httpGet:
+    httpHeaders:
+      - name: Host
+        value: localhost
