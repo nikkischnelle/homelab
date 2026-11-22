@@ -19,6 +19,7 @@ Application,Namespace,Exposure,Owner,Tier,NetPol,PSA,Services,Backup,Languages,D
 "talos-backup","argocd","none","infra","critical","false","restricted","","None","golang,shell",""
 "victoria-metrics","argocd","none","infra","critical","true","restricted","","None","golang",""
 "zalando-postgres-operator","argocd","none","infra","critical","true","restricted","","None","golang,python",""
+"zot","argocd","internal","infra","standard","true","restricted","","None","golang",""
 "authentik-looms","argocd","external","looms","critical","false","restricted","postgres","cnpg","python,typescript","https://auth.looms.school"
 "vaultwarden-looms","argocd","external","looms","critical","true","restricted","postgres","cnpg,snapshot","rust,typescript","https://vault.looms.school"
 "opencloud-qc","argocd","external","qc","standard","false","restricted","","snapshot","golang","https://cloud.queercrew.de"

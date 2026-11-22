@@ -46,6 +46,7 @@
 | **talos-backup** | `infra` | `critical` | ❌ | `restricted` | - | - | golang, shell | - | https://github.com/siderolabs/talos-backup | - | - |
 | **victoria-metrics** | `infra` | `critical` | ✅ | `restricted` | - | - | golang | - | https://github.com/VictoriaMetrics/VictoriaMetrics | https://docs.victoriametrics.com/ | - |
 | **zalando-postgres-operator** | `infra` | `critical` | ✅ | `restricted` | - | - | golang, python | - | https://github.com/zalando/postgres-operator | https://postgres-operator.readthedocs.io/en/latest/ | - |
+| **zot** | `infra` | `standard` | ✅ | `restricted` | - | - | golang | - | https://github.com/project-zot/zot | https://zotregistry.dev/latest/articles/mirroring/ | - |
 | **blocky** | `service` | `critical` | ✅ | `restricted` | postgres | - | golang | - | https://github.com/0xERR0R/blocky | https://0xerr0r.github.io/blocky/latest/ | - |
 | **forgejo-runner-appset** | `service` | `critical` | ✅ | `restricted` | - | - | golang | - | https://code.forgejo.org/forgejo/runner | https://forgejo.org/docs/latest/admin/actions/ | technically not PSA restricted, but kata is used for anything outside restricted standards |
 | **paperless** | `service` | `experimental` | ✅ | `restricted` | postgres, valkey | cnpg, snapshot | python | https://paperless.talos.schnelle.dev | https://github.com/paperless-ngx/paperless-ngx | https://docs.paperless-ngx.com/ | - |

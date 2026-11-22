@@ -37,6 +37,14 @@ spec:
     - toEndpoints:
         - matchLabels:
             app.kubernetes.io/managed-by: forgejo-runner
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: zot
+            app.kubernetes.io/name: zot
+      toPorts:
+        - ports:
+            - port: "5000"
+              protocol: TCP
     - toCIDRSet:
         - cidr: 0.0.0.0/0
           except:

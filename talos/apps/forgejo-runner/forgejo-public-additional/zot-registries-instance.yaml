@@ -1,0 +1,7 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zot-registries-instance
+data:
+  51-zot-instance.conf: ""

@@ -163,7 +163,9 @@ podSpecs:
             mkfs.ext4 -O ^has_journal -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/docker-block
             mkdir -p /var/lib/docker
             mount /dev/docker-block /var/lib/docker
-            exec dockerd-entrypoint.sh
+            exec dockerd-entrypoint.sh \
+              --registry-mirror=http://zot.zot.svc.cluster.local:5000 \
+              --insecure-registry=zot.zot.svc.cluster.local:5000
         securityContext:
           privileged: true
         restartPolicy: Always
@@ -293,6 +295,8 @@ podSpecs:
             value: noninteractive
           - name: TMPDIR
             value: "/var/lib/containers/tmp"
+          - name: REGISTRY_AUTH_FILE
+            value: /run/containers/0/auth.json
         image: codeberg.org/nikkischnelle/runner-base@sha256:6a0ff4adbe9e700bed6b5de0a13bdef1378da702645244d5abc4b15137fbdd88
         lifecycle:
           postStart:
@@ -306,6 +310,9 @@ podSpecs:
                   mount -o noatime,barrier=0 /dev/containers-block /var/lib/containers
                   mknod -m 666 /dev/fuse c 10 229 || true
                   mkdir -p /var/lib/containers/tmp
+                  if [ -f /etc/zot-auth/auth.json ]; then
+                    install -D -m 600 /etc/zot-auth/auth.json "$REGISTRY_AUTH_FILE"
+                  fi
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -323,6 +330,17 @@ podSpecs:
             mountPath: /shared
           - name: tmp
             mountPath: /tmp
+          - name: zot-registries
+            mountPath: /etc/containers/registries.conf.d/50-zot.conf
+            subPath: 50-zot.conf
+            readOnly: true
+          - name: zot-registries-instance
+            mountPath: /etc/containers/registries.conf.d/51-zot-instance.conf
+            subPath: 51-zot-instance.conf
+            readOnly: true
+          - name: zot-auth
+            mountPath: /etc/zot-auth
+            readOnly: true
         securityContext:
           runAsUser: 0
           runAsGroup: 0
@@ -349,6 +367,16 @@ podSpecs:
       - name: tmp
         emptyDir:
           medium: Memory
+      - name: zot-registries
+        configMap:
+          name: zot-registries
+      - name: zot-registries-instance
+        configMap:
+          name: zot-registries-instance
+      - name: zot-auth
+        secret:
+          secretName: zot-auth
+          optional: true
     restartPolicy: Never
     affinity:
       nodeAffinity:

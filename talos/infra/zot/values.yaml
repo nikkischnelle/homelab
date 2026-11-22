@@ -1,0 +1,143 @@
+---
+persistence: true
+pvc:
+  storage: 100Gi
+  storageClassName: longhorn-one-replica-unencrypted
+service:
+  type: ClusterIP
+test:
+  enabled: false
+mountConfig: true
+configFiles:
+  config.json: |-
+    {
+      "storage": {
+        "rootDirectory": "/var/lib/registry",
+        "dedupe": true,
+        "gc": true,
+        "retention": {
+          "delay": "24h",
+          "policies": [
+            {
+              "repositories": ["**"],
+              "deleteUntagged": true,
+              "keepUntagged": { "pulledWithin": "336h" },
+              "keepTags": [{ "patterns": [".*"], "pulledWithin": "336h" }]
+            }
+          ]
+        }
+      },
+      "http": {
+        "address": "0.0.0.0",
+        "port": "5000",
+        "compat": ["docker2s2"],
+        "auth": {
+          "htpasswd": { "path": "/secret/htpasswd" },
+          "failDelay": 5
+        },
+        "accessControl": {
+          "disableAnonymousCatalog": true,
+          "repositories": {
+            "**": {
+              "anonymousPolicy": ["read"],
+              "defaultPolicy": ["read"]
+            },
+            "git.shonk.software/**": {
+              "policies": [{ "users": ["looms-runner"], "actions": ["read"] }]
+            }
+          },
+          "adminPolicy": {
+            "users": ["admin"],
+            "actions": ["read", "create", "update", "delete"]
+          }
+        }
+      },
+      "log": { "level": "info" },
+      "extensions": {
+        "sync": {
+          "enable": true,
+          "credentialsFile": "/secret/credentials.json",
+          "registries": [
+            {
+              "urls": ["https://git.shonk.software"],
+              "onDemand": true,
+              "stream": true,
+              "manifestCheckInterval": "5m",
+              "content": [{ "prefix": "**", "destination": "/git.shonk.software" }]
+            },
+            {
+              "urls": ["https://ghcr.io"],
+              "onDemand": true,
+              "stream": true,
+              "manifestCheckInterval": "5m",
+              "content": [{ "prefix": "**", "destination": "/ghcr.io" }]
+            },
+            {
+              "urls": ["https://quay.io"],
+              "onDemand": true,
+              "stream": true,
+              "manifestCheckInterval": "5m",
+              "content": [{ "prefix": "**", "destination": "/quay.io" }]
+            },
+            {
+              "urls": ["https://data.forgejo.org"],
+              "onDemand": true,
+              "stream": true,
+              "manifestCheckInterval": "5m",
+              "content": [{ "prefix": "**", "destination": "/data.forgejo.org" }]
+            },
+            {
+              "urls": ["https://codeberg.org"],
+              "onDemand": true,
+              "stream": true,
+              "manifestCheckInterval": "5m",
+              "content": [{ "prefix": "**", "destination": "/codeberg.org" }]
+            },
+            {
+              "urls": ["https://registry-1.docker.io"],
+              "onDemand": true,
+              "stream": true,
+              "manifestCheckInterval": "5m",
+              "content": [{ "prefix": "**" }]
+            }
+          ]
+        }
+      }
+    }
+externalSecrets:
+  - secretName: zot-secret
+    mountPath: /secret
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  runAsNonRoot: true
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 1Gi
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: dedicated
+              operator: In
+              values:
+                - odin
+tolerations:
+  - key: "node.kubernetes.io/assignment"
+    operator: "Equal"
+    value: "odin"
+    effect: "NoSchedule"

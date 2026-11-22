@@ -1,0 +1,45 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: zot
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "basics"
+    dev.schnelle.kub/owner: "infra"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "internal"
+  annotations:
+    dev.schnelle.kub/languages: "golang"
+    dev.schnelle.kub/source-location: "https://github.com/project-zot/zot"
+    dev.schnelle.kub/runbook: "https://zotregistry.dev/latest/articles/mirroring/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "None"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: zot
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: restricted
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: zot
+      repoURL: https://zotregistry.dev/helm-charts
+      targetRevision: 0.1.135
+      helm:
+        valueFiles:
+          - $repo/talos/infra/zot/values.yaml
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/infra/zot/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

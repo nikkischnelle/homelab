@@ -1,0 +1,33 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zot-registries-instance
+data:
+  51-zot-instance.conf: |
+    [[registry]]
+    prefix = "git.shonk.software"
+    location = "git.shonk.software"
+    [[registry.mirror]]
+    location = "zot.zot.svc.cluster.local:5000/git.shonk.software"
+    insecure = true
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: zot-auth
+spec:
+  refreshInterval: 30m0s
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: bitwarden-secretsmanager
+  target:
+    name: zot-auth
+    creationPolicy: Owner
+    template:
+      data:
+        auth.json: |
+          {"auths": {"zot.zot.svc.cluster.local:5000/git.shonk.software": {"auth": "{{ printf "looms-runner:%s" .looms_runner_password | b64enc }}"}}}
+  dataFrom:
+    - extract:
+        key: "4b2cec37-28b7-4926-bcc2-b50a0125fcb6"

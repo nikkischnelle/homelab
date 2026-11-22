@@ -15,5 +15,6 @@ parameters:
   fromBackup: ""
   fsType: ext4
   numberOfReplicas: "1"
+  recurringJobSelector: '[{"name":"no-backup", "isGroup":true}]'
   staleReplicaTimeout: "240"
   unmapMarkSnapChainRemoved: ignored
