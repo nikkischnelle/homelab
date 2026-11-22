@@ -148,6 +148,7 @@ podSpecs:
         value: "odin"
         effect: "NoSchedule"
   podspec-kata-dind.yaml: |-
+    automountServiceAccountToken: false
     runtimeClassName: kata
     initContainers:
       - name: dind
@@ -157,7 +158,7 @@ podSpecs:
           - |
             ip link set dev eth0 mtu 1450
             apk add --no-cache e2fsprogs >/dev/null 2>&1
-            mkfs.ext4 -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/docker-block
+            mkfs.ext4 -O ^has_journal -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/docker-block
             mkdir -p /var/lib/docker
             mount /dev/docker-block /var/lib/docker
             exec dockerd-entrypoint.sh
@@ -172,6 +173,7 @@ podSpecs:
             cpu: 100m
             memory: 256Mi
           limits:
+            cpu: 31
             memory: 4Gi
         volumeDevices:
           - name: docker-storage
@@ -181,6 +183,8 @@ podSpecs:
             mountPath: /certs
           - name: shared
             mountPath: /shared
+          - name: tmp
+            mountPath: /tmp
         readinessProbe:
           tcpSocket:
             port: 2376
@@ -199,8 +203,6 @@ podSpecs:
         image: codeberg.org/nikkischnelle/runner-base@sha256:8b3f7b645d62493760b82140d242d2028a993fc7b854bddab90acfee35878bb2
         imagePullPolicy: IfNotPresent
         name: main
-        securityContext:
-          privileged: true
         resources:
           limits:
             memory: 4Gi
@@ -213,6 +215,8 @@ podSpecs:
             readOnly: true
           - name: shared
             mountPath: /shared
+          - name: tmp
+            mountPath: /tmp
     volumes:
       - name: docker-storage
         ephemeral:
@@ -231,6 +235,9 @@ podSpecs:
         emptyDir: {}
       - name: shared
         emptyDir: {}
+      - name: tmp
+        emptyDir:
+          medium: Memory
     restartPolicy: Never
     affinity:
       nodeAffinity:
@@ -296,9 +303,7 @@ podSpecs:
                   mkdir -p /var/lib/containers
                   mount -o noatime,barrier=0 /dev/containers-block /var/lib/containers
                   mknod -m 666 /dev/fuse c 10 229 || true
-                  mkdir -p /var/lib/containers/tmp /var/lib/containers/shared
-                  cp -a /shared/. /var/lib/containers/shared/
-                  mount --bind /var/lib/containers/shared /shared
+                  mkdir -p /var/lib/containers/tmp
         imagePullPolicy: IfNotPresent
         name: main
         resources:

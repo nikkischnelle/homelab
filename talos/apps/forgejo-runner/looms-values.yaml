@@ -85,9 +85,7 @@ podSpecs:
                   mkdir -p /var/lib/containers
                   mount -o noatime,barrier=0 /dev/containers-block /var/lib/containers
                   mknod -m 666 /dev/fuse c 10 229 || true
-                  mkdir -p /var/lib/containers/tmp /var/lib/containers/shared
-                  cp -a /shared/. /var/lib/containers/shared/
-                  mount --bind /var/lib/containers/shared /shared
+                  mkdir -p /var/lib/containers/tmp
         imagePullPolicy: IfNotPresent
         name: main
         resources:
