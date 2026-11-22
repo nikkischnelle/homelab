@@ -32,6 +32,8 @@ spec:
                 - monitoring
                 - longhorn-system
                 - cilium-test-1
+                - runner-forgejo
+                - runner-looms
             disallow-host-ports:
               excludeNamespaces: *namespaces
             disallow-host-path:
