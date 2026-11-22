@@ -32,7 +32,9 @@ apply_node() {
     local NODE_NAME=$1
     local NODE_CONFIG=$(yq ".nodes.$NODE_NAME" "$MAPPING_FILE")
 
-    local IP=$(echo "${NODE_CONFIG}" | yq ".ip" )
+    # NODE_IP overrides the yaml ip
+    local IP=${NODE_IP:-$(echo "${NODE_CONFIG}" | yq ".ip" )}
+
     local TYPE=$(echo "${NODE_CONFIG}" | yq ".type" )
     local MACHINE_CONFIG="$BASE_DIRECTORY/config/machines/$(echo "${NODE_CONFIG}" | yq ".machineconfig" )"
 
@@ -61,6 +63,11 @@ apply_node() {
 GROUP_NODES=$(yq ".groups.$NODE_INPUT" "$MAPPING_FILE")
 
 if [ "$GROUP_NODES" != "null" ] && [ -n "$GROUP_NODES" ]; then
+    if [ -n "$NODE_IP" ]; then
+        echo "NODE_IP can't be used with a group."
+        exit 1
+    fi
+
     echo "Applying config to all nodes in group $NODE_INPUT"
     echo -e "\e[31mWARNING: IF A NODE REBOOTS DURING THIS, YOU NEED TO CANCEL THE SUBSEQUENT APPLIES AS THIS SCRIPT DOES NOT WAIT FOR LONGHORN REBUILDS\e[0m"
     for NODE_IN_GROUP in $(yq ".groups.$NODE_INPUT[]" "$MAPPING_FILE"); do
