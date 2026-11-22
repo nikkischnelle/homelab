@@ -25,7 +25,7 @@ contents: |
   kernel_params = "cgroup_no_v1=all systemd.unified_cgroup_hierarchy=1"
   default_vcpus = 1
   default_maxvcpus = 0
-  disable_nested_virtualization = false
+  disable_nested_virtualization = true
   default_memory = 2048
   memory_slots = 10
   default_maxmemory = 0
