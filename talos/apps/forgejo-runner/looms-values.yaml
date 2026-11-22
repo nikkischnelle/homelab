@@ -34,7 +34,7 @@ runnerConfig: |
   runner:
     capacity: 10
     labels:
-      - docker-test:k8s:///config/podspec-kata.yaml
+      - docker:k8s:///config/podspec-kata.yaml
     timeout: 3h
     shutdown_timeout: 3m
 podSpecs:
