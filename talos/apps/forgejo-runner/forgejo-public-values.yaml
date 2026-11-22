@@ -5,14 +5,15 @@ forgejo:
 runnerConfig: |
   cache:
     enabled: true
-    dir: /data/cache
+    external_server: "http://forgejo-runner-cache:4000/"
+    secret_url: "file:/etc/forgejo-runner-secret/cache-secret"
   container:
     docker_host: "-"
     workdir_parent: shared/workdir
   host:
     workdir_parent: /data/act
   kubernetes:
-    namespace: runner
+    namespace: runner-forgejo
     poll_timeout: 10m
   log:
     level: info
@@ -20,7 +21,7 @@ runnerConfig: |
     k8s:
       address: "unix:///plugin/forgejo-runner-k8s.sock"
       options:
-        namespace: runner
+        namespace: runner-forgejo
         poll_timeout: 10m
         labels: "app.kubernetes.io/name=forgejo-runner-instance,dev.schnelle.kub/allow-readwrite-root:asdf,dev.schnelle.kub/runner-target-instance=forgejo"
         resources: |
@@ -28,7 +29,8 @@ runnerConfig: |
             cpu: 100m
             memory: 256Mi
           limits:
-            memory: 512Mi
+            cpu: 4
+            memory: 1Gi
   runner:
     capacity: 10
     labels:
@@ -312,7 +314,7 @@ podSpecs:
             memory: 8Gi
           requests:
             cpu: 1
-            memory: 8Gi
+            memory: 2Gi
         volumeDevices:
           - name: docker-storage
             devicePath: /dev/containers-block

@@ -23,7 +23,7 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: runner
+            io.kubernetes.pod.namespace: runner-forgejo
       toPorts:
         - ports:
             - port: "3000" # forgejo http

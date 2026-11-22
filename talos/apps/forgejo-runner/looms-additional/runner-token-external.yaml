@@ -2,14 +2,14 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: looms-runner-secret
+  name: forgejo-runner-secret
 spec:
   refreshInterval: 30m0s
   secretStoreRef:
     kind: ClusterSecretStore
     name: bitwarden-secretsmanager
   target:
-    name: looms-runner-secret
+    name: forgejo-runner-secret
     creationPolicy: Owner
   dataFrom:
     - extract:

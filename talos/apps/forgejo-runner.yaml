@@ -24,11 +24,11 @@ spec:
           - appName: forgejo-public-runner
             valuesFile: forgejo-public-values.yaml
             additionalDirectory: forgejo-public-additional/
-            namespace: runner
+            namespace: runner-forgejo
           - appName: looms-runner
             valuesFile: looms-values.yaml
             additionalDirectory: looms-additional/
-            namespace: runner
+            namespace: runner-looms
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   template:
@@ -40,6 +40,10 @@ spec:
         automated: {}
         syncOptions:
           - CreateNamespace=true
+        managedNamespaceMetadata:
+          labels:
+            pod-security.kubernetes.io/enforce: privileged
+            pod-security.kubernetes.io/warn: restricted
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{.namespace}}"

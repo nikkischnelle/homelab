@@ -3,7 +3,6 @@ apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
   name: runner-allow-kube-api
-  namespace: runner
 spec:
   endpointSelector:
     matchLabels:

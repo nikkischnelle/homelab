@@ -1,0 +1,62 @@
+---
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-ci-runner-pods
+  annotations:
+    policies.kyverno.io/title: Restrict CI runner pods
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      The runner namespaces allow privileged pods (PSA privileged), because jobs run privileged inside kata VMs.
+      This keeps anything that could reach the host kernel inside kata and forbids access to host resources entirely.
+      Workflow service containers (e.g. postgres) run as root without a securityContext, so non-kata pods aren't required to run as non-root.
+spec:
+  validationActions:
+    - Deny
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - runner-forgejo
+            - runner-looms
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods", "pods/ephemeralcontainers"]
+  variables:
+    - name: containers
+      expression: >-
+        object.spec.containers
+        + object.spec.?initContainers.orValue([])
+        + object.spec.?ephemeralContainers.orValue([])
+    - name: isKata
+      expression: object.spec.?runtimeClassName.orValue('') == 'kata'
+    - name: isJobPod
+      expression: object.metadata.?ownerReferences.orValue([]).exists(o, o.kind == 'Job')
+  validations:
+    - expression: >-
+        variables.isKata
+        || variables.containers.all(c, !c.?securityContext.?privileged.orValue(false))
+      message: Privileged containers are only allowed with runtimeClassName kata.
+    - expression: >-
+        variables.isKata
+        || variables.containers.all(c, c.?securityContext.?capabilities.?add.orValue([]).size() == 0)
+      message: Adding capabilities is only allowed with runtimeClassName kata.
+    - expression: >-
+        !object.spec.?hostNetwork.orValue(false)
+        && !object.spec.?hostPID.orValue(false)
+        && !object.spec.?hostIPC.orValue(false)
+      message: Sharing host namespaces is not allowed.
+    - expression: object.spec.?volumes.orValue([]).all(v, !has(v.hostPath))
+      message: hostPath volumes are not allowed.
+    - expression: >-
+        variables.containers.all(c, c.?ports.orValue([]).all(p, p.?hostPort.orValue(0) == 0))
+      message: hostPorts are not allowed.
+    - expression: >-
+        !variables.isJobPod
+        || object.spec.?automountServiceAccountToken.orValue(true) == false
+      message: CI job pods must set automountServiceAccountToken to false.

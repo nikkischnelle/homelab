@@ -3,9 +3,13 @@ apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy
 metadata:
   name: runner-default-deny
-  namespace: runner
 spec:
-  endpointSelector: {}
+  endpointSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: NotIn
+        values:
+          - forgejo-runner-cache
   ingress:
     - fromEndpoints:
         - matchLabels:
@@ -30,6 +34,9 @@ spec:
     - toEndpoints:
         - matchLabels:
             app.kubernetes.io/name: forgejo-runner
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/managed-by: forgejo-runner
     - toCIDRSet:
         - cidr: 0.0.0.0/0
           except:
