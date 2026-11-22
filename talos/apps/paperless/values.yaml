@@ -85,9 +85,14 @@ volumes:
   - name: consume
     mountPath: /usr/src/paperless/consume
     emptyDir: {}
+  - name: log
+    mountPath: /usr/src/paperless/log
+    emptyDir: {}
 extraEnv:
   - name: PAPERLESS_TASK_WORKERS
     value: "1"
+  - name: PAPERLESS_LOGGING_DIR
+    value: /usr/src/paperless/log
 livenessProbe:
   httpGet:
     httpHeaders:
