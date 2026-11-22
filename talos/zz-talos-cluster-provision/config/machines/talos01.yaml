@@ -1,5 +1,11 @@
 ---
 apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.size < 600u * GB && disk.model.contains("Patriot") && disk.transport == "nvme"
+---
+apiVersion: v1alpha1
 kind: HostnameConfig
 auto: off
 hostname: talos01

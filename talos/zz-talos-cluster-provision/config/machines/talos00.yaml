@@ -1,5 +1,11 @@
 ---
 apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  diskSelector:
+    match: disk.model == "KINGSTON SKC3000S512G" && disk.transport == "nvme"
+---
+apiVersion: v1alpha1
 kind: HostnameConfig
 auto: off
 hostname: talos00
