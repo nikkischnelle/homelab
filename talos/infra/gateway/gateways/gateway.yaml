@@ -14,6 +14,14 @@ spec:
     - type: IPAddress
       value: 10.20.200.20
   gatewayClassName: cilium
+  allowedListeners:
+    namespaces:
+      from: Selector
+      selector:
+        matchExpressions:
+          - key: kubernetes.io/metadata.name
+            operator: In
+            values: [looms, authentik-looms, vaultwarden-looms]
   listeners:
     - name: wildcard
       hostname: "*.schnelle.dev"
@@ -82,74 +90,6 @@ spec:
         mode: Terminate
         certificateRefs:
           - name: qc-authentik-tls
-    - name: dev-looms-school
-      hostname: "dev.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: &loomsRoutes
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              kubernetes.io/metadata.name: looms
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: wildcard-dev-looms-school
-    - name: wildcard-dev-looms-school
-      hostname: "*.dev.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: *loomsRoutes
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: wildcard-dev-looms-school
-    - name: wildcard-dev-api-looms-school
-      hostname: "*.api.dev.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: *loomsRoutes
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: wildcard-dev-looms-school
-    - name: vaultwarden-looms
-      hostname: "vault.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: *routes
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: vaultwarden-looms-tls
-    - name: auth-looms
-      hostname: "auth.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: *routes
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: auth-looms
-    - name: web-looms
-      hostname: "web.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: *loomsRoutes
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: web-looms
-    - name: qa-looms
-      hostname: "qa.looms.school"
-      port: 443
-      protocol: HTTPS
-      allowedRoutes: *loomsRoutes
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - name: qa-looms
     - name: http
       protocol: HTTP
       port: 80

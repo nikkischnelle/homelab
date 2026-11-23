@@ -75,8 +75,9 @@ httpRoute:
   main:
     enabled: true
     parentRefs:
-      - name: cilium
-        namespace: gateway
+      - group: gateway.networking.k8s.io
+        kind: ListenerSet
+        name: vaultwarden-looms
         sectionName: vaultwarden-looms
     hostnames:
       - vault.looms.school

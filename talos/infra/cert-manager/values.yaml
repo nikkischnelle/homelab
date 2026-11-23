@@ -2,6 +2,11 @@
 config:
   gatewayAPI:
     enabled: true
+    enableListenerSet: true
+  featureGates:
+    ListenerSets: true
+podAnnotations:
+  dev.schnelle.kub/config-revision: "2"
 crds:
   enabled: true
 extraArgs:

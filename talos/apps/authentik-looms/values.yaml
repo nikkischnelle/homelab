@@ -85,8 +85,9 @@ server:
       hostnames:
         - auth.looms.school
       parentRefs:
-        - name: cilium
-          namespace: gateway
+        - group: gateway.networking.k8s.io
+          kind: ListenerSet
+          name: authentik-looms
           sectionName: auth-looms
       filters:
         - type: RequestHeaderModifier

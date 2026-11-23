@@ -5,11 +5,11 @@ metadata:
   name: restrict-tenant-exposure
   annotations:
     policies.kyverno.io/title: Restrict tenant exposure
-    policies.kyverno.io/subject: Service, Gateway, ListenerSet, CiliumEnvoyConfig
+    policies.kyverno.io/subject: Service, Gateway, CiliumEnvoyConfig
     policies.kyverno.io/description: >-
       Tenant namespaces are deployed from repositories I don't control.
-      They may only expose workloads through HTTPRoutes on the listeners reserved for them,
-      not through their own LoadBalancer IPs, external IPs, gateways or envoy configs.
+      They may only expose workloads through HTTPRoutes on the listeners reserved for them and their own ListenerSets
+      (see restrict-tenant-tls), not through their own LoadBalancer IPs, external IPs, gateways or envoy configs.
 spec:
   validationActions:
     - Deny
@@ -31,7 +31,7 @@ spec:
       - apiGroups: ["gateway.networking.k8s.io"]
         apiVersions: ["*"]
         operations: ["CREATE", "UPDATE"]
-        resources: ["gateways", "listenersets"]
+        resources: ["gateways"]
       - apiGroups: ["cilium.io"]
         apiVersions: ["*"]
         operations: ["CREATE", "UPDATE"]
@@ -41,7 +41,7 @@ spec:
       expression: object.kind == 'Service'
   validations:
     - expression: variables.isService
-      message: Gateways, ListenerSets and CiliumEnvoyConfigs are not allowed in tenant namespaces.
+      message: Gateways and CiliumEnvoyConfigs are not allowed in tenant namespaces.
     - expression: >-
         !variables.isService
         || object.spec.?type.orValue('ClusterIP') in ['ClusterIP', 'ExternalName']
