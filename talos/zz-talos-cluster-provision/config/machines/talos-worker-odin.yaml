@@ -16,13 +16,13 @@ apiVersion: v1alpha1
 kind: UnattendedInstallConfig
 provisioning:
   diskSelector:
-    match: disk.size < 600u * GB
+    match: disk.model == "Force MP600" && disk.transport == "nvme"
 ---
 apiVersion: v1alpha1
 kind: RawVolumeConfig
 name: longhorn-ephemeral
 provisioning:
   diskSelector:
-    match: disk.transport == 'nvme' && !system_disk
+    match: disk.model == "Airdisk APF10-512G" && !system_disk
   minSize: 500GB
   maxSize: 4TB
