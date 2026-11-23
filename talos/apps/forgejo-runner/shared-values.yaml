@@ -2,4 +2,11 @@
 podLabels:
   app.kubernetes.io/component: forgejo-runner
 image:
+  repository: data.forgejo.org/forgejo/runner
   tag: "13.2.2"
+  digest: "sha256:a8543a45fe62bebef0534d5c223cf485d3294e6dd2e42a82dbcbfd40c54a6a22"
+plugin:
+  image:
+    repository: git.erwanleboucher.dev/eleboucher/runner-k8s-plugin
+    tag: "13.2.2"
+    digest: "sha256:403b5348a38934eae4b06011a457fcdeae3d16df1074eb758b8b31c10f837d76"

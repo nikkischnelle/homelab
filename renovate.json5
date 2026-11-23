@@ -41,13 +41,13 @@
       versioningTemplate: 'docker',
       depNameTemplate: '{{{ depName }}}',
       matchStrings: [
-        '#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?',
-        '[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#]+)"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)',
+        '#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)[^\\n\\r]*[\\r\\n]+[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"?',
+        '[\\t \\-:_a-zA-Z0-9.]*tag:\\s*"?(?<currentValue>[^\\s"\'#@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?"?\\s*#\\s*renovate:\\s*(?:datasource=(?<datasource>\\S+)\\s+)?depName=(?<depName>\\S+)',
       ],
     },
     {
       customType: 'regex',
-      description: 'Update when image.repository and image.tag are present (supports optional registry and digest in any order)',
+      description: 'Update when image.repository and image.tag are present (supports optional registry, digest in any order, or tag@digest)',
       managerFilePatterns: [
         '/\\.ya?ml$/',
       ],
@@ -55,12 +55,15 @@
       versioningTemplate: 'docker',
       depNameTemplate: '{{#if registry}}{{{registry}}}/{{/if}}{{{depName}}}',
       matchStrings: [
-        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?',
-        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
-        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?',
-        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
-        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?',
-        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:]+)"?',
+        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?\\s',
+        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)"?\\s',
+        'image:\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)@(?<currentDigest>sha256:[a-f0-9]+)"?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?\\s',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)"?\\s',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+registry:\\s+"?(?<registry>[^\\s"\'#]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)@(?<currentDigest>sha256:[a-f0-9]+)"?',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)"?(?:\\s+digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?)?\\s',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?digest:\\s+"?(?<currentDigest>sha256:[a-f0-9]+)"?\\s+tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)"?\\s',
+        'image:\\s+repository:\\s+"?(?<depName>[^\\s"\'#:]+)"?\\s+(?:pullPolicy:\\s+[a-zA-Z]+\\s+)?tag:\\s+"?(?<currentValue>[^\\s"\'#:@]+)@(?<currentDigest>sha256:[a-f0-9]+)"?',
       ],
     },
     {
@@ -93,25 +96,35 @@
       ],
       datasourceTemplate: 'docker',
       matchStrings: [
-        'image:\\s*"?(?<depName>[^\\s"\'@:]+)(?::(?<currentValue>[^\\s"\'@]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?"?',
+        'image:[ \\t]*"?(?<depName>[^\\s"\'@:]+)(?::(?<currentValue>[^\\s"\'@]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?"?',
       ],
+      // regex managers replace the whole match and can't add a digest that isn't there yet without this
+      autoReplaceStringTemplate: 'image: {{{depName}}}{{#if newValue}}:{{{newValue}}}{{/if}}{{#if newDigest}}@{{{newDigest}}}{{/if}}',
     },
   ],
   packageRules: [
     {
-      matchCategories: [
+      description: 'Pin digests for every container image, regardless of which manager found it',
+      matchDatasources: [
         'docker',
       ],
       pinDigests: true,
     },
     {
-      matchCategories: [
+      matchDatasources: [
         'docker',
       ],
       matchFileNames: [
         'podman/arr-stack/**',
       ],
       pinDigests: false,
+    },
+    {
+      description: 'Image signature rules are patterns, not deployed images; pinning them would break verification',
+      enabled: false,
+      matchFileNames: [
+        '**/image-signatures.yaml',
+      ],
     },
     {
       description: 'Disable default tracking for talos factory',

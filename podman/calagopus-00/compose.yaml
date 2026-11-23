@@ -2,7 +2,7 @@
 services:
   wings:
     container_name: wings
-    image: ghcr.io/calagopus/wings:1.2.11
+    image: ghcr.io/calagopus/wings:1.2.11@sha256:9aeeaac68965c0aad2c8c40538443e1237fd50d5a3912f928205ed6e4f4b341d
     restart: always
     networks:
       - wings
