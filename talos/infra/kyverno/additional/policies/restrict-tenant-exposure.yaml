@@ -1,0 +1,52 @@
+---
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: restrict-tenant-exposure
+  annotations:
+    policies.kyverno.io/title: Restrict tenant exposure
+    policies.kyverno.io/subject: Service, Gateway, ListenerSet, CiliumEnvoyConfig
+    policies.kyverno.io/description: >-
+      Tenant namespaces are deployed from repositories I don't control.
+      They may only expose workloads through HTTPRoutes on the listeners reserved for them,
+      not through their own LoadBalancer IPs, external IPs, gateways or envoy configs.
+spec:
+  validationActions:
+    - Deny
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values:
+            - looms
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["services"]
+      - apiGroups: ["gateway.networking.k8s.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["gateways", "listenersets"]
+      - apiGroups: ["cilium.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["ciliumenvoyconfigs"]
+  variables:
+    - name: isService
+      expression: object.kind == 'Service'
+  validations:
+    - expression: variables.isService
+      message: Gateways, ListenerSets and CiliumEnvoyConfigs are not allowed in tenant namespaces.
+    - expression: >-
+        !variables.isService
+        || object.spec.?type.orValue('ClusterIP') in ['ClusterIP', 'ExternalName']
+      message: Tenant Services must be of type ClusterIP or ExternalName.
+    - expression: >-
+        !variables.isService
+        || object.spec.?externalIPs.orValue([]).size() == 0
+      message: Tenant Services must not set externalIPs.
