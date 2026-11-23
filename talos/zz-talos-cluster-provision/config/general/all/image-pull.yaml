@@ -1,0 +1,15 @@
+---
+apiVersion: v1alpha1
+kind: KubeletConfig
+config:
+  serializeImagePulls: false
+  maxParallelImagePulls: 3
+---
+apiVersion: v1alpha1
+kind: CRICustomizationConfig
+name: image-pulls
+content: |
+  [plugins."io.containerd.cri.v1.images"]
+    max_concurrent_downloads = 3
+  [plugins."io.containerd.transfer.v1.local"]
+    max_concurrent_downloads = 3
