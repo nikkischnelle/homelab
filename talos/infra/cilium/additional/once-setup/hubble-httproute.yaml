@@ -13,8 +13,52 @@ spec:
   rules:
     - backendRefs:
         - kind: Service
+          name: ak-outpost-talos-cluster
+          namespace: authentik
+          port: 9000
+      matches:
+        - path:
+            type: PathPrefix
+            value: /outpost.goauthentik.io
+    - backendRefs:
+        - kind: Service
           name: hubble-ui
           port: 80
+      filters:
+        - type: ExternalAuth
+          externalAuth:
+            protocol: HTTP
+            backendRef:
+              kind: Service
+              name: ak-outpost-talos-cluster
+              namespace: authentik
+              port: 9000
+            http:
+              path: /outpost.goauthentik.io/auth/envoy
+              allowedHeaders:
+                - Host
+                - Cookie
+                - Accept
+                - Authorization
+                - X-Forwarded-Host
+                - X-Forwarded-Uri
+                - X-Forwarded-For
+                - X-Forwarded-Proto
+                - X-Envoy-Original-Path
+                - X-Envoy-Original-Method
+              allowedResponseHeaders:
+                - X-authentik-username
+                - X-authentik-groups
+                - X-authentik-entitlements
+                - X-authentik-email
+                - X-authentik-name
+                - X-authentik-uid
+                - X-authentik-jwt
+                - X-authentik-meta-jwks
+                - X-authentik-meta-outpost
+                - X-authentik-meta-provider
+                - X-authentik-meta-app
+                - X-authentik-meta-version
       matches:
         - path:
             type: PathPrefix
