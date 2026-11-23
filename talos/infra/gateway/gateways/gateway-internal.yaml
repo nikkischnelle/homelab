@@ -19,7 +19,12 @@ spec:
       protocol: HTTPS
       allowedRoutes: &routes
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: NotIn
+                values: [looms]
       tls: &tls
         mode: Terminate
         certificateRefs:

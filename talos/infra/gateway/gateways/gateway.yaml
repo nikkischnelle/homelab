@@ -21,7 +21,12 @@ spec:
       protocol: HTTPS
       allowedRoutes: &routes
         namespaces:
-          from: All
+          from: Selector
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: NotIn
+                values: [looms]
       tls: &tls
         mode: Terminate
         certificateRefs:
@@ -81,7 +86,12 @@ spec:
       hostname: "dev.looms.school"
       port: 443
       protocol: HTTPS
-      allowedRoutes: *routes
+      allowedRoutes: &loomsRoutes
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: looms
       tls:
         mode: Terminate
         certificateRefs:
@@ -90,7 +100,7 @@ spec:
       hostname: "*.dev.looms.school"
       port: 443
       protocol: HTTPS
-      allowedRoutes: *routes
+      allowedRoutes: *loomsRoutes
       tls:
         mode: Terminate
         certificateRefs:
@@ -99,7 +109,7 @@ spec:
       hostname: "*.api.dev.looms.school"
       port: 443
       protocol: HTTPS
-      allowedRoutes: *routes
+      allowedRoutes: *loomsRoutes
       tls:
         mode: Terminate
         certificateRefs:
@@ -126,7 +136,7 @@ spec:
       hostname: "web.looms.school"
       port: 443
       protocol: HTTPS
-      allowedRoutes: *routes
+      allowedRoutes: *loomsRoutes
       tls:
         mode: Terminate
         certificateRefs:
@@ -135,7 +145,7 @@ spec:
       hostname: "qa.looms.school"
       port: 443
       protocol: HTTPS
-      allowedRoutes: *routes
+      allowedRoutes: *loomsRoutes
       tls:
         mode: Terminate
         certificateRefs:
