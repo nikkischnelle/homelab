@@ -54,7 +54,7 @@ spec:
         # Chart itself
         - chart: forgejo-runner
           repoURL: git.erwanleboucher.dev/eleboucher/charts
-          targetRevision: 13.2.2
+          targetRevision: 13.2.3
           helm:
             valueFiles:
               - $repo/talos/apps/forgejo-runner/shared-values.yaml
