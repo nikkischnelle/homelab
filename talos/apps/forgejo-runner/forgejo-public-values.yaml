@@ -252,6 +252,25 @@ podSpecs:
     runtimeClassName: kata
     imagePullSecrets:
       - name: shonk-software-image-pull
+    initContainers:
+      - name: prepare
+        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
+        command:
+          - sh
+          - -c
+          - |
+            ip link set dev eth0 mtu 1450
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        securityContext:
+          privileged: true
+          readOnlyRootFilesystem: false
+          seccompProfile:
+            type: RuntimeDefault
     containers:
       - env:
           - name: DEBIAN_FRONTEND
@@ -269,7 +288,6 @@ podSpecs:
                 - -c
                 - |
                   set -eu
-                  ip link set dev eth0 mtu 1450
                   mount -o remount,noatime,nodiscard,barrier=0 /var/lib/containers
                   mknod -m 666 /dev/fuse c 10 229 || true
                   mkdir -p /var/lib/containers/tmp
