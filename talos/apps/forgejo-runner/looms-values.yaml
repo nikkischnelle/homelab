@@ -2,6 +2,13 @@
 forgejo:
   url: https://git.shonk.software
   existingSecret: forgejo-runner-secret
+nodeSelector:
+  dedicated: odin
+tolerations:
+  - key: "node.kubernetes.io/assignment"
+    operator: "Equal"
+    value: "odin"
+    effect: "NoSchedule"
 runnerConfig: |
   cache:
     enabled: true
@@ -142,10 +149,9 @@ podSpecs:
     restartPolicy: Never
     affinity:
       nodeAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
                 - key: dedicated
                   operator: In
                   values:
