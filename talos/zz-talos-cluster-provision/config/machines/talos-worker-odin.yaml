@@ -9,6 +9,7 @@ kind: KubeNodeConfig
 labels:
   topology.kubernetes.io/zone: "pve00"
   dedicated: odin
+  node.longhorn.io/disable-v2-data-engine: "true"
 taints:
   node.kubernetes.io/assignment: "odin:NoSchedule"
 ---
@@ -46,10 +47,6 @@ encryption:
       slot: 0
 ---
 apiVersion: v1alpha1
-kind: RawVolumeConfig
-name: longhorn-ephemeral
-provisioning:
-  diskSelector:
-    match: disk.model == "Airdisk APF10-512G" && !system_disk
-  minSize: 500GB
-  maxSize: 4TB
+kind: SysctlConfig
+params:
+  vm.nr_hugepages: "0"
