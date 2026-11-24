@@ -1,8 +1,8 @@
 ---
 persistence: true
 pvc:
-  storage: 100Gi
-  storageClassName: longhorn-one-replica-unencrypted
+  storage: 232Gi
+  storageClassName: local-static
 service:
   type: ClusterIP
 test:
