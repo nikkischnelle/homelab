@@ -55,7 +55,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
+        image: codeberg.org/nikkischnelle/runner-base@sha256:b7f579c2a79d370e1f83154e017416afd62c116cf472028a935a0777dcbb2815
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -108,7 +108,7 @@ podSpecs:
       - env:
           - name: DEBIAN_FRONTEND
             value: noninteractive
-        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
+        image: codeberg.org/nikkischnelle/runner-base@sha256:b7f579c2a79d370e1f83154e017416afd62c116cf472028a935a0777dcbb2815
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -202,7 +202,7 @@ podSpecs:
             value: "1"
           - name: DOCKER_CERT_PATH
             value: /certs/client
-        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
+        image: codeberg.org/nikkischnelle/runner-base@sha256:b7f579c2a79d370e1f83154e017416afd62c116cf472028a935a0777dcbb2815
         imagePullPolicy: IfNotPresent
         name: main
         resources:
@@ -254,7 +254,7 @@ podSpecs:
       - name: shonk-software-image-pull
     initContainers:
       - name: prepare
-        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
+        image: codeberg.org/nikkischnelle/runner-base@sha256:b7f579c2a79d370e1f83154e017416afd62c116cf472028a935a0777dcbb2815
         command:
           - sh
           - -c
@@ -279,7 +279,7 @@ podSpecs:
             value: "/var/lib/containers/tmp"
           - name: REGISTRY_AUTH_FILE
             value: /run/containers/0/auth.json
-        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
+        image: codeberg.org/nikkischnelle/runner-base@sha256:b7f579c2a79d370e1f83154e017416afd62c116cf472028a935a0777dcbb2815
         lifecycle:
           postStart:
             exec:
