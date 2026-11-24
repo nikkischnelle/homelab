@@ -40,7 +40,7 @@ contents: |
   block_device_driver = "virtio-blk"
   block_device_cache_set = false
   block_device_cache_direct = false
-  reclaim_guest_freed_memory = false
+  reclaim_guest_freed_memory = true
   enable_hugepages = false
   disable_seccomp = false
   enable_iommu = false
