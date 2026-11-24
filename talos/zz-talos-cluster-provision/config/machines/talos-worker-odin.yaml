@@ -19,6 +19,29 @@ provisioning:
     match: disk.model == "Force MP600" && disk.transport == "nvme"
 ---
 apiVersion: v1alpha1
+kind: VolumeConfig
+name: EPHEMERAL
+provisioning:
+  maxSize: 745GB
+---
+apiVersion: v1alpha1
+kind: UserVolumeConfig
+name: zot
+provisioning:
+  diskSelector:
+    match: system_disk
+  minSize: 240GB
+  maxSize: 250GB
+filesystem:
+  type: xfs
+encryption:
+  allowDiscards: true
+  provider: luks2
+  keys:
+    - tpm: {}
+      slot: 0
+---
+apiVersion: v1alpha1
 kind: RawVolumeConfig
 name: longhorn-ephemeral
 provisioning:
