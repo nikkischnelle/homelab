@@ -25,6 +25,10 @@ provisioning:
   maxSize: 745GB
 ---
 apiVersion: v1alpha1
+kind: FilesystemTrimConfig
+interval: 24h
+---
+apiVersion: v1alpha1
 kind: UserVolumeConfig
 name: zot
 provisioning:

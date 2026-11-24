@@ -43,32 +43,6 @@ podSpecs:
     runtimeClassName: kata
     imagePullSecrets:
       - name: shonk-software-image-pull
-    initContainers:
-      - name: prepare
-        image: codeberg.org/nikkischnelle/runner-base@sha256:457b1aae874a757ffea09bc0b69b923a89504e6983fe65e7c8b5130ec5d3f142
-        command:
-          - sh
-          - -c
-          - |
-            ip link set dev eth0 mtu 1450
-            mkfs.ext4 -O ^has_journal -E nodiscard,lazy_itable_init=1,lazy_journal_init=1 -F /dev/containers-block
-        resources:
-          limits:
-            memory: 8Gi
-          requests:
-            cpu: 100m
-            memory: 32Mi
-        volumeMounts:
-          - name: shared
-            mountPath: /shared
-        volumeDevices:
-          - name: docker-storage
-            devicePath: /dev/containers-block
-        securityContext:
-          privileged: true
-          readOnlyRootFilesystem: false
-          seccompProfile:
-            type: RuntimeDefault
     containers:
       - env:
           - name: DEBIAN_FRONTEND
@@ -77,7 +51,7 @@ podSpecs:
             value: "/var/lib/containers/tmp"
           - name: REGISTRY_AUTH_FILE
             value: /run/containers/0/auth.json
-        image: codeberg.org/nikkischnelle/runner-base@sha256:457b1aae874a757ffea09bc0b69b923a89504e6983fe65e7c8b5130ec5d3f142
+        image: codeberg.org/nikkischnelle/runner-base@sha256:bed8524eb70db2e8adf2b74fc0f485b18b84c6410f08398595be531f54bb65e4
         lifecycle:
           postStart:
             exec:
@@ -86,8 +60,8 @@ podSpecs:
                 - -c
                 - |
                   set -eu
-                  mkdir -p /var/lib/containers
-                  mount -o noatime,barrier=0 /dev/containers-block /var/lib/containers
+                  ip link set dev eth0 mtu 1450
+                  mount -o remount,noatime,nodiscard,barrier=0 /var/lib/containers
                   mknod -m 666 /dev/fuse c 10 229 || true
                   mkdir -p /var/lib/containers/tmp
                   if [ -f /etc/zot-auth/auth.json ]; then
@@ -102,10 +76,9 @@ podSpecs:
           requests:
             cpu: 1
             memory: 2Gi
-        volumeDevices:
-          - name: docker-storage
-            devicePath: /dev/containers-block
         volumeMounts:
+          - name: docker-storage
+            mountPath: /var/lib/containers
           - name: shared
             mountPath: /shared
           - name: tmp
@@ -130,20 +103,11 @@ podSpecs:
             type: RuntimeDefault
     volumes:
       - name: docker-storage
-        ephemeral:
-          volumeClaimTemplate:
-            metadata:
-              labels:
-                type: docker-storage-volume
-            spec:
-              accessModes: ["ReadWriteOnce"]
-              storageClassName: "longhorn-one-replica-unencrypted"
-              volumeMode: Block
-              resources:
-                requests:
-                  storage: 15Gi
+        emptyDir:
+          sizeLimit: 50Gi
       - name: shared
-        emptyDir: {}
+        emptyDir:
+          sizeLimit: 15Gi
       - name: tmp
         emptyDir:
           medium: Memory
