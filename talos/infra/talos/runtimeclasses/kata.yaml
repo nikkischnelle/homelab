@@ -6,5 +6,5 @@ metadata:
 handler: kata
 overhead:
   podFixed:
-    memory: "130Mi"
+    memory: "2304Mi"
     cpu: "250m"
