@@ -32,7 +32,7 @@ spec:
       ref: repo
     - repoURL: https://argoproj.github.io/argo-helm
       chart: argo-cd
-      targetRevision: 10.18.3
+      targetRevision: 10.19.0
       helm:
         valueFiles:
           - $repo/talos/infra/argocd/values.yaml
