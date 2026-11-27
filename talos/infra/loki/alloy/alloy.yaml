@@ -248,6 +248,12 @@ spec:
                   regex = "looms"
                   action = "keep"
                 }
+                rule {
+                  source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_instance"]
+                  regex = "looms-(prod|qa|dev|pr-[0-9]+)(-postgres)?"
+                  target_label = "environment"
+                  replacement = "$1"
+                }
               }
 
               loki.source.kubernetes "pod_logs" {
