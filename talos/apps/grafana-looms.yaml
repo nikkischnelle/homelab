@@ -1,0 +1,50 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana-looms
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "monitoring"
+    dev.schnelle.kub/owner: "looms"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres"
+    dev.schnelle.kub/languages: "typescript,golang"
+    dev.schnelle.kub/domain: "https://grafana.looms.school"
+    dev.schnelle.kub/source-location: "https://github.com/grafana/grafana"
+    dev.schnelle.kub/runbook: "https://grafana.com/docs/"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: grafana-looms
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: restricted
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: 0.9.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/grafana-looms/cnpg-values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/grafana-looms/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

@@ -21,7 +21,7 @@ spec:
         matchExpressions:
           - key: kubernetes.io/metadata.name
             operator: In
-            values: [looms, authentik-looms, vaultwarden-looms]
+            values: [looms, authentik-looms, vaultwarden-looms, grafana-looms]
   listeners:
     - name: wildcard
       hostname: "*.schnelle.dev"

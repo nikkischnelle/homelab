@@ -1,0 +1,54 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: loki-looms-datasource
+spec:
+  allowCrossNamespaceImport: true
+  valuesFrom:
+    - targetPath: "secureJsonData.basicAuthPassword"
+      valueFrom:
+        secretKeyRef:
+          name: loki-tenants
+          key: LOKI_LOOMS_TENANT_PASSWORD
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  datasource:
+    name: Loki (looms)
+    type: loki
+    uid: loki-looms
+    access: proxy
+    basicAuth: true
+    url: http://loki-gateway.loki.svc
+    isDefault: false
+    basicAuthUser: looms
+    secureJsonData:
+      "basicAuthPassword": ${LOKI_LOOMS_TENANT_PASSWORD}
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: loki-looms-tenant-datasource
+spec:
+  allowCrossNamespaceImport: true
+  valuesFrom:
+    - targetPath: "secureJsonData.basicAuthPassword"
+      valueFrom:
+        secretKeyRef:
+          name: loki-tenants
+          key: LOKI_LOOMS_TENANT_PASSWORD
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana-looms"
+  datasource:
+    name: Loki
+    type: loki
+    uid: loki
+    access: proxy
+    basicAuth: true
+    url: http://loki-gateway.loki.svc
+    isDefault: true
+    basicAuthUser: looms
+    secureJsonData:
+      "basicAuthPassword": ${LOKI_LOOMS_TENANT_PASSWORD}

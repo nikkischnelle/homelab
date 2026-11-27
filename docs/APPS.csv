@@ -20,6 +20,7 @@ Application,Namespace,Exposure,Owner,Tier,NetPol,PSA,Services,Backup,Languages,D
 "victoria-metrics","argocd","none","infra","critical","true","restricted","","None","golang",""
 "zot","argocd","internal","infra","standard","true","restricted","","None","golang",""
 "authentik-looms","argocd","external","looms","critical","true","restricted","postgres","cnpg","python,typescript","https://auth.looms.school"
+"grafana-looms","argocd","external","looms","standard","true","restricted","postgres","cnpg","typescript,golang","https://grafana.looms.school"
 "vaultwarden-looms","argocd","external","looms","critical","true","restricted","postgres","cnpg,snapshot","rust,typescript","https://vault.looms.school"
 "opencloud-qc","argocd","external","qc","standard","false","restricted","","snapshot","golang","https://cloud.queercrew.de"
 "qc-authentik","argocd","external","qc","standard","true","restricted","postgres","cnpg","python,typescript","https://auth.queercrew.de"

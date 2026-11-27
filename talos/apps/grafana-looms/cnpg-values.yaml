@@ -1,0 +1,15 @@
+---
+fullnameOverride: &name "grafana-looms-postgres-cluster"
+recovery:
+  clusterName: *name
+cluster:
+  instances: 3
+  storage:
+    size: 2Gi
+  postgresql:
+    pg_hba:
+      - hostssl all app all scram-sha-256 clientcert=verify-full
+    synchronous:
+      method: any
+      number: 2
+      dataDurability: preferred

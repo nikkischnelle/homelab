@@ -157,6 +157,12 @@ vmcluster:
         - prometheus.talos.schnelle.dev
 vmagent:
   enabled: true
+  additionalRemoteWrites:
+    - url: http://vminsert-victoria-metrics-vmks.monitoring.svc.cluster.local.:8480/insert/1/prometheus/api/v1/write
+      inlineUrlRelabelConfig:
+        - action: keep
+          source_labels: [namespace]
+          regex: looms
   spec:
     replicaCount: 2
     extraArgs:

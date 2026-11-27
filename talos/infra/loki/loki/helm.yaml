@@ -54,6 +54,16 @@ spec:
             enabled: true
           serviceMonitor:
             enabled: true
+          selfMonitoring:
+            tenant:
+              password: "$(LOKI_CANARY_PASSWORD)"
+        lokiCanary:
+          extraEnv:
+            - name: LOKI_CANARY_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: loki-tenants
+                  key: LOKI_CANARY_PASSWORD
         loki:
           analytics:
             reporting_enabled: false
@@ -61,6 +71,10 @@ spec:
           tenants:
             - name: "${LOKI_TENANT_ID}"
               password: "${LOKI_TENANT_PASSWORD}"
+            - name: looms
+              password: "${LOKI_LOOMS_TENANT_PASSWORD}"
+            - name: self-monitoring
+              password: "${LOKI_CANARY_PASSWORD}"
           schemaConfig:
             configs:
               - from: "2026-01-01"
@@ -146,6 +160,9 @@ spec:
         singleBinary:
           replicas: 0
         gateway:
+          basicAuth:
+            enabled: true
+            existingSecret: loki-gateway-htpasswd
           service:
             type: ClusterIP
           ingress:

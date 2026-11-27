@@ -125,6 +125,16 @@ spec:
                 }
               }
 
+              loki.write "looms" {
+                endpoint {
+                  url = "http://loki-gateway.loki.svc:80/loki/api/v1/push"
+                  basic_auth {
+                    username = "looms"
+                    password = sys.env("LOKI_LOOMS_TENANT_PASSWORD")
+                  }
+                }
+              }
+
               local.file_match "node_logs" {
                 path_targets = [{
                   __path__ = "/var/log/syslog",
@@ -222,9 +232,32 @@ spec:
                 }
               }
 
+              discovery.relabel "pod_logs_default" {
+                targets = discovery.relabel.pod_logs.output
+                rule {
+                  source_labels = ["namespace"]
+                  regex = "looms"
+                  action = "drop"
+                }
+              }
+
+              discovery.relabel "pod_logs_looms" {
+                targets = discovery.relabel.pod_logs.output
+                rule {
+                  source_labels = ["namespace"]
+                  regex = "looms"
+                  action = "keep"
+                }
+              }
+
               loki.source.kubernetes "pod_logs" {
-                targets    = discovery.relabel.pod_logs.output
+                targets    = discovery.relabel.pod_logs_default.output
                 forward_to = [loki.process.pod_logs.receiver]
+              }
+
+              loki.source.kubernetes "pod_logs_looms" {
+                targets    = discovery.relabel.pod_logs_looms.output
+                forward_to = [loki.process.pod_logs_looms.receiver]
               }
 
               loki.process "pod_logs" {
@@ -235,6 +268,16 @@ spec:
                 }
 
                 forward_to = [loki.write.default.receiver]
+              }
+
+              loki.process "pod_logs_looms" {
+                stage.static_labels {
+                    values = {
+                      cluster = "talos.schnelle.dev",
+                    }
+                }
+
+                forward_to = [loki.write.looms.receiver]
               }
 
               loki.source.kubernetes_events "cluster_events" {

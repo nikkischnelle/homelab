@@ -1,0 +1,163 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    egress: true
+    ingress: true
+  ingress: []
+  egress: []
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: grafana-looms
+spec:
+  endpointSelector:
+    matchLabels:
+      app: grafana-looms
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: grafana
+            app.kubernetes.io/instance: grafana-operator
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "3000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app: grafana-looms
+      toPorts: &gossip
+        - ports:
+            - port: "9094"
+              protocol: TCP
+            - port: "9094"
+              protocol: UDP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app: grafana-looms
+      toPorts: *gossip
+    - toEndpoints:
+        - matchLabels:
+            cnpg.io/cluster: grafana-looms-postgres-cluster
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: loki
+            app.kubernetes.io/instance: loki
+            app.kubernetes.io/component: gateway
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: vmauth
+            app.kubernetes.io/instance: looms
+      toPorts:
+        - ports:
+            - port: "8427"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "**.cluster.local"
+              - matchName: "auth.dragoncave.dev"
+    - toFQDNs:
+        - matchName: "auth.dragoncave.dev"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: grafana-looms-postgres
+spec:
+  endpointSelector:
+    matchLabels: &pglabels
+      app.kubernetes.io/name: postgresql
+      cnpg.io/cluster: grafana-looms-postgres-cluster
+  ingress:
+    - fromEndpoints:
+        - matchLabels: *pglabels
+      toPorts: &pgports
+        - ports:
+            - port: "5432"
+              protocol: TCP
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app: grafana-looms
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/instance: cnpg-operator
+            app.kubernetes.io/name: cloudnative-pg
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: vmagent
+      toPorts:
+        - ports:
+            - port: "9187"
+              protocol: TCP
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels: *pglabels
+      toPorts: *pgports
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "**.cluster.local"
+              - matchName: "s3.de.io.cloud.ovh.net"
+              - matchName: "schnelle-cnpg-backups.s3.de.io.cloud.ovh.net"
+    - toFQDNs:
+        - matchName: "s3.de.io.cloud.ovh.net"
+        - matchName: "schnelle-cnpg-backups.s3.de.io.cloud.ovh.net"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: "TCP"

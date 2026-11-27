@@ -1,0 +1,20 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: grafana-looms
+  annotations:
+    cert-manager.io/cluster-issuer: looms-school-acme
+spec:
+  parentRef:
+    name: cilium
+    namespace: gateway
+  listeners:
+    - name: grafana-looms
+      hostname: grafana.looms.school
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: grafana-looms-school-tls

@@ -1,0 +1,128 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: Grafana
+metadata:
+  name: grafana-looms
+  labels:
+    dashboards: "grafana-looms"
+spec:
+  # renovate: datasource=docker depName=ghcr.io/grafana/grafana
+  version: 13.2.1
+  config:
+    log:
+      mode: console
+    database:
+      type: postgres
+      host: grafana-looms-postgres-cluster-rw:5432
+      name: app
+      user: app
+      password: "${DB_PASSWORD}"
+      ssl_mode: verify-full
+      ca_cert_path: /tls/ca/ca.crt
+      client_cert_path: /tls/client/tls.crt
+      client_key_path: /tls/client/tls.key
+    unified_alerting:
+      ha_peers: grafana-looms-alerting:9094
+      ha_listen_address: "${POD_IP}:9094"
+      ha_advertise_address: "${POD_IP}:9094"
+    users:
+      auto_assign_org_role: None
+    auth:
+      disable_login_form: "true"
+    auth.generic_oauth:
+      enabled: "true"
+      name: "Looms"
+      allow_sign_up: "true"
+      client_id: "${AUTH_CLIENT_ID}"
+      client_secret: "${AUTH_CLIENT_SECRET}"
+      scopes: "openid email profile"
+      email_attribute_path: email
+      login_attribute_path: preferred_username
+      name_attribute_path: name
+      auth_url: "https://auth.dragoncave.dev/application/o/authorize/"
+      token_url: "https://auth.dragoncave.dev/application/o/token/"
+      api_url: "https://auth.dragoncave.dev/application/o/userinfo/"
+      skip_org_role_sync: "true"
+    server:
+      root_url: https://grafana.looms.school/
+    security:
+      disable_gravatar: "true"
+    snapshots:
+      enabled: "false"
+    public_dashboards:
+      enabled: "false"
+    analytics:
+      reporting_enabled: "false"
+      check_for_updates: "false"
+      check_for_plugin_updates: "false"
+    plugins:
+      preinstall_disabled: "true"
+  httpRoute:
+    spec:
+      parentRefs:
+        - group: gateway.networking.k8s.io
+          kind: ListenerSet
+          name: grafana-looms
+          sectionName: grafana-looms
+      hostnames:
+        - grafana.looms.school
+  deployment:
+    spec:
+      replicas: 2
+      template:
+        spec:
+          securityContext:
+            fsGroup: 472
+          affinity:
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      app: grafana-looms
+          containers:
+            - name: grafana
+              env:
+                - name: POD_IP
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: status.podIP
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      key: password
+                      name: grafana-looms-postgres-cluster-app
+                - name: AUTH_CLIENT_ID
+                  valueFrom:
+                    secretKeyRef:
+                      key: client-id
+                      name: grafana-looms-oauth-secret
+                - name: AUTH_CLIENT_SECRET
+                  valueFrom:
+                    secretKeyRef:
+                      key: client-secret
+                      name: grafana-looms-oauth-secret
+              volumeMounts:
+                - name: client-tls
+                  mountPath: /tls/client
+                  readOnly: true
+                - name: ca-tls
+                  mountPath: /tls/ca
+                  readOnly: true
+          volumes:
+            - name: client-tls
+              secret:
+                secretName: grafana-looms-app-role-client-cert
+                defaultMode: 0600
+                items:
+                  - key: tls.crt
+                    path: tls.crt
+                  - key: tls.key
+                    path: tls.key
+            - name: ca-tls
+              secret:
+                secretName: grafana-looms-postgres-cluster-ca
+                defaultMode: 0644
+                items:
+                  - key: ca.crt
+                    path: ca.crt

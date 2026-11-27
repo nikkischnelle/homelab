@@ -8,6 +8,7 @@
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **grafana-operator** | `infra` | `standard` | ✅ | `restricted` | - | snapshot | typescript, golang | - | https://github.com/grafana/grafana | https://grafana.com/docs/ | - |
 | **authentik-looms** | `looms` | `critical` | ✅ | `restricted` | postgres | cnpg | python, typescript | https://auth.looms.school | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
+| **grafana-looms** | `looms` | `standard` | ✅ | `restricted` | postgres | cnpg | typescript, golang | https://grafana.looms.school | https://github.com/grafana/grafana | https://grafana.com/docs/ | - |
 | **vaultwarden-looms** | `looms` | `critical` | ✅ | `restricted` | postgres | cnpg, snapshot | rust, typescript | https://vault.looms.school | https://github.com/dani-garcia/vaultwarden | https://github.com/dani-garcia/vaultwarden/wiki | - |
 | **opencloud-qc** | `qc` | `standard` | ❌ | `restricted` | - | snapshot | golang | https://cloud.queercrew.de | https://github.com/opencloud-eu/opencloud | https://docs.opencloud.eu/ | - |
 | **qc-authentik** | `qc` | `standard` | ✅ | `restricted` | postgres | cnpg | python, typescript | https://auth.queercrew.de | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |

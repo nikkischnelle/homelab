@@ -1,0 +1,70 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMAuth
+metadata:
+  name: looms
+spec:
+  selectAllByDefault: false
+  userSelector:
+    matchLabels:
+      vmauth: looms
+  resources:
+    requests:
+      cpu: "10m"
+      memory: "32Mi"
+    limits:
+      memory: "128Mi"
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMUser
+metadata:
+  name: looms
+  labels:
+    vmauth: looms
+spec:
+  username: looms
+  generatePassword: true
+  targetRefs:
+    - crd:
+        kind: VMCluster/vmselect
+        name: victoria-metrics-vmks
+        namespace: monitoring
+      target_path_suffix: /select/1/prometheus
+      paths:
+        - /api/v1/query
+        - /api/v1/query_range
+        - /api/v1/query_exemplars
+        - /api/v1/series
+        - /api/v1/labels
+        - /api/v1/label/[^/]+/values
+        - /api/v1/metadata
+        - /api/v1/status/buildinfo
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: victoria-metrics-looms-datasource
+spec:
+  allowCrossNamespaceImport: true
+  valuesFrom:
+    - targetPath: "secureJsonData.basicAuthPassword"
+      valueFrom:
+        secretKeyRef:
+          name: vmuser-looms
+          key: password
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana-looms"
+  datasource:
+    name: VictoriaMetrics
+    type: prometheus
+    uid: victoria-metrics
+    access: proxy
+    basicAuth: true
+    url: http://vmauth-looms.monitoring.svc:8427
+    isDefault: false
+    basicAuthUser: looms
+    jsonData:
+      prometheusType: Prometheus
+    secureJsonData:
+      "basicAuthPassword": ${password}
