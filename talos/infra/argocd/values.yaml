@@ -12,7 +12,6 @@ configs:
   cm:
     statusbadge.enabled: true
     application.resourceTrackingMethod: annotation+label
-    resource.customizations.health.networking.k8s.io_Ingress: "hs = {}\nif obj.metadata.annotations ~= nil and \n   obj.metadata.annotations[\"dev.schnelle.kub/skip-lb-check\"] == \"true\" then\n  hs.status = \"Healthy\"\n  hs.message = \"LoadBalancer check skipped\"\n  return hs\nend\nif obj.status ~= nil and obj.status.loadBalancer ~= nil \n   and obj.status.loadBalancer.ingress ~= nil then\n  hs.status = \"Healthy\"\n  hs.message = \"Ingress is healthy\"\nelse\n  hs.status = \"Progressing\"\n  hs.message = \"Waiting for LoadBalancer\"\nend\nreturn hs\n"
     resource.customizations.health.postgresql.cnpg.io_Backup: |
       hs = {}
       if obj.status ~= nil and obj.status.phase == "completed" then

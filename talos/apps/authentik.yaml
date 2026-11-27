@@ -15,7 +15,7 @@ metadata:
     dev.schnelle.kub/domain: "https://auth.schnelle.dev"
     dev.schnelle.kub/source-location: "https://github.com/goauthentik/authentik"
     dev.schnelle.kub/runbook: "https://docs.goauthentik.io/"
-    dev.schnelle.kub/networkpolicy: "false"
+    dev.schnelle.kub/networkpolicy: "true"
     dev.schnelle.kub/psa: "restricted"
     dev.schnelle.kub/backup: "cnpg"
 spec:

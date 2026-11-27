@@ -7,13 +7,13 @@
 | Application | Owner | Tier | NetPol | PSA | Services | Backup | Languages | Domain | Source | Runbook | Notes |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **grafana-operator** | `infra` | `standard` | ✅ | `restricted` | - | snapshot | typescript, golang | - | https://github.com/grafana/grafana | https://grafana.com/docs/ | - |
-| **authentik-looms** | `looms` | `critical` | ❌ | `restricted` | postgres | cnpg | python, typescript | https://auth.looms.school | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
+| **authentik-looms** | `looms` | `critical` | ✅ | `restricted` | postgres | cnpg | python, typescript | https://auth.looms.school | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
 | **vaultwarden-looms** | `looms` | `critical` | ✅ | `restricted` | postgres | cnpg, snapshot | rust, typescript | https://vault.looms.school | https://github.com/dani-garcia/vaultwarden | https://github.com/dani-garcia/vaultwarden/wiki | - |
 | **opencloud-qc** | `qc` | `standard` | ❌ | `restricted` | - | snapshot | golang | https://cloud.queercrew.de | https://github.com/opencloud-eu/opencloud | https://docs.opencloud.eu/ | - |
-| **qc-authentik** | `qc` | `standard` | ❌ | `restricted` | postgres | cnpg | python, typescript | https://auth.queercrew.de | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
+| **qc-authentik** | `qc` | `standard` | ✅ | `restricted` | postgres | cnpg | python, typescript | https://auth.queercrew.de | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
 | **tickets-bot** | `qc` | `standard` | ✅ | `restricted` | postgres | cnpg | javascript | https://tickets.discord.queercrew.de | https://github.com/discord-tickets/bot | https://discordtickets.app/getting-started/ | - |
 | **vaultwarden** | `qc` | `critical` | ✅ | `restricted` | postgres | cnpg, snapshot | rust, typescript | https://vault.queercrew.de | https://github.com/dani-garcia/vaultwarden | https://github.com/dani-garcia/vaultwarden/wiki | - |
-| **authentik** | `service` | `critical` | ❌ | `restricted` | postgres | cnpg | python, typescript | https://auth.schnelle.dev | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
+| **authentik** | `service` | `critical` | ✅ | `restricted` | postgres | cnpg | python, typescript | https://auth.schnelle.dev | https://github.com/goauthentik/authentik | https://docs.goauthentik.io/ | - |
 | **calagopus** | `service` | `standard` | ❌ | `restricted` | postgres, valkey | cnpg, app-specific | rust, typescript | https://panel.schnelle.dev | https://github.com/calagopus/panel | https://calagopus.com/docs/ | - |
 | **docs** | `service` | `standard` | ✅ | `restricted` | - | git | golang (hugo) | https://docs.schnelle.dev | https://git.schnelle.dev/nikkischnelle/docs | https://gohugo.io/documentation/ | - |
 | **forgejo-prod** | `service` | `critical` | ✅ | `restricted` | postgres, valkey | cnpg, snapshot | golang, typescript | https://git.schnelle.dev | https://codeberg.org/forgejo/forgejo | https://forgejo.org/docs/latest/admin/ | - |
@@ -45,7 +45,6 @@
 | **node-feature-discovery** | `infra` | `critical` | ❌ | `privileged` | - | - | golang | - | https://github.com/kubernetes-sigs/node-feature-discovery | - | - |
 | **talos-backup** | `infra` | `critical` | ❌ | `restricted` | - | - | golang, shell | - | https://github.com/siderolabs/talos-backup | - | - |
 | **victoria-metrics** | `infra` | `critical` | ✅ | `restricted` | - | - | golang | - | https://github.com/VictoriaMetrics/VictoriaMetrics | https://docs.victoriametrics.com/ | - |
-| **zalando-postgres-operator** | `infra` | `critical` | ✅ | `restricted` | - | - | golang, python | - | https://github.com/zalando/postgres-operator | https://postgres-operator.readthedocs.io/en/latest/ | - |
 | **zot** | `infra` | `standard` | ✅ | `restricted` | - | - | golang | - | https://github.com/project-zot/zot | https://zotregistry.dev/latest/articles/mirroring/ | - |
 | **blocky** | `service` | `critical` | ✅ | `restricted` | postgres | - | golang | - | https://github.com/0xERR0R/blocky | https://0xerr0r.github.io/blocky/latest/ | - |
 | **forgejo-runner-appset** | `service` | `critical` | ✅ | `restricted` | - | - | golang | - | https://code.forgejo.org/forgejo/runner | https://forgejo.org/docs/latest/admin/actions/ | technically not PSA restricted, but kata is used for anything outside restricted standards |
