@@ -75,6 +75,10 @@ spec:
               password: "${LOKI_LOOMS_TENANT_PASSWORD}"
             - name: self-monitoring
               password: "${LOKI_CANARY_PASSWORD}"
+          runtimeConfig:
+            overrides:
+              looms:
+                retention_period: 168h
           schemaConfig:
             configs:
               - from: "2026-01-01"
