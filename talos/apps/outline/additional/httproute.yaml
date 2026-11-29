@@ -1,0 +1,25 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: outline
+  namespace: outline
+spec:
+  hostnames:
+    - outline.schnelle.dev
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: cilium
+      namespace: gateway
+      sectionName: wildcard
+  rules:
+    - backendRefs:
+        - group: ""
+          kind: Service
+          name: outline
+          port: 3000
+      matches:
+        - path:
+            type: PathPrefix
+            value: /

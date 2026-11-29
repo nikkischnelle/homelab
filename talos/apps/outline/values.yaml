@@ -1,0 +1,78 @@
+---
+replicaCount: 2
+serviceAccount:
+  create: false
+  automount: false
+web:
+  concurrency: 2
+  forceHttps: true
+  skipSSLVerification: false
+url: "https://outline.schnelle.dev"
+defaultLanguage: en_US
+rateLimiter:
+  enabled: false
+autoUpdate:
+  enabled: false
+  telemetry: false
+resources:
+  limits:
+    cpu: 500m
+    memory: 1Gi
+  requests:
+    cpu: 100m
+    memory: 512Mi
+podSecurityContext:
+  fsGroup: 1001
+  fsGroupChangePolicy: OnRootMismatch
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  runAsNonRoot: true
+  runAsUser: 1001
+  runAsGroup: 1001
+  seccompProfile:
+    type: RuntimeDefault
+fileStorage:
+  mode: local
+  local:
+    persistence:
+      enabled: true
+      accessModes:
+        - ReadWriteMany
+      size: 8Gi
+auth:
+  oidc:
+    enabled: true
+    clientId: outline
+    authUri: "https://auth.schnelle.dev/application/o/authorize/"
+    tokenUri: "https://auth.schnelle.dev/application/o/token/"
+    userInfoUri: "https://auth.schnelle.dev/application/o/userinfo/"
+    logoutUri: "https://auth.schnelle.dev/application/o/outline/end-session/"
+    usernameClaim: "preferred_username"
+    displayName: "Authentik"
+    scopes:
+      - openid
+      - profile
+      - email
+    existingSecret:
+      name: outline-oauth
+      clientSecretKey: "client-secret"
+redis:
+  enabled: false
+externalRedis:
+  host: "outline-redis-ha-haproxy"
+  existingSecret: "redis-auth-for-outline"
+  usernameSecretKey: "redis-username"
+  passwordSecretKey: "redis-password"
+database:
+  sslMode: verify-full
+postgresql:
+  enabled: false
+externalPostgresql:
+  host: "outline-postgres-cluster-rw"
+  username: app
+  database: app
+  existingSecret: "outline-postgres-cluster-app"
+  passwordSecretKey: password

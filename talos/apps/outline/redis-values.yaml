@@ -1,0 +1,20 @@
+---
+labels:
+  dev.schnelle.kub/app: outline-redis
+  dev.schnelle.kub/type: cache
+  dev.schnelle.kub/part-of: outline
+  dev.schnelle.kub/allow-readwrite-root: "asdf"
+redis:
+  masterGroupName: "outline"
+existingSecret: redis-auth
+haproxy:
+  labels:
+    dev.schnelle.kub/app: outline-redis-haproxy
+    dev.schnelle.kub/type: cache
+    dev.schnelle.kub/part-of: outline
+  networkPolicy:
+    ingressRules:
+      - selectors:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/instance: outline

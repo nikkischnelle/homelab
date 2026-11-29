@@ -1,0 +1,142 @@
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: default-deny
+  namespace: outline
+spec:
+  endpointSelector: {}
+  ingress:
+    - {}
+  egress:
+    - {}
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: outline-server
+  namespace: outline
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: outline
+      app.kubernetes.io/name: outline
+  ingress:
+    - fromEndpoints:
+        - matchExpressions:
+            - key: reserved:ingress
+              operator: Exists
+      toPorts:
+        - ports:
+            - port: "3000"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: postgresql
+            cnpg.io/cluster: outline-postgres-cluster
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            dev.schnelle.kub/app: outline-redis-haproxy
+            dev.schnelle.kub/type: cache
+            dev.schnelle.kub/part-of: outline
+      toPorts:
+        - ports:
+            - port: "6379"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toFQDNs:
+        - matchName: "auth.schnelle.dev"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+---
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: outline-postgres
+  namespace: outline
+spec:
+  endpointSelector:
+    matchLabels: &pglabels
+      app.kubernetes.io/name: postgresql
+      cnpg.io/cluster: outline-postgres-cluster
+  ingress:
+    - fromEndpoints:
+        - matchLabels: *pglabels
+      toPorts: &pgports
+        - ports:
+            - port: "5432"
+              protocol: TCP
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/instance: outline
+            app.kubernetes.io/name: outline
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/instance: cnpg-operator
+            app.kubernetes.io/name: cloudnative-pg
+      toPorts:
+        - ports:
+            - port: "8000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: vmagent
+      toPorts:
+        - ports:
+            - port: "9187"
+              protocol: TCP
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "6443"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels: *pglabels
+      toPorts: *pgports
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "**.cluster.local"
+              - matchName: "s3.de.io.cloud.ovh.net"
+              - matchName: "schnelle-cnpg-backups.s3.de.io.cloud.ovh.net"
+    - toFQDNs:
+        - matchName: "s3.de.io.cloud.ovh.net"
+        - matchName: "schnelle-cnpg-backups.s3.de.io.cloud.ovh.net"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: "TCP"

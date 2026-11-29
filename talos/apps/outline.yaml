@@ -1,0 +1,65 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: outline
+  namespace: argocd
+  labels:
+    dev.schnelle.kub/type: "app"
+    dev.schnelle.kub/owner: "service"
+    dev.schnelle.kub/tier: "standard"
+    dev.schnelle.kub/exposure: "external"
+  annotations:
+    dev.schnelle.kub/additional-services: "postgres"
+    dev.schnelle.kub/languages: "typescript"
+    dev.schnelle.kub/domain: "https://outline.schnelle.dev"
+    dev.schnelle.kub/source-location: "https://github.com/outline/outline"
+    dev.schnelle.kub/runbook: "https://docs.getoutline.com/s/guide"
+    dev.schnelle.kub/networkpolicy: "true"
+    dev.schnelle.kub/psa: "restricted"
+    dev.schnelle.kub/backup: "cnpg"
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: outline
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/audit: restricted
+        pod-security.kubernetes.io/enforce: restricted
+        pod-security.kubernetes.io/warn: restricted
+  sources:
+    - repoURL: "https://github.com/nikkischnelle/homelab"
+      targetRevision: HEAD
+      ref: repo
+    - chart: outline
+      repoURL: https://community-charts.github.io/helm-charts
+      targetRevision: 0.9.5
+      helm:
+        valueFiles:
+          - $repo/talos/apps/outline/values.yaml
+    - chart: cluster
+      repoURL: https://cloudnative-pg.github.io/charts
+      targetRevision: 0.9.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/cnpg.yaml
+          - $repo/talos/apps/outline/cnpg-values.yaml
+    # REDIS
+    - chart: redis-ha
+      repoURL: https://dandydeveloper.github.io/charts
+      targetRevision: 4.39.0
+      helm:
+        valueFiles:
+          - $repo/talos/default-values/redis.yaml
+          - $repo/talos/apps/outline/redis-values.yaml
+    # ADDITIONAL
+    - repoURL: https://github.com/nikkischnelle/homelab.git
+      path: talos/apps/outline/additional
+      targetRevision: HEAD
+      directory:
+        recurse: true

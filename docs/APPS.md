@@ -21,6 +21,7 @@
 | **immich** | `service` | `standard` | ✅ | `restricted` | postgres, redis | cnpg, snapshot | typescript, dart | https://photos.schnelle.dev | https://github.com/immich-app/immich | https://docs.immich.app/overview/quick-start/ | - |
 | **jellyfin** | `service` | `standard` | ✅ | `restricted` | - | snapshot | C# | https://jelly.schnelle.dev | https://github.com/jellyfin/jellyfin | https://jellyfin.org/docs/ | - |
 | **livestreamdvr** | `service` | `experimental` | ✅ | `restricted` | - | External | typescript | https://twitchdvr.schnelle.dev | https://github.com/MrBrax/LiveStreamDVR | - | - |
+| **outline** | `service` | `standard` | ✅ | `restricted` | postgres | cnpg | typescript | https://outline.schnelle.dev | https://github.com/outline/outline | https://docs.getoutline.com/s/guide | - |
 | **romm** | `service` | `experimental` | ✅ | `restricted` | postgres, valkey | cnpg | python, typescript | https://romm.schnelle.dev | https://github.com/rommapp/romm | https://docs.romm.app/latest/ | - |
 | **corewar-main** | `shonk-software` | `standard` | ✅ | `restricted` | - | - | kotlin, typescript | https://corewar.shonk.software | https://github.com/shonk-software/corewar | - | - |
 

@@ -35,6 +35,7 @@ Application,Namespace,Exposure,Owner,Tier,NetPol,PSA,Services,Backup,Languages,D
 "immich","argocd","external","service","standard","true","restricted","postgres,redis","cnpg,snapshot","typescript,dart","https://photos.schnelle.dev"
 "jellyfin","argocd","external","service","standard","true","restricted","","snapshot","C#","https://jelly.schnelle.dev"
 "livestreamdvr","argocd","external","service","experimental","true","restricted","","External","typescript","https://twitchdvr.schnelle.dev"
+"outline","argocd","external","service","standard","true","restricted","postgres","cnpg","typescript","https://outline.schnelle.dev"
 "paperless","argocd","internal","service","experimental","true","restricted","postgres,valkey","cnpg,snapshot","python","https://paperless.talos.schnelle.dev"
 "romm","argocd","external","service","experimental","true","restricted","postgres,valkey","cnpg","python,typescript","https://romm.schnelle.dev"
 "corewar-main","argocd","external","shonk-software","standard","true","restricted","","None","kotlin,typescript","https://corewar.shonk.software"
