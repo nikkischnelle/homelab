@@ -34,7 +34,7 @@ spec:
       ref: repo
     - chart: zot
       repoURL: https://zotregistry.dev/helm-charts
-      targetRevision: 0.1.135
+      targetRevision: 0.1.136
       helm:
         valueFiles:
           - $repo/talos/infra/zot/values.yaml
