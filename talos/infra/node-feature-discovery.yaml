@@ -37,7 +37,7 @@ spec:
           - $repo/talos/infra/node-feature-discovery/values.yaml
     - repoURL: https://github.com/intel/intel-device-plugins-for-kubernetes
       path: deployments/nfd/overlays/node-feature-rules
-      targetRevision: v0.37.2
+      targetRevision: v0.37.3
     - repoURL: https://github.com/intel/intel-device-plugins-for-kubernetes
       path: deployments/gpu_plugin/overlays/nfd_labeled_nodes
-      targetRevision: v0.37.2
+      targetRevision: v0.37.3
