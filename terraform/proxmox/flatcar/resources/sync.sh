@@ -36,7 +36,7 @@ git remote set-url origin "$REPO_URL"
 git fetch
 git reset origin/main --hard
 
-cp $SCRIPT_LOCATION_REPO $SCRIPT_LOCATION_LOCAL
+cp "$SCRIPT_LOCATION_REPO" "$SCRIPT_LOCATION_LOCAL.tmp" && chmod 755 "$SCRIPT_LOCATION_LOCAL.tmp" && mv "$SCRIPT_LOCATION_LOCAL.tmp" "$SCRIPT_LOCATION_LOCAL"
 
 echo "Syncing $SUB_DIR..."
 cd "$REPO_DIR/$REPO_PATH/$SUB_DIR" || (echo "$SUB_DIR not found in repository. exiting." && exit 1)
@@ -60,20 +60,22 @@ for i in $( find . -type f -name "$SOPS_FILES" ); do
         NEW_SUM=$(sha256sum "$i" | awk '{print $1}')
 
         if [[ "$OLD_SUM" != "$NEW_SUM" ]]; then
-            SECRETS_CHANGED=true
             echo "Secrets changed for $service: $i. Decrypting..."
             base=$(basename $i)
             new_file_name="${base/.sops/}"
-            rmdir $LOCAL_SOPS_SECRETS_DIR/$new_file_name || true
+            tmp_file=$(mktemp)
 
-            sops --decrypt $i > $LOCAL_SOPS_SECRETS_DIR/$new_file_name
-
-            if [ $? -ne 0 ]; then
-                echo "Failed to decrypt $i for $service. Skipping..."
+            if ! sops --decrypt "$i" > "$tmp_file"; then
+                echo "Failed to decrypt $i for $service. Keeping the old version..."
+                rm -f "$tmp_file"
                 continue
-            else
-                echo "Decrypted $i for $service."
             fi
+
+            rmdir "$LOCAL_SOPS_SECRETS_DIR/$new_file_name" 2>/dev/null || true
+            cat "$tmp_file" > "$LOCAL_SOPS_SECRETS_DIR/$new_file_name"
+            rm -f "$tmp_file"
+            SECRETS_CHANGED=true
+            echo "Decrypted $i for $service."
 
             echo $NEW_SUM > $LOCAL_SOPS_SECRETS_DIR/$i.sha256
         fi
