@@ -1,7 +1,7 @@
 locals {
-  repo_url = "git@github.com:nikkischnelle/homelab.git"
+  repo_url = "https://codeberg.org/nikkischnelle/homelab.git"
   arr_stack = {
-    node = "lilshit"
+    node = "odin"
   }
 }
 

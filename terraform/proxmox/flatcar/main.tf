@@ -11,7 +11,6 @@ data "ct_config" "ignition" {
     nfs_mounts = var.nfs_mounts
     sync = var.sync
     sync_file_content = file("${path.module}/resources/sync.sh")
-    known_hosts_content = file("${path.module}/resources/known_hosts")
 
     network = {
       gateway = var.network.gateway
@@ -120,11 +119,6 @@ data "sops_file" "age_txt" {
   source_file = "${path.module}/resources/secrets/age.txt.sops"
   input_type = "raw"
 }
-data "sops_file" "deploy_key" {
-  count = local.inject_secrets ? 1 : 0
-  source_file = "${path.module}/resources/secrets/deploy_key.sops"
-  input_type = "raw"
-}
 
 resource "terraform_data" "inject_secrets" {
   count = local.inject_secrets ? 1 : 0
@@ -143,16 +137,10 @@ resource "terraform_data" "inject_secrets" {
     destination = "/tmp/age.txt"
   }
 
-  provisioner "file" {
-    content     = data.sops_file.deploy_key[0].raw
-    destination = "/tmp/deploy_key"
-  }
-
   provisioner "remote-exec" {
     inline = [
       "sudo mkdir -p /etc/secrets",
       "sudo mv /tmp/age.txt /etc/secrets/age.txt",
-      "sudo mv /tmp/deploy_key /etc/secrets/deploy_key",
       "sudo chown root:root /etc/secrets/*",
       "sudo chmod 600 /etc/secrets/*",
       "sudo systemctl start sync.service"

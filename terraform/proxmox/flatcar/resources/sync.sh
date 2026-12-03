@@ -3,6 +3,10 @@
 CONTAINER_ENGINE="${CONTAINER_ENGINE:-docker}"
 
 REPO_URL="${REPO_URL}"
+# VMs provisioned before the move to codeberg still pass the github ssh url
+if [[ "$REPO_URL" == "git@github.com:nikkischnelle/homelab.git" ]]; then
+    REPO_URL="https://codeberg.org/nikkischnelle/homelab.git"
+fi
 SUB_DIR="${SUB_DIR}"
 REPO_PATH="podman"
 REPO_DIR="/opt/repo"
@@ -15,20 +19,11 @@ SCRIPT_LOCATION_LOCAL="/sync/sync.sh"
 
 REPO_PATH=${REPO_PATH:-"."}
 
-if [[ ! -f "/secrets/age.txt" ]] || [[ ! -f "/secrets/deploy_key" ]]; then
+if [[ ! -f "/secrets/age.txt" ]]; then
     echo "Secrets not yet provisioned by Terraform. Skipping run."
     exit 0
 fi
 
-KNOWN_HOSTS="/sync/known_hosts"
-
-if [[ -f "$KNOWN_HOSTS" ]]; then
-    export GIT_SSH_COMMAND="ssh -i /secrets/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$KNOWN_HOSTS"
-else
-    # VMs provisioned before known_hosts was added to ignition; this script updates itself from the repo
-    echo "No $KNOWN_HOSTS found. Falling back to trust on first use."
-    export GIT_SSH_COMMAND="ssh -i /secrets/deploy_key -o StrictHostKeyChecking=accept-new"
-fi
 export SOPS_AGE_KEY_FILE="/secrets/age.txt"
 
 if [ ! -d "$REPO_DIR/.git" ]; then
@@ -37,6 +32,7 @@ if [ ! -d "$REPO_DIR/.git" ]; then
 fi
 
 cd $REPO_DIR || exit 1
+git remote set-url origin "$REPO_URL"
 git fetch
 git reset origin/main --hard
 
