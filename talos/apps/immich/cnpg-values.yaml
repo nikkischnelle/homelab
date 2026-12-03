@@ -9,6 +9,8 @@ cluster:
   storage:
     size: 4Gi
   postgresql:
+    parameters:
+      ssl_groups: "X25519:prime256v1"
     pg_hba:
       - hostssl all app all scram-sha-256 clientcert=verify-full
     synchronous:
