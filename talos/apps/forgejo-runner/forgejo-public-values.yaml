@@ -160,7 +160,7 @@ podSpecs:
         command: ["/bin/sh", "-c"]
         args:
           - |
-            ip link set dev eth0 mtu 1450
+            ip link set dev eth0 mtu 1370
             mount -o remount,noatime,nodiscard,barrier=0 /var/lib/docker
             exec dockerd-entrypoint.sh \
               --registry-mirror=http://zot.zot.svc.cluster.local:5000 \
@@ -259,7 +259,7 @@ podSpecs:
           - sh
           - -c
           - |
-            ip link set dev eth0 mtu 1450
+            ip link set dev eth0 mtu 1370
         resources:
           limits:
             memory: 1Gi

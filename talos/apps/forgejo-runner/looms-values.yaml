@@ -57,7 +57,7 @@ podSpecs:
           - sh
           - -c
           - |
-            ip link set dev eth0 mtu 1450
+            ip link set dev eth0 mtu 1370
         resources:
           limits:
             memory: 1Gi

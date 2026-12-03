@@ -7,6 +7,9 @@ hostFirewall:
   enabled: true
 bpf:
   masquerade: true
+encryption:
+  enabled: true
+  type: wireguard
 securityContext:
   capabilities:
     ciliumAgent:

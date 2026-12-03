@@ -93,7 +93,7 @@ spec:
               protocol: "UDP"
             - port: "4240"
               protocol: "TCP"
-    # etcd, apid (proxied between nodes) and trustd from other nodes
+    # etcd, apid (proxied between nodes), trustd and wireguard from other nodes
     - fromEntities:
         - remote-node
       toPorts:
@@ -106,3 +106,5 @@ spec:
               protocol: "TCP"
             - port: "50001"
               protocol: "TCP"
+            - port: "51871"
+              protocol: "UDP"
