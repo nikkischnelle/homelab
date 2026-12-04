@@ -184,12 +184,6 @@ spec:
             - port: "9130"
               protocol: "TCP"
     - toCIDR:
-        - 10.20.10.6/32
-      toPorts:
-        - ports:
-            - port: "9221"
-              protocol: "TCP"
-    - toCIDR:
         - 10.20.100.70/32
       toPorts:
         - ports:
