@@ -11,6 +11,7 @@ data "ct_config" "ignition" {
     nfs_mounts = var.nfs_mounts
     sync = var.sync
     sync_file_content = file("${path.module}/resources/sync.sh")
+    sync_run_content = local.sync_enabled ? templatefile("${path.module}/resources/run.sh.tpl", var.sync) : ""
 
     network = {
       gateway = var.network.gateway
@@ -111,7 +112,8 @@ resource "proxmox_virtual_environment_vm" "vm" {
 }
 
 locals {
-  inject_secrets = var.sync.directory != null && var.sync.repo_url != null && var.sync.transfer_secrets == true
+  sync_enabled = var.sync.directory != null && var.sync.repo_url != null
+  inject_secrets = local.sync_enabled && var.sync.transfer_secrets == true
 }
 
 data "sops_file" "age_txt" {

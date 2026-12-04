@@ -42,6 +42,11 @@ storage:
       contents:
         inline: |
           ${ indent(10, sync_file_content) }
+    - path: /opt/bin/sync/run.sh
+      mode: 0755
+      contents:
+        inline: |
+          ${ indent(10, sync_run_content) }
 %{ endif ~}
 %{ for file in files ~}
     - path: ${ file.name }
@@ -53,6 +58,8 @@ storage:
 %{ endfor ~}
 systemd:
   units:
+    - name: docker.service
+      enabled: true
 %{ for mount in nfs_mounts ~}
     - name: ${ replace(trimprefix(mount.mount_path, "/"), "/", "-") }.mount
       enabled: true
@@ -78,25 +85,12 @@ systemd:
       contents: |
         [Unit]
         Description=gitops sync
-        After=network-online.target docker.socket
-        Requires=network-online.target docker.socket
+        After=network-online.target docker.service
+        Requires=network-online.target docker.service
 
         [Service]
         Type=oneshot
-        ExecStart=/usr/bin/docker run --rm \
-          -v /var/run/docker.sock:/var/run/docker.sock \
-          -v /opt/repo:/opt/repo \
-          -v /opt/bin/sync:/sync \
-          -v /sops:/sops \
-          -v /etc/secrets:/secrets:ro \
-          -e CONTAINER_ENGINE="docker" \
-          -e REPO_URL="${sync.repo_url}" \
-          -e SUB_DIR="${sync.directory}" \
-%{ if sync.image != null ~}
-          ${sync.image} bash /sync/sync.sh
-%{ else ~}
-          alpine:latest /bin/sh -c "apk add --no-cache bash git sops docker-cli docker-cli-compose && bash /sync/sync.sh"
-%{ endif ~}
+        ExecStart=/opt/bin/sync/run.sh
     - name: sync.timer
       enabled: true
       contents: |

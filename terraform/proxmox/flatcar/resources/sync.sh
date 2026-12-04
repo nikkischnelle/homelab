@@ -16,8 +16,16 @@ LOCAL_SOPS_SECRETS_DIR=/sops
 
 SCRIPT_LOCATION_REPO="terraform/proxmox/flatcar/resources/sync.sh"
 SCRIPT_LOCATION_LOCAL="/sync/sync.sh"
+LAST_SYNC_FILE="/sync/last-sync"
 
 REPO_PATH=${REPO_PATH:-"."}
+
+mark_synced() {
+    printf 'timestamp=%s\ncommit=%s\nimage=%s\n' \
+        "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+        "$(git -C "$REPO_DIR" rev-parse HEAD)" \
+        "${SYNC_IMAGE:-unknown}" > "$LAST_SYNC_FILE.tmp" && mv "$LAST_SYNC_FILE.tmp" "$LAST_SYNC_FILE"
+}
 
 if [[ ! -f "/secrets/age.txt" ]]; then
     echo "Secrets not yet provisioned by Terraform. Skipping run."
@@ -28,18 +36,18 @@ export SOPS_AGE_KEY_FILE="/secrets/age.txt"
 
 if [ ! -d "$REPO_DIR/.git" ]; then
     echo "Directory empty. Cloning repository..."
-    git clone "$REPO_URL" "$REPO_DIR"
+    git clone "$REPO_URL" "$REPO_DIR" || exit 1
 fi
 
 cd $REPO_DIR || exit 1
 git remote set-url origin "$REPO_URL"
-git fetch
-git reset origin/main --hard
+git fetch || exit 1
+git reset origin/main --hard || exit 1
 
 cp "$SCRIPT_LOCATION_REPO" "$SCRIPT_LOCATION_LOCAL.tmp" && chmod 755 "$SCRIPT_LOCATION_LOCAL.tmp" && mv "$SCRIPT_LOCATION_LOCAL.tmp" "$SCRIPT_LOCATION_LOCAL"
 
 echo "Syncing $SUB_DIR..."
-cd "$REPO_DIR/$REPO_PATH/$SUB_DIR" || (echo "$SUB_DIR not found in repository. exiting." && exit 1)
+cd "$REPO_DIR/$REPO_PATH/$SUB_DIR" || { echo "$SUB_DIR not found in repository. exiting."; exit 1; }
 
 if [[ ! -f "compose.yaml" ]]; then
     echo "No compose.yaml found for $SUB_DIR. Exiting..."
@@ -100,11 +108,13 @@ fi
 
 if [[ "$SECRETS_CHANGED" = false && "$COMPOSE_CHANGED" = false ]]; then
     echo "No changes detected for $service. Skipping full restart. Ensuring all containers are up"
-    $CONTAINER_ENGINE compose up -d
+    $CONTAINER_ENGINE compose up -d || exit 1
+    mark_synced
     exit 0
 fi
 
 $CONTAINER_ENGINE compose pull && $CONTAINER_ENGINE compose down
-$CONTAINER_ENGINE compose up -d
+$CONTAINER_ENGINE compose up -d || exit 1
 
 echo $NEW_SUM > compose.yaml.sha256
+mark_synced

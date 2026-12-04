@@ -47,6 +47,38 @@ module "calagopus_00" {
 
   ssh_authorized_keys = [for f in fileset("${path.module}/ssh", "**.pub") : file("${path.module}/ssh/${f}")]
 
+  systemd_units = [
+    {
+      name = "image-refresh.service"
+      enabled = false
+      content = <<-EOT
+        [Unit]
+        Description=Refresh local docker images
+        After=network-online.target docker.service
+        Requires=network-online.target docker.service
+
+        [Service]
+        Type=oneshot
+        ExecStart=-/bin/sh -c "docker image ls --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | sort -u | xargs -r -n1 docker pull -q"
+        ExecStart=/usr/bin/docker image prune -f
+      EOT
+    },
+    {
+      name = "image-refresh.timer"
+      content = <<-EOT
+        [Unit]
+        Description=Refresh local docker images hourly
+
+        [Timer]
+        OnCalendar=hourly
+        RandomizedDelaySec=10min
+
+        [Install]
+        WantedBy=timers.target
+      EOT
+    }
+  ]
+
   sync = {
     directory = "calagopus-00"
     repo_url = local.repo_url
