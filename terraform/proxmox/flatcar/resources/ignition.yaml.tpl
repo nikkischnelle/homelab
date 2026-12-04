@@ -36,6 +36,18 @@ storage:
       overwrite: true
       contents:
         inline: ${ hostname }
+    - path: /etc/flatcar/update.conf
+      overwrite: true
+      contents:
+        inline: |
+          REBOOT_STRATEGY=reboot
+          LOCKSMITHD_REBOOT_WINDOW_START="Sun 05:00"
+          LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h
+%{ if contains([for disk in additional_disks : disk.filesystem], "xfs") ~}
+    - path: /etc/modules-load.d/xfs.conf
+      contents:
+        inline: xfs
+%{ endif ~}
 %{ if sync.directory != null && sync.repo_url != null ~}
     - path: /opt/bin/sync/sync.sh
       mode: 0755
