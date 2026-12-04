@@ -25,7 +25,7 @@ spec:
               uid: VictoriaMetrics
             editorMode: code
             expr: |-
-              time() - max by (vm) (gitops_sync_last_success_timestamp_seconds{job="flatcar"})
+              time() - max by (cluster, vm) (gitops_sync_last_success_timestamp_seconds{job="flatcar"})
             instant: true
             interval: ""
             intervalMs: 60000
@@ -82,7 +82,7 @@ spec:
               uid: VictoriaMetrics
             editorMode: code
             expr: |-
-              max by (vm) (up{job="flatcar"})
+              max by (cluster, vm) (up{job="flatcar"})
             instant: true
             interval: ""
             intervalMs: 60000

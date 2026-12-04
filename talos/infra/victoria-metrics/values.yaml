@@ -170,6 +170,12 @@ vmagent:
       promscrape.maxScrapeSize: "67108864"
     selectAllByDefault: true
     scrapeInterval: 15s
+    inlineRelabelConfig:
+      - action: replace
+        source_labels: [cluster]
+        regex: "^$"
+        target_label: cluster
+        replacement: talos.schnelle.dev
     resources:
       requests:
         cpu: "50m"

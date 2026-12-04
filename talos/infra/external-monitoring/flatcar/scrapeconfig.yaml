@@ -10,6 +10,7 @@ spec:
   staticConfigs:
     - labels:
         job: flatcar
+        cluster: local.schnelle.dev
         vm: calagopus-00
       targets:
         - 10.20.100.70:9100
