@@ -17,10 +17,35 @@ LOCAL_SOPS_SECRETS_DIR=/sops
 SCRIPT_LOCATION_REPO="terraform/proxmox/flatcar/resources/sync.sh"
 SCRIPT_LOCATION_LOCAL="/sync/sync.sh"
 LAST_SYNC_FILE="/sync/last-sync"
+METRICS_FILE="/sync/metrics/gitops_sync.prom"
+SYNC_SUCCEEDED=false
 
 REPO_PATH=${REPO_PATH:-"."}
 
+write_metrics() {
+    local now last_success=""
+    now=$(date +%s)
+    mkdir -p "$(dirname "$METRICS_FILE")"
+    if [[ "$SYNC_SUCCEEDED" == true ]]; then
+        last_success=$now
+    elif [[ -f "$METRICS_FILE" ]]; then
+        last_success=$(awk '/^gitops_sync_last_success_timestamp_seconds /{print $2}' "$METRICS_FILE")
+    fi
+    {
+        echo "# TYPE gitops_sync_last_run_timestamp_seconds gauge"
+        echo "gitops_sync_last_run_timestamp_seconds $now"
+        echo "# TYPE gitops_sync_last_run_success gauge"
+        echo "gitops_sync_last_run_success $([[ "$SYNC_SUCCEEDED" == true ]] && echo 1 || echo 0)"
+        if [[ -n "$last_success" ]]; then
+            echo "# TYPE gitops_sync_last_success_timestamp_seconds gauge"
+            echo "gitops_sync_last_success_timestamp_seconds $last_success"
+        fi
+    } > "$METRICS_FILE.tmp" && mv "$METRICS_FILE.tmp" "$METRICS_FILE"
+}
+trap write_metrics EXIT
+
 mark_synced() {
+    SYNC_SUCCEEDED=true
     printf 'timestamp=%s\ncommit=%s\nimage=%s\n' \
         "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
         "$(git -C "$REPO_DIR" rev-parse HEAD)" \

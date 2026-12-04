@@ -189,6 +189,12 @@ spec:
         - ports:
             - port: "9221"
               protocol: "TCP"
+    - toCIDR:
+        - 10.20.100.70/32
+      toPorts:
+        - ports:
+            - port: "9100"
+              protocol: "TCP"
 ---
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy

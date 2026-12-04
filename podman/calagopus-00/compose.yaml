@@ -1,4 +1,6 @@
 ---
+include:
+  - ../shared/compose.node-exporter.yaml
 services:
   wings:
     container_name: wings

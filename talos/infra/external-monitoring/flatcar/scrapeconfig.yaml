@@ -1,0 +1,15 @@
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: flatcar-node-exporter
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  staticConfigs:
+    - labels:
+        job: flatcar
+        vm: calagopus-00
+      targets:
+        - 10.20.100.70:9100
