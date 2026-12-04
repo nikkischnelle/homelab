@@ -5,14 +5,6 @@ locals {
   }
 
   nodes = {
-    lilshit = {
-      name = "lilshit"
-      netinterface = "vmbr0"
-      storage = {
-        disk = "local-zfs"
-        image = "local"
-      }
-    }
     odin = {
       name = "odin"
       netinterface = "vmbr0"

@@ -24,12 +24,15 @@ module "calagopus_00" {
     cidr = local.network.cidr
     gateway = local.network.gateway
     vlan = 20
+    queues = 4
   }
 
   cpu = {
-    cores = 12
+    cores = 16
+    affinity = "0-7,16-23"
   }
   memory = 32768
+  hugepages = "1024"
 
   main_disk = {
     size_gb = 32

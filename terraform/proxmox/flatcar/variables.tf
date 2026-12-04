@@ -44,6 +44,7 @@ variable "network" {
     gateway = string
     mac_address = optional(string, "")
     dns = optional(string, "1.1.1.1")
+    queues = optional(number, 0)
   })
 }
 
@@ -51,11 +52,17 @@ variable "cpu" {
   type = object({
     cores = number
     type = optional(string, "host")
+    affinity = optional(string)
   })
 }
 
 variable "memory" {
   type = number
+}
+
+variable "hugepages" {
+  type = string
+  default = null
 }
 
 variable "main_disk" {

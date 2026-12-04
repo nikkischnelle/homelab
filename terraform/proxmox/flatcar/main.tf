@@ -45,6 +45,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   lifecycle {
     ignore_changes = [
       initialization[0].user_data_file_id,
+      disk[0].import_from,
     ]
   }
 
@@ -57,7 +58,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
       mac_address  = var.network.mac_address
       model        = "virtio"
       mtu          = 0
-      queues       = 0
+      queues       = var.network.queues
       rate_limit   = 0
       trunks       = ""
       vlan_id      = var.network.vlan
@@ -79,10 +80,21 @@ resource "proxmox_virtual_environment_vm" "vm" {
     cores   = var.cpu.cores
     sockets = 1
     type    = var.cpu.type
+    affinity = var.cpu.affinity
+    numa    = var.hugepages != null ? true : null
+  }
+
+  operating_system {
+    type = "l26"
+  }
+
+  serial_device {
+    device = "socket"
   }
 
   memory {
     dedicated      = var.memory
+    hugepages      = var.hugepages
   }
 
   disk {
