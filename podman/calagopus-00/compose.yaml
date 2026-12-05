@@ -6,6 +6,9 @@ services:
     container_name: wings
     image: ghcr.io/calagopus/wings:1.2.11@sha256:9aeeaac68965c0aad2c8c40538443e1237fd50d5a3912f928205ed6e4f4b341d
     restart: always
+    cap_add: [SYS_ADMIN]
+    devices:
+      - "/dev/disk/by-id/virtio-datadisk1:/dev/vdb"
     networks:
       - wings
     ports:
@@ -20,6 +23,24 @@ services:
       - "/tmp/:/tmp/"
       - "/sops/config.yml:/etc/calagopus-wings/config.yml"
       - "/var/lib/calagopus-wings/:/var/lib/calagopus-wings/"
+  db-agent:
+    image: ghcr.io/calagopus/db-agent:1.2.5@sha256:c4cee64d62b3d669ab50ebc5542ea8609fcfa7d2a5cf6276d8b2bc16c955fce4
+    restart: always
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/var/lib/docker/containers/:/var/lib/docker/containers/"
+      - "/sops/db-agent-config.yml:/etc/calagopus-db-agent/config.yml"
+      - "/var/lib/calagopus-db-agent/:/var/lib/calagopus-db-agent/"
+      - "/var/log/calagopus-db-agent/:/var/log/calagopus-db-agent/"
+      - "/run/calagopus-db-agent/:/run/calagopus-db-agent/"
+      - "/etc/ssl/certs/db-agent:/etc/ssl/certs/db-agent:ro"
+    ports:
+      - 5432:5432
+      - 3306:3306
+      - 27017:27017
+      - 6379:6379
+      - 9000:9000
+      - 8090:8090
 networks:
   wings:
     name: wings

@@ -31,7 +31,7 @@ module "calagopus_00" {
     cores = 16
     affinity = "0-7,16-23"
   }
-  memory = 32768
+  memory = 51200
   hugepages = "1024"
 
   main_disk = {
@@ -46,6 +46,13 @@ module "calagopus_00" {
       mount_path = "/var/lib/calagopus-wings"
       label = "docker"
       mount_options = ["prjquota"]
+    },
+    {
+      size = 32
+      backup = true
+      mount_path = "/var/lib/calagopus-db-agent"
+      label = "db-agent"
+      mount_options = ["noatime"]
     }
   ]
 
