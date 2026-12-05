@@ -85,6 +85,7 @@ variable "additional_disks" {
     filesystem = optional(string, "xfs")
     label = optional(string)
     mount_path = string
+    mount_options = optional(list(string), [])
   }))
   
   default = []

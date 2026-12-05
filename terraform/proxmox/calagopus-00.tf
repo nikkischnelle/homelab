@@ -45,6 +45,7 @@ module "calagopus_00" {
       backup = true
       mount_path = "/var/lib/calagopus-wings"
       label = "docker"
+      mount_options = ["prjquota"]
     }
   ]
 

@@ -18,6 +18,9 @@ storage:
 %{ endif ~}
       with_mount_unit: ${ disk.automount }
       path: ${ disk.mount_path }
+%{ if length(disk.mount_options) > 0 ~}
+      mount_options: ${ jsonencode(disk.mount_options) }
+%{ endif ~}
 %{ endfor ~}
   files:
     - path: /etc/systemd/network/00-eth0.network
