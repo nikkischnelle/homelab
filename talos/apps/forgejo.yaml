@@ -53,7 +53,7 @@ spec:
           - $repo/talos/apps/forgejo/cnpg-values.yaml
     - chart: valkey
       repoURL: https://valkey.io/valkey-helm/
-      targetRevision: 1.0.0
+      targetRevision: 1.1.0
       helm:
         valueFiles:
           - $repo/talos/default-values/valkey.yaml
