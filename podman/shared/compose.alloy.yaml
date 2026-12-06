@@ -1,0 +1,21 @@
+---
+services:
+  alloy:
+    container_name: alloy
+    image: docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189
+    restart: always
+    command:
+      - "run"
+      - "--storage.path=/var/lib/alloy/data"
+      - "/etc/alloy/config.alloy"
+    env_file:
+      - /sops/alloy.env
+    extra_hosts:
+      - "loki.talos.schnelle.dev:10.200.255.3"
+    volumes:
+      - "./alloy/:/etc/alloy/:ro"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/var/log/journal/:/var/log/journal/:ro"
+      - "/etc/machine-id:/etc/machine-id:ro"
+      - "/etc/hostname:/etc/host-hostname:ro"
+      - "/var/lib/alloy/:/var/lib/alloy/"

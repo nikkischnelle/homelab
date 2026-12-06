@@ -1,6 +1,8 @@
 ---
 include:
   - ../shared/compose.node-exporter.yaml
+  - ../shared/compose.cadvisor.yaml
+  - ../shared/compose.alloy.yaml
 services:
   wings:
     container_name: wings

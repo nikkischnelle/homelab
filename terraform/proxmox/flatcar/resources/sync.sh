@@ -123,7 +123,7 @@ if [[ -f "compose.yaml.sha256" ]]; then
     OLD_SUM=$(cat compose.yaml.sha256)
 fi
 
-NEW_SUM=$(sha256sum compose.yaml | awk '{print $1}')
+NEW_SUM=$(cat compose.yaml $(find "$REPO_DIR/$REPO_PATH/shared" -type f 2>/dev/null | sort) | sha256sum | awk '{print $1}')
 
 COMPOSE_CHANGED=false
 if [[ "$OLD_SUM" != "$NEW_SUM" ]]; then
