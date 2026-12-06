@@ -51,17 +51,12 @@ storage:
       contents:
         inline: xfs
 %{ endif ~}
-%{ if sync.directory != null && sync.repo_url != null ~}
-    - path: /opt/bin/sync/sync.sh
+%{ if doco_cd_enabled ~}
+    - path: /opt/bin/doco-cd-bootstrap.sh
       mode: 0755
       contents:
         inline: |
-          ${ indent(10, sync_file_content) }
-    - path: /opt/bin/sync/run.sh
-      mode: 0755
-      contents:
-        inline: |
-          ${ indent(10, sync_run_content) }
+          ${ indent(10, doco_cd_bootstrap_content) }
 %{ endif ~}
 %{ for file in files ~}
     - path: ${ file.name }
@@ -94,30 +89,24 @@ systemd:
         [Install]
         WantedBy=multi-user.target
 %{ endfor ~}
-%{ if sync.directory != null && sync.repo_url != null ~}
-    - name: sync.service
-      enabled: false
-      contents: |
-        [Unit]
-        Description=gitops sync
-        After=network-online.target docker.service
-        Requires=network-online.target docker.service
-
-        [Service]
-        Type=oneshot
-        ExecStart=/opt/bin/sync/run.sh
-    - name: sync.timer
+%{ if doco_cd_enabled ~}
+    - name: doco-cd-bootstrap.service
       enabled: true
       contents: |
         [Unit]
-        Description=Run sync every ${ sync.minutes } minutes
+        Description=Bootstrap doco-cd
+        After=network-online.target docker.service
+        Requires=network-online.target docker.service
+        ConditionPathExists=/etc/secrets/age.txt
 
-        [Timer]
-        OnBootSec=1min
-        OnUnitActiveSec=${ sync.minutes }min
+        [Service]
+        Type=oneshot
+        ExecStart=/opt/bin/doco-cd-bootstrap.sh
+        Restart=on-failure
+        RestartSec=1min
 
         [Install]
-        WantedBy=timers.target
+        WantedBy=multi-user.target
 %{ endif ~}
 %{ for unit in systemd_units ~}
     - name: ${ unit.name }

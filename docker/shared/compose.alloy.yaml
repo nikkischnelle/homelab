@@ -8,8 +8,9 @@ services:
       - "run"
       - "--storage.path=/var/lib/alloy/data"
       - "/etc/alloy/config.alloy"
-    env_file:
-      - /sops/alloy.env
+    environment:
+      LOKI_TENANT_ID: ${LOKI_TENANT_ID:?}
+      LOKI_TENANT_PASSWORD: ${LOKI_TENANT_PASSWORD:?}
     extra_hosts:
       - "loki.talos.schnelle.dev:10.200.255.3"
     volumes:

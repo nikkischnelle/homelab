@@ -115,7 +115,7 @@
         'docker',
       ],
       matchFileNames: [
-        'podman/arr-stack/**',
+        'docker/arr-stack/**',
       ],
       pinDigests: false,
     },

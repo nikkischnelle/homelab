@@ -21,6 +21,12 @@ spec:
       targets:
         - 10.20.100.70:8081
     - labels:
+        job: flatcar-doco-cd
+        cluster: local.schnelle.dev
+        vm: calagopus-00
+      targets:
+        - 10.20.100.70:9120
+    - labels:
         job: minecraft
         cluster: local.schnelle.dev
         vm: calagopus-00

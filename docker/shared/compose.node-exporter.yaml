@@ -8,6 +8,5 @@ services:
     pid: host
     command:
       - "--path.rootfs=/host"
-      - "--collector.textfile.directory=/host/opt/bin/sync/metrics"
     volumes:
       - "/:/host:ro,rslave"

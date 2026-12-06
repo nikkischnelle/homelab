@@ -1,0 +1,27 @@
+---
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:0.139.0@sha256:a897235a813f0d5cc9324d06724a1e2dea0bede9e3e149dac7702207449df7c4
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      SELF_UPDATE_ENABLED: "true"
+      DEPLOY_CONFIG_BASE_DIR: "docker/${DOCO_CD_HOST:?}"
+      SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
+      POLL_CONFIG: |
+        - url: https://codeberg.org/nikkischnelle/homelab.git
+          reference: main
+          interval: 5m
+    ports:
+      - "9120:9120"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/etc/secrets/age.txt:/run/secrets/sops_age_key:ro"
+      - "data:/data"
+    healthcheck:
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+volumes:
+  data:

@@ -52,7 +52,7 @@ module "arr_stack" {
     mount_path = "/data"
   }]
 
-  sync = {
+  doco_cd = {
     directory = "arr-stack"
     repo_url = local.repo_url
   }

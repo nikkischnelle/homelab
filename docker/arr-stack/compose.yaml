@@ -24,7 +24,7 @@ services:
       - /docker/gluetun:/gluetun
     env_file:
       - .env
-      - /sops/ivpn.env
+      - ./secrets/ivpn.sops.env
     healthcheck:
       test: ping -c 1 www.duckduckgo.com || exit 1
       interval: 20s
@@ -48,7 +48,7 @@ services:
       - /docker/gluetunDownload:/gluetun
     env_file:
       - .env
-      - /sops/protonvpn.env
+      - ./secrets/protonvpn.sops.env
     healthcheck:
       test: ping -c 1 www.duckduckgo.com || exit 1
       interval: 20s
@@ -67,7 +67,7 @@ services:
       - TZ=${TZ}
       - WEBUI_PORT=8080 # must match "qbittorrent web interface" port number in gluetun's service above
     env_file:
-      - /sops/qbittorrent.env
+      - ./secrets/qbittorrent.sops.env
     volumes:
       - /docker/qbittorrent:/config
       - /data:/data
@@ -89,7 +89,7 @@ services:
       - /docker/gluetunDownload:/tmp/gluetunDownload
     network_mode: service:gluetunDownload
     env_file:
-      - /sops/qbittorrent.env
+      - ./secrets/qbittorrent.sops.env
     environment:
       QBITTORRENT_SERVER: localhost
       QBITTORRENT_PORT: 8080

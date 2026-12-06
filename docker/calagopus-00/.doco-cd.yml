@@ -1,0 +1,11 @@
+---
+name: doco-cd
+working_dir: docker/shared/doco-cd
+environment:
+  DOCO_CD_HOST: calagopus-00
+---
+name: calagopus-00
+working_dir: docker/calagopus-00
+env_files:
+  - .env
+  - secrets/alloy.sops.env

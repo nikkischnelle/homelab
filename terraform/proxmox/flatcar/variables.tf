@@ -123,20 +123,14 @@ variable "files" {
   default = []
 }
 
-variable "sync" {
+variable "doco_cd" {
   type = object({
     directory = optional(string)
     repo_url = optional(string)
-    minutes = optional(number, 5)
     transfer_secrets = optional(bool, true)
-    image = optional(string, "git.schnelle.dev/nikkischnelle/gitops-helper:latest")
+    bootstrap_image = optional(string, "ghcr.io/kimdre/doco-cd:0.139.0@sha256:a897235a813f0d5cc9324d06724a1e2dea0bede9e3e149dac7702207449df7c4")
   })
-  default = {
-    directory = null
-    repo_url = null
-    minutes = 60000
-    transfer_secrets = false
-  }
+  default = {}
 }
 
 variable "ssh_authorized_keys" {

@@ -1,0 +1,8 @@
+---
+name: doco-cd
+working_dir: docker/shared/doco-cd
+environment:
+  DOCO_CD_HOST: arr-stack
+---
+name: arr-stack
+working_dir: docker/arr-stack

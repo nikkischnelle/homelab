@@ -9,9 +9,8 @@ data "ct_config" "ignition" {
     systemd_units = var.systemd_units
     files = var.files
     nfs_mounts = var.nfs_mounts
-    sync = var.sync
-    sync_file_content = file("${path.module}/resources/sync.sh")
-    sync_run_content = local.sync_enabled ? templatefile("${path.module}/resources/run.sh.tpl", var.sync) : ""
+    doco_cd_enabled = local.doco_cd_enabled
+    doco_cd_bootstrap_content = local.doco_cd_enabled ? templatefile("${path.module}/resources/doco-cd-bootstrap.sh.tpl", var.doco_cd) : ""
 
     network = {
       gateway = var.network.gateway
@@ -124,8 +123,8 @@ resource "proxmox_virtual_environment_vm" "vm" {
 }
 
 locals {
-  sync_enabled = var.sync.directory != null && var.sync.repo_url != null
-  inject_secrets = local.sync_enabled && var.sync.transfer_secrets == true
+  doco_cd_enabled = var.doco_cd.directory != null && var.doco_cd.repo_url != null
+  inject_secrets = local.doco_cd_enabled && var.doco_cd.transfer_secrets
 }
 
 data "sops_file" "age_txt" {
@@ -157,7 +156,7 @@ resource "terraform_data" "inject_secrets" {
       "sudo mv /tmp/age.txt /etc/secrets/age.txt",
       "sudo chown root:root /etc/secrets/*",
       "sudo chmod 600 /etc/secrets/*",
-      "sudo systemctl start sync.service"
+      "sudo systemctl start doco-cd-bootstrap.service"
     ]
   }
 }

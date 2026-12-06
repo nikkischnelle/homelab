@@ -17,21 +17,23 @@ services:
       - "8080:8080"
       - "2032:2032"
     tty: true
+    entrypoint: ["/bin/sh", "-c", "[ -f /etc/calagopus-wings/config.yml ] || cp /etc/calagopus-wings/config.source.yml /etc/calagopus-wings/config.yml; exec /usr/bin/calagopus-wings"]
     env_file:
       - .env
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "/var/lib/docker/containers/:/var/lib/docker/containers/"
       - "/tmp/:/tmp/"
-      - "/sops/config.yml:/etc/calagopus-wings/config.yml"
+      - "./secrets/config.sops.yml:/etc/calagopus-wings/config.source.yml:ro"
       - "/var/lib/calagopus-wings/:/var/lib/calagopus-wings/"
   db-agent:
     image: ghcr.io/calagopus/db-agent:1.2.5@sha256:c4cee64d62b3d669ab50ebc5542ea8609fcfa7d2a5cf6276d8b2bc16c955fce4
     restart: always
+    entrypoint: ["/bin/sh", "-c", "[ -f /etc/calagopus-db-agent/config.yml ] || cp /etc/calagopus-db-agent/config.source.yml /etc/calagopus-db-agent/config.yml; exec /usr/bin/calagopus-db-agent"]
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "/var/lib/docker/containers/:/var/lib/docker/containers/"
-      - "/sops/db-agent-config.yml:/etc/calagopus-db-agent/config.yml"
+      - "./secrets/db-agent-config.sops.yml:/etc/calagopus-db-agent/config.source.yml:ro"
       - "/var/lib/calagopus-db-agent/:/var/lib/calagopus-db-agent/"
       - "/var/log/calagopus-db-agent/:/var/log/calagopus-db-agent/"
       - "/run/calagopus-db-agent/:/run/calagopus-db-agent/"

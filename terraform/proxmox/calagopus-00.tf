@@ -90,7 +90,7 @@ module "calagopus_00" {
     }
   ]
 
-  sync = {
+  doco_cd = {
     directory = "calagopus-00"
     repo_url = local.repo_url
   }

@@ -10,8 +10,8 @@ spec:
       dashboards: "grafana"
   interval: 1m
   rules:
-    - uid: flatcar-gitops-sync-stale
-      title: GitOps Sync Stale
+    - uid: flatcar-doco-cd-failing
+      title: GitOps Deployments Failing
       condition: C
       data:
         - refId: A
@@ -25,7 +25,11 @@ spec:
               uid: VictoriaMetrics
             editorMode: code
             expr: |-
-              time() - max by (cluster, vm) (gitops_sync_last_success_timestamp_seconds{job="flatcar"})
+              max by (cluster, vm) (
+                increase(doco_cd_deployment_errors_total{job="flatcar-doco-cd"}[30m])
+                or
+                increase(doco_cd_poll_errors_total{job="flatcar-doco-cd"}[30m])
+              )
             instant: true
             interval: ""
             intervalMs: 60000
@@ -39,7 +43,7 @@ spec:
             conditions:
               - evaluator:
                   params:
-                    - 10800
+                    - 0
                   type: gt
                 operator:
                   type: and
@@ -58,14 +62,14 @@ spec:
             maxDataPoints: 43200
             refId: C
             type: threshold
-      noDataState: Alerting
+      noDataState: OK
       execErrState: Error
-      for: 10m
+      for: 3h
       labels:
         receiver: Discord
       annotations:
-        summary: GitOps sync stale
-        description: 'Last successful gitops sync on {{ $labels.vm }} was {{ humanizeDuration $values.A.Value }} ago.'
+        summary: GitOps deployments failing
+        description: 'doco-cd on {{ $labels.vm }} has been failing to poll or deploy for 3 hours.'
       isPaused: false
     - uid: flatcar-node-exporter-down
       title: Flatcar VM Unreachable
@@ -122,5 +126,62 @@ spec:
         receiver: Discord
       annotations:
         summary: Flatcar VM unreachable
-        description: 'node-exporter on {{ $labels.vm }} cannot be scraped, so its gitops sync is not monitored either.'
+        description: 'node-exporter on {{ $labels.vm }} cannot be scraped.'
+      isPaused: false
+    - uid: flatcar-doco-cd-down
+      title: doco-cd Unreachable
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              max by (cluster, vm) (up{job="flatcar-doco-cd"})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 1
+                  type: lt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: Alerting
+      execErrState: Error
+      for: 10m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: doco-cd unreachable
+        description: 'doco-cd on {{ $labels.vm }} cannot be scraped, so deployments are not running or not monitored.'
       isPaused: false
