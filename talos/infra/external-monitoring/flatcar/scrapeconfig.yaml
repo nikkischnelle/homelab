@@ -27,6 +27,18 @@ spec:
       targets:
         - 10.20.100.70:9120
     - labels:
+        job: flatcar-alloy
+        cluster: local.schnelle.dev
+        vm: calagopus-00
+      targets:
+        - 10.20.100.70:12345
+    - labels:
+        job: flatcar-docker
+        cluster: local.schnelle.dev
+        vm: calagopus-00
+      targets:
+        - 10.20.100.70:9323
+    - labels:
         job: minecraft
         cluster: local.schnelle.dev
         vm: calagopus-00

@@ -8,5 +8,10 @@ services:
     pid: host
     command:
       - "--path.rootfs=/host"
+      - "--collector.systemd"
+      - "--collector.systemd.unit-include=.+\\.(service|mount|socket|timer)"
+      - "--collector.systemd.unit-exclude=.+\\.(automount|device|scope|slice)"
+      - "--collector.systemd.enable-restarts-metrics"
     volumes:
       - "/:/host:ro,rslave"
+      - "/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro"

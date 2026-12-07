@@ -1,0 +1,294 @@
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaAlertRuleGroup
+metadata:
+  name: sprites-xmas
+spec:
+  folderRef: alerts
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  interval: 1m
+  rules:
+    - uid: sprites-xmas-errors
+      title: Sprites Xmas Errors Logged
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 600
+            to: 0
+          datasourceUid: loki
+          model:
+            datasource:
+              type: loki
+              uid: loki
+            editorMode: code
+            expr: |-
+              sum(count_over_time({job="docker", vm="calagopus-00", container="2a342478-df72-4403-a065-c20cefbb06c6"} |~ `\[\d{2}:\d{2}:\d{2} (ERROR|FATAL)\]:|(^|\]: )[a-zA-Z_$][\w$]*(\.[\w$]+)+(Exception|Error)\b|Exception in thread ` [5m]))
+            queryType: instant
+            intervalMs: 60000
+            maxDataPoints: 43200
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 0
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: OK
+      execErrState: Error
+      for: 0s
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Sprites Xmas logged errors
+        description: '{{ $values.A.Value }} error or exception lines in the last 5 minutes. Check the Sprites Xmas Metrics dashboard.'
+      isPaused: false
+    - uid: sprites-xmas-down
+      title: Sprites Xmas Down
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 600
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              max(up{job="minecraft", vm="calagopus-00"})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 1
+                  type: lt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: Alerting
+      execErrState: Error
+      for: 2m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Sprites Xmas is down
+        description: 'The TickScope endpoint of the Sprites Xmas server cannot be scraped, so the server is stopped, crashed or hung.'
+      isPaused: false
+    - uid: sprites-xmas-low-tps
+      title: Sprites Xmas Low TPS
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 600
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              min(mc_tps{job="minecraft", vm="calagopus-00", window="1m"})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 18
+                  type: lt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: OK
+      execErrState: Error
+      for: 5m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Sprites Xmas is lagging
+        description: 'TPS has stayed below 18 for 5 minutes (currently {{ $values.A.Value }}).'
+      isPaused: false
+    - uid: sprites-xmas-stalled
+      title: Sprites Xmas Stalled
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 600
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              max((time() - mc_collection_last_success_timestamp_seconds{job="minecraft", vm="calagopus-00", stage=~"main|players"}) and (mc_collection_enabled{job="minecraft", vm="calagopus-00"} == 1))
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 30
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: OK
+      execErrState: Error
+      for: 1m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Sprites Xmas main thread stalled
+        description: 'TickScope has not collected for {{ $values.A.Value }} seconds although the process is reachable. The main thread is probably hung.'
+      isPaused: false
+    - uid: sprites-xmas-heap
+      title: Sprites Xmas Heap Pressure
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 600
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              max(mc_jvm_memory_used_bytes{job="minecraft", vm="calagopus-00", area="heap"} / (mc_jvm_memory_max_bytes{job="minecraft", vm="calagopus-00", area="heap"} > 0))
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 0.9
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: OK
+      execErrState: Error
+      for: 10m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Sprites Xmas is running out of memory
+        description: 'Heap usage has been above 90% for 10 minutes.'
+      isPaused: false

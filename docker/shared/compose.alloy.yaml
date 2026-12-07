@@ -7,10 +7,13 @@ services:
     command:
       - "run"
       - "--storage.path=/var/lib/alloy/data"
+      - "--server.http.listen-addr=0.0.0.0:12345"
       - "/etc/alloy/config.alloy"
     environment:
       LOKI_TENANT_ID: ${LOKI_TENANT_ID:?}
       LOKI_TENANT_PASSWORD: ${LOKI_TENANT_PASSWORD:?}
+    ports:
+      - "12345:12345"
     extra_hosts:
       - "loki.talos.schnelle.dev:10.200.255.3"
     volumes:

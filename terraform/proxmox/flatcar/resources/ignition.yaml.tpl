@@ -70,6 +70,11 @@ systemd:
   units:
     - name: docker.service
       enabled: true
+      dropins:
+        - name: 10-metrics.conf
+          contents: |
+            [Service]
+            Environment="DOCKER_OPTS=--metrics-addr=0.0.0.0:9323"
 %{ for mount in nfs_mounts ~}
     - name: ${ replace(trimprefix(mount.mount_path, "/"), "/", "-") }.mount
       enabled: true

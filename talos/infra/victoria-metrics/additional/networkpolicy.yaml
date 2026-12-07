@@ -195,6 +195,10 @@ spec:
               protocol: "TCP"
             - port: "9120"
               protocol: "TCP"
+            - port: "12345"
+              protocol: "TCP"
+            - port: "9323"
+              protocol: "TCP"
 ---
 apiVersion: "cilium.io/v2"
 kind: CiliumNetworkPolicy

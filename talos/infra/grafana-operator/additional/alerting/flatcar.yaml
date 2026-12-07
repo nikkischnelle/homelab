@@ -185,3 +185,178 @@ spec:
         summary: doco-cd unreachable
         description: 'doco-cd on {{ $labels.vm }} cannot be scraped, so deployments are not running or not monitored.'
       isPaused: false
+    - uid: flatcar-systemd-unit-failed
+      title: Flatcar Unit Failed
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              max by (cluster, vm, name) (node_systemd_unit_state{job="flatcar", state="failed"})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 0
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: OK
+      execErrState: Error
+      for: 10m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: systemd unit failed
+        description: '{{ $labels.name }} on {{ $labels.vm }} is in the failed state.'
+      isPaused: false
+    - uid: flatcar-log-shipping-failing
+      title: Log Shipping Failing
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              sum by (cluster, vm) (
+                increase(loki_write_dropped_entries_total{job="flatcar-alloy"}[15m])
+                or
+                increase(loki_write_batch_retries_total{job="flatcar-alloy"}[15m])
+              )
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 0
+                  type: gt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: OK
+      execErrState: Error
+      for: 15m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Logs not reaching Loki
+        description: 'Alloy on {{ $labels.vm }} has been retrying or dropping log pushes to Loki for 15 minutes.'
+      isPaused: false
+    - uid: flatcar-alloy-down
+      title: Alloy Unreachable
+      condition: C
+      data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: VictoriaMetrics
+          model:
+            datasource:
+              type: prometheus
+              uid: VictoriaMetrics
+            editorMode: code
+            expr: |-
+              max by (cluster, vm) (up{job="flatcar-alloy"})
+            instant: true
+            interval: ""
+            intervalMs: 60000
+            legendFormat: __auto
+            maxDataPoints: 43200
+            range: false
+            refId: A
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            conditions:
+              - evaluator:
+                  params:
+                    - 1
+                  type: lt
+                operator:
+                  type: and
+                query:
+                  params:
+                    - C
+                reducer:
+                  params: []
+                  type: last
+                type: query
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            intervalMs: 1000
+            maxDataPoints: 43200
+            refId: C
+            type: threshold
+      noDataState: Alerting
+      execErrState: Error
+      for: 10m
+      labels:
+        receiver: Discord
+      annotations:
+        summary: Alloy unreachable
+        description: 'Alloy on {{ $labels.vm }} cannot be scraped, so logs are probably not being shipped.'
+      isPaused: false
