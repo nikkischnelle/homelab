@@ -39,9 +39,9 @@ blocky:
     customDNS:
       customTTL: 1h
       mapping:
-        talos.schnelle.dev: 10.200.255.3
-        local.schnelle.dev: 10.200.255.3
-        .: 10.200.255.3 # all unqualified hostnames
+        talos.schnelle.dev: 10.20.200.3
+        local.schnelle.dev: 10.20.200.3
+        .: 10.20.200.3 # all unqualified hostnames
     fqdnOnly:
       enable: true
     specialUseDomains:
@@ -72,7 +72,7 @@ dns:
     enabled: true
     annotations: &svc-annotations
       lbipam.cilium.io/sharing-key: "dns"
-      io.cilium/lb-ipam-ips: "10.200.0.53"
+      io.cilium/lb-ipam-ips: "10.200.0.53,10.20.200.53"
     labels: &svc-labels
       kub.schnelle.dev/lb: bgp
     type: LoadBalancer

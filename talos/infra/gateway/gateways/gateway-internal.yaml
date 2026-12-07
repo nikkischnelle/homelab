@@ -7,11 +7,13 @@ metadata:
 spec:
   infrastructure:
     annotations:
-      io.cilium/lb-ipam-ips: &ip "10.200.255.3"
+      io.cilium/lb-ipam-ips: "10.200.255.3,10.20.200.3"
   addresses: # This will be ignored
     - type: IPAddress
-      value: *ip
-  gatewayClassName: cilium
+      value: 10.200.255.3
+    - type: IPAddress
+      value: 10.20.200.3
+  gatewayClassName: cilium-internal
   listeners:
     - name: https-wildcard-talos-schnelle-dev
       hostname: "*.talos.schnelle.dev"

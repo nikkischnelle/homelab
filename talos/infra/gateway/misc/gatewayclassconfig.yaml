@@ -7,3 +7,12 @@ metadata:
 spec:
   service:
     externalTrafficPolicy: Local
+---
+apiVersion: cilium.io/v2alpha1
+kind: CiliumGatewayClassConfig
+metadata:
+  name: cilium-gateway-internal-config
+  namespace: gateway
+spec:
+  service:
+    externalTrafficPolicy: Cluster

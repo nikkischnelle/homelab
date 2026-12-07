@@ -15,7 +15,7 @@ services:
     ports:
       - "12345:12345"
     extra_hosts:
-      - "loki.talos.schnelle.dev:10.200.255.3"
+      - "loki.talos.schnelle.dev:10.20.200.3"
     volumes:
       - "./alloy/:/etc/alloy/:ro"
       - "/var/run/docker.sock:/var/run/docker.sock"
