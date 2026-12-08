@@ -75,6 +75,10 @@ systemd:
           contents: |
             [Service]
             Environment="DOCKER_OPTS=--metrics-addr=0.0.0.0:9323"
+    - name: systemd-sysupdate-reboot.timer
+      mask: true
+    - name: systemd-sysupdate-reboot.service
+      mask: true
 %{ for mount in nfs_mounts ~}
     - name: ${ replace(trimprefix(mount.mount_path, "/"), "/", "-") }.mount
       enabled: true
