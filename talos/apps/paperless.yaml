@@ -49,7 +49,7 @@ spec:
           - $repo/talos/apps/paperless/cnpg-values.yaml
     - chart: valkey
       repoURL: https://valkey.io/valkey-helm/
-      targetRevision: 1.1.0
+      targetRevision: 1.1.1
       helm:
         valueFiles:
           - $repo/talos/default-values/valkey.yaml
