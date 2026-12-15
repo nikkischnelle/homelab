@@ -176,7 +176,7 @@ services:
       servarrnetwork:
         ipv4_address: 172.39.0.4
   questarr:
-    image: ghcr.io/doezer/questarr:v1.6.0
+    image: ghcr.io/doezer/questarr:v1.7.1
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /docker/questarr:/app/data
