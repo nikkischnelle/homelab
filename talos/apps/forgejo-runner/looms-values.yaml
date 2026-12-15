@@ -52,7 +52,7 @@ podSpecs:
       - name: shonk-software-image-pull
     initContainers:
       - name: prepare
-        image: codeberg.org/nikkischnelle/runner-base@sha256:5a9e9201a48fdb183c473e1e763336c80525fc6c7a57019ecdde67406fc698b3
+        image: codeberg.org/nikkischnelle/runner-base@sha256:95c43a2e101f7423301a5611ec9f70b77d3cf06f3bce34c39784afbea6c89bbc
         command:
           - sh
           - -c
@@ -77,7 +77,7 @@ podSpecs:
             value: "/var/lib/containers/tmp"
           - name: REGISTRY_AUTH_FILE
             value: /run/containers/0/auth.json
-        image: codeberg.org/nikkischnelle/runner-base@sha256:5a9e9201a48fdb183c473e1e763336c80525fc6c7a57019ecdde67406fc698b3
+        image: codeberg.org/nikkischnelle/runner-base@sha256:95c43a2e101f7423301a5611ec9f70b77d3cf06f3bce34c39784afbea6c89bbc
         lifecycle:
           postStart:
             exec:
