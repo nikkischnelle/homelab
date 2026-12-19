@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: runner-base
-          image: codeberg.org/nikkischnelle/runner-base@sha256:af3473bec1425682cd20a7233b107f4265e025dadc2effe943ac938b8e51a721
+          image: codeberg.org/nikkischnelle/runner-base@sha256:37bcbd41b33cbe319e005b8da430a7422c325deec69d643e6c028fce2d46160d
           imagePullPolicy: IfNotPresent
           command: ["sleep", "infinity"]
           resources:
