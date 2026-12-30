@@ -52,7 +52,7 @@ spec:
     # REDIS
     - chart: redis-ha
       repoURL: https://dandydeveloper.github.io/charts
-      targetRevision: 4.51.0
+      targetRevision: 4.53.0
       helm:
         valueFiles:
           - $repo/talos/default-values/redis.yaml
