@@ -24,10 +24,12 @@ module "arr_stack" {
     ip_address = "10.20.33.10"
     cidr = local.network.cidr
     gateway = local.network.gateway
+    vlan = 20
+    queues = 4
   }
 
   cpu = {
-    cores = 4
+    cores = 2
   }
   memory = 4096
 
